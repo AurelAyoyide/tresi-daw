@@ -71,12 +71,13 @@ fn spec<'a>(cx: &'a Context<'_>, r: &mut Rng, offset: u32, kind: Kind) -> Spec<'
     let lean = (f64::from(cx.request.energy.get()) - 50.0) / 50.0;
     let seconds = f64::from(cells) * cx.grid.cell_seconds(cx.groove.tempo().bpm());
     let attacks = vary(r, feel.attacks_per_second * seconds * (1.0 + ENERGY_PACE * lean));
-    let share = if cx.grid.cell > 1 {
-        SLOW_STACCATO_SHARE
+    let short = f64::from(feel.short_percent) / 100.0;
+    let piqued = if cx.grid.cell > 1 {
+        short - SLOW_NEIGHBOUR_SHORT
     } else {
-        STACCATO_SHARE
+        short * STACCATO_SHARE
     };
-    let staccato = (f64::from(feel.short_percent) / 100.0 * share + ENERGY_STACCATO * lean).clamp(0.0, 0.9);
+    let staccato = (piqued + ENERGY_STACCATO * lean).clamp(0.0, 0.9);
     let attacks = narrow::<usize, i32>(int(attacks).clamp(2, narrow::<i32, u32>(cells / 2).max(2)));
     let breath = if kind.closes() { 3 } else { 2 };
     Spec {
@@ -87,6 +88,7 @@ fn spec<'a>(cx: &'a Context<'_>, r: &mut Rng, offset: u32, kind: Kind) -> Spec<'
         breath,
         staccato,
         hold: cx.grid.hold(),
+        long: (LONG_REACH * f64::from(feel.long_percent) / 100.0).min(0.9),
         last: offset + cells >= cx.grid.loop_cells,
     }
 }
@@ -108,10 +110,15 @@ fn vary(r: &mut Rng, exact: f64) -> f64 {
 pub(super) const ENERGY_PACE: f64 = 0.25;
 /// La part des notes courtes mesurées qui vient d'une note piquée ; les autres viennent d'attaques rapprochées.
 const STACCATO_SHARE: f64 = 0.3;
-/// En mi-vitesse, une case dure déjà une croche : seule une note piquée est courte, la part est plus grande.
-const SLOW_STACCATO_SHARE: f64 = 0.75;
+/// En mi-vitesse, une case dure déjà une croche : une note est courte si elle est piquée, ou si la suivante tombe sur
+/// la case d'après. Ces attaques voisines font environ 10 % des notes (mesuré sur la drill, la trap et la rage) ; les
+/// notes piquées font le reste de la part de notes courtes du style.
+const SLOW_NEIGHBOUR_SHORT: f64 = 0.1;
 /// De combien l'Énergie au bout pique les notes (moteur 41 : un tiers de notes courtes au calme, la moitié à fond).
 pub(super) const ENERGY_STACCATO: f64 = 0.15;
+/// Une note sur quelques-unes seulement a la place de tenir deux temps : la chance qu'elle le fasse est la part de
+/// notes longues du style multipliée d'autant (réglée sur la mesure du ressenti).
+const LONG_REACH: f64 = 4.0;
 
 fn lift(kind: Kind) -> i32 {
     match kind {
@@ -208,7 +215,7 @@ fn chord_at(cx: &Context<'_>, cell: u32) -> Chord {
 }
 
 /// Une note se relâche un peu avant la suivante, comme sous les doigts : elle sonne cette part de sa place (réglé sur
-/// la durée médiane mesurée au moteur 41). La dernière note d'une phrase résonne jusqu'au bout.
+/// la durée médiane mesurée au moteur 41). La dernière note d'une phrase et une note longue résonnent jusqu'au bout.
 const GATE: f64 = 0.75;
 
 /// Les notes d'une phrase posées sur le vrai tempo (avec le swing du groove), avec leur force.
@@ -219,7 +226,11 @@ fn to_notes(cx: &Context<'_>, r: &mut Rng, offset: u32, written: &Written) -> Ve
     let mut out = Vec::with_capacity(written.hits.len());
     for (i, (hit, &pitch)) in written.hits.iter().zip(&written.pitches).enumerate() {
         let (start, end) = (at(offset + hit.cell), at(offset + hit.cell + hit.length));
-        let gate = if i == last { 1.0 } else { GATE };
+        let gate = if i == last || hit.length > cx.grid.hold() {
+            1.0
+        } else {
+            GATE
+        };
         let accent = if cx.grid.is_anchor(hit.cell) { 6.0 } else { 0.0 };
         let velocity = (74.0 + 0.22 * energy + accent + (r.next_f64() - 0.5) * 10.0).clamp(1.0, 127.0);
         let length = tick(round_half_up((end - start) * gate)).max(STEP_TICKS / 2);

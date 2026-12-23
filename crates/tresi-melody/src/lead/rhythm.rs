@@ -31,8 +31,11 @@ pub struct Spec<'a> {
     pub breath: u32,
     /// La chance qu'une note soit piquée (une case) plutôt que tenue jusqu'à la suivante.
     pub staccato: f64,
-    /// La plus longue note tenue, en cases ; la dernière note de la boucle peut tenir une case de plus.
+    /// La plus longue note tenue d'habitude, en cases ; la dernière note de la boucle peut tenir une case de plus.
     pub hold: u32,
+    /// La chance qu'une note qui a la place de tenir deux temps ou plus tienne jusqu'à la suivante (les notes longues
+    /// du style), plutôt que de s'arrêter à `hold`.
+    pub long: f64,
     /// Vrai pour la dernière phrase de la boucle.
     pub last: bool,
 }
@@ -135,7 +138,8 @@ fn best(spec: &Spec<'_>, from: u32, to: u32) -> u32 {
     )
 }
 
-/// Chaque note tient jusqu'à la suivante, sans dépasser `hold`, sauf si elle est piquée ; la dernière tient jusqu'au
+/// Chaque note tient jusqu'à la suivante, sans dépasser `hold` (sauf une note longue, au hasard de `long`), sauf si
+/// elle est piquée ; la dernière tient jusqu'au
 /// souffle, de deux cases à `hold`.
 fn durations(rng: &mut Rng, spec: &Spec<'_>, onsets: &[u32]) -> Vec<Hit> {
     let end = spec.cells - spec.breath;
@@ -151,6 +155,8 @@ fn durations(rng: &mut Rng, spec: &Spec<'_>, onsets: &[u32]) -> Vec<Hit> {
                 end.saturating_sub(cell).clamp(2, hold.max(2)).min(spec.cells - cell)
             } else if room >= 2 && rng.next_f64() < spec.staccato {
                 1
+            } else if room > spec.hold && rng.next_f64() < spec.long {
+                room
             } else {
                 room.min(spec.hold)
             };

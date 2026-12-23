@@ -195,7 +195,7 @@ fn the_feel_matches_the_measures_of_each_style() {
             "{name} : {got:?}"
         );
         assert!(
-            got.long_percent <= f64::from(want.long_percent) + 3.0,
+            (f64::from(want.long_percent) - 4.0..=f64::from(want.long_percent) + 3.0).contains(&got.long_percent),
             "{name} : {got:?}"
         );
     }

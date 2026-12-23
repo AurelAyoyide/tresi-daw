@@ -171,7 +171,11 @@ fn every_curved_note_comes_back_to_its_written_pitch() {
                 .notes()
                 .iter()
                 .any(|m| m.start == end && at(&curve, end).is_some_and(|x| x != 0));
-            if curve.iter().any(|b| b.tick >= n.start && b.tick < end) && !next_bent {
+            if curve
+                .iter()
+                .any(|b| b.tick > n.start && b.tick < end || b.tick == n.start && b.cents != 0)
+                && !next_bent
+            {
                 assert_eq!(
                     at(&curve, end),
                     Some(0),
