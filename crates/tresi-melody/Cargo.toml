@@ -11,11 +11,11 @@ license.workspace = true
 tresi-core.workspace = true
 tresi-rhythm = { path = "../tresi-rhythm" }
 tresi-session.workspace = true
+tresi-style.workspace = true
 tresi-theory.workspace = true
 
 [dev-dependencies]
 tresi-harmony = { path = "../tresi-harmony" }
-tresi-style.workspace = true
 
 [lints]
 workspace = true

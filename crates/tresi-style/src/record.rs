@@ -109,6 +109,41 @@ pub struct MelodyFeel {
     pub provenance: Provenance,
 }
 
+/// La forme d'une boucle de quatre phrases : la phrase d'accroche (A), sa réponse (B), une phrase nouvelle (C).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum PhraseForm {
+    /// A, B, A, puis B qui conclut.
+    AbAbClose,
+    /// A, A, B, puis A qui conclut.
+    AabaClose,
+    /// A trois fois, puis B qui conclut.
+    AaabClose,
+    /// A, A, B, puis une phrase nouvelle.
+    Aabc,
+    /// A, B, A, puis une phrase nouvelle.
+    Abac,
+}
+
+/// Où la mélodie pose ses attaques dans la mesure.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum Pulse {
+    /// Les doubles croches comptent davantage (trap, drill).
+    Sixteenth,
+    /// En arrière du temps : moins de doubles croches, la croche du contretemps appuyée (boom bap).
+    Laidback,
+}
+
+/// La façon de phraser la mélodie principale.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Phrasing {
+    /// Les formes de boucle et leur poids au tirage.
+    pub forms: &'static [(PhraseForm, u32)],
+    /// La pulsation des attaques.
+    pub pulse: Pulse,
+    /// D'où viennent ces valeurs.
+    pub provenance: Provenance,
+}
+
 /// Le rôle d'une couche dans ce style.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct RoleSpec {
@@ -143,6 +178,8 @@ pub struct Style {
     pub voicing: VoicingSpec,
     /// Le ressenti de sa mélodie.
     pub melody: MelodyFeel,
+    /// La façon de phraser sa mélodie.
+    pub phrasing: Phrasing,
     /// Ses couches, la mélodie principale en premier ; la batterie n'y est pas.
     pub roles: &'static [RoleSpec],
     /// Le document qui décrit le style et ses sources.

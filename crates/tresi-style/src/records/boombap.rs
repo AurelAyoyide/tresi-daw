@@ -8,7 +8,10 @@ use tresi_theory::chord::ChordKind::{Dominant7, Major7, Minor7, Minor9};
 use tresi_theory::scale::ScaleId;
 
 use super::steps::{borrowed, on, role};
-use crate::record::{GrooveSpec, Maturity, MelodyFeel, Progression, Provenance, Span, Style, VoicingSpec};
+use crate::record::PhraseForm::{AaabClose, AabaClose, Aabc, AbAbClose, Abac};
+use crate::record::{
+    GrooveSpec, Maturity, MelodyFeel, Phrasing, Progression, Provenance, Pulse, Span, Style, VoicingSpec,
+};
 
 use Provenance::{Convention, Measured};
 
@@ -77,6 +80,12 @@ pub static BOOM_BAP: Style = Style {
         long_percent: 2,
         half_time_from_bpm: None,
         provenance: Measured,
+    },
+    // Moteur 47, famille « en arrière du temps » : formes de boucle et pulsation de la mélodie (convention, à l'écoute).
+    phrasing: Phrasing {
+        forms: &[(AbAbClose, 2), (Aabc, 2), (Abac, 2), (AabaClose, 2), (AaabClose, 1)],
+        pulse: Pulse::Laidback,
+        provenance: Convention,
     },
     roles: &[
         // Environ 4 attaques par mesure à 90 BPM (mesuré, moteur 41).

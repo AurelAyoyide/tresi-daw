@@ -8,7 +8,10 @@ use tresi_theory::chord::ChordKind::{Dominant7, Major, Minor};
 use tresi_theory::scale::ScaleId;
 
 use super::steps::{borrowed, on, role};
-use crate::record::{GrooveSpec, Maturity, MelodyFeel, Progression, Provenance, Span, Style, VoicingSpec};
+use crate::record::PhraseForm::{AaabClose, AabaClose, Aabc, AbAbClose, Abac};
+use crate::record::{
+    GrooveSpec, Maturity, MelodyFeel, Phrasing, Progression, Provenance, Pulse, Span, Style, VoicingSpec,
+};
 
 use Provenance::{Convention, Measured};
 
@@ -78,6 +81,12 @@ pub static DRILL: Style = Style {
         long_percent: 3,
         half_time_from_bpm: Some(115),
         provenance: Measured,
+    },
+    // Moteur 47, famille « double croche » : formes de boucle et pulsation de la mélodie (convention, à l'écoute).
+    phrasing: Phrasing {
+        forms: &[(AaabClose, 3), (AabaClose, 2), (AbAbClose, 2), (Aabc, 1), (Abac, 1)],
+        pulse: Pulse::Sixteenth,
+        provenance: Convention,
     },
     roles: &[
         // La mélodie principale : environ 2 attaques par mesure à 145 BPM (mesuré, moteur 41).
