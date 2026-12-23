@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/tresi-core", "crates/tresi-ecoute", "crates/tresi-guard", "crates/tresi-harmony", "crates/tresi-melody", "crates/tresi-rhythm", "crates/tresi-session", "crates/tresi-style", "crates/tresi-theory"]
+members = ["crates/tresi-checks", "crates/tresi-core", "crates/tresi-ecoute", "crates/tresi-guard", "crates/tresi-harmony", "crates/tresi-melody", "crates/tresi-rhythm", "crates/tresi-session", "crates/tresi-style", "crates/tresi-theory"]
 
 [workspace.package]
 version = "0.1.0"
@@ -10,6 +10,7 @@ publish = false
 license = "UNLICENSED"
 
 [workspace.dependencies]
+tresi-checks = { path = "crates/tresi-checks" }
 tresi-core = { path = "crates/tresi-core" }
 tresi-session = { path = "crates/tresi-session" }
 tresi-style = { path = "crates/tresi-style" }

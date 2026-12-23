@@ -1,0 +1,18 @@
+[package]
+name = "tresi-checks"
+description = "Les mesures musicales de Tresi : le ressenti d'une mélodie et sa note, pour les tests et le tri de candidats."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+tresi-core.workspace = true
+tresi-session.workspace = true
+
+[dev-dependencies]
+tresi-theory.workspace = true
+
+[lints]
+workspace = true

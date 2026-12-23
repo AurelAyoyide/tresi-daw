@@ -96,37 +96,7 @@ pub fn cases(energy: u32, seeds: u64) -> Vec<Case> {
     out
 }
 
-/// Le ressenti mesuré d'une mélodie, comme au moteur 41 : attaques par seconde, durée médiane (s), % de notes d'une
-/// croche ou moins, % de notes de deux temps ou plus.
-#[derive(Clone, Copy, Debug, Default)]
-pub struct Measure {
-    /// Attaques par seconde.
-    pub attacks_per_second: f64,
-    /// Durée médiane, en secondes.
-    pub median_seconds: f64,
-    /// % de notes d'une croche ou moins.
-    pub short_percent: f64,
-    /// % de notes de deux temps ou plus.
-    pub long_percent: f64,
-}
-
-/// Le ressenti mesuré de `layer`.
-pub fn measure(layer: &Layer, groove: Groove) -> Measure {
-    let seconds_per_tick = 60.0 / f64::from(groove.tempo().bpm()) / 480.0;
-    let notes = layer.notes();
-    let mut starts: Vec<u32> = notes.iter().map(|n| n.start).collect();
-    starts.dedup();
-    let mut lengths: Vec<u32> = notes.iter().map(|n| n.length).collect();
-    lengths.sort_unstable();
-    let share =
-        |keep: &dyn Fn(u32) -> bool| 100.0 * real(lengths.iter().filter(|&&l| keep(l)).count()) / real(lengths.len());
-    Measure {
-        attacks_per_second: real(starts.len()) / (f64::from(groove.loop_ticks()) * seconds_per_tick),
-        median_seconds: f64::from(lengths[lengths.len() / 2]) * seconds_per_tick,
-        short_percent: share(&|l| l <= 240),
-        long_percent: share(&|l| l >= 960),
-    }
-}
+pub use tresi_checks::feel::{Feel as Measure, feel as measure};
 
 /// La moyenne des mesures de `cases` pour le style `name`.
 pub fn mean(cases: &[Case], name: &str) -> Measure {

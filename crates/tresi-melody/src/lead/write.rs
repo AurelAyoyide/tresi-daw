@@ -105,13 +105,13 @@ fn vary(r: &mut Rng, exact: f64) -> f64 {
 }
 
 /// De combien l'Énergie au bout presse ou retient la mélodie (moteur 41 : drill de 1,2 à 1,6 attaque par seconde).
-const ENERGY_PACE: f64 = 0.25;
+pub(super) const ENERGY_PACE: f64 = 0.25;
 /// La part des notes courtes mesurées qui vient d'une note piquée ; les autres viennent d'attaques rapprochées.
 const STACCATO_SHARE: f64 = 0.3;
 /// En mi-vitesse, une case dure déjà une croche : seule une note piquée est courte, la part est plus grande.
 const SLOW_STACCATO_SHARE: f64 = 0.75;
 /// De combien l'Énergie au bout pique les notes (moteur 41 : un tiers de notes courtes au calme, la moitié à fond).
-const ENERGY_STACCATO: f64 = 0.15;
+pub(super) const ENERGY_STACCATO: f64 = 0.15;
 
 fn lift(kind: Kind) -> i32 {
     match kind {
