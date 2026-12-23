@@ -23,11 +23,12 @@ const fn drum(key: TrackKey) -> Option<&'static str> {
     }
 }
 
-/// Un one-shot de batterie se joue toujours au do central (60, C5 dans FL Studio) : c'est la note où un
-/// échantillonneur ne le transpose pas. Plus bas ou plus haut, un kick ou une snare change de hauteur et sonne faux.
+/// Un one-shot de batterie se joue au do central (60, C5 dans FL Studio) : c'est la note où un échantillonneur ne le
+/// transpose pas. Une variation voulue (un roulement de hihat qui monte ou descend) s'en écarte d'une octave au plus.
 pub const SAMPLE_ROOT: u8 = 60;
 
-/// Une piste par instrument de batterie, chaque coup au do central.
+/// Une piste par instrument de batterie, chaque coup à la hauteur que la rythmique lui donne (le do central, sauf
+/// variation voulue).
 fn drums(rhythm: &Rhythm) -> Vec<Track> {
     let tracks = rhythm
         .tracks
@@ -39,7 +40,7 @@ fn drums(rhythm: &Rhythm) -> Vec<Track> {
             let hit = |n: &tresi_rhythm::Note| MidiNote {
                 start: n.start_tick,
                 length: n.duration_ticks,
-                pitch: SAMPLE_ROOT,
+                pitch: u8::try_from(n.midi.clamp(0, 127)).unwrap_or(SAMPLE_ROOT),
                 velocity: n.velocity,
             };
             Track {
@@ -122,9 +123,10 @@ mod tests {
     use super::{SAMPLE_ROOT, all};
     use tresi_session::layer::{Layer, Role};
 
-    /// Toutes les versions de rythme de chaque style : aucun coup de batterie hors du C5, sur aucune piste.
+    /// Toutes les versions de rythme de chaque style : chaque coup reste autour du C5 (une octave au plus, pour une
+    /// variation voulue). Aujourd'hui, la rythmique ne joue aucune variation de hauteur : tous sont au C5.
     #[test]
-    fn every_drum_hit_is_on_c5() {
+    fn every_drum_hit_stays_around_c5() {
         for style in [
             tresi_rhythm::Style::Drill,
             tresi_rhythm::Style::BoomBap,
@@ -138,11 +140,10 @@ mod tests {
                     let empty = |role| Layer::new(rhythm.groove, role, Vec::new()).expect("couche");
                     let (bass, chords, lead) = (empty(Role::Bass), empty(Role::Chords), empty(Role::Lead));
                     for track in all(&rhythm, &bass, &chords, &lead).iter().filter(|t| t.channel == 9) {
-                        assert!(
-                            track.notes.iter().all(|n| n.pitch == SAMPLE_ROOT),
-                            "{code} : {}",
-                            track.name
-                        );
+                        let around = track.notes.iter().all(|n| n.pitch.abs_diff(SAMPLE_ROOT) <= 12);
+                        assert!(around, "{code} : {} loin du C5", track.name);
+                        let on = track.notes.iter().all(|n| n.pitch == SAMPLE_ROOT);
+                        assert!(on, "{code} : {} hors du C5", track.name);
                     }
                 }
             }
