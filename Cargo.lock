@@ -172,6 +172,19 @@ name = "tresi-core"
 version = "0.1.0"
 
 [[package]]
+name = "tresi-ecoute"
+version = "0.1.0"
+dependencies = [
+ "tresi-core",
+ "tresi-harmony",
+ "tresi-melody",
+ "tresi-rhythm",
+ "tresi-session",
+ "tresi-style",
+ "tresi-theory",
+]
+
+[[package]]
 name = "tresi-guard"
 version = "0.1.0"
 dependencies = [

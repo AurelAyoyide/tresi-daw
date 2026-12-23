@@ -1,0 +1,20 @@
+[package]
+name = "tresi-ecoute"
+description = "Écrit des boucles complètes en fichiers MIDI, pour juger la mélodie à l'écoute."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+tresi-core.workspace = true
+tresi-harmony = { path = "../tresi-harmony" }
+tresi-melody = { path = "../tresi-melody" }
+tresi-rhythm = { path = "../tresi-rhythm" }
+tresi-session.workspace = true
+tresi-style.workspace = true
+tresi-theory.workspace = true
+
+[lints]
+workspace = true

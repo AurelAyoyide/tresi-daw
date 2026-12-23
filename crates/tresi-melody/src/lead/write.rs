@@ -62,13 +62,15 @@ fn cells_at(cx: &Context<'_>, offset: u32) -> u32 {
     cx.grid.phrase_cells.min(cx.grid.loop_cells - offset)
 }
 
-/// Le rythme visé d'une phrase de `cells` cases : attaques et notes piquées selon le ressenti du style et l'Énergie.
-fn spec<'a>(cx: &'a Context<'_>, offset: u32, kind: Kind) -> Spec<'a> {
+/// Le rythme visé d'une phrase : attaques et notes piquées selon le ressenti du style et l'Énergie. Le nombre
+/// d'attaques varie d'une phrase à l'autre (arrondi au hasard, une de plus ou de moins une fois sur quatre), autour de
+/// la vitesse mesurée.
+fn spec<'a>(cx: &'a Context<'_>, r: &mut Rng, offset: u32, kind: Kind) -> Spec<'a> {
     let cells = cells_at(cx, offset);
     let feel = &cx.style.melody;
     let lean = (f64::from(cx.request.energy.get()) - 50.0) / 50.0;
     let seconds = f64::from(cells) * cx.grid.cell_seconds(cx.groove.tempo().bpm());
-    let attacks = round_half_up(feel.attacks_per_second * seconds * (1.0 + ENERGY_PACE * lean));
+    let attacks = vary(r, feel.attacks_per_second * seconds * (1.0 + ENERGY_PACE * lean));
     let share = if cx.grid.cell > 1 {
         SLOW_STACCATO_SHARE
     } else {
@@ -86,6 +88,19 @@ fn spec<'a>(cx: &'a Context<'_>, offset: u32, kind: Kind) -> Spec<'a> {
         staccato,
         hold: cx.grid.hold(),
         last: offset + cells >= cx.grid.loop_cells,
+    }
+}
+
+/// `exact` arrondi au hasard selon sa partie décimale, puis une de plus ou de moins une fois sur quatre chacune.
+fn vary(r: &mut Rng, exact: f64) -> f64 {
+    let base = exact.floor() + if r.next_f64() < exact - exact.floor() { 1.0 } else { 0.0 };
+    let roll = r.next_f64();
+    base + if roll < 0.25 {
+        -1.0
+    } else if roll >= 0.75 {
+        1.0
+    } else {
+        0.0
     }
 }
 
@@ -109,7 +124,8 @@ fn lift(kind: Kind) -> i32 {
 
 fn fresh(cx: &Context<'_>, r: &mut Rng, at: At, kind: Kind) -> Written {
     let offset = at.offset;
-    let hits = rhythm::phrase(r, &spec(cx, offset, kind));
+    let spec = spec(cx, r, offset, kind);
+    let hits = rhythm::phrase(r, &spec);
     let contour = Contour::ALL[narrow::<usize, i32>(int((r.next_f64() * 5.0).floor()))];
     let span = 4 + int((r.next_f64() * 4.0).floor());
     let cadence = if kind.closes() { Cadence::Close } else { Cadence::Open };
@@ -125,7 +141,8 @@ fn fresh(cx: &Context<'_>, r: &mut Rng, at: At, kind: Kind) -> Written {
 
 fn answer(cx: &Context<'_>, r: &mut Rng, hook: &Written, at: At, kind: Kind) -> Written {
     let offset = at.offset;
-    let hits = rhythm::answer(r, &spec(cx, offset, kind), &hook.hits);
+    let spec = spec(cx, r, offset, kind);
+    let hits = rhythm::answer(r, &spec, &hook.hits);
     let rhyme = cells_at(cx, offset) / 2;
     let shift = [-1, 1, -2, 2, 0][narrow::<usize, i32>(int((r.next_f64() * 5.0).floor()))];
     let kept = hook.hits.iter().zip(&hook.pitches).take_while(|(h, _)| h.cell < rhyme);

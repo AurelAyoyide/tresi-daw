@@ -134,15 +134,26 @@ fn phrases_breathe_and_the_hook_comes_back() {
     }
 }
 
+/// Dans une phrase, une mélodie chantable ne saute jamais plus d'une octave, et rarement plus d'une quinte. Après un
+/// souffle, l'accroche qui revient repart de sa note : ce retour peut sauter plus loin, jusqu'à une octave et une quinte.
 #[test]
 fn leaps_stay_singable() {
     let (mut moves, mut wide) = (0, 0);
     for c in cases(50, SEEDS) {
+        let phrase_ticks = grid(&c).phrase_cells * grid(&c).cell * 120;
         for w in c.lead.notes().windows(2) {
             let leap = w[0].pitch.distance(w[1].pitch);
+            let inside = w[0].start / phrase_ticks == w[1].start / phrase_ticks;
             moves += 1;
             wide += usize::from(leap > 7);
-            assert!(leap <= 14, "{} {} : saut de {leap}", c.style.name, c.seed);
+            let most = if inside { 12 } else { 19 };
+            assert!(
+                leap <= most,
+                "{} {} : saut de {leap} à {}",
+                c.style.name,
+                c.seed,
+                w[1].start
+            );
         }
     }
     assert!(wide * 20 < moves, "{wide} sauts de plus d'une quinte sur {moves}");

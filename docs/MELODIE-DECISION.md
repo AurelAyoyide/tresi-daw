@@ -177,7 +177,13 @@ Chaque étape finit par des tests verts, un commit, et un point avec l'utilisate
    validés à l'écoute ; chaque coup prend la note de l'accord qui sonne la plus proche de sa figure, et un glissé ne
    dépasse jamais une octave. Vérifié pour les trois genres. **À juger à l'écoute** : le grave descend jusqu'au fa#0
    (la figure de la rythmique, deux octaves sous l'échantillon) ; l'octave exacte dépendra des sons du DAW.
-7. La mélodie principale de ces trois genres, puis l'écoute.
+7. La mélodie principale de ces trois genres, puis l'écoute. **Écrite le 2026-12-23** (`tresi-melody::lead`) :
+   accroche, réponse, retour et conclusion selon la forme tirée dans la fiche ; grille mi-vitesse en drill et en trap ;
+   appuis sur les notes de l'accord, pas dans la gamme, aucune note tenue qui frotte. Le ressenti mesuré colle aux
+   fiches à Énergie 50 (drill : 1,27 attaque par seconde pour 1,24 mesurée, 36 % de notes courtes pour 37 ; boom
+   bap : 1,61 pour 1,58). Écart connu : moins de notes de deux temps que mesuré (1 % au lieu de 3 à 6 %).
+   **L'écoute reste à faire** : `cargo run --release -p tresi-ecoute -- ecoute 6` écrit 18 boucles complètes ; les
+   fiches restent « non finies » tant que l'utilisateur ne les a pas validées.
 8. Les autres rôles (contre-mélodie, nappe, arpège, doublure), puis l'écoute.
 9. Le jeu de l'instrument (glissés, vibrato) et le tri de candidats.
 10. Les autres styles, famille par famille, chacun fini à l'écoute.

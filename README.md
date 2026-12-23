@@ -12,7 +12,7 @@ même boucle de 8 mesures et le même fichier MIDI, octet par octet.
 | --- | --- |
 | Rythme : drill, boom bap, trap | fini (boucles validées à l'écoute) |
 | Rythme : rage | pas fini, voir `docs/rythmes/RAGE.md` |
-| Mélodie | étapes 2 à 6 sur 10 faites (théorie, session et groove, fiches de style, harmonie, basse partagée) ; architecture validée dans `docs/MELODIE-DECISION.md` |
+| Mélodie | étapes 2 à 7 sur 10 écrites (théorie, session et groove, fiches de style, harmonie, basse partagée, mélodie principale) ; la mélodie attend l'écoute ; architecture validée dans `docs/MELODIE-DECISION.md` |
 | Plateformes | moteur natif portable (Windows, Linux, macOS, Android, iOS) ; pas de web |
 
 ## Crates
@@ -22,8 +22,11 @@ même boucle de 8 mesures et le même fichier MIDI, octet par octet.
 - `tresi-rhythm` : les styles de rythme, leurs codes, l'export MIDI.
 - `tresi-harmony` : l'harmonie d'une session : tonalité, suite d'accords tirée dans la fiche (l'ambiance penche vers
   le sombre ou le lumineux), accords placés sur la boucle, gamme de la mélodie ; des accords écrits sont joués tels quels.
-- `tresi-melody` : les compositeurs de rôle ; pour l'instant la basse partagée : la 808 garde le rythme, la force et
-  les glissés de la rythmique, et prend ses notes dans l'accord qui sonne.
+- `tresi-melody` : les compositeurs de rôle : la basse partagée (la 808 garde le rythme, la force et les glissés de la
+  rythmique, et prend ses notes dans l'accord qui sonne) et la mélodie principale, écrite en phrases (accroche,
+  réponse, retour, conclusion) au ressenti mesuré du style.
+- `tresi-ecoute` : écrit des boucles complètes en MIDI pour juger la mélodie à l'écoute :
+  `cargo run --release -p tresi-ecoute -- ecoute 6` (dossier `ecoute/`, ignoré par git).
 - `tresi-session` : le modèle commun d'une session (groove, harmonie, couches et rôles) ; la batterie lit déjà son
   groove.
 - `tresi-style` : les fiches de style (drill, boom bap, trap) : groove, gammes, suites d'accords, disposition des
