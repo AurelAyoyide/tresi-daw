@@ -16,12 +16,14 @@ use tresi_style::StyleId;
 /// Le guide posé dans le dossier d'écoute.
 const GUIDE: &str = "Chaque dossier est une boucle de 8 mesures.
 
-complet.mid : toute la boucle, une piste par instrument, pour l'écouter tout de suite avec les sons General MIDI.
+complet.mid : toute la boucle, une piste par instrument.
 
-Les fichiers numérotés (01-kick.mid, ..., 808.mid, accords.mid, melodie.mid) : un instrument chacun, avec le tempo.
-Dans FL Studio, glisse chaque fichier sur le canal du son choisi (un sample de kick sur le kick, etc.) : les coups
-de batterie sont au do central (C5 dans FL), la note où un sample sonne a sa hauteur d'origine. La 808 est écrite
-pour un sample de 808 accordé sur do : si elle sonne trop haut ou trop bas, transpose-la d'une octave.
+Les fichiers numérotés (01-kick.mid, ..., 808.mid ou basse.mid, accords.mid, melodie.mid) : un instrument chacun,
+avec le tempo. Dans FL Studio, glisse chaque fichier sur le canal du son choisi.
+
+Partout, chaque coup de batterie est au C5 (do central), la note où un one-shot sonne à sa hauteur d'origine. La 808
+(ou la basse du boom bap) est écrite pour un sample accordé sur do : si elle sonne trop haut ou trop bas avec ton
+sample, transpose-la d'une octave.
 ";
 
 fn main() -> ExitCode {

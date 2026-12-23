@@ -11,7 +11,6 @@ use tresi_session::request::{Amount, ChordSource, Request, StartFrom, StyleName}
 use tresi_style::StyleId;
 use tresi_theory::pitch::PitchClass;
 
-use crate::tracks::Target;
 use crate::{midi, tracks};
 
 /// Les Énergies essayées, l'une après l'autre.
@@ -75,18 +74,15 @@ struct Parts<'a> {
     lead: &'a tresi_session::layer::Layer,
 }
 
-/// Le dossier d'une boucle : `complet.mid` (tout, pour un kit General MIDI), puis un fichier par instrument, prêt à
-/// glisser sur un canal d'échantillon (FL Studio…). Rend le chemin du dossier.
+/// Le dossier d'une boucle : `complet.mid` (tout, une piste par instrument), puis un fichier par instrument, prêt à
+/// glisser sur un canal d'échantillon (FL Studio…). Mêmes hauteurs partout. Rend le chemin du dossier.
 fn save(dir: &Path, tempo: u32, p: &Parts<'_>) -> Result<PathBuf, String> {
     let fail = |path: &Path, e: std::io::Error| format!("{} : {e}", path.display());
     std::fs::create_dir_all(dir).map_err(|e| fail(dir, e))?;
-    let all = tracks::all(p.rhythm, p.bass, p.chords, p.lead, Target::GeneralMidi);
+    let all = tracks::all(p.rhythm, p.bass, p.chords, p.lead);
     let complete = dir.join("complet.mid");
     std::fs::write(&complete, midi::file(tempo, &all)).map_err(|e| fail(&complete, e))?;
-    for (i, track) in tracks::all(p.rhythm, p.bass, p.chords, p.lead, Target::Samples)
-        .iter()
-        .enumerate()
-    {
+    for (i, track) in all.iter().enumerate() {
         let path = dir.join(format!("{:02}-{}.mid", i + 1, track.name));
         std::fs::write(&path, midi::single(tempo, track)).map_err(|e| fail(&path, e))?;
     }
@@ -108,6 +104,7 @@ mod tests {
     #[test]
     fn every_style_writes_a_complete_loop_and_one_file_per_instrument() {
         let folder = std::env::temp_dir().join("tresi-ecoute-test");
+        let _ = std::fs::remove_dir_all(&folder);
         for id in StyleId::ALL {
             let dir = write(id, 0, &folder).expect("boucle");
             let mut files: Vec<_> = std::fs::read_dir(&dir)

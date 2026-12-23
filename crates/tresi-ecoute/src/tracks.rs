@@ -2,7 +2,7 @@
 
 use crate::midi::{MidiNote, Track};
 use tresi_melody::bass::SAMPLE_TO_PITCH;
-use tresi_rhythm::{Rhythm, TrackKey};
+use tresi_rhythm::{Rhythm, Style as RhythmStyle, TrackKey};
 use tresi_session::groove::Groove;
 use tresi_session::harmony::Harmony;
 use tresi_session::layer::{Layer, LayerNote, Role};
@@ -10,61 +10,43 @@ use tresi_style::Style;
 use tresi_theory::pitch::Pitch;
 use tresi_theory::voicing::{Range, minimum_movement};
 
-/// Le nom de chaque instrument de batterie et sa note General MIDI (pour un kit de batterie).
-const fn drum(key: TrackKey) -> Option<(&'static str, u8)> {
+/// Le nom de chaque instrument de batterie.
+const fn drum(key: TrackKey) -> Option<&'static str> {
     match key {
-        TrackKey::Kick => Some(("kick", 36)),
-        TrackKey::Snare => Some(("snare", 38)),
-        TrackKey::Clap => Some(("clap", 39)),
-        TrackKey::Hat => Some(("hihat", 42)),
-        TrackKey::OpenHat => Some(("openhat", 46)),
-        TrackKey::Perc => Some(("perc", 70)),
+        TrackKey::Kick => Some("kick"),
+        TrackKey::Snare => Some("snare"),
+        TrackKey::Clap => Some("clap"),
+        TrackKey::Hat => Some("hihat"),
+        TrackKey::OpenHat => Some("openhat"),
+        TrackKey::Perc => Some("perc"),
         TrackKey::Bass808 => None,
     }
 }
 
-/// Un échantillon se joue à sa hauteur d'origine sur le do central (60) : c'est la note où un échantillonneur
-/// (FL Studio, Ableton…) ne le transpose pas.
-const SAMPLE_ROOT: u8 = 60;
+/// Un one-shot de batterie se joue toujours au do central (60, C5 dans FL Studio) : c'est la note où un
+/// échantillonneur ne le transpose pas. Plus bas ou plus haut, un kick ou une snare change de hauteur et sonne faux.
+pub const SAMPLE_ROOT: u8 = 60;
 
-/// Comment écrire les hauteurs : pour un kit General MIDI et des instruments de synthèse, ou pour des échantillons
-/// posés chacun sur son propre canal.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Target {
-    /// Tout dans un fichier : batterie aux notes General MIDI, basse à sa vraie hauteur.
-    GeneralMidi,
-    /// Un fichier par instrument : chaque coup de batterie au do central, la 808 à la hauteur de l'échantillon.
-    Samples,
-}
-
-/// Une piste par instrument de batterie.
-fn drums(rhythm: &Rhythm, target: Target) -> Vec<Track> {
+/// Une piste par instrument de batterie, chaque coup au do central.
+fn drums(rhythm: &Rhythm) -> Vec<Track> {
     let tracks = rhythm
         .tracks
         .iter()
-        .filter_map(|(key, notes)| drum(*key).map(|d| (d, notes)));
+        .filter_map(|(key, notes)| drum(*key).map(|name| (name, notes)));
     tracks
         .filter(|(_, notes)| !notes.is_empty())
-        .map(|((name, general), notes)| {
-            let pitch = if target == Target::Samples {
-                SAMPLE_ROOT
-            } else {
-                general
+        .map(|(name, notes)| {
+            let hit = |n: &tresi_rhythm::Note| MidiNote {
+                start: n.start_tick,
+                length: n.duration_ticks,
+                pitch: SAMPLE_ROOT,
+                velocity: n.velocity,
             };
-            let notes = notes
-                .iter()
-                .map(|n| MidiNote {
-                    start: n.start_tick,
-                    length: n.duration_ticks,
-                    pitch,
-                    velocity: n.velocity,
-                })
-                .collect();
             Track {
                 name: name.into(),
                 channel: 9,
                 program: None,
-                notes,
+                notes: notes.iter().map(hit).collect(),
             }
         })
         .collect()
@@ -75,11 +57,16 @@ pub fn key_name(key: u64) -> &'static str {
     ["c", "cs", "d", "ds", "e", "f", "fs", "g", "gs", "a", "as", "b"][usize::try_from(key % 12).unwrap_or(0)]
 }
 
-/// Toutes les pistes : un instrument de batterie par piste, puis la basse, les accords, la mélodie.
-pub fn all(rhythm: &Rhythm, bass: &Layer, chords: &Layer, lead: &Layer, target: Target) -> Vec<Track> {
-    let shift = if target == Target::Samples { -SAMPLE_TO_PITCH } else { 0 };
-    let mut tracks = drums(rhythm, target);
-    tracks.push(layer_track("808", 1, 38, bass, shift));
+/// Toutes les pistes : un instrument de batterie par piste, puis la basse, les accords, la mélodie. La basse est
+/// écrite pour un échantillon accordé sur do (une 808, ou la basse du boom bap) : elle sonne à sa vraie hauteur.
+pub fn all(rhythm: &Rhythm, bass: &Layer, chords: &Layer, lead: &Layer) -> Vec<Track> {
+    let bass_name = if rhythm.style == RhythmStyle::BoomBap {
+        "basse"
+    } else {
+        "808"
+    };
+    let mut tracks = drums(rhythm);
+    tracks.push(layer_track(bass_name, 1, 38, bass, -SAMPLE_TO_PITCH));
     tracks.push(layer_track("accords", 2, 89, chords, 0));
     tracks.push(layer_track("melodie", 0, 0, lead, 0));
     tracks
@@ -128,4 +115,37 @@ pub fn chords(style: &Style, groove: Groove, harmony: &Harmony) -> Result<Layer,
         previous = voices;
     }
     Layer::new(groove, Role::Chords, notes).map_err(|e| e.to_string())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{SAMPLE_ROOT, all};
+    use tresi_session::layer::{Layer, Role};
+
+    /// Toutes les versions de rythme de chaque style : aucun coup de batterie hors du C5, sur aucune piste.
+    #[test]
+    fn every_drum_hit_is_on_c5() {
+        for style in [
+            tresi_rhythm::Style::Drill,
+            tresi_rhythm::Style::BoomBap,
+            tresi_rhythm::Style::Trap,
+        ] {
+            for &version in style.accepted_versions() {
+                for seed in 1..20_u32 {
+                    let tempo = if style == tresi_rhythm::Style::BoomBap { 90 } else { 140 };
+                    let code = format!("{}-{version}-{seed}-{tempo}-{}-0", style.id(), (seed * 13) % 101);
+                    let rhythm = tresi_rhythm::generate(&tresi_rhythm::parse_code(&code).expect("code"));
+                    let empty = |role| Layer::new(rhythm.groove, role, Vec::new()).expect("couche");
+                    let (bass, chords, lead) = (empty(Role::Bass), empty(Role::Chords), empty(Role::Lead));
+                    for track in all(&rhythm, &bass, &chords, &lead).iter().filter(|t| t.channel == 9) {
+                        assert!(
+                            track.notes.iter().all(|n| n.pitch == SAMPLE_ROOT),
+                            "{code} : {}",
+                            track.name
+                        );
+                    }
+                }
+            }
+        }
+    }
 }
