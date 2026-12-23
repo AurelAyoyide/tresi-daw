@@ -5,7 +5,8 @@ mod hat;
 mod kick;
 
 use tresi_core::collections::OrderedSet;
-use tresi_core::js::{clamp, round};
+use tresi_core::convert::{count, position};
+use tresi_core::num::{clamp, round_half_up as round};
 use tresi_core::rng::Rng;
 use tresi_core::weights::pick;
 
@@ -60,7 +61,7 @@ fn snare(rng: &mut Rng, e: f64, extra_rate: f64) -> Vec<Draft> {
     };
     let cells = [extra_cell(), extra_cell(), extra_cell()];
     for c in 0..CELLS {
-        for &(step, v) in &cells[CELL_ORDER[c as usize]] {
+        for &(step, v) in &cells[CELL_ORDER[position(c)]] {
             notes.push(Draft::hit(f64::from(c * CELL + step), v));
         }
     }
@@ -73,7 +74,7 @@ fn snare(rng: &mut Rng, e: f64, extra_rate: f64) -> Vec<Draft> {
 /// Un motif de perc par cellule ; jamais sur le clap, mais elle peut doubler un kick.
 fn perc_motif(rng: &mut Rng, e: f64) -> Vec<i32> {
     let first = 3.4 * e * rng.next_f64();
-    let n = clamp(1.0 + round(first + 1.3 * rng.next_f64()), 1.0, 4.0) as usize;
+    let n = count(clamp(1.0 + round(first + 1.3 * rng.next_f64()), 1.0, 4.0));
     let mut steps = OrderedSet::new();
     for _ in 0..50 {
         if steps.len() >= n {

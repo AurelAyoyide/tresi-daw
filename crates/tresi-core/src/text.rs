@@ -1,10 +1,10 @@
-//! Le texte du JavaScript : `String.prototype.trim` et la classe `\d` (sans drapeau `u`).
+//! La lecture des codes : quels espaces on enlève, quels chiffres on accepte.
 
-/// Les espaces que `String.prototype.trim` enlève (`WhiteSpace` et `LineTerminator` d'ECMAScript).
+/// Les espaces enlevés autour d'un code collé : ceux d'ECMAScript (`WhiteSpace` et `LineTerminator`).
 ///
-/// Ce n'est pas `char::is_whitespace` : le JavaScript enlève U+FEFF et garde U+0085, Rust fait l'inverse.
+/// Ce n'est pas `char::is_whitespace` : U+FEFF (marque d'ordre des octets) est enlevé, U+0085 est gardé.
 #[must_use]
-const fn is_js_space(c: char) -> bool {
+const fn is_code_space(c: char) -> bool {
     matches!(
         c,
         '\u{0009}'..='\u{000D}'
@@ -21,13 +21,13 @@ const fn is_js_space(c: char) -> bool {
     )
 }
 
-/// `text.trim()` du JavaScript.
+/// `text` sans les espaces de [`is_code_space`] au début et à la fin.
 #[must_use]
-pub fn trim(text: &str) -> &str {
-    text.trim_matches(is_js_space)
+pub fn trim_code(text: &str) -> &str {
+    text.trim_matches(is_code_space)
 }
 
-/// Vrai si `text` n'a que des chiffres ASCII (`\d` du JavaScript sans drapeau `u`) et au moins un.
+/// Vrai si `text` n'a que des chiffres ASCII (pas les chiffres arabes ni les autres) et au moins un.
 #[must_use]
 pub fn is_ascii_digits(text: &str) -> bool {
     !text.is_empty() && text.bytes().all(|b| b.is_ascii_digit())
@@ -35,10 +35,10 @@ pub fn is_ascii_digits(text: &str) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use super::{is_ascii_digits, trim};
+    use super::{is_ascii_digits, trim_code as trim};
 
     #[test]
-    fn trims_like_javascript() {
+    fn trims_code_spaces() {
         assert_eq!(trim(" \t\u{FEFF}code\u{3000}\n"), "code");
         assert_eq!(trim("\u{0085}code"), "\u{0085}code");
     }

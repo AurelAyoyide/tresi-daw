@@ -3,7 +3,7 @@
 
 use tresi_core::time::ONE_SHOT_NOTE;
 
-/// Une note en pas, comme les objets `{ step, v, len, midi, open, glideFrom }` du JavaScript.
+/// Une note en pas, avant le passage aux ticks.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Draft {
     /// Pas de départ (16 par mesure).
@@ -63,6 +63,6 @@ impl Draft {
 
 /// Trie par pas, en gardant l'ordre d'ajout à égalité (comme `notes.sort((a, b) => a.step - b.step)`).
 pub fn sort_by_step(notes: &mut [Draft]) {
-    // `partial_cmp` comme la soustraction du JavaScript : 0 et −0 sont égaux (`total_cmp` les séparerait).
+    // `partial_cmp` : 0 et −0 sont égaux et gardent leur ordre (`total_cmp` les séparerait).
     notes.sort_by(|a, b| a.step.partial_cmp(&b.step).unwrap_or(std::cmp::Ordering::Equal));
 }

@@ -4,9 +4,11 @@
 
 mod cell;
 mod hat;
+mod play;
 
 use tresi_core::collections::OrderedSet;
-use tresi_core::js::{clamp, round};
+use tresi_core::convert::{count, position};
+use tresi_core::num::{clamp, round_half_up as round};
 use tresi_core::rng::Rng;
 use tresi_core::weights::pick;
 
@@ -24,7 +26,7 @@ pub fn generate(settings: &Settings) -> Rhythm {
     let e = settings.e();
     let rng = |salt: u32| stream(settings, salt ^ 0x3300);
     let (mut rk, mut rs, mut rh, mut rp, mut rb) = (rng(0x4b54), rng(0x5354), rng(0x4854), rng(0x5054), rng(0x4254));
-    let (kicks, bass) = cell::notes(&mut rk, &mut rb, e, settings.root());
+    let (kicks, bass) = play::notes(&mut rk, &mut rb, e, settings.root());
     let snare = snare(&mut rs, e);
     let hats = hat::notes(&mut rh, e);
     let perc_weights = if settings.version >= 4 { PERC_V4 } else { PERC_V3 };
@@ -56,7 +58,7 @@ fn snare(rng: &mut Rng, e: f64) -> Vec<Draft> {
     };
     let cells = [extra_cell(), extra_cell(), extra_cell()];
     for c in 0..CELLS {
-        for &(step, v) in &cells[CELL_ORDER[c as usize]] {
+        for &(step, v) in &cells[CELL_ORDER[position(c)]] {
             notes.push(Draft::hit(f64::from(c * CELL + step), v));
         }
     }
@@ -69,7 +71,7 @@ fn snare(rng: &mut Rng, e: f64) -> Vec<Draft> {
 /// Un motif de perc par cellule (sur les deux mesures) ; elle peut doubler un kick ou le clap.
 fn perc_motif(rng: &mut Rng, e: f64, weights: &tresi_core::weights::Weights) -> Vec<i32> {
     let first = 3.2 * e * rng.next_f64();
-    let n = clamp(1.0 + round(first + 1.4 * rng.next_f64()), 1.0, 5.0) as usize;
+    let n = count(clamp(1.0 + round(first + 1.4 * rng.next_f64()), 1.0, 5.0));
     let mut steps = OrderedSet::new();
     for _ in 0..50 {
         if steps.len() >= n {

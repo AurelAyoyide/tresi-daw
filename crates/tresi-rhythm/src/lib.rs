@@ -1,7 +1,7 @@
-//! Moteur de rythme de Tresi, portage exact du moteur JavaScript gelé (`src/rhythm/`).
+//! Moteur de rythme de Tresi.
 //!
 //! Un code de rythme (`style-version-graine-tempo-énergie-tonalité`) donne toujours la même boucle de 8 mesures et le
-//! même fichier MIDI, octet par octet, que le JavaScript.
+//! même fichier MIDI, octet par octet : `tests/golden.rs` le vérifie sur 2 318 codes.
 //!
 //! ```
 //! let code = tresi_rhythm::parse_code("drill-2-118743-140-50-0")?;

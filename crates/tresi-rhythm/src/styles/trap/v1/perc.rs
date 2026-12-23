@@ -1,7 +1,8 @@
 //! Perc de la trap 1 : un motif rejoué en cellule A, un écho en fin de boucle ; jamais sur un kick ni sur le clap.
 
 use tresi_core::collections::OrderedSet;
-use tresi_core::js::{clamp, round};
+use tresi_core::convert::{count, small};
+use tresi_core::num::{clamp, round_half_up as round};
 use tresi_core::rng::Rng;
 use tresi_core::weights::pick;
 
@@ -30,13 +31,13 @@ pub fn notes(rng: &mut Rng, e: f64, kicks: &[BarPair; 3]) -> Vec<Draft> {
 fn kick_set(cell: &BarPair) -> OrderedSet<i32> {
     cell.iter()
         .enumerate()
-        .flat_map(|(m, bar)| bar.iter().map(move |&s| m as i32 * 16 + s))
+        .flat_map(|(m, bar)| bar.iter().map(move |&s| small(m) * 16 + s))
         .collect()
 }
 
 fn motif(rng: &mut Rng, e: f64, avoid: &OrderedSet<i32>) -> Vec<i32> {
     let first = 2.0 * e * rng.next_f64();
-    let n = clamp(1.0 + round(first + rng.next_f64()), 1.0, 3.0) as usize;
+    let n = count(clamp(1.0 + round(first + rng.next_f64()), 1.0, 3.0));
     let mut steps = OrderedSet::new();
     for _ in 0..40 {
         if steps.len() >= n {

@@ -1,7 +1,8 @@
 //! Snare de la rage : un coup sur le 2 de la 1re mesure de chaque cellule (parfois), un roulement qui monte en fin de
 //! boucle.
 
-use tresi_core::js::round;
+use tresi_core::convert::int;
+use tresi_core::num::round_half_up as round;
 use tresi_core::rng::Rng;
 use tresi_core::weights::pick;
 
@@ -22,7 +23,7 @@ pub fn notes(rng: &mut Rng, e: f64) -> Vec<Draft> {
         let (start, total) = (7 * 16 + from, 16 - from);
         for i in 0..total {
             if start + i != 7 * 16 + CLAP {
-                let v = round(52.0 + (62.0 * f64::from(i)) / f64::from(total)) as i32;
+                let v = int(round(52.0 + (62.0 * f64::from(i)) / f64::from(total)));
                 notes.push(Draft::hit(f64::from(start + i), v));
             }
         }

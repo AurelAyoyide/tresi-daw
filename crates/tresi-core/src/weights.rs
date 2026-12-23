@@ -1,15 +1,15 @@
-//! Le tirage pondéré du moteur (`pick(rng, weights)` des moteurs de rythme).
+//! Le tirage pondéré du moteur.
 //!
-//! Une table est une liste `(valeur, poids)` écrite dans l'ordre où `Object.entries` du JavaScript la parcourt :
-//! d'abord les valeurs entières positives ou nulles en ordre croissant, puis les négatives dans l'ordre où le
-//! JavaScript les écrit. Cet ordre change le résultat du tirage : [`pick`] le vérifie en mode débogage.
+//! Une table est une liste `(valeur, poids)` dans un ordre fixé :
+//! d'abord les valeurs entières positives ou nulles en ordre croissant, puis les négatives dans l'ordre de la
+//! table d'origine. Cet ordre change le résultat du tirage : [`pick`] le vérifie en mode débogage.
 
 use crate::rng::Rng;
 
-/// Une table de poids, dans l'ordre de `Object.entries`.
+/// Une table de poids, dans l'ordre fixé (voir le module).
 pub type Weights = [(i32, f64)];
 
-/// Vrai si la table suit l'ordre de `Object.entries` : positives croissantes, puis négatives.
+/// Vrai si la table suit l'ordre fixé : positives croissantes, puis négatives.
 #[must_use]
 pub fn is_js_ordered(table: &Weights) -> bool {
     let split = table.iter().position(|&(v, _)| v < 0).unwrap_or(table.len());
@@ -23,10 +23,7 @@ pub fn is_js_ordered(table: &Weights) -> bool {
 ///
 /// Si la table n'a aucun poids positif (une erreur du programme, jamais une entrée de l'utilisateur).
 pub fn pick(rng: &mut Rng, table: &Weights) -> i32 {
-    debug_assert!(
-        is_js_ordered(table),
-        "table de poids hors de l'ordre du JavaScript : {table:?}"
-    );
+    debug_assert!(is_js_ordered(table), "table de poids hors de l'ordre fixé : {table:?}");
     let total = table.iter().filter(|e| e.1 > 0.0).fold(0.0, |sum, e| sum + e.1);
     let mut r = rng.next_f64() * total;
     let mut last = None;
@@ -46,7 +43,7 @@ mod tests {
     use crate::rng::{Rng, Seed};
 
     #[test]
-    fn javascript_order() {
+    fn fixed_order() {
         assert!(is_js_ordered(&[(0, 1.0), (3, 1.0), (12, 1.0), (-2, 1.0), (-5, 1.0)]));
         assert!(!is_js_ordered(&[(3, 1.0), (0, 1.0)]));
         assert!(!is_js_ordered(&[(-2, 1.0), (0, 1.0)]));

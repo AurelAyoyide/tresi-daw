@@ -1,11 +1,11 @@
-//! Le générateur sfc32 de `mkrng` : 128 bits d'état, 12 tirages de chauffe.
+//! Le générateur sfc32 : 128 bits d'état, 12 tirages de chauffe.
 
 use super::fmix::fmix32;
 use super::seed::Seed;
 
 const TWO_32: f64 = 4_294_967_296.0;
 
-/// Un flux de nombres de 0 (inclus) à 1 (exclu), identique à `mkrng(seed)` du JavaScript.
+/// Un flux de nombres de 0 (inclus) à 1 (exclu), fixé par la graine.
 #[derive(Clone, Debug)]
 pub struct Rng {
     a: u32,
@@ -41,7 +41,7 @@ impl Rng {
         t
     }
 
-    /// Le nombre suivant, de 0 (inclus) à 1 (exclu) : `rng()` du JavaScript.
+    /// Le nombre suivant, de 0 (inclus) à 1 (exclu).
     pub fn next_f64(&mut self) -> f64 {
         f64::from(self.next_u32()) / TWO_32
     }
@@ -64,8 +64,8 @@ mod tests {
     }
 
     #[test]
-    fn matches_javascript() {
-        // mkrng(118743) puis trois tirages, et mkrng(2^53 - 1) puis un tirage, calculés avec src/utils/prng.js.
+    fn matches_reference_values() {
+        // Valeurs de référence : graine 118743 puis trois tirages, graine 2^53 - 1 puis un tirage.
         let mut rng = Rng::new(seed(118_743));
         assert_eq!(rng.next_f64(), 0.349_050_191_696_733_24);
         assert_eq!(rng.next_f64(), 0.845_810_662_023_723_1);

@@ -1,28 +1,28 @@
-//! Les nombres du JavaScript : tout est en `f64`.
+//! Les règles de calcul du moteur : tout est en `f64`, et l'arrondi est fixé une fois pour toutes.
 
-/// `Math.round` : l'entier le plus proche, une égalité allant vers +∞ (`2.5` donne 3, `-2.5` donne −2).
+/// L'entier le plus proche, une égalité allant vers +∞ (`2.5` donne 3, `-2.5` donne −2).
 ///
 /// `f64::round` de Rust envoie les égalités loin de zéro (`-2.5` donne −3) : il ne faut jamais l'utiliser ici.
 #[must_use]
-pub fn round(x: f64) -> f64 {
+pub fn round_half_up(x: f64) -> f64 {
     let floor = x.floor();
     // `x - floor` est exact pour tout f64 fini : pas d'erreur d'arrondi comme avec `(x + 0.5).floor()`.
     if x - floor >= 0.5 { floor + 1.0 } else { floor }
 }
 
-/// [`round`] converti en `i32` (les valeurs du moteur sont petites : vélocités, ticks, hauteurs).
+/// [`round_half_up`] converti en `i32` (les valeurs du moteur sont petites : vélocités, ticks, hauteurs).
 #[must_use]
-pub fn round_i32(x: f64) -> i32 {
-    round(x) as i32
+pub fn round_half_up_i32(x: f64) -> i32 {
+    crate::convert::int(round_half_up(x))
 }
 
-/// `Math.max(lo, Math.min(hi, x))`.
+/// `x` ramené entre `lo` et `hi` ; si `lo > hi`, c'est `lo` qui gagne.
 #[must_use]
 pub fn clamp(x: f64, lo: f64, hi: f64) -> f64 {
     lo.max(hi.min(x))
 }
 
-/// `x || 1` du JavaScript pour un nombre : 0 devient 1.
+/// 0 devient 1 (une durée ou un écart nul compte pour 1).
 #[must_use]
 pub fn or_one(x: f64) -> f64 {
     if x == 0.0 { 1.0 } else { x }
@@ -30,10 +30,10 @@ pub fn or_one(x: f64) -> f64 {
 
 #[cfg(test)]
 mod tests {
-    use super::{clamp, or_one, round};
+    use super::{clamp, or_one, round_half_up as round};
 
     #[test]
-    fn ties_go_up_like_math_round() {
+    fn ties_go_up() {
         assert_eq!(round(2.5), 3.0);
         assert_eq!(round(-2.5), -2.0);
         assert_eq!(round(-3.5), -3.0);

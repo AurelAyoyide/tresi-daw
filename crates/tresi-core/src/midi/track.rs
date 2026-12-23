@@ -2,6 +2,7 @@
 
 use super::event::{TimedEvent, sort_events};
 use super::varlen::write_varlen;
+use crate::convert::narrow;
 
 /// Écrit le corps d'une piste, puis l'enveloppe `MTrk`.
 #[derive(Clone, Debug, Default)]
@@ -29,7 +30,7 @@ impl TrackWriter {
     pub fn meta(&mut self, delta: u32, kind: u8, data: &[u8]) {
         write_varlen(&mut self.body, delta);
         self.body.extend_from_slice(&[0xff, kind]);
-        write_varlen(&mut self.body, data.len() as u32);
+        write_varlen(&mut self.body, narrow(data.len()));
         self.body.extend_from_slice(data);
         self.last_tick += delta;
     }
@@ -51,7 +52,7 @@ impl TrackWriter {
         self.body.extend_from_slice(&[0xff, 0x2f, 0x00]);
         let mut out = Vec::with_capacity(self.body.len() + 8);
         out.extend_from_slice(b"MTrk");
-        out.extend_from_slice(&(self.body.len() as u32).to_be_bytes());
+        out.extend_from_slice(&narrow::<u32, _>(self.body.len()).to_be_bytes());
         out.extend_from_slice(&self.body);
         out
     }
@@ -60,6 +61,7 @@ impl TrackWriter {
 #[cfg(test)]
 mod tests {
     use super::{TimedEvent, TrackWriter};
+    use crate::convert::narrow;
 
     #[test]
     fn note_then_end() {
@@ -74,7 +76,7 @@ mod tests {
             0x00, 0xff, 0x03, 0x01, b'K', 0x00, 0x90, 60, 100, 0x78, 0x80, 60, 0, 0x82, 0x68, 0xff, 0x2f, 0x00,
         ];
         assert_eq!(&bytes[..4], b"MTrk");
-        assert_eq!(&bytes[4..8], &(body.len() as u32).to_be_bytes());
+        assert_eq!(&bytes[4..8], &narrow::<u32, _>(body.len()).to_be_bytes());
         assert_eq!(&bytes[8..], &body);
     }
 }

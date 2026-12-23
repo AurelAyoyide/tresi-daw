@@ -1,5 +1,6 @@
 //! Charleston de la trap 2 : les croches, des doubles croches aux pas mesurés, des roulements, des ouvertes.
 
+use tresi_core::convert::{position, small};
 use tresi_core::rng::Rng;
 use tresi_core::weights::pick;
 
@@ -15,7 +16,7 @@ pub fn notes(rng: &mut Rng, e: f64) -> Vec<Draft> {
     let variant = bar(rng, e);
     let mut hats = Vec::new();
     for b in 0..BARS {
-        for &s in if b == 7 { &variant } else { &bars[(b % 2) as usize] } {
+        for &s in if b == 7 { &variant } else { &bars[position(b % 2)] } {
             let v = if s % 2 == 0 {
                 vel(rng, 86, 104)
             } else {
@@ -50,7 +51,7 @@ fn bar(rng: &mut Rng, e: f64) -> Vec<i32> {
     let mut steps = Vec::new();
     for (i, &p) in HAT_EIGHTH_PROB_V2.iter().enumerate() {
         if chance(rng, p) {
-            steps.push(i as i32 * 2);
+            steps.push(small(i) * 2);
         }
     }
     for &(step, w) in HAT_16TH_V2 {

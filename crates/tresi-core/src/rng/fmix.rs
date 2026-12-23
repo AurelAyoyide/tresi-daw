@@ -1,6 +1,6 @@
 //! La fonction de mélange de murmur3 (`fmix32`), une bijection sur 32 bits.
 
-/// `fmix32` de murmur3, comme `fmix32` dans `src/utils/prng.js`.
+/// `fmix32`, le mélange final de murmur3.
 #[must_use]
 pub(crate) const fn fmix32(mut h: u32) -> u32 {
     h = (h ^ (h >> 16)).wrapping_mul(0x85eb_ca6b);
@@ -19,7 +19,7 @@ mod tests {
 
     #[test]
     fn known_values() {
-        // Valeurs calculées avec le JavaScript : fmix32(1), fmix32(0x632be5ab), fmix32(0xffffffff).
+        // Valeurs de référence : fmix32(1), fmix32(0x632be5ab), fmix32(0xffffffff).
         assert_eq!(fmix32(1), 0x514e_28b7);
         assert_eq!(fmix32(0xffff_ffff), 0x81f1_6f39);
     }

@@ -1,12 +1,14 @@
 //! Les quantités de longueur variable du MIDI (7 bits par octet, bit haut = « la suite arrive »).
 
-/// Ajoute `value` en longueur variable à la fin de `out` (`varLen` du JavaScript).
+use crate::convert::narrow;
+
+/// Ajoute `value` en longueur variable à la fin de `out` (norme MIDI).
 pub fn write_varlen(out: &mut Vec<u8>, value: u32) {
     let mut groups = [0u8; 5];
     let mut count = 0;
     let mut rest = value;
     loop {
-        groups[count] = (rest & 0x7f) as u8;
+        groups[count] = narrow(rest & 0x7f);
         count += 1;
         rest >>= 7;
         if rest == 0 {

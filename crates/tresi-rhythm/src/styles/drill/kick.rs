@@ -1,7 +1,8 @@
 //! Kick de la drill : rare, décalé, jamais sur la snare ; une cellule A, sa variante B, la variante de B.
 
 use tresi_core::collections::OrderedSet;
-use tresi_core::js::{clamp, round};
+use tresi_core::convert::{count, position};
+use tresi_core::num::{clamp, round_half_up as round};
 use tresi_core::rng::Rng;
 use tresi_core::weights::pick;
 
@@ -28,7 +29,7 @@ impl Kicks {
     pub fn notes(&self, rng: &mut Rng, e: f64, snare_notes: &[Draft]) -> Vec<Draft> {
         let mut notes = Vec::new();
         for c in 0..CELLS {
-            for &s in &self.cells[CELL_ORDER[c as usize]] {
+            for &s in &self.cells[CELL_ORDER[position(c)]] {
                 let v = if s == 0 { vel(rng, 112, 122) } else { vel(rng, 98, 112) };
                 notes.push(Draft::hit(f64::from(c * CELL + s), v));
             }
@@ -51,7 +52,7 @@ impl Kicks {
 
 fn cell(rng: &mut Rng, e: f64, snare: &OrderedSet<i32>) -> Vec<i32> {
     let mut steps: OrderedSet<i32> = [0].into_iter().collect();
-    let extra = clamp(round(0.8 + 1.8 * e + rng.next_f64() * 1.2), 1.0, 4.0) as usize;
+    let extra = count(clamp(round(0.8 + 1.8 * e + rng.next_f64() * 1.2), 1.0, 4.0));
     for _ in 0..40 {
         if steps.len() > extra {
             break;

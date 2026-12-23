@@ -1,4 +1,4 @@
-//! Hasard reproductible : même graine, même suite de nombres, en Rust comme en JavaScript (`src/utils/prng.js`).
+//! Hasard reproductible : même graine, même suite de nombres, sur toute machine.
 
 mod fmix;
 mod seed;

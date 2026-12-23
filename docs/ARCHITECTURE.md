@@ -1,0 +1,245 @@
+# Moteur Tresi en Rust : plan d'architecture
+
+Statut : **plan validé par l'utilisateur le 2026-12-23 ; rythme porté** (voir « État du portage » ci-dessous).
+
+## État du portage (2026-12-23)
+
+- **Indépendance.** Le Rust ne lit aucun fichier JavaScript et n'en parle pas : il ne connaît que ses sorties de
+  référence (`fixtures/golden-rhythm.jsonl`), de simples données. Le seul pont est `tools/rust-golden/`, hors de
+  `rust/`. Le script refuse d'écrire si le JavaScript a changé depuis le gel (sauf `--refreeze`, décision humaine),
+  et `npm test` vérifie le gel à chaque passage.
+- **Propreté.** Plus aucune fonction au-delà de 40 lignes (291 fonctions), le plus long fichier fait 206 lignes.
+  Les conversions entre nombres ne vivent que dans `tresi_core::convert` (fonctions nommées et vérifiées) ;
+  clippy refuse toute conversion `as` ailleurs. 11 tests de règles musicales disent quelle règle est cassée.
+
+- Fait : `tresi-core`, `tresi-rhythm` (drill, boom bap 1 et 2, trap 1 à 4 et ses 7 pistes, rage 1) et `tresi-wasm`
+  (compile pour `wasm32-unknown-unknown`, pas encore branché dans la page Rythmique).
+- Parité : **2 318 codes** comparés au JavaScript gelé, aucun écart (2 262 codes acceptés : la boucle, le MIDI complet
+  et chaque piste seule, octet par octet, les noms de fichiers ; 56 codes refusés avec le même message). Le test a été
+  vérifié en le cassant exprès : un poids de kick changé de 0,1 à 0,11 donne 73 écarts, un glissé de 808 de 91 ticks
+  au lieu de 90 en donne 3 741.
+- Écart avec le plan : les références versionnées sont des empreintes SHA-256 (2,5 Mo) ; les références en clair
+  pèsent 44 Mo, elles restent hors de git et se régénèrent avec `node tools/rust-golden/dump-rhythm.mjs --full`.
+- La liaison WASM rend la boucle et les styles en texte JSON (à lire avec `JSON.parse`), pas en objet.
+- Pas encore vérifié : la liaison WASM appelée depuis un navigateur (il faut `wasm-pack`, pas installé).
+
+Commandes, depuis `rust/` : `cargo test`, `cargo clippy --all-targets -- -D warnings`, `cargo fmt --all --check`,
+`cargo build -p tresi-wasm --target wasm32-unknown-unknown --release`. Rust 1.100.1 est épinglé dans
+`rust-toolchain.toml` (chaîne `x86_64-pc-windows-gnu` sur la machine de développement).
+
+Le moteur JavaScript est gelé (mélodie moteur 47 ; rythmes drill 2, boom bap 2, trap 4, rage 1). Le portage en Rust
+commence par le rythme (`src/rhythm/`, 2 200 lignes), puis la mélodie (29 500 lignes). Le JavaScript reste la
+référence : tant que la parité n'est pas prouvée, c'est lui que l'application utilise.
+
+## 1. Objectifs
+
+1. **Parité exacte.** Pour chaque code de rythme `style-version-graine-tempo-énergie-tonalité`, le Rust sort les mêmes
+   notes et le même fichier MIDI, octet par octet, que le JavaScript. Les anciens codes (drill 1, boom bap 1,
+   trap 1 à 3) rejouent aussi leur boucle.
+2. **Code de niveau production.** Petits fichiers (cible 150 lignes, plafond 250), fonctions courtes (cible 40 lignes),
+   un module par idée, aucun `unsafe`, erreurs typées, aucune panique sur une entrée utilisateur.
+3. **Un seul cœur, plusieurs sorties.** Le même code tourne en test natif (`cargo test`), dans le navigateur (WASM)
+   et plus tard dans un outil en ligne de commande.
+
+Ce qui n'est pas visé maintenant : changer un son, une règle ou un poids. Le portage est une traduction fidèle ;
+toute amélioration musicale viendra après, avec une nouvelle version de moteur.
+
+## 2. Arborescence
+
+```
+rust/
+  Cargo.toml              workspace (resolver 2), lints communs, profil release
+  rust-toolchain.toml     version de Rust épinglée
+  crates/
+    tresi-core/           sans dépendance : hasard, arrondi, conversions vérifiées, temps, MIDI
+    tresi-rhythm/         les 4 styles de rythme, les codes, l'export MIDI
+    tresi-wasm/           liaison navigateur (wasm-bindgen), mince
+    tresi-melody/         plus tard
+  docs/ARCHITECTURE.md    ce plan
+  fixtures/
+    golden-rhythm.jsonl   sorties de référence (données seules, voir section 6)
+
+tools/rust-golden/        hors de rust/ : le seul pont avec le JavaScript
+  dump-rhythm.mjs         lit le JS gelé, écrit rust/fixtures/golden-rhythm.jsonl
+  codes.mjs               la liste des codes testés (déterministe)
+  frozen-js.json          empreintes du JS gelé ; `npm test` lance `--check`
+```
+
+Dépendances entre crates : `tresi-rhythm` dépend de `tresi-core` ; `tresi-wasm` dépend des deux ; rien ne dépend de
+`tresi-wasm`. `tresi-core` n'a aucune dépendance externe. Dépendances externes prévues : `wasm-bindgen` (liaison),
+`serde_json` en dépendance de test seulement (lecture des références). Pas de `thiserror` : les erreurs sont des
+`enum` écrites à la main, `Display` en français, comme les messages du JS.
+
+## 3. `tresi-core`
+
+| Module | Contenu | Équivalent JS |
+| --- | --- | --- |
+| `rng/fmix.rs` | `fmix32` (murmur3) | `fmix32` |
+| `rng/seed.rs` | `Seed` (entier de 0 à 2^53 − 1), `seed_words`, `mix_seed` | `seedWords`, `mixSeed` |
+| `rng/sfc32.rs` | `Rng` (sfc32, 12 tirages de chauffe), `next_f64` | `mkrng` |
+| `js/round.rs` | `js_round` : arrondi au plus proche, égalité vers +∞ (`Math.round`) | `Math.round` |
+| `js/num.rs` | `clamp`, `or_one` (le `x \|\| 1` du JS), comparaison de pas | opérateurs JS |
+| `weights.rs` | `Weights` : table ordonnée `&[(i32, f64)]`, `pick` pondéré | `pick(rng, weights)` |
+| `time.rs` | `PPQ = 480`, `STEP_TICKS = 120`, `Step` (f64), `Tick` (u32) | `RHYTHM_PPQ`, `STEP_TICKS` |
+| `midi/varlen.rs` | longueur variable | `varLen` |
+| `midi/event.rs` | `TimedEvent { tick, order, bytes }`, tri stable | `timed` |
+| `midi/track.rs` | `MTrk`, méta-textes, fin de piste | `wrap`, `text` |
+| `midi/file.rs` | en-tête `MThd` type 1, assemblage | `buildRhythmMidi` (partie fichier) |
+| `error.rs` | `CoreError` | `RangeError` |
+
+### Pièges de parité, réglés une fois dans le cœur
+
+- **Nombres.** Le JS calcule tout en `f64`. Les pas fractionnaires (triolets `i / 3`, roulements `i * every`) restent
+  des `f64` calculés dans le même ordre d'opérations ; la conversion en ticks passe par `js_round`.
+  `f64::round` de Rust arrondit les égalités loin de zéro : il est interdit dans les crates (lint `disallowed_methods`).
+- **Ordre des tables de poids.** `Object.entries` rend d'abord les clés entières positives en ordre croissant, puis les
+  autres (les négatives comme `-2`) dans l'ordre d'écriture. Chaque table Rust est écrite dans cet ordre-là, un
+  commentaire le rappelle, et la parité le vérifie.
+- **Ensembles.** `Set` et `Map` du JS gardent l'ordre d'insertion : le Rust utilise des `Vec` avec test d'appartenance
+  (petites tailles, au plus une trentaine d'éléments), jamais un `HashSet`.
+- **Tri.** `Array.prototype.sort` est stable, `slice::sort_by` aussi ; le comparateur `a.step - b.step` devient
+  `total_cmp`.
+- **Opérations 32 bits.** `Math.imul`, `>>>`, `<<` deviennent `wrapping_mul`, `>>`, `<<` sur `u32`.
+- **Codes.** `\d` du JS sans drapeau `u` ne prend que les chiffres ASCII ; `String.trim` enlève aussi l'U+FEFF, que
+  `str::trim` de Rust garde : la lecture du code a sa propre fonction `js_trim`.
+
+## 4. `tresi-rhythm`
+
+```
+src/
+  lib.rs              API publique : generate(code), midi(rhythm, tracks), file_name
+  error.rs            RhythmError (code invalide, version inconnue, tempo hors plage…)
+  code.rs             RhythmCode : lecture et écriture des codes, js_trim
+  settings.rs         Settings { seed, tempo, energy, key, version }, validation par style
+  style.rs            enum Style { Drill, BoomBap, Trap, Rage } : préfixe, plage de tempo, versions, pistes, noms
+  note.rs             Note { start_tick, duration_ticks, midi, velocity, open, glide_from }, Track, Rhythm
+  draft.rs            DraftNote { step, v, len, midi, open, glide_from } (la note avant les ticks)
+  ticks.rs            les trois façons de passer en ticks (drill, droites, swing du boom bap)
+  extras.rs           champs propres à un style (snareSkip, swing, bassVoice, hatMode)
+  midi.rs             piste de tempo, pistes de notes, pitch bend de la 808
+  json.rs             JSON canonique, identique à JSON.stringify du JS (pour la parité)
+  styles/
+    drill/            mod.rs, snare.rs, kick.rs, hat.rs, perc.rs, bass.rs, weights.rs
+    boombap/          mod.rs, kick.rs, snare.rs, hat.rs, shaker.rs, bass.rs, swing.rs, weights.rs
+    trap/             mod.rs (aiguillage des versions), split.rs (7 pistes),
+      v1/             mod.rs, kick.rs, snare.rs, hat.rs, perc.rs, bass.rs
+      v2/             mod.rs, kick.rs, snare.rs, hat.rs, perc.rs, bass.rs
+      v3/             mod.rs, cell.rs (808 et kick), snare.rs, hat.rs, rolls.rs, perc.rs (v3 et v4)
+      weights.rs
+    rage/             mod.rs, bass.rs, clap.rs, snare.rs, hat.rs, open.rs, perc.rs, weights.rs
+tests/
+  codes.rs            lecture et écriture des codes, refus
+  determinism.rs      même code, même sortie ; graines voisines, sorties différentes
+  golden.rs           comparaison avec les sorties de référence
+  rules.rs            règles musicales de chaque style
+  maturity.rs         l'état des genres, le même dans le code et dans ce plan
+```
+
+Chaque fichier de style suit la même forme : une fonction publique par piste, qui reçoit son `Rng`, l'énergie et ce
+dont elle dépend (les pas de la snare pour le kick, les kicks pour la 808), et rend des `DraftNote`. Le `mod.rs` du
+style ne fait que l'ordre des appels, comme le corps de `generateDrillRhythm` aujourd'hui, en moins de 60 lignes.
+
+Les versions anciennes (trap 1 à 3, drill 1, boom bap 1) sont portées : un code déjà partagé doit rejouer pareil.
+Un style s'ajoute sans toucher aux autres : un dossier dans `styles/`, une variante dans `Style`.
+
+Les kits de sons (`rhythm-kits.js`, synthèse audio) ne font pas partie de cette étape : leur sortie est un son en
+`f32` calculé avec `sin`, `exp` et `pow`, dont les derniers bits peuvent différer entre V8 et Rust. Ils viendront
+après le rythme, dans un crate `tresi-kits`, avec une parité à tolérance près (écart maximal par échantillon) au lieu
+d'une parité octet par octet.
+
+### État de chaque genre : fini ou pas fini
+
+« Fini » veut dire une chose précise : **la boucle de rythme du genre** (8 mesures, ses pistes, ses règles) est
+validée à l'écoute par l'utilisateur, et aucun défaut connu n'y reste. Ça ne veut pas dire que tout ce qui touche au
+genre est fait : ce qui viendra plus tard est noté à côté, pour ne pas le perdre.
+
+Chaque style porte cet état dans le code, pas seulement dans la doc :
+
+```rust
+pub enum Maturity {
+    /// Boucle validée à l'écoute ; `later` : ce qui reste à faire plus tard, hors de la boucle.
+    Finished { validated_on: &'static str, later: &'static [&'static str] },
+    /// Pas fini : ce qui manque, et la doc qui le détaille.
+    Unfinished { missing: &'static str, doc: &'static str },
+}
+```
+
+`Style::maturity()` le rend, la liaison WASM l'expose (la page peut afficher « pas fini »), et un test vérifie que
+le tableau ci-dessous et le code disent la même chose. Un genre ne passe à `Finished` que sur une validation de
+l'utilisateur à l'écoute, notée avec sa date.
+
+| Style | Boucle | Plus tard (hors de la boucle) | Doc |
+| --- | --- | --- | --- |
+| Drill (UK) | **finie** : drill 2 validée à l'écoute sur beaucoup de boucles (confirmé le 2026-12-23) | arrangement (intro, refrain, crash, toms) ; sons intégrés pas encore validés à l'écoute (8 one-shots de référence seulement) | `docs/RYTHMIQUE-DRILL.md` |
+| Boom bap | **finie** : boom bap 2 validé à l'écoute sur beaucoup de boucles (confirmé le 2026-12-23) | arrangement ; sons intégrés réglés à l'oreille, pas mesurés | `docs/RYTHMIQUE-BOOM-BAP.md` |
+| Trap d'Atlanta | **finie** : trap 4 validée à l'écoute sur beaucoup de boucles (confirmé le 2026-12-23) | arrangement ; sons intégrés ; règles tirées d'un petit lot (13 kits, un seul producteur pour la 808), à enrichir si un nouveau kit arrive | `docs/RYTHMIQUE-TRAP.md` |
+| Rage | **PAS FINIE** | il faut un ou deux autres kits (avec MIDI de batterie), le kick est une supposition, pas encore écoutée dans FL Studio | `docs/RYTHMIQUE-RAGE.md` |
+
+Les autres genres de la même famille sont des styles à part, pas un manque de ceux-ci : drill de Chicago, de New York,
+française, trap mélodique, plugg, trap de Detroit, reggaeton, lo-fi… Ils ne sont pas commencés en rythmique (liste
+tenue dans `docs/RYTHMIQUE-FEUILLE-DE-ROUTE.md`). Le portage de la rage reprend la version 1 telle quelle : la parité
+prouve la traduction, pas que le genre est fini.
+
+## 5. `tresi-wasm`
+
+Une couche mince, sans logique : chaque fonction lit, appelle `tresi-rhythm`, rend le résultat.
+
+- `generate_rhythm(code: &str) -> Result<JsValue, JsError>` : la boucle, même forme d'objet que le JS ;
+- `rhythm_midi(code: &str, tracks: Option<Vec<String>>) -> Result<Vec<u8>, JsError>` : le fichier MIDI ;
+- `rhythm_file_name(code: &str, track: Option<String>) -> Result<String, JsError>` ;
+- `rhythm_styles() -> JsValue` : les styles, leurs plages de tempo, leurs pistes et leur état (fini ou pas fini).
+
+Construction avec `wasm-pack build --target web`. Le branchement dans la page Rythmique est une étape à part, après
+la parité, derrière un choix explicite : rien ne change pour l'utilisateur tant qu'elle n'est pas faite.
+
+## 6. Tests
+
+1. **Unitaires**, dans chaque module (`#[cfg(test)]`) : `fmix32` et `mix_seed` sur des valeurs connues, `js_round`
+   sur les égalités (`2.5`, `-2.5`, `0.49999999999999994`), `varlen` sur les bornes, `pick` sur une table connue.
+2. **Parité avec le JavaScript.** `tools/rust-golden/dump-rhythm.mjs` importe `src/rhythm/*.js` (lecture seule) et écrit,
+   pour chaque code, une ligne JSON : le code, `JSON.stringify` de la boucle, le MIDI complet en hexadécimal, le MIDI
+   de chaque piste seule, le nom de fichier. Le test `golden.rs` régénère tout en Rust et compare chaîne à chaîne ;
+   au premier écart, il affiche la piste, la note et l'octet qui diffèrent.
+3. **Les codes testés** (liste déterministe, `codes.mjs`) : les 9 moteurs (drill 1 et 2, boom bap 1 et 2, trap 1 à 4,
+   rage 1), 250 codes chacun, soit **2 250 codes** ; graines 0, 1, 2^32 − 1, 2^32, 2^53 − 1 et des graines tirées ;
+   énergies 0, 1, 50, 99, 100 et tirées ; les 12 tonalités ; tempos minimum, maximum et par défaut. Plus une
+   centaine de **codes refusés** (version inconnue, graine trop grande, tempo hors plage, espaces, chiffres non ASCII)
+   que les deux moteurs doivent refuser tous les deux.
+4. **Références dans git.** Le fichier de références est versionné (estimation : quelques Mo pour 2 250 codes ; si
+   c'est trop lourd, on garde dans git une empreinte SHA-256 par code et le détail se régénère avec Node). `cargo test`
+   n'a donc pas besoin de Node ; Node ne sert qu'à régénérer les références, ce qui n'arrive plus puisque le JS est gelé.
+5. **Qualité.** `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings` (groupes `all` et `pedantic`, avec
+   quelques exceptions justifiées dans `Cargo.toml`, par exemple les conversions `f64` vers entier voulues),
+   `cargo test`. Lints communs : `unsafe_code = "forbid"`, `missing_docs` sur les API publiques, `disallowed_methods`
+   pour `f64::round`.
+
+## 7. Étapes et critère de fin
+
+1. Valider ce plan.
+2. Installer Rust (voir section 8), créer le workspace et `tresi-core` avec ses tests unitaires.
+3. Script de références Node, puis les styles un par un, chacun fini quand sa parité passe : drill, boom bap, rage,
+   trap (4 versions).
+4. Export MIDI et noms de fichiers, parité des fichiers entiers et des pistes seules.
+5. Liaison WASM qui compile (`wasm32-unknown-unknown`).
+
+**Fini quand** : la parité passe sur les 4 styles et toutes leurs versions, `cargo test` et `cargo clippy` sont propres,
+commits locaux seulement. Le moteur JavaScript n'est pas modifié (un test vérifie que `src/rhythm/` est identique au
+commit du gel).
+
+## 8. Installation de Rust sur cette machine
+
+Rust n'est pas installé, et les outils de compilation de Visual Studio non plus. Deux chemins :
+
+- **Proposé : `rustup` avec la chaîne `x86_64-pc-windows-gnu`**, qui apporte son propre éditeur de liens ; aucun
+  autre logiciel à installer (environ 1 Go). Commande : `winget install Rustlang.Rustup`, puis
+  `rustup-init -y --default-host x86_64-pc-windows-gnu`, puis `rustup target add wasm32-unknown-unknown`.
+- Autre choix : la chaîne `msvc`, la plus courante sous Windows, mais qui demande Visual Studio Build Tools
+  (plusieurs Go).
+
+Le code ne dépend pas de ce choix : la CI pourra utiliser une autre chaîne.
+
+## 9. Ensuite : la mélodie
+
+Même méthode : `tresi-melody` découpé comme `src/` (théorie, harmonie, phrases, instruments, styles), parité octet par
+octet avec les golden du moteur 47 (`tests/golden/`), puis branchement dans le Studio. Le plan détaillé viendra quand
+le rythme sera fini.

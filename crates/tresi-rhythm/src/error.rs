@@ -1,4 +1,4 @@
-//! Les erreurs du moteur de rythme, avec les messages exacts du JavaScript.
+//! Les erreurs du moteur de rythme ; leurs messages sont montrés tels quels à l'utilisateur.
 
 use std::fmt;
 
@@ -49,7 +49,7 @@ mod tests {
     use super::RhythmError;
 
     #[test]
-    fn messages_match_javascript() {
+    fn messages_are_stable() {
         let tempo = RhythmError::InvalidTempo {
             style: "boom bap",
             min: 80,

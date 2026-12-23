@@ -1,4 +1,4 @@
-//! Les réglages d'une boucle, validés comme le fait le JavaScript (`validate…Settings`).
+//! Les réglages d'une boucle et leur validation.
 
 use tresi_core::rng::Seed;
 
@@ -36,7 +36,7 @@ pub struct RawSettings {
 }
 
 impl Settings {
-    /// Valide les réglages pour ce style, dans l'ordre du JavaScript : version, graine, tempo, énergie, tonalité.
+    /// Valide les réglages pour ce style, dans cet ordre (il fixe l'erreur rendue) : version, graine, tempo, énergie, tonalité.
     ///
     /// # Errors
     ///
@@ -85,7 +85,7 @@ impl Settings {
     /// La fondamentale de la basse : C5 décalé de la tonalité, vers le bas au-delà de fa (`60 + key` ou `48 + key`).
     #[must_use]
     pub fn root(&self) -> i32 {
-        let key = self.key as i32;
+        let key: i32 = tresi_core::convert::narrow(self.key);
         tresi_core::time::ONE_SHOT_NOTE + if key <= 5 { key } else { key - 12 }
     }
 }

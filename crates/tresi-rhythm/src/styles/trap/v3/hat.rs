@@ -1,8 +1,10 @@
 //! Charleston de la trap 3 : une manière pour la boucle (0 noires, 1 croches, 2 dense), deux mesures types et la
 //! variante de la 8e mesure, chacune avec ses roulements et ses charlestons ouvertes.
 
-use tresi_core::js::round;
+use tresi_core::convert::{int, position};
+use tresi_core::num::round_half_up as round;
 use tresi_core::rng::Rng;
+use tresi_core::time::same_step;
 use tresi_core::weights::{Weights, pick};
 
 use super::super::weights::{HAT_ODD_V3, OPEN_V3, ROLL_LAND_V3, ROLL_TYPES_V3};
@@ -55,17 +57,30 @@ pub fn notes(rng: &mut Rng, e: f64) -> Vec<Draft> {
     let types = [bar_type(), bar_type(), bar_type()];
     let mut out = Vec::new();
     for bar in 0..BARS {
-        let t = &types[if bar == 7 { 2 } else { (bar % 2) as usize }];
+        let t = &types[if bar == 7 { 2 } else { position(bar % 2) }];
         out.extend(bar_notes(rng, f64::from(bar * 16), t).into_iter().map(|(note, _)| note));
     }
     out
 }
 
 /// Les notes d'une mesure ; le booléen marque les coups de roulement.
-fn bar_notes(rng: &mut Rng, base: f64, t: &BarType) -> Vec<(Draft, bool)> {
-    let mut notes: Vec<(Draft, bool)> = t
-        .hats
-        .iter()
+/// Un coup de charleston, et s'il appartient à un roulement (un roulement protège ses coups des charlestons ouverts).
+type Hit = (Draft, bool);
+
+fn bar_notes(rng: &mut Rng, base: f64, t: &BarType) -> Vec<Hit> {
+    let mut notes = grid(rng, base, &t.hats);
+    for roll in &t.rolls {
+        add_roll(rng, &mut notes, base, roll);
+    }
+    for &at in &t.opens {
+        add_open(rng, &mut notes, base + f64::from(at));
+    }
+    notes
+}
+
+/// Les charlestons de la grille : temps forts, contretemps, doubles croches, du plus fort au plus doux.
+fn grid(rng: &mut Rng, base: f64, hats: &[i32]) -> Vec<Hit> {
+    hats.iter()
         .map(|&s| {
             let v = if s % 4 == 0 {
                 vel(rng, 96, 108)
@@ -76,46 +91,48 @@ fn bar_notes(rng: &mut Rng, base: f64, t: &BarType) -> Vec<(Draft, bool)> {
             };
             (Draft::hit(base + f64::from(s), v), false)
         })
-        .collect();
-    for roll in &t.rolls {
-        let start = base + roll.start;
-        let end = start + roll.span;
-        notes.retain(|(n, _)| n.step < start || n.step >= end);
-        let count = round(roll.span / roll.every) as i32;
-        for i in 0..count {
-            let x = if count > 1 {
-                f64::from(i) / f64::from(count - 1)
-            } else {
-                0.0
-            };
-            let v = match roll.ramp {
-                Ramp::Flat => vel(rng, 72, 86),
-                Ramp::Down => round(98.0 - 42.0 * x) as i32,
-                Ramp::Up => round(56.0 + 42.0 * x) as i32,
-            };
-            notes.push((Draft::hit(start + f64::from(i) * roll.every, v), true));
-        }
+        .collect()
+}
+
+/// Un roulement remplace les charlestons qu'il couvre.
+fn add_roll(rng: &mut Rng, notes: &mut Vec<Hit>, base: f64, roll: &Roll) {
+    let start = base + roll.start;
+    let end = start + roll.span;
+    notes.retain(|(n, _)| n.step < start || n.step >= end);
+    let count = int(round(roll.span / roll.every));
+    for i in 0..count {
+        let x = if count > 1 {
+            f64::from(i) / f64::from(count - 1)
+        } else {
+            0.0
+        };
+        let v = match roll.ramp {
+            Ramp::Flat => vel(rng, 72, 86),
+            Ramp::Down => int(round(98.0 - 42.0 * x)),
+            Ramp::Up => int(round(56.0 + 42.0 * x)),
+        };
+        notes.push((Draft::hit(start + f64::from(i) * roll.every, v), true));
     }
-    for &at in &t.opens {
-        let step = base + f64::from(at);
-        if notes
-            .iter()
-            .any(|(n, roll)| *roll && n.step >= step - 0.01 && n.step < step + 2.0)
-        {
-            continue;
-        }
-        notes.retain(|(n, _)| n.step != step);
-        let mut note = Draft::hit(step, vel(rng, 84, 98));
-        note.open = true;
-        notes.push((note, false));
+}
+
+/// Un charleston ouvert, sauf s'il tomberait dans un roulement (ou juste avant, à 0,01 pas près).
+fn add_open(rng: &mut Rng, notes: &mut Vec<Hit>, step: f64) {
+    if notes
+        .iter()
+        .any(|(n, roll)| *roll && n.step >= step - 0.01 && n.step < step + 2.0)
+    {
+        return;
     }
-    notes
+    notes.retain(|(n, _)| !same_step(n.step, step));
+    let mut note = Draft::hit(step, vel(rng, 84, 98));
+    note.open = true;
+    notes.push((note, false));
 }
 
 fn hats(rng: &mut Rng, e: f64, mode: i32) -> Vec<i32> {
     (0..16)
         .filter(|&s| {
-            let odd = if s % 2 == 1 { HAT_ODD_V3[(s / 2) as usize] } else { 0.0 };
+            let odd = if s % 2 == 1 { HAT_ODD_V3[position(s / 2)] } else { 0.0 };
             let p = match mode {
                 0 if s % 4 == 0 => 0.95,
                 0 if s % 2 == 0 => 0.12,
@@ -155,7 +172,7 @@ fn rolls(rng: &mut Rng, e: f64, mode: i32) -> Vec<Roll> {
 }
 
 fn roll(rng: &mut Rng) -> Roll {
-    let (every, spans) = ROLL_KINDS[pick(rng, ROLL_TYPES_V3) as usize];
+    let (every, spans) = ROLL_KINDS[position(pick(rng, ROLL_TYPES_V3))];
     let span = f64::from(pick(rng, spans));
     let land = f64::from(pick(rng, ROLL_LAND_V3));
     let r = rng.next_f64();

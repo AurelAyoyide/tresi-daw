@@ -1,5 +1,5 @@
 //! Les poids de la trap, par version (`docs/RYTHMIQUE-TRAP.md`).
-//! Chaque table suit l'ordre de `Object.entries` du JavaScript : positives croissantes, puis négatives.
+//! Chaque table suit l'ordre fixé par `tresi_core::weights` : positives croissantes, puis négatives.
 
 use tresi_core::weights::Weights;
 

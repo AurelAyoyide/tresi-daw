@@ -1,3 +1,3 @@
 disallowed-methods = [
-    { path = "f64::round", reason = "arrondit les égalités loin de zéro ; le JavaScript (Math.round) les arrondit vers +∞ : utiliser tresi_core::js::round" },
+    { path = "f64::round", reason = "arrondit les égalités loin de zéro ; le moteur les arrondit vers +∞ : utiliser tresi_core::num::round_half_up" },
 ]

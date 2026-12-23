@@ -1,7 +1,8 @@
 //! 808 de la trap 2 : une ligne indépendante du kick, longue, avec des glissés ; deux mesures types, puis B et B'.
 
 use tresi_core::collections::OrderedSet;
-use tresi_core::js::{clamp, round};
+use tresi_core::convert::{count, position, small};
+use tresi_core::num::{clamp, round_half_up as round};
 use tresi_core::rng::Rng;
 use tresi_core::weights::pick;
 
@@ -20,9 +21,9 @@ pub fn notes(rng: &mut Rng, e: f64, root: i32, kicks: &[BarPair; 3]) -> Vec<Draf
     let mut notes: Vec<Draft> = Vec::new();
     let mut prev: Option<i32> = None;
     for c in 0..CELLS {
-        for (m, bar) in cells[CELL_ORDER[c as usize]].iter().enumerate() {
+        for (m, bar) in cells[CELL_ORDER[position(c)]].iter().enumerate() {
             for &s in bar {
-                let step = f64::from(c * CELL + m as i32 * 16 + s);
+                let step = f64::from(c * CELL + small(m) * 16 + s);
                 let midi = if notes.is_empty() || (s == 0 && m == 0) {
                     root
                 } else {
@@ -83,7 +84,7 @@ fn step(rng: &mut Rng, kicks: &[i32]) -> i32 {
 }
 
 fn bar(rng: &mut Rng, e: f64, kicks: &[i32]) -> Vec<i32> {
-    let n = clamp(round(0.9 + 1.5 * e + rng.next_f64() * 1.1), 1.0, 4.0) as usize;
+    let n = count(clamp(round(0.9 + 1.5 * e + rng.next_f64() * 1.1), 1.0, 4.0));
     let mut steps = OrderedSet::new();
     for _ in 0..60 {
         if steps.len() >= n {

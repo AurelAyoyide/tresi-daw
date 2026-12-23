@@ -1,4 +1,4 @@
-//! Les fonctions vues par le JavaScript (`wasm-bindgen`). Une erreur devient une exception avec le message du moteur.
+//! Les fonctions vues par la page web (`wasm-bindgen`). Une erreur devient une exception avec le message du moteur.
 
 use wasm_bindgen::prelude::{JsError, wasm_bindgen};
 
@@ -29,7 +29,7 @@ pub fn format_rhythm_code(code: &str) -> Result<String, JsError> {
 /// # Errors
 ///
 /// Une exception avec le message du moteur.
-#[allow(clippy::needless_pass_by_value)] // wasm-bindgen ne sait passer ces valeurs du JavaScript que possédées
+#[allow(clippy::needless_pass_by_value)] // wasm-bindgen ne sait passer ces valeurs de la page que possédées
 #[wasm_bindgen(js_name = rhythmMidi)]
 pub fn rhythm_midi(code: &str, tracks: Option<Vec<String>>) -> Result<Vec<u8>, JsError> {
     api::midi(code, tracks.as_deref()).map_err(|e| JsError::new(&e.to_string()))
@@ -40,7 +40,7 @@ pub fn rhythm_midi(code: &str, tracks: Option<Vec<String>>) -> Result<Vec<u8>, J
 /// # Errors
 ///
 /// Une exception avec le message du moteur.
-#[allow(clippy::needless_pass_by_value)] // wasm-bindgen ne sait passer ces valeurs du JavaScript que possédées
+#[allow(clippy::needless_pass_by_value)] // wasm-bindgen ne sait passer ces valeurs de la page que possédées
 #[wasm_bindgen(js_name = rhythmFileName)]
 pub fn rhythm_file_name(code: &str, track: Option<String>) -> Result<String, JsError> {
     api::file_name(code, track.as_deref()).map_err(|e| JsError::new(&e.to_string()))

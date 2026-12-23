@@ -1,6 +1,6 @@
 //! Rage underground (moteur 1, genre PAS FINI : un seul kit mesuré, voir `docs/RYTHMIQUE-RAGE.md`).
 //! Une batterie de trap jouée plus fort et plus sec, la 808 qui tient la mesure puis relance en croches, le kick collé
-//! à la 808. Portage de `src/rhythm/rage-rhythm.js`.
+//! à la 808. Voir `docs/RYTHMIQUE-RAGE.md` à la racine du dépôt.
 
 mod bass;
 mod clap;

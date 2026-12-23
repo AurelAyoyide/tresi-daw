@@ -23,7 +23,7 @@ impl TimedEvent {
     }
 }
 
-/// Trie par tick puis par rang, en gardant l'ordre d'ajout à égalité (comme `Array.prototype.sort`).
+/// Trie par tick puis par rang, en gardant l'ordre d'ajout à égalité (tri stable).
 pub fn sort_events(events: &mut [TimedEvent]) {
     events.sort_by_key(|e| (e.tick, e.order));
 }

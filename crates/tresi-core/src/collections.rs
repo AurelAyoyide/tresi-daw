@@ -1,9 +1,9 @@
-//! Ensemble et table qui gardent l'ordre d'insertion, comme `Set` et `Map` du JavaScript.
+//! Ensemble et table qui gardent l'ordre d'insertion : le parcours, donc le hasard, ne dépend pas d'un hachage.
 //!
 //! L'ordre d'un `Set` change la suite des tirages qui le parcourent : un `HashSet` ne le garde pas. Les ensembles du
 //! moteur ont au plus une trentaine d'éléments : une recherche linéaire suffit.
 
-/// Un ensemble ordonné par insertion (`Set` du JavaScript).
+/// Un ensemble ordonné par insertion.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct OrderedSet<T> {
     items: Vec<T>,
@@ -63,7 +63,7 @@ impl<T: Copy + PartialEq> FromIterator<T> for OrderedSet<T> {
     }
 }
 
-/// Une table ordonnée par insertion (`Map` du JavaScript) : remplacer une valeur garde sa place.
+/// Une table ordonnée par insertion : remplacer une valeur garde sa place.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct OrderedMap<K, V> {
     entries: Vec<(K, V)>,

@@ -1,5 +1,6 @@
 //! Clap de la rage : le 3 de chaque mesure ; des coups en plus dans la 2e mesure d'une cellule.
 
+use tresi_core::convert::position;
 use tresi_core::rng::Rng;
 use tresi_core::weights::pick;
 
@@ -22,7 +23,7 @@ pub fn notes(rng: &mut Rng, e: f64) -> Vec<Draft> {
         notes.push(Draft::hit(f64::from(bar * 16 + CLAP), vel(rng, 110, 120)));
     }
     for c in 0..CELLS {
-        for &s in &cells[CELL_ORDER[c as usize]] {
+        for &s in &cells[CELL_ORDER[position(c)]] {
             notes.push(Draft::hit(f64::from(c * CELL + s), vel(rng, 98, 110)));
         }
     }

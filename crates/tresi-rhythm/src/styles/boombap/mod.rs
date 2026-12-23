@@ -1,5 +1,5 @@
 //! Boom bap des années 90 (moteurs 1 et 2) : kick, snare, charleston, shaker et une basse jazzy, avec le swing des
-//! croches tiré par la graine. Voir `docs/RYTHMIQUE-BOOM-BAP.md` et `src/rhythm/boom-bap-rhythm.js`.
+//! croches tiré par la graine. Voir `docs/RYTHMIQUE-BOOM-BAP.md` à la racine du dépôt.
 
 mod bass;
 mod hat;
@@ -8,7 +8,7 @@ mod shaker;
 mod snare;
 mod weights;
 
-use tresi_core::js::round_i32;
+use tresi_core::num::round_half_up_i32 as round_i32;
 use tresi_core::rng::{Rng, Seed, mix_seed};
 
 use crate::note::{Extras, Rhythm, TrackKey};
@@ -24,7 +24,7 @@ const SWING_MAX: f64 = 58.0;
 /// Le swing de cette graine, en % (51 à 58).
 fn swing_of(seed: Seed) -> u32 {
     let draw = Rng::new(mix_seed(seed, 0x5357)).next_f64();
-    round_i32(SWING_MIN + draw * (SWING_MAX - SWING_MIN)) as u32
+    tresi_core::convert::narrow(round_i32(SWING_MIN + draw * (SWING_MAX - SWING_MIN)))
 }
 
 /// Une boucle de boom bap de 8 mesures, cinq pistes (kick, snare, charleston, shaker, basse).

@@ -2,7 +2,8 @@
 //! drill, 2 fois sur 3 dans le kit) ou encore sur le 3 ; des roulements en fin de phrase.
 
 use tresi_core::collections::OrderedSet;
-use tresi_core::js::round;
+use tresi_core::convert::{int, position};
+use tresi_core::num::round_half_up as round;
 use tresi_core::rng::Rng;
 use tresi_core::weights::pick;
 
@@ -43,7 +44,7 @@ impl Snare {
     pub fn notes(&self, rng: &mut Rng, e: f64) -> Vec<Draft> {
         let mut notes = Vec::new();
         for c in 0..CELLS {
-            for h in &self.cells[CELL_ORDER[c as usize]] {
+            for h in &self.cells[CELL_ORDER[position(c)]] {
                 notes.push(Draft::hit(f64::from(c * CELL + h.step), h.v));
             }
         }
@@ -85,7 +86,7 @@ fn cell(rng: &mut Rng, e: f64, second: i32) -> Vec<Hit> {
         });
     }
     // Petits coups doux juste après la snare, selon l'énergie.
-    let ghosts = round((0.15 + 1.1 * e) * rng.next_f64() * 2.0) as i32;
+    let ghosts = int(round((0.15 + 1.1 * e) * rng.next_f64() * 2.0));
     for _ in 0..ghosts {
         let base = pick(rng, GHOST) + if chance(rng, 0.5) { 0 } else { 16 };
         if !hits.iter().any(|h| (h.step - base).abs() < 1) {
@@ -107,7 +108,7 @@ fn roll(rng: &mut Rng, second: i32) -> Vec<(f64, i32)> {
     let total = span * k;
     (0..total)
         .map(|i| {
-            let v = round(28.0 + (62.0 * f64::from(i)) / f64::from(total)) as i32;
+            let v = int(round(28.0 + (62.0 * f64::from(i)) / f64::from(total)));
             (start + f64::from(i) / f64::from(k), v)
         })
         .collect()

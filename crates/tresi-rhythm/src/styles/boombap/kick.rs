@@ -1,7 +1,8 @@
 //! Kick du boom bap : sur le 1, souvent sur le 3, des coups qui varient autour de la snare.
 
 use tresi_core::collections::OrderedSet;
-use tresi_core::js::{clamp, round};
+use tresi_core::convert::{count, position, small};
+use tresi_core::num::{clamp, round_half_up as round};
 use tresi_core::rng::Rng;
 use tresi_core::weights::{Weights, pick};
 
@@ -17,7 +18,7 @@ pub fn notes(rng: &mut Rng, e: f64, weights: &Weights) -> Vec<Draft> {
     let cells = [a, b, b2];
     let mut notes = Vec::new();
     for c in 0..CELLS {
-        for (m, bar) in cells[CELL_ORDER[c as usize]].iter().enumerate() {
+        for (m, bar) in cells[CELL_ORDER[position(c)]].iter().enumerate() {
             for &s in bar {
                 // Deux kicks collés : le premier est un coup doux juste avant le kick (le « ba-boom »).
                 let soft = bar.contains(&(s + 1)) && s != 0;
@@ -28,7 +29,7 @@ pub fn notes(rng: &mut Rng, e: f64, weights: &Weights) -> Vec<Draft> {
                 } else {
                     vel(rng, 96, 112)
                 };
-                notes.push(Draft::hit(f64::from(c * CELL + m as i32 * 16 + s), v));
+                notes.push(Draft::hit(f64::from(c * CELL + small(m) * 16 + s), v));
             }
         }
     }
@@ -40,7 +41,7 @@ fn bar(rng: &mut Rng, e: f64, first: bool, weights: &Weights) -> Vec<i32> {
     if first || chance(rng, 0.75) {
         steps.insert(0);
     }
-    let extra = clamp(round(1.0 + 1.6 * e + rng.next_f64() * 1.2 - 0.4), 1.0, 4.0) as usize;
+    let extra = count(clamp(round(1.0 + 1.6 * e + rng.next_f64() * 1.2 - 0.4), 1.0, 4.0));
     for _ in 0..40 {
         if steps.len() > extra {
             break;

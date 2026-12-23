@@ -2,7 +2,8 @@
 //! la 808 (supposition, à vérifier avec le prochain kit).
 
 use tresi_core::collections::{OrderedMap, OrderedSet};
-use tresi_core::js::{clamp, round};
+use tresi_core::convert::{count, position};
+use tresi_core::num::{clamp, round_half_up as round};
 use tresi_core::rng::Rng;
 use tresi_core::weights::pick;
 
@@ -35,7 +36,7 @@ pub fn notes(rb: &mut Rng, rk: &mut Rng, e: f64, root: i32) -> (Vec<Draft>, Vec<
         .collect();
     let (mut bass, mut kicks) = (Vec::new(), Vec::new());
     for c in 0..CELLS {
-        let cell = CELL_ORDER[c as usize];
+        let cell = CELL_ORDER[position(c)];
         for (&s, &p) in cells[cell].steps.iter().zip(&cells[cell].pitches) {
             let v = if s % 16 == 0 {
                 vel(rb, 110, 122)
@@ -79,7 +80,7 @@ fn cell(rng: &mut Rng, e: f64) -> Cell {
         starts.insert(16);
     }
     for bar in [0, 16] {
-        let n = clamp(round(0.5 + 1.3 * e + 0.9 * rng.next_f64()), 0.0, 3.0) as usize;
+        let n = count(clamp(round(0.5 + 1.3 * e + 0.9 * rng.next_f64()), 0.0, 3.0));
         let mut added = 0;
         for _ in 0..30 {
             if added >= n {

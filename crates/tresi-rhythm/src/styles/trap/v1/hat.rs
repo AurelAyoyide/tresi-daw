@@ -1,5 +1,6 @@
 //! Charleston de la trap 1 : deux mesures types, une variante en mesure 8, des roulements, une ouverte.
 
+use tresi_core::convert::position;
 use tresi_core::rng::Rng;
 use tresi_core::weights::pick;
 
@@ -15,7 +16,7 @@ pub fn notes(rng: &mut Rng, e: f64) -> Vec<Draft> {
     let variant = bar(rng, e);
     let mut hats = Vec::new();
     for b in 0..BARS {
-        for &s in if b == 7 { &variant } else { &bars[(b % 2) as usize] } {
+        for &s in if b == 7 { &variant } else { &bars[position(b % 2)] } {
             let v = if s % 2 == 0 {
                 vel(rng, 86, 104)
             } else {

@@ -1,6 +1,6 @@
 [package]
 name = "tresi-core"
-description = "Noyau du moteur Tresi : hasard reproductible, nombres façon JavaScript, temps, écriture MIDI."
+description = "Noyau du moteur Tresi : hasard reproductible, arrondi et bornes, temps, écriture MIDI."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

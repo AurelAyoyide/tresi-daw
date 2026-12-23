@@ -1,6 +1,7 @@
 //! Charleston du boom bap : des croches appuyées sur les temps, quelques doubles croches, une ouverte parfois.
 
 use tresi_core::collections::OrderedMap;
+use tresi_core::convert::position;
 use tresi_core::rng::Rng;
 
 use super::weights::HAT_SIXTEENTHS;
@@ -8,7 +9,7 @@ use crate::draft::Draft;
 use crate::styles::common::{CELL_ORDER, CELLS, chance, vel};
 use crate::ticks::LOOP_STEPS;
 
-/// Une mesure de charleston : pas et force (une `Map` du JavaScript, dans son ordre).
+/// Une mesure de charleston : pas et force (dans l'ordre d'insertion).
 type Bar = OrderedMap<i32, i32>;
 
 /// Les notes de charleston, ouvertes comprises.
@@ -24,7 +25,7 @@ pub fn notes(rng: &mut Rng, e: f64) -> Vec<Draft> {
     for c in 0..CELLS {
         for m in 0..2 {
             let base = (c * 2 + m) * 16;
-            for (s, &v) in cells[CELL_ORDER[c as usize]][m as usize].iter() {
+            for (s, &v) in cells[CELL_ORDER[position(c)]][position(m)].iter() {
                 let open = m == 1 && open_at == Some(s);
                 let mut note = Draft::hit(f64::from(base + s), if open { vel(rng, 80, 94) } else { v });
                 if open {

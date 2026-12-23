@@ -1,4 +1,4 @@
-//! Lecture des références de parité (`rust/fixtures/`), partagée par les tests.
+//! Lecture des sorties de référence (`fixtures/`), partagée par les tests.
 // Aide de test, pas une API : chaque test n'en utilise qu'une partie, et une référence absente doit faire échouer.
 #![allow(dead_code, missing_docs, clippy::must_use_candidate, clippy::missing_panics_doc)]
 
@@ -7,14 +7,9 @@ use std::path::PathBuf;
 use serde_json::Value;
 use sha2::{Digest, Sha256};
 
-/// Le dossier `rust/` du dépôt.
+/// La racine du workspace.
 pub fn rust_dir() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..").join("..")
-}
-
-/// Le dépôt.
-pub fn repo_dir() -> PathBuf {
-    rust_dir().join("..")
 }
 
 /// Les lignes JSON d'un fichier de références.

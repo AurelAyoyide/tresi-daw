@@ -1,6 +1,7 @@
 //! Ce que partagent les moteurs : la grille de cellules, les vélocités tirées, le flux de hasard d'une piste.
 
-use tresi_core::js::round_i32;
+use tresi_core::convert::{count, narrow, tick};
+use tresi_core::num::round_half_up_i32 as round_i32;
 use tresi_core::rng::{Rng, mix_seed};
 use tresi_core::time::{PPQ, STEP_TICKS};
 
@@ -20,7 +21,7 @@ pub const BARS: i32 = 8;
 /// Pas du clap (le 3 de la mesure).
 pub const CLAP: i32 = 8;
 
-/// Le flux de hasard d'une piste : `mkrng(mixSeed(seed, salt))`.
+/// Le flux de hasard d'une piste : la graine de la boucle dérivée par le sel de la piste.
 pub fn stream(settings: &Settings, salt: u32) -> Rng {
     Rng::new(mix_seed(settings.seed, salt))
 }
@@ -30,9 +31,9 @@ pub fn vel(rng: &mut Rng, lo: i32, hi: i32) -> i32 {
     round_i32(f64::from(lo) + rng.next_f64() * f64::from(hi - lo))
 }
 
-/// Un indice tiré dans une liste de `len` éléments (`Math.floor(rng() * len)`).
+/// Un indice tiré dans une liste de `len` éléments (partie entière de `tirage × len`).
 pub fn index(rng: &mut Rng, len: usize) -> usize {
-    (rng.next_f64() * len as f64).floor() as usize
+    count((rng.next_f64() * f64::from(narrow::<u32, _>(len))).floor())
 }
 
 /// `rng() < p`.
@@ -56,9 +57,9 @@ pub fn rhythm(style: Style, settings: &Settings, extras: Extras, tracks: Vec<(Tr
         tempo: settings.tempo,
         energy: settings.energy,
         key: settings.key,
-        bars: BARS as u32,
+        bars: narrow(BARS),
         ppq: PPQ,
-        loop_ticks: LOOP_STEPS as u32 * STEP_TICKS,
+        loop_ticks: tick(LOOP_STEPS) * STEP_TICKS,
         extras,
         tracks,
     }

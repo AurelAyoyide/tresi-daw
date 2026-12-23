@@ -1,7 +1,8 @@
 //! Charleston de la drill : groupes de 3, 3 et 2, des coups en plus, des roulements.
 
 use tresi_core::collections::OrderedSet;
-use tresi_core::js::{clamp, round};
+use tresi_core::convert::{int, position};
+use tresi_core::num::{clamp, round_half_up as round};
 use tresi_core::rng::Rng;
 use tresi_core::weights::pick;
 
@@ -15,7 +16,7 @@ pub fn notes(rng: &mut Rng, e: f64) -> Vec<Draft> {
     let variant = bar(rng, e);
     let mut notes = Vec::new();
     for b in 0..BARS {
-        let steps = if b == 7 { &variant } else { &bars[(b % 2) as usize] };
+        let steps = if b == 7 { &variant } else { &bars[position(b % 2)] };
         for &s in steps {
             let v = if s % 4 == 1 {
                 vel(rng, 48, 66)
@@ -68,7 +69,7 @@ fn add_roll(rng: &mut Rng, e: f64, notes: &mut Vec<Draft>, start: f64) {
         let ramp = if down { 1.0 - x } else { x };
         notes.push(Draft::hit(
             start + f64::from(i) / f64::from(k),
-            round(38.0 + 58.0 * ramp) as i32,
+            int(round(38.0 + 58.0 * ramp)),
         ));
     }
 }

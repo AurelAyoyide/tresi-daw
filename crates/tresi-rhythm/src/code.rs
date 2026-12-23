@@ -1,6 +1,6 @@
 //! Les codes de rythme : `style-version-graine-tempo-énergie-tonalité`, tout ce qu'il faut pour rejouer une boucle.
 
-use tresi_core::js::{is_ascii_digits, trim};
+use tresi_core::text::{is_ascii_digits, trim_code};
 
 use crate::error::RhythmError;
 use crate::settings::{RawSettings, Settings};
@@ -15,13 +15,13 @@ pub struct RhythmCode {
     pub settings: Settings,
 }
 
-/// Lit un code de n'importe quel style (`parseAnyRhythmCode` du JavaScript).
+/// Lit un code de n'importe quel style.
 ///
 /// # Errors
 ///
 /// [`RhythmError::InvalidCode`] si le texte n'a pas la forme d'un code, sinon la première règle non respectée.
 pub fn parse_code(text: &str) -> Result<RhythmCode, RhythmError> {
-    let text = trim(text);
+    let text = trim_code(text);
     let style = style_of(text).ok_or(RhythmError::InvalidCode)?;
     let raw = raw_settings(style, text).ok_or(RhythmError::InvalidCode)?;
     Ok(RhythmCode {
@@ -30,7 +30,7 @@ pub fn parse_code(text: &str) -> Result<RhythmCode, RhythmError> {
     })
 }
 
-/// Le code canonique d'une boucle (`format…Code` du JavaScript) : sans zéro de tête ni espace.
+/// Le code canonique d'une boucle : sans zéro de tête ni espace.
 #[must_use]
 pub fn format_code(code: &RhythmCode) -> String {
     let s = &code.settings;
@@ -52,7 +52,7 @@ fn style_of(text: &str) -> Option<Style> {
     if letters { Style::from_prefix(prefix) } else { None }
 }
 
-/// Les cinq nombres, si chacun a le bon nombre de chiffres ASCII (l'expression régulière du JavaScript).
+/// Les cinq nombres, si chacun a le bon nombre de chiffres ASCII.
 fn raw_settings(style: Style, text: &str) -> Option<RawSettings> {
     let parts: Vec<&str> = text.split('-').collect();
     let [_, version, seed, tempo, energy, key] = parts.as_slice() else {

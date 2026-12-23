@@ -1,7 +1,8 @@
 //! Shaker du boom bap : une mesure type en doubles croches, appuyée sur les croches, une variante en fin de phrase.
 
 use tresi_core::collections::OrderedMap;
-use tresi_core::js::{clamp, round};
+use tresi_core::convert::int;
+use tresi_core::num::{clamp, round_half_up as round};
 use tresi_core::rng::Rng;
 
 use crate::draft::Draft;
@@ -15,7 +16,7 @@ pub fn notes(rng: &mut Rng, e: f64) -> Vec<Draft> {
     for b in 0..BARS {
         let steps = if b == 3 || b == 7 { &variant } else { &main };
         for (s, &v) in steps.iter() {
-            let v = clamp(f64::from(v) + round(rng.next_f64() * 8.0 - 4.0), 1.0, 127.0) as i32;
+            let v = int(clamp(f64::from(v) + round(rng.next_f64() * 8.0 - 4.0), 1.0, 127.0));
             notes.push(Draft::hit(f64::from(b * 16 + s), v));
         }
     }

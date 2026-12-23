@@ -1,7 +1,8 @@
 //! Kick de la trap 1 : une cellule de deux mesures, sa variante, la variante de la variante.
 
 use tresi_core::collections::OrderedSet;
-use tresi_core::js::{clamp, round};
+use tresi_core::convert::count;
+use tresi_core::num::{clamp, round_half_up as round};
 use tresi_core::rng::Rng;
 use tresi_core::weights::pick;
 
@@ -22,7 +23,7 @@ fn bar(rng: &mut Rng, e: f64, first: bool) -> Vec<i32> {
     if first || chance(rng, 0.6) {
         steps.insert(0);
     }
-    let extra = clamp(round(0.8 + 1.6 * e + rng.next_f64() * 1.1), 1.0, 4.0) as usize;
+    let extra = count(clamp(round(0.8 + 1.6 * e + rng.next_f64() * 1.1), 1.0, 4.0));
     for _ in 0..40 {
         if steps.len() >= extra + usize::from(steps.contains(0)) {
             break;

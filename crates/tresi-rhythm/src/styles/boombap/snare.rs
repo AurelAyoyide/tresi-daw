@@ -1,8 +1,10 @@
 //! Snare du boom bap : le 2 et le 4 partout, des coups doux propres à chaque cellule, un remplissage en fin de boucle.
 
 use tresi_core::collections::OrderedSet;
-use tresi_core::js::round;
+use tresi_core::convert::{count, position};
+use tresi_core::num::round_half_up as round;
 use tresi_core::rng::Rng;
+use tresi_core::time::same_step;
 use tresi_core::weights::pick;
 
 use super::weights::{GHOST, SNARE};
@@ -29,7 +31,7 @@ pub fn notes(rng: &mut Rng, e: f64, kicks: &[Draft]) -> Vec<Draft> {
                 .filter(|n| n.step >= base && n.step < base + 16.0)
                 .map(|n| n.step - base)
                 .collect();
-            for &s in &ghost_cells[CELL_ORDER[c as usize]][m as usize] {
+            for &s in &ghost_cells[CELL_ORDER[position(c)]][position(m)] {
                 if !kick_steps.contains(&f64::from(s)) {
                     notes.push(Draft::hit(base + f64::from(s), vel(rng, 24, 44)));
                 }
@@ -43,7 +45,7 @@ pub fn notes(rng: &mut Rng, e: f64, kicks: &[Draft]) -> Vec<Draft> {
 }
 
 fn ghosts(rng: &mut Rng, e: f64) -> Vec<i32> {
-    let n = round((0.4 + 1.8 * e) * (0.5 + rng.next_f64())) as usize;
+    let n = count(round((0.4 + 1.8 * e) * (0.5 + rng.next_f64())));
     let mut out = OrderedSet::new();
     for _ in 0..30 {
         if out.len() >= n {
@@ -60,7 +62,7 @@ fn add_fill(rng: &mut Rng, notes: &mut Vec<Draft>) {
     let steps: &[i32] = if chance(rng, 0.5) { &[13, 14, 15] } else { &[14, 15] };
     for &s in steps {
         let at = base + f64::from(s);
-        if !notes.iter().any(|n| n.step == at) {
+        if !notes.iter().any(|n| same_step(n.step, at)) {
             notes.push(Draft::hit(at, vel(rng, 58, 84)));
         }
     }

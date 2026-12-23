@@ -20,13 +20,6 @@ missing_docs = "warn"
 [workspace.lints.clippy]
 all = { level = "deny", priority = -1 }
 pedantic = { level = "warn", priority = -1 }
-# Le portage reprend les nombres du JavaScript (f64) et les convertit en entiers là où le JS le fait : voulu.
-cast_possible_truncation = "allow"
-cast_possible_wrap = "allow"
-cast_precision_loss = "allow"
-cast_sign_loss = "allow"
-# Les comparaisons exactes de f64 reprennent celles du JavaScript (===) : voulues.
-float_cmp = "allow"
 module_name_repetitions = "allow"
 
 # Le disque de la machine de développement est petit : pas d'informations de débogage complètes.

@@ -1,6 +1,7 @@
 //! 808 de la drill : part avec le kick, tient la note, et en fin de phrase une rafale de croches qui glisse vers l'aigu.
 
 use tresi_core::collections::OrderedMap;
+use tresi_core::convert::int;
 use tresi_core::rng::Rng;
 use tresi_core::weights::pick;
 
@@ -29,7 +30,7 @@ fn candidate_starts(rng: &mut Rng, e: f64, kicks: &[Draft]) -> OrderedMap<i32, S
     let mut starts = OrderedMap::new();
     for n in kicks.iter().filter(|n| n.step.fract() == 0.0) {
         starts.insert(
-            n.step as i32,
+            int(n.step),
             Start {
                 kick: true,
                 glide: None,

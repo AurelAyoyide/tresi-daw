@@ -1,5 +1,5 @@
 //! UK drill (moteur 2) : la batterie écrite piste par piste, avec des règles entre les pistes.
-//! Voir `docs/RYTHMIQUE-DRILL.md` et `src/rhythm/drill-rhythm.js`.
+//! Voir `docs/RYTHMIQUE-DRILL.md` à la racine du dépôt.
 
 mod bass;
 mod hat;

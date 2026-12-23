@@ -1,6 +1,7 @@
 //! 808 de la trap 1 : une note sur chaque kick, tenue jusqu'au kick suivant ; en fin de cellule B et B', parfois un
 //! glissé vers l'octave ou la quinte.
 
+use tresi_core::convert::int;
 use tresi_core::rng::Rng;
 use tresi_core::weights::pick;
 
@@ -11,7 +12,7 @@ use crate::ticks::LOOP_STEPS;
 
 /// Les notes de 808.
 pub fn notes(rng: &mut Rng, e: f64, root: i32, kicks: &[Draft]) -> Vec<Draft> {
-    let mut starts: Vec<i32> = kicks.iter().map(|n| n.step as i32).collect();
+    let mut starts: Vec<i32> = kicks.iter().map(|n| int(n.step)).collect();
     starts.sort_unstable();
     starts.dedup();
     let mut pitch = root;

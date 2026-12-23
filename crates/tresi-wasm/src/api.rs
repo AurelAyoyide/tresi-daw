@@ -2,7 +2,7 @@
 
 use tresi_rhythm::{Maturity, RhythmError, Style, TrackKey, format_code, generate, parse_code, rhythm_json};
 
-/// La boucle d'un code, en JSON (même forme que l'objet du moteur JavaScript).
+/// La boucle d'un code, en JSON (à lire avec `JSON.parse` côté page).
 ///
 /// # Errors
 ///

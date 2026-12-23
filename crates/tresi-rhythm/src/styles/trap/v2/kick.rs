@@ -1,7 +1,8 @@
 //! Kick de la trap 2 : sur la grille des croches, jamais sur le clap ni collé à un autre kick.
 
 use tresi_core::collections::OrderedSet;
-use tresi_core::js::{clamp, round};
+use tresi_core::convert::count;
+use tresi_core::num::{clamp, round_half_up as round};
 use tresi_core::rng::Rng;
 use tresi_core::weights::pick;
 
@@ -22,7 +23,7 @@ fn bar(rng: &mut Rng, e: f64, first: bool) -> Vec<i32> {
     if first {
         steps.insert(0);
     }
-    let extra = clamp(round(0.4 + 1.15 * e + rng.next_f64() * 1.05), 0.0, 3.0) as usize;
+    let extra = count(clamp(round(0.4 + 1.15 * e + rng.next_f64() * 1.05), 0.0, 3.0));
     let target = (usize::from(steps.contains(0)) + extra).max(1);
     for _ in 0..50 {
         if steps.len() >= target {

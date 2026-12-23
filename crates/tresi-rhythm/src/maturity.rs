@@ -2,7 +2,7 @@
 //!
 //! « Fini » ne vaut que pour la boucle de rythme (8 mesures, ses pistes, ses règles). Ce qui viendra plus tard hors de
 //! la boucle (arrangement, sons intégrés) est noté dans `later`, pour ne pas le perdre. Le tableau de
-//! `docs/RUST-ARCHITECTURE.md` dit la même chose : un test le vérifie.
+//! `rust/docs/ARCHITECTURE.md` dit la même chose : un test le vérifie.
 
 use crate::style::Style;
 

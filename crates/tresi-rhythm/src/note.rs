@@ -1,4 +1,4 @@
-//! Les notes et la boucle finale, comme les sort le JavaScript.
+//! Les notes et la boucle finale.
 
 use crate::style::Style;
 
@@ -22,7 +22,7 @@ pub enum TrackKey {
 }
 
 impl TrackKey {
-    /// Clé de la piste dans le JavaScript (`kick`, `openhat`, `bass808`…).
+    /// Clé de la piste dans les codes et les fichiers (`kick`, `openhat`, `bass808`…).
     #[must_use]
     pub const fn id(self) -> &'static str {
         match self {
@@ -36,7 +36,7 @@ impl TrackKey {
         }
     }
 
-    /// La piste d'une clé du JavaScript.
+    /// La piste d'une clé.
     #[must_use]
     pub fn from_id(id: &str) -> Option<Self> {
         [
@@ -75,19 +75,19 @@ pub struct Note {
 pub enum Extras {
     /// Drill : la snare de la 2e mesure tombe sur le 4.
     Drill {
-        /// `snareSkip` du JavaScript.
+        /// Mesures où la caisse claire saute un temps (`snareSkip`).
         snare_skip: bool,
     },
     /// Boom bap : le swing des croches, en %.
     BoomBap {
-        /// `swing` du JavaScript.
+        /// Swing des doubles croches, de 0 à 1 (`swing`).
         swing: u32,
     },
     /// Trap : rien de plus.
     Trap,
     /// Rage : la manière de jouer la charleston (0, 1 ou 2).
     Rage {
-        /// `hatMode` du JavaScript.
+        /// Façon de jouer le charleston (`hatMode`).
         hat_mode: i32,
     },
 }
