@@ -10,6 +10,7 @@ use tresi_core::time::{PPQ, STEP_TICKS};
 use tresi_session::groove::Groove;
 use tresi_session::layer::{Layer, LayerNote};
 use tresi_style::play::{Expression, Glide, Vibrato};
+use tresi_theory::pitch::Pitch;
 
 /// Un point de la courbe : à partir de `tick`, la hauteur jouée est la note écrite décalée de `cents`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -114,20 +115,50 @@ fn vibrato(n: &LayerNote, v: Vibrato, groove: Groove, settled: u32) -> Vec<Bend>
         .collect()
 }
 
-/// Les notes de `layer` avec leurs glissés écrits en notes liées : la note d'où une note glisse se prolonge sous elle
-/// de `glide.ticks` (sans dépasser la note qui glisse). C'est l'écriture d'usage d'une 808 dans un séquenceur : un
-/// canal en mono avec portamento glisse d'une note à l'autre quand elles se chevauchent, sans pitch bend.
+/// L'écart entre une note d'appui et la note qui glisse depuis elle : une quadruple croche, assez pour qu'un
+/// séquenceur qui lit le MIDI à 96 par noire les voie l'une après l'autre.
+pub const GRACE_TICKS: u32 = 30;
+
+/// Les notes de `layer` avec leurs glissés écrits en notes liées. C'est l'écriture d'usage d'une 808 dans un
+/// séquenceur : un canal en mono avec portamento glisse d'une note à l'autre quand elles se chevauchent, sans pitch
+/// bend.
+/// - Si la note d'où elle glisse sonne encore juste avant, celle-ci se prolonge sous elle de `glide.ticks` (sans
+///   dépasser la note qui glisse).
+/// - Sinon (un glissé depuis sa propre note, après un silence ou depuis une autre hauteur), une note d'appui à la
+///   hauteur de départ ouvre la note, qui part [`GRACE_TICKS`] plus tard, par-dessus elle.
 #[must_use]
 pub fn legato(layer: &Layer, glide: Glide) -> Vec<LayerNote> {
-    let mut notes = layer.notes().to_vec();
-    for i in 1..notes.len() {
-        let (previous, n) = (notes[i - 1], notes[i]);
-        if n.glide_from
-            .is_some_and(|from| from == previous.pitch && from != n.pitch)
-        {
-            let reach = n.start - previous.start + glide.ticks.min(n.length);
-            notes[i - 1].length = previous.length.max(reach);
+    let mut out: Vec<LayerNote> = Vec::with_capacity(layer.notes().len());
+    for &n in layer.notes() {
+        let Some(from) = n.glide_from.filter(|&from| from != n.pitch) else {
+            out.push(n);
+            continue;
+        };
+        match out.last_mut() {
+            Some(previous) if previous.pitch == from && previous.start + previous.length >= n.start => {
+                let reach = n.start - previous.start + glide.ticks.min(n.length);
+                previous.length = previous.length.max(reach);
+                out.push(n);
+            }
+            _ if n.length > GRACE_TICKS => out.extend(graced(n, from, glide)),
+            _ => out.push(n),
         }
     }
-    notes
+    out
+}
+
+/// La note `n` qui glisse depuis `from`, précédée de sa note d'appui.
+fn graced(n: LayerNote, from: Pitch, glide: Glide) -> [LayerNote; 2] {
+    let grace = LayerNote {
+        length: glide.ticks.clamp(GRACE_TICKS + 1, n.length),
+        pitch: from,
+        glide_from: None,
+        ..n
+    };
+    let late = LayerNote {
+        start: n.start + GRACE_TICKS,
+        length: n.length - GRACE_TICKS,
+        ..n
+    };
+    [grace, late]
 }

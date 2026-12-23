@@ -33,3 +33,8 @@ Deux fichiers de drill sont illisibles.
 | Bonus (drill) | 1,5 | 1,2 | 7,3 | 2,5 |
 | Hood trap | 2,5 | 7,0 | 10,0 | 2,5 |
 | New jazz | | 3,5 | 11,7 | 2,9 |
+
+## Ce qu'on en a fait
+
+- 2026-12-24 : la 808 de la drill 3, mesurée sur les 46 morceaux UK du dossier bonus qui ont une 808
+  (`docs/rythmes/DRILL.md`, version 3).

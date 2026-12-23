@@ -1,7 +1,8 @@
-//! UK drill (moteur 2) : la batterie écrite piste par piste, avec des règles entre les pistes.
+//! UK drill (moteurs 2 et 3 ; la 3 ne change que la 808) : la batterie écrite piste par piste, avec des règles entre les pistes.
 //! Voir `docs/rythmes/DRILL.md`.
 
 mod bass;
+mod bass_v3;
 mod hat;
 mod kick;
 mod perc;
@@ -32,7 +33,12 @@ pub fn generate(settings: &Settings) -> Rhythm {
     let kick_notes = kicks.notes(&mut rk, e, &snare_notes);
     let hat_notes = hat::notes(&mut rh, e);
     let perc_notes = perc::notes(&mut rp, e, &snare, &kicks);
-    let bass_notes = bass::notes(&mut rb, e, settings.root(), &kick_notes);
+    // La drill 3 ne change que la 808, qui tire son hasard à part : les autres pistes restent celles de la drill 2.
+    let bass_notes = if settings.version >= 3 {
+        bass_v3::notes(&mut rb, e, settings.root(), &kick_notes)
+    } else {
+        bass::notes(&mut rb, e, settings.root(), &kick_notes)
+    };
     let tracks = vec![
         (TrackKey::Kick, straight(kick_notes)),
         (TrackKey::Snare, straight(snare_notes)),

@@ -44,8 +44,8 @@ fn request(style: &str, seed: u64, key: u64, energy: u32) -> Result<Request, Str
 pub fn write(id: StyleId, index: u64, folder: &Path) -> Result<PathBuf, String> {
     let style = id.style();
     let rhythm_style = rhythm_style(id);
-    let versions = rhythm_style.accepted_versions();
-    let version = versions[usize::try_from(index).map_err(|e| e.to_string())? % versions.len()];
+    // La version actuelle du moteur de rythme : c'est elle qu'on écoute (les anciennes sont gardées par les tests).
+    let version = rhythm_style.version();
     let energy = ENERGIES[usize::try_from(index % 3).map_err(|e| e.to_string())?];
     let seed = 1_000 + index * 7_919;
     let key = (index * 5) % 12;

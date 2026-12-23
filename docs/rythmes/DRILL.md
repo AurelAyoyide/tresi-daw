@@ -50,6 +50,44 @@ Le moteur, lui, écrit les pistes ensemble : le kick évite toujours la snare de
 
 Aucun kick ne tombe sur une snare, sur 1 500 boucles.
 
+## Version 3 : la 808 mesurée sur 46 morceaux (2026-12-24)
+
+La drill 3 ne change que la 808 (`styles/drill/bass_v3.rs`). Le kick, la snare, le charleston et les percussions sont
+ceux de la drill 2, octet par octet : la 808 tire son hasard dans son propre flux, et un test le vérifie. Les codes
+`drill-2-…` rejouent toujours la drill 2 ; les nouveaux codes sont des `drill-3-…`.
+
+Source : les 808 et kicks des grooves complets du kit JayStacksBeats, 46 morceaux de UK drill reconnus par leur titre
+(`docs/mesures/JAYSTACKS.md`). Les notes à vélocité 127 du kit sont ses marqueurs de glissé : la hauteur visée, sur la
+durée du glissé.
+
+| Mesure (moyenne) | Kit UK | Drill 2 | Drill 3 |
+| --- | --- | --- | --- |
+| Notes par mesure | 2,4 | 2,7 | 2,5 |
+| Kicks avec une 808 | 83 % | 99 % | 88 % |
+| Silence | 32 % | 4 % | 25 % |
+| Fondamentale | 58 % | 66 % | 60 % |
+| Quinte, sixte mineure | 9,5 %, 8,5 % | 4 %, 5 % | 10 %, 8 % |
+| Septième mineure | 1,5 % | 13 % | 1,7 % |
+| Notes à l'octave du dessus | 19 % | 18 % | 15 % |
+| Glissés par mesure | 0,5 (médiane 0) | 0,5 | 0,3 |
+| Glissés qui montent | 99 % | 39 % | 100 % |
+| Écart des glissés (au plus une octave) | octave 45 %, quinte et sixte 14 % chacune | octave 39 %, seconde vers le bas 37 % | octave 42 %, sixte 16 %, quinte 15 % |
+
+Les règles :
+- mêmes départs que la drill 2, mais un kick sur six environ (hors début de cellule) ne relance pas la 808 ;
+- une note tient deux temps au plus (une mesure une fois sur sept environ), et une sur vingt est un coup bref : la 808
+  laisse des silences ;
+- les rafales répètent la note (42 %), l'octave (10 %) ou un autre degré, sans échelle qui redescend ;
+- la 808 change de degré avec les intervalles mesurés et passe parfois à l'octave du dessus ;
+- en fin de cellule (pas 16 à 31), une note de la fondamentale glisse vers le haut depuis sa propre hauteur ;
+- la 808 ne monte jamais à plus d'une octave au-dessus de sa fondamentale : plus haut, elle sortait du grave (un test
+  de la basse partagée l'a trouvé). Les glissés de plus d'une octave du kit (un quart) sont donc laissés de côté.
+
+Dans le fichier pour FL Studio, un glissé dont la note de départ ne sonne plus est ouvert par une note d'appui à sa
+hauteur, puis la note qui glisse part une quadruple croche plus tard, par-dessus (`tresi_melody::play::legato`).
+
+**Pas encore écoutée.** La drill 2 reste celle qui a été validée.
+
 ## Ce qui n'est pas vérifié
 
 - **L'écoute** : faite. La drill 2 est validée à l'écoute par l'utilisateur sur beaucoup de boucles (confirmé le 2026-12-23).

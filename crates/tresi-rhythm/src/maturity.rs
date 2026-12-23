@@ -39,7 +39,11 @@ pub(crate) const fn of(style: Style) -> Maturity {
     match style {
         Style::UkDrill => Maturity::Finished {
             validated_on: "2026-12-23",
-            later: &[ARRANGEMENT, "sons intégrés pas encore validés à l'écoute"],
+            later: &[
+                ARRANGEMENT,
+                "sons intégrés pas encore validés à l'écoute",
+                "808 de la drill 3 (mesurée sur 46 morceaux UK) pas encore écoutée",
+            ],
         },
         Style::BoomBap => Maturity::Finished {
             validated_on: "2026-12-23",

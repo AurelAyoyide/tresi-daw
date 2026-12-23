@@ -8,9 +8,11 @@
 
 use tresi_core::rng::Seed;
 use tresi_harmony::{HarmonyPlan, plan};
+use tresi_melody::bass::shared_bass;
 use tresi_melody::ensemble::ensemble;
 use tresi_melody::lead::lead;
 use tresi_melody::support::Ctx;
+use tresi_rhythm::{generate, parse_code};
 use tresi_session::groove::{Groove, Meter, Swing, Tempo};
 use tresi_session::layer::{Layer, Role};
 use tresi_session::request::{Amount, ChordSource, Request, StartFrom, StyleName};
@@ -133,4 +135,37 @@ pub fn layers(c: &Case) -> Vec<Layer> {
 /// La couche de `role`, si elle joue.
 pub fn of(layers: &[Layer], role: Role) -> Option<&Layer> {
     layers.iter().find(|l| l.role() == role)
+}
+
+/// Des 808 de drill (2 et 3) et de trap, avec leurs glissés.
+pub fn basses() -> Vec<(Layer, Groove)> {
+    let mut out = Vec::new();
+    for (id, code, version) in [
+        (StyleId::UkDrill, "drill", 1),
+        (StyleId::UkDrill, "drill", 3),
+        (StyleId::Trap, "trap", 1),
+    ] {
+        let style = id.style();
+        for seed in 1..40_u64 {
+            let text = format!(
+                "{code}-{version}-{}-140-{}-{}",
+                seed * 7_919,
+                (seed * 13) % 101,
+                seed % 12
+            );
+            let rhythm = generate(&parse_code(&text).unwrap_or_else(|e| panic!("{text} : {e}")));
+            let request = Request {
+                style: StyleName::new(style.name).expect("nom"),
+                seed: Seed::new(seed).expect("graine"),
+                key: None,
+                energy: Amount::MIDDLE,
+                ambiance: Amount::MIDDLE,
+                start: StartFrom::Rhythm,
+                chords: ChordSource::Automatic,
+            };
+            let harmony = plan(style, &request, rhythm.groove).expect("harmonie").harmony;
+            out.push((shared_bass(&rhythm, &harmony).expect("basse"), rhythm.groove));
+        }
+    }
+    out
 }

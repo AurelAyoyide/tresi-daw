@@ -61,9 +61,9 @@ impl Settings {
         if raw.key > 11 {
             return Err(RhythmError::InvalidKey);
         }
-        // La drill n'écrit pas sa version dans les réglages : une drill 1 se joue et se réécrit en drill 2.
-        let version = if style == Style::UkDrill {
-            style.version()
+        // Une drill 1 se joue et se réécrit en drill 2 (elles ne diffèrent que par le glissé, refait en drill 2).
+        let version = if style == Style::UkDrill && version == 1 {
+            2
         } else {
             version
         };
@@ -123,12 +123,19 @@ mod tests {
     }
 
     #[test]
-    fn drill_one_plays_as_drill_two() {
+    fn drill_one_plays_as_drill_two_and_the_others_keep_their_version() {
         let one = RawSettings {
             version: Some(1),
             ..RAW
         };
         assert_eq!(Settings::validate(Style::UkDrill, one).map(|s| s.version), Ok(2));
+        for kept in [2, 3] {
+            let raw = RawSettings {
+                version: Some(kept),
+                ..RAW
+            };
+            assert_eq!(Settings::validate(Style::UkDrill, raw).map(|s| s.version), Ok(kept));
+        }
         assert_eq!(
             Settings::validate(Style::BoomBap, RawSettings { tempo: 90, ..one }).map(|s| s.version),
             Ok(1)

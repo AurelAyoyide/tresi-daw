@@ -1,4 +1,4 @@
-//! 808 de la drill : part avec le kick, tient la note, et en fin de phrase une rafale de croches qui glisse vers l'aigu.
+//! 808 de la drill 2 : part avec le kick, tient la note, et en fin de phrase une rafale de croches qui glisse vers l'aigu.
 
 use tresi_core::collections::OrderedMap;
 use tresi_core::convert::int;
@@ -12,9 +12,11 @@ use crate::ticks::LOOP_STEPS;
 
 /// Ce qui lance la 808 sur un pas : un kick, une rafale (avec sa hauteur), ou un départ libre.
 #[derive(Clone, Copy, Debug, Default)]
-struct Start {
-    kick: bool,
-    glide: Option<i32>,
+pub(super) struct Start {
+    /// La 808 part avec un kick.
+    pub(super) kick: bool,
+    /// Une note de rafale, avec sa hauteur au-dessus de la phrase (drill 2).
+    pub(super) glide: Option<i32>,
 }
 
 /// Les notes de 808.
@@ -26,7 +28,7 @@ pub fn notes(rng: &mut Rng, e: f64, root: i32, kicks: &[Draft]) -> Vec<Draft> {
     notes.into_iter().map(|(note, _)| note).collect()
 }
 
-fn candidate_starts(rng: &mut Rng, e: f64, kicks: &[Draft]) -> OrderedMap<i32, Start> {
+pub(super) fn candidate_starts(rng: &mut Rng, e: f64, kicks: &[Draft]) -> OrderedMap<i32, Start> {
     let mut starts = OrderedMap::new();
     for n in kicks.iter().filter(|n| n.step.fract() == 0.0) {
         starts.insert(
@@ -67,7 +69,7 @@ fn candidate_starts(rng: &mut Rng, e: f64, kicks: &[Draft]) -> OrderedMap<i32, S
 
 /// Un départ libre trop près d'un autre (moins de 2 pas) s'efface : la 808 part avec le kick. Le deuxième coup d'un
 /// kick doublé (un pas après) ne relance pas la 808.
-fn keep_starts(starts: &OrderedMap<i32, Start>) -> Vec<i32> {
+pub(super) fn keep_starts(starts: &OrderedMap<i32, Start>) -> Vec<i32> {
     let mut all: Vec<i32> = starts.keys().collect();
     all.sort_unstable();
     let info = |s: i32| starts.get(s).copied().unwrap_or_default();

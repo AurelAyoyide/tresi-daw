@@ -14,7 +14,7 @@ Statut : **plan validé par l'utilisateur le 2026-12-23 ; rythme porté** (voir 
   Les conversions entre nombres ne vivent que dans `tresi_core::convert` (fonctions nommées et vérifiées) ;
   clippy refuse toute conversion `as` ailleurs. 11 tests de règles musicales disent quelle règle est cassée.
 
-- Fait : `tresi-core`, `tresi-rhythm` (drill, boom bap 1 et 2, trap 1 à 4 et ses 7 pistes, rage 1) ; la liaison
+- Fait : `tresi-core`, `tresi-rhythm` (UK drill 1 à 3, la 3 avec une 808 mesurée, boom bap 1 et 2, trap 1 à 4 et ses 7 pistes, rage 1) ; la liaison
   navigateur `tresi-wasm` a existé puis a été retirée le 2026-12-23 (voir « Plateformes »).
 - Parité : **2 318 codes** comparés au JavaScript gelé, aucun écart (2 262 codes acceptés : la boucle, le MIDI complet
   et chaque piste seule, octet par octet, les noms de fichiers ; 56 codes refusés avec le même message). Le test a été
@@ -176,7 +176,7 @@ l'utilisateur à l'écoute, notée avec sa date.
 
 | Style | Boucle | Plus tard (hors de la boucle) | Doc |
 | --- | --- | --- | --- |
-| UK drill | **finie** : drill 2 validée à l'écoute sur beaucoup de boucles (confirmé le 2026-12-23) | arrangement (intro, refrain, crash, toms) ; sons intégrés pas encore validés à l'écoute (8 one-shots de référence seulement) | `docs/rythmes/DRILL.md` |
+| UK drill | **finie** : drill 2 validée à l'écoute sur beaucoup de boucles (confirmé le 2026-12-23) | arrangement (intro, refrain, crash, toms) ; sons intégrés pas encore validés à l'écoute (8 one-shots de référence seulement) ; 808 de la drill 3 (mesurée sur 46 morceaux UK, le reste identique à la drill 2) pas encore écoutée | `docs/rythmes/DRILL.md` |
 | Boom bap | **finie** : boom bap 2 validé à l'écoute sur beaucoup de boucles (confirmé le 2026-12-23) | arrangement ; sons intégrés réglés à l'oreille, pas mesurés | `docs/rythmes/BOOM-BAP.md` |
 | Trap d'Atlanta | **finie** : trap 4 validée à l'écoute sur beaucoup de boucles (confirmé le 2026-12-23) | arrangement ; sons intégrés ; règles tirées d'un petit lot (13 kits, un seul producteur pour la 808), à enrichir si un nouveau kit arrive | `docs/rythmes/TRAP.md` |
 | Rage | **PAS FINIE** | il faut un ou deux autres kits (avec MIDI de batterie), le kick est une supposition, pas encore écoutée dans FL Studio | `docs/rythmes/RAGE.md` |

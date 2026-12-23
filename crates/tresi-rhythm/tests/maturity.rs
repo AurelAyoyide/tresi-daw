@@ -8,7 +8,7 @@ use tresi_rhythm::{Maturity, Style};
 
 fn doc_row_label(style: Style) -> &'static str {
     match style {
-        Style::UkDrill => "| Drill (UK) |",
+        Style::UkDrill => "| UK drill |",
         Style::BoomBap => "| Boom bap |",
         Style::Trap => "| Trap d'Atlanta |",
         Style::Rage => "| Rage |",

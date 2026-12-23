@@ -75,3 +75,20 @@ pub const GLIDE_STEPS: [i32; 8] = [12, 12, 10, 10, 7, 7, 5, 5];
 pub const HAT_ROLL_AT: &Weights = &[(12, 24.0), (44, 14.0), (48, 22.0)];
 /// Roulements de charleston : coups par pas.
 pub const HAT_ROLL_K: &Weights = &[(2, 0.35), (3, 0.45), (4, 0.2)];
+/// 808 de la drill 3 : intervalles quand elle change de note, depuis la fondamentale. Mesurés sur les 808 de 46
+/// morceaux de UK drill (docs/mesures/JAYSTACKS.md), fondamentale retirée : quinte 9,5 %, sixte mineure 8,5 %…
+pub const BASS_MOVES_V3: &Weights = &[
+    (1, 5.1),
+    (2, 2.7),
+    (3, 3.6),
+    (5, 4.1),
+    (7, 9.5),
+    (8, 8.5),
+    (10, 1.5),
+    (11, 2.8),
+];
+/// 808 de la drill 3 : l'écart d'un glissé, toujours vers le haut, au plus une octave (mesuré : octave 22 %, quinte et
+/// sixte mineure 7 %… ; les glissés de plus d'une octave du kit sont laissés de côté, règle de la drill 2).
+pub const SLIDE_UP_V3: &Weights = &[(5, 4.0), (7, 7.0), (8, 7.0), (10, 5.0), (11, 4.0), (12, 22.0)];
+/// 808 de la drill 3 : où tombe un glissé dans la cellule de 2 mesures (pas de départ, poids mesurés).
+pub const SLIDE_AT_V3: &Weights = &[(16, 5.0), (20, 12.0), (24, 32.0), (28, 42.0)];
