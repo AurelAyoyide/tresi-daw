@@ -1,0 +1,39 @@
+[workspace]
+resolver = "3"
+members = ["crates/tresi-core", "crates/tresi-rhythm", "crates/tresi-wasm"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+license = "UNLICENSED"
+
+[workspace.dependencies]
+tresi-core = { path = "crates/tresi-core" }
+tresi-rhythm = { path = "crates/tresi-rhythm" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+# Le portage reprend les nombres du JavaScript (f64) et les convertit en entiers là où le JS le fait : voulu.
+cast_possible_truncation = "allow"
+cast_possible_wrap = "allow"
+cast_precision_loss = "allow"
+cast_sign_loss = "allow"
+# Les comparaisons exactes de f64 reprennent celles du JavaScript (===) : voulues.
+float_cmp = "allow"
+module_name_repetitions = "allow"
+
+# Le disque de la machine de développement est petit : pas d'informations de débogage complètes.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = "s"

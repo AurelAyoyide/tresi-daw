@@ -1,0 +1,21 @@
+//! Les moteurs des styles : un dossier par style, un fichier par piste.
+
+mod boombap;
+mod common;
+mod drill;
+mod rage;
+mod trap;
+
+use crate::note::Rhythm;
+use crate::settings::Settings;
+use crate::style::Style;
+
+/// La boucle d'un style, pour des réglages déjà validés.
+pub fn generate(style: Style, settings: &Settings) -> Rhythm {
+    match style {
+        Style::Drill => drill::generate(settings),
+        Style::BoomBap => boombap::generate(settings),
+        Style::Trap => trap::generate(settings),
+        Style::Rage => rage::generate(settings),
+    }
+}

@@ -1,0 +1,131 @@
+//! Les notes et la boucle finale, comme les sort le JavaScript.
+
+use crate::style::Style;
+
+/// Une piste de rythme.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum TrackKey {
+    /// Grosse caisse.
+    Kick,
+    /// Clap (trap et rage).
+    Clap,
+    /// Caisse claire.
+    Snare,
+    /// Charleston fermée.
+    Hat,
+    /// Charleston ouverte (trap et rage).
+    OpenHat,
+    /// Percussion (un shaker pour le boom bap).
+    Perc,
+    /// 808 (une basse pour le boom bap).
+    Bass808,
+}
+
+impl TrackKey {
+    /// Clé de la piste dans le JavaScript (`kick`, `openhat`, `bass808`…).
+    #[must_use]
+    pub const fn id(self) -> &'static str {
+        match self {
+            Self::Kick => "kick",
+            Self::Clap => "clap",
+            Self::Snare => "snare",
+            Self::Hat => "hat",
+            Self::OpenHat => "openhat",
+            Self::Perc => "perc",
+            Self::Bass808 => "bass808",
+        }
+    }
+
+    /// La piste d'une clé du JavaScript.
+    #[must_use]
+    pub fn from_id(id: &str) -> Option<Self> {
+        [
+            Self::Kick,
+            Self::Clap,
+            Self::Snare,
+            Self::Hat,
+            Self::OpenHat,
+            Self::Perc,
+            Self::Bass808,
+        ]
+        .into_iter()
+        .find(|k| k.id() == id)
+    }
+}
+
+/// Une note de la boucle.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Note {
+    /// Départ, en ticks (480 par noire).
+    pub start_tick: u32,
+    /// Durée, en ticks (au moins 10).
+    pub duration_ticks: u32,
+    /// Hauteur MIDI (60 pour un son de batterie).
+    pub midi: i32,
+    /// Vélocité, de 1 à 127.
+    pub velocity: u8,
+    /// Charleston ouverte (boom bap et trap).
+    pub open: bool,
+    /// 808 : la hauteur d'où la note glisse jusqu'à la sienne.
+    pub glide_from: Option<i32>,
+}
+
+/// Champs propres à un style dans la boucle.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Extras {
+    /// Drill : la snare de la 2e mesure tombe sur le 4.
+    Drill {
+        /// `snareSkip` du JavaScript.
+        snare_skip: bool,
+    },
+    /// Boom bap : le swing des croches, en %.
+    BoomBap {
+        /// `swing` du JavaScript.
+        swing: u32,
+    },
+    /// Trap : rien de plus.
+    Trap,
+    /// Rage : la manière de jouer la charleston (0, 1 ou 2).
+    Rage {
+        /// `hatMode` du JavaScript.
+        hat_mode: i32,
+    },
+}
+
+/// Une boucle de 8 mesures.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Rhythm {
+    /// Le style.
+    pub style: Style,
+    /// La version du moteur qui a joué la boucle.
+    pub engine_version: u32,
+    /// La graine.
+    pub seed: u64,
+    /// Le tempo, en BPM.
+    pub tempo: u32,
+    /// L'énergie, de 0 à 100.
+    pub energy: u32,
+    /// La tonalité, de 0 (do) à 11.
+    pub key: u32,
+    /// Le nombre de mesures (8).
+    pub bars: u32,
+    /// Ticks par noire (480).
+    pub ppq: u32,
+    /// Longueur de la boucle, en ticks.
+    pub loop_ticks: u32,
+    /// Les champs propres au style.
+    pub extras: Extras,
+    /// Les pistes, dans l'ordre du style.
+    pub tracks: Vec<(TrackKey, Vec<Note>)>,
+}
+
+impl Rhythm {
+    /// Les notes d'une piste, si le style l'a.
+    #[must_use]
+    pub fn track(&self, key: TrackKey) -> Option<&[Note]> {
+        self.tracks
+            .iter()
+            .find(|(k, _)| *k == key)
+            .map(|(_, notes)| notes.as_slice())
+    }
+}

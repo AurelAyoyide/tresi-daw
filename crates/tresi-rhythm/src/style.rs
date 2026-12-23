@@ -1,0 +1,178 @@
+//! Les styles de la page Rythmique : préfixe du code, versions lues, plage de tempo, pistes, noms.
+
+use crate::maturity::Maturity;
+use crate::note::TrackKey;
+
+/// Un style de rythme.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum Style {
+    /// UK drill (`drill-…`).
+    Drill,
+    /// Boom bap des années 90 (`boombap-…`).
+    BoomBap,
+    /// Trap d'Atlanta (`trap-…`).
+    Trap,
+    /// Rage underground (`rage-…`), pas fini.
+    Rage,
+}
+
+/// Plage de tempo d'un style, en BPM.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct TempoRange {
+    /// Tempo minimum.
+    pub min: u32,
+    /// Tempo maximum.
+    pub max: u32,
+    /// Tempo par défaut.
+    pub default: u32,
+}
+
+const FIVE_TRACKS: &[TrackKey] = &[
+    TrackKey::Kick,
+    TrackKey::Snare,
+    TrackKey::Hat,
+    TrackKey::Perc,
+    TrackKey::Bass808,
+];
+const SEVEN_TRACKS: &[TrackKey] = &[
+    TrackKey::Kick,
+    TrackKey::Clap,
+    TrackKey::Snare,
+    TrackKey::Hat,
+    TrackKey::OpenHat,
+    TrackKey::Perc,
+    TrackKey::Bass808,
+];
+
+impl Style {
+    /// Tous les styles, dans l'ordre de la page.
+    pub const ALL: [Self; 4] = [Self::Drill, Self::BoomBap, Self::Trap, Self::Rage];
+
+    /// Identifiant du style (`drill`, `boombap`, `trap`, `rage`), aussi préfixe de ses codes.
+    #[must_use]
+    pub const fn id(self) -> &'static str {
+        match self {
+            Self::Drill => "drill",
+            Self::BoomBap => "boombap",
+            Self::Trap => "trap",
+            Self::Rage => "rage",
+        }
+    }
+
+    /// Le style d'un préfixe de code.
+    #[must_use]
+    pub fn from_prefix(prefix: &str) -> Option<Self> {
+        Self::ALL.into_iter().find(|s| s.id() == prefix)
+    }
+
+    /// Nom du style dans les messages d'erreur de tempo.
+    #[must_use]
+    pub const fn label(self) -> &'static str {
+        match self {
+            Self::Drill => "drill",
+            Self::BoomBap => "boom bap",
+            Self::Trap => "trap",
+            Self::Rage => "rage",
+        }
+    }
+
+    /// Partie du nom des fichiers exportés.
+    #[must_use]
+    pub const fn file(self) -> &'static str {
+        match self {
+            Self::Drill => "uk-drill",
+            Self::BoomBap => "boom-bap",
+            Self::Trap => "trap",
+            Self::Rage => "rage",
+        }
+    }
+
+    /// Version actuelle du moteur du style.
+    #[must_use]
+    pub const fn version(self) -> u32 {
+        match self {
+            Self::Drill | Self::BoomBap => 2,
+            Self::Trap => 4,
+            Self::Rage => 1,
+        }
+    }
+
+    /// Versions de code lues : les anciens codes rejouent leur boucle.
+    #[must_use]
+    pub const fn accepted_versions(self) -> &'static [u32] {
+        match self {
+            Self::Drill | Self::BoomBap => &[1, 2],
+            Self::Trap => &[1, 2, 3, 4],
+            Self::Rage => &[1],
+        }
+    }
+
+    /// Plage de tempo.
+    #[must_use]
+    pub const fn tempo(self) -> TempoRange {
+        match self {
+            Self::Drill => TempoRange {
+                min: 130,
+                max: 155,
+                default: 140,
+            },
+            Self::BoomBap => TempoRange {
+                min: 80,
+                max: 100,
+                default: 90,
+            },
+            Self::Trap => TempoRange {
+                min: 130,
+                max: 160,
+                default: 140,
+            },
+            Self::Rage => TempoRange {
+                min: 130,
+                max: 170,
+                default: 145,
+            },
+        }
+    }
+
+    /// Nombre de chiffres permis pour le tempo dans un code (le boom bap accepte deux chiffres).
+    #[must_use]
+    pub const fn tempo_digits(self) -> (usize, usize) {
+        match self {
+            Self::BoomBap => (2, 3),
+            _ => (3, 3),
+        }
+    }
+
+    /// Pistes du style, dans l'ordre de l'export (chacune son canal MIDI).
+    #[must_use]
+    pub const fn tracks(self) -> &'static [TrackKey] {
+        match self {
+            Self::Drill | Self::BoomBap => FIVE_TRACKS,
+            Self::Trap | Self::Rage => SEVEN_TRACKS,
+        }
+    }
+
+    /// Nom affiché de la piste `perc` (un shaker pour le boom bap).
+    #[must_use]
+    pub const fn perc_name(self) -> &'static str {
+        match self {
+            Self::BoomBap => "Shaker",
+            _ => "Perc",
+        }
+    }
+
+    /// Nom affiché de la piste `bass808` (une basse pour le boom bap, pas une 808).
+    #[must_use]
+    pub const fn bass_name(self) -> &'static str {
+        match self {
+            Self::BoomBap => "Bass",
+            _ => "808",
+        }
+    }
+
+    /// État du genre : boucle validée à l'écoute, ou pas finie.
+    #[must_use]
+    pub const fn maturity(self) -> Maturity {
+        crate::maturity::of(self)
+    }
+}

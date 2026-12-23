@@ -1,0 +1,45 @@
+//! Lecture des références de parité (`rust/fixtures/`), partagée par les tests.
+// Aide de test, pas une API : chaque test n'en utilise qu'une partie, et une référence absente doit faire échouer.
+#![allow(dead_code, missing_docs, clippy::must_use_candidate, clippy::missing_panics_doc)]
+
+use std::path::PathBuf;
+
+use serde_json::Value;
+use sha2::{Digest, Sha256};
+
+/// Le dossier `rust/` du dépôt.
+pub fn rust_dir() -> PathBuf {
+    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..").join("..")
+}
+
+/// Le dépôt.
+pub fn repo_dir() -> PathBuf {
+    rust_dir().join("..")
+}
+
+/// Les lignes JSON d'un fichier de références.
+pub fn jsonl(path: &PathBuf) -> Vec<Value> {
+    let text = std::fs::read_to_string(path).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
+    text.lines()
+        .filter(|l| !l.is_empty())
+        .map(|l| serde_json::from_str(l).unwrap_or_else(|e| panic!("{e}: {l}")))
+        .collect()
+}
+
+/// SHA-256 en hexadécimal.
+pub fn sha256(data: &[u8]) -> String {
+    use std::fmt::Write;
+    Sha256::digest(data)
+        .iter()
+        .fold(String::with_capacity(64), |mut out, b| {
+            let _ = write!(out, "{b:02x}");
+            out
+        })
+}
+
+/// Un champ texte d'une ligne de références.
+pub fn text<'a>(line: &'a Value, key: &str) -> &'a str {
+    line[key]
+        .as_str()
+        .unwrap_or_else(|| panic!("champ {key} absent : {line}"))
+}

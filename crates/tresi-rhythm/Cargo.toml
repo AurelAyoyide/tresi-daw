@@ -1,0 +1,18 @@
+[package]
+name = "tresi-rhythm"
+description = "Moteur de rythme de Tresi : drill, boom bap, trap, rage ; codes de rythme et export MIDI."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+tresi-core.workspace = true
+
+[dev-dependencies]
+serde_json = "1"
+sha2 = "0.10"
+
+[lints]
+workspace = true

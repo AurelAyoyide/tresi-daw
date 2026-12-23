@@ -1,0 +1,82 @@
+//! Trap, versions 3 et 4 : les stems mesurés élément par élément (2026-12-22). La 808 et le kick écrits ensemble par
+//! cellule de deux mesures, la charleston en trois manières avec ses roulements. La version 4 garde la perc sur les
+//! croches.
+
+mod cell;
+mod hat;
+
+use tresi_core::collections::OrderedSet;
+use tresi_core::js::{clamp, round};
+use tresi_core::rng::Rng;
+use tresi_core::weights::pick;
+
+use super::shared::{cell_notes, claps, snare_roll};
+use super::weights::{MODE_SNARE_K_V3, PERC_V3, PERC_V4, SNARE_EXTRA};
+use crate::draft::Draft;
+use crate::note::{Extras, Rhythm, TrackKey};
+use crate::settings::Settings;
+use crate::style::Style;
+use crate::styles::common::{CELL, CELL_ORDER, CELLS, chance, rhythm, stream, vel};
+use crate::ticks::straight;
+
+/// Une boucle de trap 3 ou 4, cinq pistes.
+pub fn generate(settings: &Settings) -> Rhythm {
+    let e = settings.e();
+    let rng = |salt: u32| stream(settings, salt ^ 0x3300);
+    let (mut rk, mut rs, mut rh, mut rp, mut rb) = (rng(0x4b54), rng(0x5354), rng(0x4854), rng(0x5054), rng(0x4254));
+    let (kicks, bass) = cell::notes(&mut rk, &mut rb, e, settings.root());
+    let snare = snare(&mut rs, e);
+    let hats = hat::notes(&mut rh, e);
+    let perc_weights = if settings.version >= 4 { PERC_V4 } else { PERC_V3 };
+    let mut motif = || perc_motif(&mut rp, e, perc_weights);
+    let perc_cells = [motif(), motif(), motif()];
+    let percs = cell_notes(&mut rp, &perc_cells, 80, 98);
+    let tracks = vec![
+        (TrackKey::Kick, straight(kicks)),
+        (TrackKey::Snare, straight(snare)),
+        (TrackKey::Hat, straight(hats)),
+        (TrackKey::Perc, straight(percs)),
+        (TrackKey::Bass808, straight(bass)),
+    ];
+    rhythm(Style::Trap, settings, Extras::Trap, tracks)
+}
+
+/// Le clap sur le 3 de chaque mesure, des coups d'appel sur le « et » du 1 ou du 4, un roulement en fin de boucle.
+fn snare(rng: &mut Rng, e: f64) -> Vec<Draft> {
+    let mut notes = claps(rng);
+    let mut extra_cell = || {
+        let mut out = Vec::new();
+        for m in [0, 1] {
+            if chance(rng, 0.18 + 0.3 * e) {
+                let step = m * 16 + pick(rng, SNARE_EXTRA);
+                out.push((step, vel(rng, 78, 94)));
+            }
+        }
+        out
+    };
+    let cells = [extra_cell(), extra_cell(), extra_cell()];
+    for c in 0..CELLS {
+        for &(step, v) in &cells[CELL_ORDER[c as usize]] {
+            notes.push(Draft::hit(f64::from(c * CELL + step), v));
+        }
+    }
+    if chance(rng, 0.2 + 0.55 * e) {
+        notes.extend(snare_roll(rng, |r| pick(r, MODE_SNARE_K_V3)));
+    }
+    notes
+}
+
+/// Un motif de perc par cellule (sur les deux mesures) ; elle peut doubler un kick ou le clap.
+fn perc_motif(rng: &mut Rng, e: f64, weights: &tresi_core::weights::Weights) -> Vec<i32> {
+    let first = 3.2 * e * rng.next_f64();
+    let n = clamp(1.0 + round(first + 1.4 * rng.next_f64()), 1.0, 5.0) as usize;
+    let mut steps = OrderedSet::new();
+    for _ in 0..50 {
+        if steps.len() >= n {
+            break;
+        }
+        let s = pick(rng, weights);
+        steps.insert(s + if chance(rng, 0.5) { 0 } else { 16 });
+    }
+    steps.as_slice().to_vec()
+}

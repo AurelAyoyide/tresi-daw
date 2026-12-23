@@ -1,0 +1,61 @@
+//! L'état de chaque genre : sa boucle est-elle validée à l'écoute par l'utilisateur, ou pas finie ?
+//!
+//! « Fini » ne vaut que pour la boucle de rythme (8 mesures, ses pistes, ses règles). Ce qui viendra plus tard hors de
+//! la boucle (arrangement, sons intégrés) est noté dans `later`, pour ne pas le perdre. Le tableau de
+//! `docs/RUST-ARCHITECTURE.md` dit la même chose : un test le vérifie.
+
+use crate::style::Style;
+
+/// État d'un genre.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Maturity {
+    /// Boucle validée à l'écoute par l'utilisateur.
+    Finished {
+        /// Date de la validation (confirmée par l'utilisateur).
+        validated_on: &'static str,
+        /// Ce qui reste à faire plus tard, hors de la boucle.
+        later: &'static [&'static str],
+    },
+    /// Pas fini : ce qui manque, et la doc qui le détaille.
+    Unfinished {
+        /// Ce qui manque avant de dire le genre fini.
+        missing: &'static str,
+        /// Le document qui suit le genre.
+        doc: &'static str,
+    },
+}
+
+impl Maturity {
+    /// Vrai si la boucle du genre est validée à l'écoute.
+    #[must_use]
+    pub const fn is_finished(self) -> bool {
+        matches!(self, Self::Finished { .. })
+    }
+}
+
+const ARRANGEMENT: &str = "arrangement (intro, refrain, crash, toms)";
+
+pub(crate) const fn of(style: Style) -> Maturity {
+    match style {
+        Style::Drill => Maturity::Finished {
+            validated_on: "2026-12-23",
+            later: &[ARRANGEMENT, "sons intégrés pas encore validés à l'écoute"],
+        },
+        Style::BoomBap => Maturity::Finished {
+            validated_on: "2026-12-23",
+            later: &[ARRANGEMENT, "sons intégrés réglés à l'oreille, pas mesurés"],
+        },
+        Style::Trap => Maturity::Finished {
+            validated_on: "2026-12-23",
+            later: &[
+                ARRANGEMENT,
+                "sons intégrés",
+                "règles tirées d'un petit lot de kits, à enrichir",
+            ],
+        },
+        Style::Rage => Maturity::Unfinished {
+            missing: "un ou deux autres kits (avec MIDI de batterie) ; kick supposé ; pas encore écoutée dans FL Studio",
+            doc: "docs/RYTHMIQUE-RAGE.md",
+        },
+    }
+}
