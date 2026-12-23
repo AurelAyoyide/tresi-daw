@@ -1,7 +1,6 @@
 # Dossier de décision : le moteur de mélodie en Rust
 
-État : **proposé, à valider par l'utilisateur** (2026-12-23). Aucun code de mélodie n'est écrit tant que ce dossier
-n'est pas validé.
+État : **validé par l'utilisateur le 2026-12-23.** Le code suit l'ordre de travail de la section 8.
 
 ## 1. La décision en bref
 
@@ -158,7 +157,8 @@ Les mêmes que pour le rythme, sans exception :
 Chaque étape finit par des tests verts, un commit, et un point avec l'utilisateur.
 
 1. Valider ce dossier.
-2. `tresi-theory` : gammes, accords, conduite des voix, avec leurs tests.
+2. `tresi-theory` : gammes, accords, conduite des voix, avec leurs tests. **Fait le 2026-12-23** : 52 gammes, 139
+   qualités d'accord (le même dictionnaire que le moteur 47), accords sur un degré, conduite des voix en entiers.
 3. `tresi-session` et le groove ; `tresi-rhythm` lit le groove (ses sorties de référence ne changent pas).
 4. `tresi-style` : les fiches de drill, boom bap et trap.
 5. `tresi-harmony` : la suite d'accords de ces trois genres.

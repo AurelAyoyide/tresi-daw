@@ -53,6 +53,7 @@ tresi-daw/                (ce dépôt ; à l'origine melodymind/rust/)
   crates/
     tresi-core/           sans dépendance : hasard, arrondi, conversions vérifiées, temps, MIDI
     tresi-rhythm/         les 4 styles de rythme, les codes, l'export MIDI
+    tresi-theory/         la théorie musicale : gammes, accords, conduite des voix ; sans hasard
     tresi-guard/          règles de taille du code, vérifiées par cargo test
     tresi-melody/         plus tard (voir docs/MELODIE-DECISION.md)
   docs/ARCHITECTURE.md    ce plan
@@ -240,5 +241,5 @@ Le code ne dépend pas de ce choix : la CI pourra utiliser une autre chaîne.
 
 La mélodie ne suit pas la méthode du rythme : pas de parité octet par octet, mais une architecture neuve qui reprend le
 savoir du moteur 47 (fiches de style, règles, mesures). Le moteur produit une session (groove commun, harmonie,
-batterie, basse partagée, couches avec un rôle). Tout est décrit dans `docs/MELODIE-DECISION.md`, proposé le
-2026-12-23 et à valider par l'utilisateur avant le premier code.
+batterie, basse partagée, couches avec un rôle). Tout est décrit dans `docs/MELODIE-DECISION.md`, validé par
+l'utilisateur le 2026-12-23.

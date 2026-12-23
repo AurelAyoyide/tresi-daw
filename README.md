@@ -12,7 +12,7 @@ même boucle de 8 mesures et le même fichier MIDI, octet par octet.
 | --- | --- |
 | Rythme : drill, boom bap, trap | fini (boucles validées à l'écoute) |
 | Rythme : rage | pas fini, voir `docs/rythmes/RAGE.md` |
-| Mélodie | pas commencée ; architecture proposée dans `docs/MELODIE-DECISION.md`, à valider |
+| Mélodie | étape 2 sur 10 faite (théorie musicale) ; architecture validée dans `docs/MELODIE-DECISION.md` |
 | Plateformes | moteur natif portable (Windows, Linux, macOS, Android, iOS) ; pas de web |
 
 ## Crates
@@ -20,6 +20,7 @@ même boucle de 8 mesures et le même fichier MIDI, octet par octet.
 - `tresi-core` : hasard reproductible des graines, arrondi, conversions vérifiées, temps, écriture MIDI. Aucune
   dépendance.
 - `tresi-rhythm` : les styles de rythme, leurs codes, l'export MIDI.
+- `tresi-theory` : la théorie musicale (52 gammes, 139 qualités d'accord, conduite des voix), sans hasard.
 - `tresi-guard` : les règles de taille du code, vérifiées par `cargo test` (jamais embarqué).
 
 ## Commandes
