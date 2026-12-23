@@ -1,6 +1,7 @@
 //! La demande : ce que l'utilisateur a choisi avant que la session s'ouvre.
 
 use tresi_core::rng::Seed;
+use tresi_theory::pitch::PitchClass;
 
 use crate::error::SessionError;
 use crate::harmony::ChordEvent;
@@ -84,6 +85,8 @@ pub struct Request {
     pub style: StyleName,
     /// La graine : même demande et même graine, même session.
     pub seed: Seed,
+    /// La tonalité choisie, ou rien pour la laisser tirer par la graine.
+    pub key: Option<PitchClass>,
     /// L'énergie : calme à 0, à fond à 100.
     pub energy: Amount,
     /// L'ambiance : sombre à 0, lumineuse à 100.

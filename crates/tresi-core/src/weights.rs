@@ -37,9 +37,30 @@ pub fn pick(rng: &mut Rng, table: &Weights) -> i32 {
     last.expect("table de poids sans poids positif")
 }
 
+/// L'indice tiré dans une liste de poids, chacun selon son poids ; les poids nuls, négatifs ou non finis ne comptent
+/// pas. Rien si aucun poids ne compte.
+#[must_use]
+pub fn pick_index(rng: &mut Rng, weights: &[f64]) -> Option<usize> {
+    let counts = |w: f64| w.is_finite() && w > 0.0;
+    let total: f64 = weights.iter().copied().filter(|&w| counts(w)).sum();
+    if total <= 0.0 {
+        return None;
+    }
+    let mut r = rng.next_f64() * total;
+    let mut last = None;
+    for (index, &weight) in weights.iter().enumerate().filter(|&(_, &w)| counts(w)) {
+        r -= weight;
+        if r < 0.0 {
+            return Some(index);
+        }
+        last = Some(index);
+    }
+    last
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{is_js_ordered, pick};
+    use super::{is_js_ordered, pick, pick_index};
     use crate::rng::{Rng, Seed};
 
     #[test]
@@ -55,5 +76,19 @@ mod tests {
         for _ in 0..500 {
             assert_ne!(pick(&mut rng, &[(0, 0.0), (1, 2.0), (2, 1.0)]), 0);
         }
+    }
+
+    #[test]
+    fn pick_index_follows_the_weights() {
+        let mut rng = Rng::new(Seed::new(9).unwrap_or_else(|| unreachable!()));
+        let mut counts = [0_u32; 3];
+        for _ in 0..3000 {
+            if let Some(i) = pick_index(&mut rng, &[1.0, 0.0, 3.0]) {
+                counts[i] += 1;
+            }
+        }
+        assert_eq!(counts[1], 0);
+        assert!(counts[2] > 2 * counts[0], "{counts:?}");
+        assert_eq!(pick_index(&mut rng, &[0.0, -1.0, f64::NAN]), None);
     }
 }

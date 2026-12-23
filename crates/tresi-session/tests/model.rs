@@ -89,6 +89,7 @@ fn a_session_gathers_its_layers_by_role() {
     let request = Request {
         style: StyleName::new("trap").expect("style"),
         seed: Seed::new(42).expect("graine"),
+        key: None,
         energy: Amount::MIDDLE,
         ambiance: Amount::new(20).expect("ambiance"),
         start: StartFrom::Rhythm,
