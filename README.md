@@ -12,7 +12,7 @@ même boucle de 8 mesures et le même fichier MIDI, octet par octet.
 | --- | --- |
 | Rythme : drill, boom bap, trap | fini (boucles validées à l'écoute) |
 | Rythme : rage | pas fini, voir `docs/rythmes/RAGE.md` |
-| Mélodie | pas encore portée |
+| Mélodie | pas commencée ; architecture proposée dans `docs/MELODIE-DECISION.md`, à valider |
 | Plateformes | moteur natif portable (Windows, Linux, macOS, Android, iOS) ; pas de web |
 
 ## Crates

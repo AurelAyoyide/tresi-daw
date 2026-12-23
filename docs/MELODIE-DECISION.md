@@ -1,0 +1,177 @@
+# Dossier de décision : le moteur de mélodie en Rust
+
+État : **proposé, à valider par l'utilisateur** (2026-12-23). Aucun code de mélodie n'est écrit tant que ce dossier
+n'est pas validé.
+
+## 1. La décision en bref
+
+- **On ne traduit pas le moteur de mélodie JavaScript ligne à ligne, et on ne repart pas de zéro.** On construit une
+  architecture neuve en Rust et on y reprend le savoir du moteur actuel : les données de style, les règles écrites et
+  les mesures.
+- **Le moteur ne produit plus une mélodie : il produit une session.** Une session contient un groove commun, une piste
+  d'harmonie, une batterie, une basse et des couches qui ont chacune un rôle. La batterie et la mélodie lisent le même
+  groove : elles vont ensemble par construction.
+- **La basse est partagée.** La batterie décide quand elle frappe, l'harmonie décide quelle note elle joue.
+- **On commence par les genres dont la rythmique est finie** (drill, boom bap, trap), pas par les 136 styles.
+- **Un genre n'est fini qu'après l'écoute de l'utilisateur**, comme pour le rythme. Tant qu'il ne l'est pas, le code et
+  ce dépôt le disent.
+
+## 2. Ce que fait le moteur JavaScript aujourd'hui
+
+Mesuré sur le moteur 47 (projet web, `src/`), hors interface et hors rythmique :
+
+| Partie | Fichiers | Lignes | Rôle |
+| --- | --- | --- | --- |
+| Chaîne de génération | 13 | 1 593 | lit les réglages, tire le style, la gamme, la suite d'accords, le tempo, puis appelle chaque couche |
+| Générateurs | 6 | 2 950 | accords, basse, mélodie, contre-mélodie, humanisation |
+| Composition | 11 | 1 523 | hook de deux mesures, appel et réponse, mi-vitesse, ornements, tensions |
+| Théorie | 16 | 2 147 | gammes, accords, couleurs harmoniques, conduite des voix, rythmes d'accompagnement |
+| Morceau | 5 | 1 458 | sections, arrangement, modulation, validation |
+| MIDI | 12 | 1 103 | export, courbes de jeu (glissés, vibrato), import |
+| Données | 46 | 5 529 | les fiches de style, les gammes, les suites d'accords, les profils de jeu |
+| Contrôle qualité | 9 | 1 393 | 12 contrôles par boucle, score de musicalité, écoute à l'aveugle |
+
+La chaîne, dans l'ordre : réglages, tirage du style et de l'humeur, plan harmonique, sections, puis pour chaque
+section les accords, la basse, la mélodie et la contre-mélodie. Viennent ensuite l'humanisation, les contrôles, le tri
+de plusieurs candidats (le meilleur score est gardé) et l'export MIDI avec le jeu de l'instrument.
+
+## 3. Ce qui a de la valeur et que l'on reprend
+
+1. **Les 136 fiches de style** : tempo, gammes, suites d'accords pondérées, couleur des accords, densité et contour de
+   la mélodie, swing, profil de jeu. C'est le savoir le plus cher à refaire.
+2. **La théorie** : 52 gammes et modes, le dictionnaire d'accords, la conduite des voix à mouvement minimal, les
+   renversements, les appoggiatures. Ce sont des règles stables, connues en musique.
+3. **Les idées de composition qui marchent** : le hook de deux mesures avec appel et réponse, la respiration à la fin
+   des phrases, la mélodie à mi-vitesse en drill et en trap (moteur 41), le motif rapide de cloche en drill (moteur 43).
+4. **Les mesures** : attaques par seconde, durée des notes, part de notes courtes et longues (rapport de ressenti du
+   moteur 41), le score de musicalité et ses dimensions (hook, harmonie, groove, arc de phrase, conversation entre les
+   couches).
+5. **Le tri de candidats** : générer plusieurs propositions et garder la meilleure selon des mesures. C'est une bonne
+   idée de produit, à garder.
+6. **Le jeu des instruments** : glissés, notes tirées, vibrato, par profil de style, dans les données et pas dans le
+   code.
+
+On les reprend comme connaissance (valeurs, règles, mesures), réécrites en Rust propre. On ne garde pas leur code.
+
+## 4. Ce qui est fragile et que l'on ne reproduit pas
+
+1. **Des fonctions géantes** : 72 fonctions de plus de 40 lignes, dont 20 de plus de 100 (la composition du hook fait
+   656 lignes, la chaîne de génération 373). Une règle de cette taille ne se teste pas seule.
+2. **Un style éparpillé** : ajouter un style demande d'écrire dans environ 14 tables de fichiers différents (voir le
+   guide d'ajout de style du projet web). Un oubli ne se voit pas.
+3. **L'interface mêlée au moteur** : la chaîne de génération connaît les verrous, les variations, le mode Pro et les
+   éditions de section. Le moteur doit recevoir une demande claire, pas l'état d'un écran.
+4. **Quatre couches figées** : accords, basse, mélodie, contre-mélodie. Sans la basse, il reste trois couches, et le
+   résultat sonne souvent vide.
+5. **Deux moteurs qui ne se parlent pas** : la mélodie ne connaît pas la batterie, et la basse de la mélodie ne connaît
+   pas la 808 de la rythmique. Une mélodie « trap » peut tomber à côté d'une vraie batterie de trap.
+6. **Des nombres magiques** dans le code (poids, seuils) au lieu de données nommées et documentées.
+7. **Des calculs à virgule** (`sin`, `exp`, `pow`) qui peuvent différer d'un système à l'autre au dernier bit. Le Rust
+   utilise des fonctions mathématiques identiques sur toutes les plateformes (crate `libm`), sinon un même code de
+   session ne redonnerait pas la même musique sur téléphone et sur ordinateur.
+
+## 5. L'architecture cible
+
+### 5.1 La session, modèle commun
+
+Une session est ce que le DAW ouvre quand tu appuies sur play.
+
+| Élément | Contenu | Qui le décide |
+| --- | --- | --- |
+| Demande | style, humeur, énergie, ambiance, point de départ (mélodie ou rythmique), accords à la main ou automatiques, graine | l'utilisateur |
+| Groove | tempo, mesure, ressenti (normal ou mi-vitesse), swing, grille des appuis forts et faibles | le style |
+| Harmonie | tonalité, gamme, suite d'accords placée dans le temps | le style ou l'utilisateur |
+| Batterie | les coups de chaque pièce | `tresi-rhythm`, à partir du groove |
+| Basse | les notes de la basse | quand : la batterie ; quelle note : l'harmonie |
+| Couches | une liste de couches, chacune avec un rôle, un registre et ses notes | les compositeurs de rôle |
+
+Partir de la mélodie ou de la rythmique ne change que l'ordre d'affichage et de réglage : les deux partent du même
+groove, donc l'une va toujours avec l'autre.
+
+### 5.2 Les rôles
+
+| Rôle | Ce qu'il fait | Registre habituel | Densité habituelle |
+| --- | --- | --- | --- |
+| Mélodie principale | le hook, ce qu'on retient | aigu | moyenne |
+| Accords | l'harmonie, joués ou tenus | médium | selon le style |
+| Contre-mélodie | répond à la mélodie dans ses silences | médium aigu | faible, par endroits |
+| Nappe | une texture tenue qui remplit l'espace | médium, large | très faible, notes longues |
+| Arpège ou motif | un rebond régulier, répété | médium aigu | forte et régulière |
+| Doublure | la mélodie principale à l'octave ou sur un autre son | aigu ou suraigu | celle de la mélodie |
+| Basse | la fondamentale, sur les coups de la batterie | grave | celle du kick |
+
+Le style dit quels rôles il utilise et avec quel poids. L'énergie et, plus tard, la section (intro, couplet, refrain)
+allument ou éteignent des rôles. Chaque rôle a son registre : deux couches ne se marchent pas dessus.
+
+Les valeurs de ce tableau sont des conventions de production, pas des mesures. Elles seront réglées à l'écoute, et
+mesurées sur de vrais beats en MIDI si l'utilisateur en obtient plus tard.
+
+### 5.3 Les crates
+
+| Crate | Contenu | Dépend de |
+| --- | --- | --- |
+| `tresi-core` | existe : temps, hasard, MIDI, conversions | rien |
+| `tresi-theory` | gammes, accords, intervalles, conduite des voix ; aucun hasard | `tresi-core` |
+| `tresi-session` | le modèle commun : demande, groove, harmonie, couche, rôle, session | `tresi-core`, `tresi-theory` |
+| `tresi-style` | les fiches de style, une fiche par style dans un seul endroit, vérifiées par des tests | `tresi-session` |
+| `tresi-harmony` | choisir et placer la suite d'accords, ses couleurs, ses renversements | `tresi-session`, `tresi-style` |
+| `tresi-rhythm` | existe : la batterie ; lira le groove de la session | `tresi-core` |
+| `tresi-melody` | les compositeurs de rôle (un module par rôle) et la basse partagée | `tresi-session`, `tresi-style` |
+| `tresi-checks` | les mesures musicales et les règles, utilisées par les tests et par le tri de candidats | `tresi-session` |
+
+Plus tard, à part : `tresi-arrange` (intro, couplet, refrain), le son, le DAW, la liaison mobile.
+
+### 5.4 Les règles de code
+
+Les mêmes que pour le rythme, sans exception :
+- fonctions de 40 lignes au plus et fichiers de 250 lignes au plus, vérifiés par `tresi-guard` ;
+- clippy strict, aucun `unsafe`, conversions vérifiées ;
+- aucune lecture de JavaScript ;
+- chaque compositeur de rôle est une fonction pure : même session et même graine, mêmes notes ;
+- chaque valeur de réglage a un nom et vit dans une fiche ou une table de données, jamais en dur dans une fonction.
+
+## 6. Les trois questions de l'utilisateur
+
+- **Faut-il garder la basse dans la mélodie ?** Non : une seule basse, partagée. Le moteur de mélodie ne fait plus sa
+  propre basse. La 808 de la rythmique prend ses notes dans les accords, donc elle ne se cogne plus contre eux.
+- **Trois couches sonnent vide.** Le remède n'est pas d'ajouter des notes partout. Il passe par des rôles qui
+  remplissent sans encombrer (nappe, arpège, doublure), des registres séparés, et plus tard le son lui-même
+  (réverbération, pad, un instrument qui résonne).
+- **Un genre écrit sur une mélodie trompe.** Le genre n'est plus une étiquette posée sur la mélodie : c'est le réglage
+  de la session entière, groove compris. Un test vérifie que la mélodie s'appuie sur les temps forts du groove.
+
+## 7. Comment on prouve que c'est mieux
+
+1. **Des règles musicales, testées sur des milliers de sessions** : la basse joue une note de l'accord en cours ; la
+   mélodie reste dans la gamme sauf ornement voulu ; les registres ne se chevauchent pas ; chaque rôle reste dans sa
+   densité ; en mi-vitesse, les appuis tombent sur la pulsation lente ; le hook revient.
+2. **Des mesures comparées au moteur JavaScript, style par style** : attaques par seconde, durée des notes, score de
+   musicalité. On exporte une fois les mesures du moteur gelé en données (le seul pont, comme pour le rythme). Le
+   nouveau moteur doit faire au moins aussi bien sur chaque mesure, ou expliquer par écrit pourquoi un écart est voulu.
+3. **L'écoute à l'aveugle** : l'utilisateur écoute des paires (ancien et nouveau) sans savoir lequel est lequel. Un
+   genre passe à « fini » sur son verdict, noté avec sa date.
+4. **Le déterminisme** : un même code de session redonne la même musique, sur toutes les plateformes. Un test le
+   vérifie.
+
+## 8. L'ordre de travail
+
+Chaque étape finit par des tests verts, un commit, et un point avec l'utilisateur.
+
+1. Valider ce dossier.
+2. `tresi-theory` : gammes, accords, conduite des voix, avec leurs tests.
+3. `tresi-session` et le groove ; `tresi-rhythm` lit le groove (ses sorties de référence ne changent pas).
+4. `tresi-style` : les fiches de drill, boom bap et trap.
+5. `tresi-harmony` : la suite d'accords de ces trois genres.
+6. La basse partagée, d'abord en trap (808 tenue et glissée, sur les accords).
+7. La mélodie principale de ces trois genres, puis l'écoute.
+8. Les autres rôles (contre-mélodie, nappe, arpège, doublure), puis l'écoute.
+9. Le jeu de l'instrument (glissés, vibrato) et le tri de candidats.
+10. Les autres styles, famille par famille, chacun fini à l'écoute.
+
+## 9. Ce qui reste ouvert
+
+- **Les anciens codes de boucle** : le nouveau moteur ne rejouera pas les boucles du moteur 47. Le projet web garde son
+  moteur JavaScript pour elles ; les codes du nouveau moteur auront leur propre version.
+- **Le son** : une partie du vide se règle avec le son, pas avec les notes. C'est le chantier du DAW, pas de ce moteur.
+- **Des beats réels en MIDI** : aucun pour l'instant. Les tableaux de rôles partent de conventions, à confirmer à
+  l'écoute.

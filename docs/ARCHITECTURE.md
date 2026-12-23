@@ -54,7 +54,7 @@ tresi-daw/                (ce dépôt ; à l'origine melodymind/rust/)
     tresi-core/           sans dépendance : hasard, arrondi, conversions vérifiées, temps, MIDI
     tresi-rhythm/         les 4 styles de rythme, les codes, l'export MIDI
     tresi-guard/          règles de taille du code, vérifiées par cargo test
-    tresi-melody/         plus tard
+    tresi-melody/         plus tard (voir docs/MELODIE-DECISION.md)
   docs/ARCHITECTURE.md    ce plan
   fixtures/
     golden-rhythm.jsonl   sorties de référence (données seules, voir section 6)
@@ -238,6 +238,7 @@ Le code ne dépend pas de ce choix : la CI pourra utiliser une autre chaîne.
 
 ## 9. Ensuite : la mélodie
 
-Même méthode : `tresi-melody` découpé comme `src/` (théorie, harmonie, phrases, instruments, styles), parité octet par
-octet avec les golden du moteur 47 (`tests/golden/`), puis branchement dans le Studio. Le plan détaillé viendra quand
-le rythme sera fini.
+La mélodie ne suit pas la méthode du rythme : pas de parité octet par octet, mais une architecture neuve qui reprend le
+savoir du moteur 47 (fiches de style, règles, mesures). Le moteur produit une session (groove commun, harmonie,
+batterie, basse partagée, couches avec un rôle). Tout est décrit dans `docs/MELODIE-DECISION.md`, proposé le
+2026-12-23 et à valider par l'utilisateur avant le premier code.
