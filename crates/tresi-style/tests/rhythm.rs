@@ -5,7 +5,7 @@ use tresi_style::StyleId;
 
 fn rhythm_of(id: StyleId) -> Rhythm {
     match id {
-        StyleId::Drill => Rhythm::Drill,
+        StyleId::UkDrill => Rhythm::UkDrill,
         StyleId::BoomBap => Rhythm::BoomBap,
         StyleId::Trap => Rhythm::Trap,
         StyleId::Rage => Rhythm::Rage,
@@ -25,6 +25,8 @@ fn tempo_and_feel_match_the_rhythm_engine() {
             style.name
         );
         assert_eq!(g.feel, rhythm.feel(), "{}", style.name);
-        assert_eq!(style.name, rhythm.id(), "{}", style.name);
+        // La UK drill garde le préfixe de code d'avant les sous-genres : les codes déjà donnés restent valides.
+        let prefix = if id == StyleId::UkDrill { "drill" } else { style.name };
+        assert_eq!(rhythm.id(), prefix, "{}", style.name);
     }
 }

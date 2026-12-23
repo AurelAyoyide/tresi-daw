@@ -43,7 +43,7 @@ fn sessions(id: StyleId, rhythm_style: RhythmStyle) -> Vec<(String, Rhythm, Harm
 
 fn all() -> Vec<(String, Rhythm, Harmony, Layer)> {
     [
-        (StyleId::Drill, RhythmStyle::Drill),
+        (StyleId::UkDrill, RhythmStyle::UkDrill),
         (StyleId::BoomBap, RhythmStyle::BoomBap),
         (StyleId::Trap, RhythmStyle::Trap),
     ]

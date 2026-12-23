@@ -11,13 +11,13 @@ pub mod play;
 pub mod record;
 mod records;
 
-pub use record::Style;
+pub use record::{Family, Style};
 
 /// Un style qui a une fiche.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum StyleId {
-    /// Drill (UK).
-    Drill,
+    /// UK drill, de la famille drill. Ses codes de rythme gardent le préfixe `drill-`.
+    UkDrill,
     /// Boom bap des années 90.
     BoomBap,
     /// Trap d'Atlanta.
@@ -28,22 +28,35 @@ pub enum StyleId {
 
 impl StyleId {
     /// Tous les styles qui ont une fiche.
-    pub const ALL: [Self; 4] = [Self::Drill, Self::BoomBap, Self::Trap, Self::Rage];
+    pub const ALL: [Self; 4] = [Self::UkDrill, Self::BoomBap, Self::Trap, Self::Rage];
 
     /// Sa fiche.
     #[must_use]
     pub const fn style(self) -> &'static Style {
         match self {
-            Self::Drill => &records::DRILL,
+            Self::UkDrill => &records::UK_DRILL,
             Self::BoomBap => &records::BOOM_BAP,
             Self::Trap => &records::TRAP,
             Self::Rage => &records::RAGE,
         }
     }
 
-    /// Le style dont le nom stable est `name` (« drill », « boombap », « trap », « rage »).
+    /// Sa famille.
+    #[must_use]
+    pub const fn family(self) -> Family {
+        self.style().family
+    }
+
+    /// Le style dont le nom stable est `name` (« ukdrill », « boombap », « trap », « rage »).
     #[must_use]
     pub fn from_name(name: &str) -> Option<Self> {
         Self::ALL.into_iter().find(|id| id.style().name == name)
+    }
+}
+
+impl Family {
+    /// Ses styles, dans l'ordre de [`StyleId::ALL`].
+    pub fn members(self) -> impl Iterator<Item = StyleId> {
+        StyleId::ALL.into_iter().filter(move |id| id.family() == self)
     }
 }

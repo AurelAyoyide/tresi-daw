@@ -10,7 +10,7 @@ même boucle de 8 mesures et le même fichier MIDI, octet par octet.
 
 | Partie | État |
 | --- | --- |
-| Rythme : drill, boom bap, trap | fini (boucles validées à l'écoute) |
+| Rythme : UK drill, boom bap, trap | fini (boucles validées à l'écoute) |
 | Rythme : rage | pas fini, voir `docs/rythmes/RAGE.md` |
 | Mélodie | étapes 2 à 9 sur 10 écrites (théorie, session et groove, fiches de style, harmonie, basse partagée, mélodie principale, couches, tri de candidats et jeu de l'instrument)  ; étape 10 commencée par la rage (fiche écrite, pas écoutée) ; écoutée deux fois (« bien mais basique », puis « mid, lambda »), pas encore validée ; architecture validée dans `docs/MELODIE-DECISION.md` |
 | Plateformes | moteur natif portable (Windows, Linux, macOS, Android, iOS) ; pas de web |
@@ -33,7 +33,8 @@ même boucle de 8 mesures et le même fichier MIDI, octet par octet.
   avec `complet.mid` et un fichier par instrument à glisser sur un canal d'échantillon (FL Studio…).
 - `tresi-session` : le modèle commun d'une session (groove, harmonie, couches et rôles) ; la batterie lit déjà son
   groove.
-- `tresi-style` : les fiches de style (drill, boom bap, trap) : groove, gammes, suites d'accords, disposition des
+- `tresi-style` : les fiches de style (UK drill, boom bap, trap, rage), rangées en familles (drill, boom bap,
+  trap) : groove, gammes, suites d'accords, disposition des
   accords, ressenti de la mélodie, rôles des couches ; chaque valeur dit si elle est mesurée ou une convention.
 - `tresi-theory` : la théorie musicale (52 gammes, 139 qualités d'accord, conduite des voix), sans hasard.
 - `tresi-guard` : les règles de taille du code, vérifiées par `cargo test` (jamais embarqué).

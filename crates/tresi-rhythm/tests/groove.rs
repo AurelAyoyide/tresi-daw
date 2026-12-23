@@ -66,7 +66,7 @@ fn the_groove_describes_the_loop() {
 
 #[test]
 fn half_time_styles_feel_at_half_tempo() {
-    for style in [Style::Drill, Style::Trap, Style::Rage] {
+    for style in [Style::UkDrill, Style::Trap, Style::Rage] {
         assert_eq!(style.feel(), Feel::HalfTime);
         let (_, r) = &loops(style)[0];
         assert!((r.groove.felt_tempo() * 2.0 - f64::from(r.tempo)).abs() < 1e-9);

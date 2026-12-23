@@ -23,6 +23,36 @@ pub enum Maturity {
     Finished,
 }
 
+/// La famille d'un style : le genre que l'on choisit d'abord, avant le sous-genre.
+///
+/// Une famille réunit des fiches qui partagent leur base ; chaque sous-genre a sa propre fiche, qui dit seulement en
+/// quoi il diffère. Une fiche n'entre dans une famille que sur une source sûre : un fichier « drill » sans autre
+/// précision ne fonde pas un sous-genre.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum Family {
+    /// Drill (UK, puis NY quand ses mesures suffiront).
+    Drill,
+    /// Boom bap.
+    BoomBap,
+    /// Trap et ses descendants (plugg, rage).
+    Trap,
+}
+
+impl Family {
+    /// Toutes les familles, dans l'ordre d'affichage.
+    pub const ALL: [Self; 3] = [Self::Drill, Self::BoomBap, Self::Trap];
+
+    /// Son nom affiché.
+    #[must_use]
+    pub const fn label(self) -> &'static str {
+        match self {
+            Self::Drill => "Drill",
+            Self::BoomBap => "Boom bap",
+            Self::Trap => "Trap",
+        }
+    }
+}
+
 /// Une plage de valeurs, bornes comprises.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Span<T> {
@@ -162,10 +192,12 @@ pub struct RoleSpec {
 /// Une fiche de style.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Style {
-    /// Son nom stable (« drill »).
+    /// Son nom stable (« ukdrill »).
     pub name: &'static str,
     /// Son nom affiché.
     pub label: &'static str,
+    /// Sa famille.
+    pub family: Family,
     /// Où en est sa mélodie.
     pub maturity: Maturity,
     /// Son groove.

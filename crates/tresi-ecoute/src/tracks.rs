@@ -158,7 +158,7 @@ mod tests {
     #[test]
     fn every_drum_hit_stays_around_c5() {
         for style in [
-            tresi_rhythm::Style::Drill,
+            tresi_rhythm::Style::UkDrill,
             tresi_rhythm::Style::BoomBap,
             tresi_rhythm::Style::Trap,
         ] {
@@ -187,7 +187,7 @@ mod tests {
     #[test]
     fn the_808_glides_in_overlapping_notes() {
         for (style, name) in [
-            (tresi_style::StyleId::Drill, "drill"),
+            (tresi_style::StyleId::UkDrill, "drill"),
             (tresi_style::StyleId::Trap, "trap"),
         ] {
             let mut overlaps = 0;

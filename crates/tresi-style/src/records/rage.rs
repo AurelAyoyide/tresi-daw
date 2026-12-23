@@ -11,7 +11,7 @@ use tresi_theory::scale::ScaleId;
 use super::steps::{on, role};
 use crate::record::PhraseForm::{AaabClose, AabaClose, Aabc, AbAbClose, Abac};
 use crate::record::{
-    GrooveSpec, Maturity, MelodyFeel, Phrasing, Progression, Provenance, Pulse, Span, Style, VoicingSpec,
+    Family, GrooveSpec, Maturity, MelodyFeel, Phrasing, Progression, Provenance, Pulse, Span, Style, VoicingSpec,
 };
 
 use Provenance::{Convention, Measured};
@@ -20,6 +20,7 @@ use Provenance::{Convention, Measured};
 pub static RAGE: Style = Style {
     name: "rage",
     label: "Plugg / Rage",
+    family: Family::Trap,
     maturity: Maturity::Unfinished,
     // Tempos de la rythmique rage 1 (pas finie) ; pas de swing.
     groove: GrooveSpec {

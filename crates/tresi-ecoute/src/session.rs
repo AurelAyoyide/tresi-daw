@@ -20,7 +20,7 @@ const ENERGIES: [u32; 3] = [30, 50, 80];
 
 fn rhythm_style(id: StyleId) -> RhythmStyle {
     match id {
-        StyleId::Drill => RhythmStyle::Drill,
+        StyleId::UkDrill => RhythmStyle::UkDrill,
         StyleId::BoomBap => RhythmStyle::BoomBap,
         StyleId::Trap => RhythmStyle::Trap,
         StyleId::Rage => RhythmStyle::Rage,

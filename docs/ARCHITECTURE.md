@@ -58,7 +58,7 @@ tresi-daw/                (ce dépôt ; à l'origine melodymind/rust/)
     tresi-checks/         les mesures musicales et la note d'une mélodie (tests, tri de candidats)
     tresi-ecoute/         l'outil d'écoute : des boucles complètes en fichiers MIDI
     tresi-session/        le modèle commun : groove, harmonie, couches et rôles
-    tresi-style/          les fiches de style : drill, boom bap, trap
+    tresi-style/          les fiches de style et leurs familles : UK drill, boom bap, trap, rage
     tresi-theory/         la théorie musicale : gammes, accords, conduite des voix ; sans hasard
     tresi-guard/          règles de taille du code, vérifiées par cargo test
   docs/ARCHITECTURE.md    ce plan
@@ -117,7 +117,7 @@ src/
   error.rs            RhythmError (code invalide, version inconnue, tempo hors plage…)
   code.rs             RhythmCode : lecture et écriture des codes, js_trim
   settings.rs         Settings { seed, tempo, energy, key, version }, validation par style
-  style.rs            enum Style { Drill, BoomBap, Trap, Rage } : préfixe, plage de tempo, versions, pistes, noms
+  style.rs            enum Style { UkDrill, BoomBap, Trap, Rage } : préfixe, plage de tempo, versions, pistes, noms
   note.rs             Note { start_tick, duration_ticks, midi, velocity, open, glide_from }, Track, Rhythm
   draft.rs            DraftNote { step, v, len, midi, open, glide_from } (la note avant les ticks)
   ticks.rs            les trois façons de passer en ticks (drill, droites, swing du boom bap)
@@ -176,12 +176,14 @@ l'utilisateur à l'écoute, notée avec sa date.
 
 | Style | Boucle | Plus tard (hors de la boucle) | Doc |
 | --- | --- | --- | --- |
-| Drill (UK) | **finie** : drill 2 validée à l'écoute sur beaucoup de boucles (confirmé le 2026-12-23) | arrangement (intro, refrain, crash, toms) ; sons intégrés pas encore validés à l'écoute (8 one-shots de référence seulement) | `docs/rythmes/DRILL.md` |
+| UK drill | **finie** : drill 2 validée à l'écoute sur beaucoup de boucles (confirmé le 2026-12-23) | arrangement (intro, refrain, crash, toms) ; sons intégrés pas encore validés à l'écoute (8 one-shots de référence seulement) | `docs/rythmes/DRILL.md` |
 | Boom bap | **finie** : boom bap 2 validé à l'écoute sur beaucoup de boucles (confirmé le 2026-12-23) | arrangement ; sons intégrés réglés à l'oreille, pas mesurés | `docs/rythmes/BOOM-BAP.md` |
 | Trap d'Atlanta | **finie** : trap 4 validée à l'écoute sur beaucoup de boucles (confirmé le 2026-12-23) | arrangement ; sons intégrés ; règles tirées d'un petit lot (13 kits, un seul producteur pour la 808), à enrichir si un nouveau kit arrive | `docs/rythmes/TRAP.md` |
 | Rage | **PAS FINIE** | il faut un ou deux autres kits (avec MIDI de batterie), le kick est une supposition, pas encore écoutée dans FL Studio | `docs/rythmes/RAGE.md` |
 
-Les autres genres de la même famille sont des styles à part, pas un manque de ceux-ci : drill de Chicago, de New York,
+Les sous-genres sont des styles à part, rangés dans une famille (`tresi_style::Family`), pas un manque de ceux-ci.
+La drill validée est la **UK drill** : elle a été mesurée sur un kit de UK drill. Son code de rythme garde le préfixe
+`drill-` pour que les codes déjà donnés restent valides. Les autres : drill de Chicago, de New York,
 française, trap mélodique, plugg, trap de Detroit, reggaeton, lo-fi… Ils ne sont pas commencés en rythmique (liste
 tenue dans `docs/RYTHMIQUE-FEUILLE-DE-ROUTE.md` du projet web). Le portage de la rage reprend la version 1 telle quelle : la parité
 prouve la traduction, pas que le genre est fini.

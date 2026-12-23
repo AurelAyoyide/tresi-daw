@@ -7,8 +7,8 @@ use tresi_session::groove::Feel;
 /// Un style de rythme.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Style {
-    /// UK drill (`drill-…`).
-    Drill,
+    /// UK drill (`drill-…` : le préfixe d'avant les sous-genres, gardé pour que les codes restent valides).
+    UkDrill,
     /// Boom bap des années 90 (`boombap-…`).
     BoomBap,
     /// Trap d'Atlanta (`trap-…`).
@@ -47,13 +47,13 @@ const SEVEN_TRACKS: &[TrackKey] = &[
 
 impl Style {
     /// Tous les styles, dans l'ordre de la page.
-    pub const ALL: [Self; 4] = [Self::Drill, Self::BoomBap, Self::Trap, Self::Rage];
+    pub const ALL: [Self; 4] = [Self::UkDrill, Self::BoomBap, Self::Trap, Self::Rage];
 
     /// Identifiant du style (`drill`, `boombap`, `trap`, `rage`), aussi préfixe de ses codes.
     #[must_use]
     pub const fn id(self) -> &'static str {
         match self {
-            Self::Drill => "drill",
+            Self::UkDrill => "drill",
             Self::BoomBap => "boombap",
             Self::Trap => "trap",
             Self::Rage => "rage",
@@ -70,7 +70,7 @@ impl Style {
     #[must_use]
     pub const fn label(self) -> &'static str {
         match self {
-            Self::Drill => "drill",
+            Self::UkDrill => "drill",
             Self::BoomBap => "boom bap",
             Self::Trap => "trap",
             Self::Rage => "rage",
@@ -81,7 +81,7 @@ impl Style {
     #[must_use]
     pub const fn file(self) -> &'static str {
         match self {
-            Self::Drill => "uk-drill",
+            Self::UkDrill => "uk-drill",
             Self::BoomBap => "boom-bap",
             Self::Trap => "trap",
             Self::Rage => "rage",
@@ -92,7 +92,7 @@ impl Style {
     #[must_use]
     pub const fn version(self) -> u32 {
         match self {
-            Self::Drill | Self::BoomBap => 2,
+            Self::UkDrill | Self::BoomBap => 2,
             Self::Trap => 4,
             Self::Rage => 1,
         }
@@ -102,7 +102,7 @@ impl Style {
     #[must_use]
     pub const fn accepted_versions(self) -> &'static [u32] {
         match self {
-            Self::Drill | Self::BoomBap => &[1, 2],
+            Self::UkDrill | Self::BoomBap => &[1, 2],
             Self::Trap => &[1, 2, 3, 4],
             Self::Rage => &[1],
         }
@@ -112,7 +112,7 @@ impl Style {
     #[must_use]
     pub const fn tempo(self) -> TempoRange {
         match self {
-            Self::Drill => TempoRange {
+            Self::UkDrill => TempoRange {
                 min: 130,
                 max: 155,
                 default: 140,
@@ -148,7 +148,7 @@ impl Style {
     #[must_use]
     pub const fn tracks(self) -> &'static [TrackKey] {
         match self {
-            Self::Drill | Self::BoomBap => FIVE_TRACKS,
+            Self::UkDrill | Self::BoomBap => FIVE_TRACKS,
             Self::Trap | Self::Rage => SEVEN_TRACKS,
         }
     }
@@ -176,7 +176,7 @@ impl Style {
     pub const fn feel(self) -> Feel {
         match self {
             Self::BoomBap => Feel::Normal,
-            Self::Drill | Self::Trap | Self::Rage => Feel::HalfTime,
+            Self::UkDrill | Self::Trap | Self::Rage => Feel::HalfTime,
         }
     }
 

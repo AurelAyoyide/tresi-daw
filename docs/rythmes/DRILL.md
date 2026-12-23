@@ -1,4 +1,4 @@
-# Rythmique : le moteur de drill (version 2)
+# Rythmique : le moteur de UK drill (version 2)
 
 > Document de conception repris du projet web Tresi le 2026-12-23. Les chemins `src/…` et `tests/…` y désignent
 > l'ancien moteur JavaScript de ce projet, qui sert de référence ; ici, le style vit dans

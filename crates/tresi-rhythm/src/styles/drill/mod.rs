@@ -40,9 +40,9 @@ pub fn generate(settings: &Settings) -> Rhythm {
         (TrackKey::Perc, straight(perc_notes)),
         (TrackKey::Bass808, straight(bass_notes)),
     ];
-    let groove = groove(Style::Drill, settings, Swing::STRAIGHT);
+    let groove = groove(Style::UkDrill, settings, Swing::STRAIGHT);
     rhythm(
-        Style::Drill,
+        Style::UkDrill,
         settings,
         groove,
         Extras::Drill { snare_skip: snare.skip },

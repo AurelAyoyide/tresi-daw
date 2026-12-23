@@ -10,7 +10,7 @@ use tresi_theory::scale::ScaleId;
 use super::steps::{borrowed, on, role};
 use crate::record::PhraseForm::{AaabClose, AabaClose, Aabc, AbAbClose, Abac};
 use crate::record::{
-    GrooveSpec, Maturity, MelodyFeel, Phrasing, Progression, Provenance, Pulse, Span, Style, VoicingSpec,
+    Family, GrooveSpec, Maturity, MelodyFeel, Phrasing, Progression, Provenance, Pulse, Span, Style, VoicingSpec,
 };
 
 use Provenance::{Convention, Measured};
@@ -19,6 +19,7 @@ use Provenance::{Convention, Measured};
 pub static BOOM_BAP: Style = Style {
     name: "boombap",
     label: "Boom bap",
+    family: Family::BoomBap,
     maturity: Maturity::Unfinished,
     // Tempos et swing de la rythmique boom bap 2 (validée à l'écoute) : 51 à 58 % selon la graine.
     groove: GrooveSpec {

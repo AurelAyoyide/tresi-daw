@@ -206,6 +206,13 @@ Chaque étape finit par des tests verts, un commit, et un point avec l'utilisate
 
 ## 9. Ce qui reste ouvert
 
+- **Les familles et les sous-genres** (décidé le 2026-12-24) : un style appartient à une famille (drill, boom bap,
+  trap) ; chaque sous-genre a sa propre fiche. La drill d'avant est devenue la UK drill, sans rien changer à ce
+  qu'elle joue. Un sous-genre ne naît que d'une source sûre : le kit JayStacksBeats donne 59 grooves de UK drill et 8
+  de NY drill reconnus par leur titre (`docs/mesures/JAYSTACKS.md`), trop peu pour une NY drill, dont la batterie
+  diffère d'ailleurs peu (un peu plus de triolets au charleston, quelques coups de snare doux). Ses 331 fichiers
+  « drill » sans titre ne servent qu'au contrôle.
+
 - **Les anciens codes de boucle** : le nouveau moteur ne rejouera pas les boucles du moteur 47. Le projet web garde son
   moteur JavaScript pour elles ; les codes du nouveau moteur auront leur propre version.
 - **Le son** : une partie du vide se règle avec le son, pas avec les notes. C'est le chantier du DAW, pas de ce moteur.

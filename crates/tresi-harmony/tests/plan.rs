@@ -87,7 +87,7 @@ fn a_chord_lasts_one_melody_bar() {
         auto(boombap, 1, 50).harmony.chords().iter().all(|c| c.length == 16),
         "normal : une mesure"
     );
-    let drill = StyleId::Drill.style();
+    let drill = StyleId::UkDrill.style();
     let long = (0..SEEDS)
         .map(|s| auto(drill, s, 50))
         .find(|p| p.progression == Some("cinematic_tension"));

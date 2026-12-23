@@ -1,4 +1,4 @@
-//! Drill (UK) : sombre, à mi-vitesse, des accords courts et froids, une 808 qui glisse. Les suites et les gammes
+//! UK drill (famille drill) : sombre, à mi-vitesse, des accords courts et froids, une 808 qui glisse. Les suites et les gammes
 //! viennent du moteur 47 (profil drill) ; le ressenti de la mélodie est celui du moteur 41, mesuré
 //! (docs du projet web : RAPPORT-RESSENTI-MELODIES.md).
 
@@ -10,15 +10,16 @@ use tresi_theory::scale::ScaleId;
 use super::steps::{borrowed, on, role};
 use crate::record::PhraseForm::{AaabClose, AabaClose, Aabc, AbAbClose, Abac};
 use crate::record::{
-    GrooveSpec, Maturity, MelodyFeel, Phrasing, Progression, Provenance, Pulse, Span, Style, VoicingSpec,
+    Family, GrooveSpec, Maturity, MelodyFeel, Phrasing, Progression, Provenance, Pulse, Span, Style, VoicingSpec,
 };
 
 use Provenance::{Convention, Measured};
 
-/// La fiche de la drill.
-pub static DRILL: Style = Style {
-    name: "drill",
-    label: "Drill",
+/// La fiche de la UK drill.
+pub static UK_DRILL: Style = Style {
+    name: "ukdrill",
+    label: "UK drill",
+    family: Family::Drill,
     maturity: Maturity::Unfinished,
     // Tempos de la rythmique drill 2 (validée à l'écoute) ; pas de swing.
     groove: GrooveSpec {

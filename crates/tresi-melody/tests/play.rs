@@ -17,7 +17,7 @@ use tresi_style::play::{Expression, Scoop, Vibrato};
 /// Des 808 de drill et de trap, avec leurs glissés.
 fn basses() -> Vec<(Layer, Groove)> {
     let mut out = Vec::new();
-    for (id, code) in [(StyleId::Drill, "drill"), (StyleId::Trap, "trap")] {
+    for (id, code) in [(StyleId::UkDrill, "drill"), (StyleId::Trap, "trap")] {
         let style = id.style();
         for seed in 1..40_u64 {
             let text = format!("{code}-{}-{}-140-{}-{}", 1, seed * 7_919, (seed * 13) % 101, seed % 12);
@@ -46,7 +46,7 @@ fn at(curve: &[Bend], tick: u32) -> Option<i32> {
 fn the_808_glides_from_the_note_it_slides_from() {
     let mut glides = 0;
     for (bass, groove) in basses() {
-        let play = StyleId::Drill.style().play.bass;
+        let play = StyleId::UkDrill.style().play.bass;
         let curve = bends(&bass, play, groove);
         assert!(
             curve.windows(2).all(|w| w[0].tick < w[1].tick),
@@ -200,7 +200,7 @@ fn the_bend_range_is_one_of_the_usual_ones() {
 
 #[test]
 fn legato_glides_overlap_the_note_they_slide_from() {
-    let glide = StyleId::Drill.style().play.bass.glide.expect("la 808 glisse");
+    let glide = StyleId::UkDrill.style().play.bass.glide.expect("la 808 glisse");
     let (mut glides, mut missed) = (0, 0);
     for (bass, _) in basses() {
         let (before, after) = (bass.notes(), legato(&bass, glide));

@@ -62,7 +62,7 @@ impl Settings {
             return Err(RhythmError::InvalidKey);
         }
         // La drill n'écrit pas sa version dans les réglages : une drill 1 se joue et se réécrit en drill 2.
-        let version = if style == Style::Drill {
+        let version = if style == Style::UkDrill {
             style.version()
         } else {
             version
@@ -110,13 +110,16 @@ mod tests {
             seed: u64::MAX,
             ..RAW
         };
-        assert_eq!(Settings::validate(Style::Drill, bad), Err(RhythmError::UnknownVersion));
+        assert_eq!(
+            Settings::validate(Style::UkDrill, bad),
+            Err(RhythmError::UnknownVersion)
+        );
         let bad = RawSettings {
             seed: u64::MAX,
             tempo: 1,
             ..RAW
         };
-        assert_eq!(Settings::validate(Style::Drill, bad), Err(RhythmError::InvalidSeed));
+        assert_eq!(Settings::validate(Style::UkDrill, bad), Err(RhythmError::InvalidSeed));
     }
 
     #[test]
@@ -125,7 +128,7 @@ mod tests {
             version: Some(1),
             ..RAW
         };
-        assert_eq!(Settings::validate(Style::Drill, one).map(|s| s.version), Ok(2));
+        assert_eq!(Settings::validate(Style::UkDrill, one).map(|s| s.version), Ok(2));
         assert_eq!(
             Settings::validate(Style::BoomBap, RawSettings { tempo: 90, ..one }).map(|s| s.version),
             Ok(1)
@@ -134,7 +137,7 @@ mod tests {
 
     #[test]
     fn root_follows_key() {
-        let s = |key| Settings::validate(Style::Drill, RawSettings { key, ..RAW }).map(|s| s.root());
+        let s = |key| Settings::validate(Style::UkDrill, RawSettings { key, ..RAW }).map(|s| s.root());
         assert_eq!(s(0), Ok(60));
         assert_eq!(s(5), Ok(65));
         assert_eq!(s(6), Ok(54));

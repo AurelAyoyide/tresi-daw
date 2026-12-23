@@ -37,7 +37,7 @@ const ARRANGEMENT: &str = "arrangement (intro, refrain, crash, toms)";
 
 pub(crate) const fn of(style: Style) -> Maturity {
     match style {
-        Style::Drill => Maturity::Finished {
+        Style::UkDrill => Maturity::Finished {
             validated_on: "2026-12-23",
             later: &[ARRANGEMENT, "sons intégrés pas encore validés à l'écoute"],
         },

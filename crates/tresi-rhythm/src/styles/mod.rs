@@ -13,7 +13,7 @@ use crate::style::Style;
 /// La boucle d'un style, pour des réglages déjà validés.
 pub fn generate(style: Style, settings: &Settings) -> Rhythm {
     match style {
-        Style::Drill => drill::generate(settings),
+        Style::UkDrill => drill::generate(settings),
         Style::BoomBap => boombap::generate(settings),
         Style::Trap => trap::generate(settings),
         Style::Rage => rage::generate(settings),
