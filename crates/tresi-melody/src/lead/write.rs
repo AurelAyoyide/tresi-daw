@@ -202,16 +202,9 @@ fn compose(cx: &Context<'_>, r: &mut Rng, at: At, hits: &[Hit], shape: Shape, pr
     pitch::pitches(r, &cx.palette, &phrase, shape, prefix)
 }
 
-/// L'accord qui sonne sur la case `cell` de la boucle ; sans accord, la tonique et sa quinte.
+/// L'accord qui sonne sur la case `cell` de la boucle.
 fn chord_at(cx: &Context<'_>, cell: u32) -> Chord {
-    let step = cell * cx.grid.cell;
-    cx.harmony.chord_at(step).map_or_else(
-        || Chord {
-            root: cx.harmony.tonic(),
-            intervals: vec![0, 7],
-        },
-        |e| e.chord.clone(),
-    )
+    crate::support::chord_at(cx.harmony, cell * cx.grid.cell)
 }
 
 /// Une note se relâche un peu avant la suivante, comme sous les doigts : elle sonne cette part de sa place (réglé sur

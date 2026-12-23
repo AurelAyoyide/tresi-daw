@@ -184,7 +184,12 @@ Chaque étape finit par des tests verts, un commit, et un point avec l'utilisate
    bap : 1,61 pour 1,58). Écart connu : moins de notes de deux temps que mesuré (1 % au lieu de 3 à 6 %).
    **L'écoute reste à faire** : `cargo run --release -p tresi-ecoute -- ecoute 6` écrit 18 boucles complètes ; les
    fiches restent « non finies » tant que l'utilisateur ne les a pas validées.
-8. Les autres rôles (contre-mélodie, nappe, arpège, doublure), puis l'écoute.
+8. Les autres rôles (contre-mélodie, nappe, arpège, doublure), puis l'écoute. **Écrits le 2026-12-23** : les accords
+   du style (voix, septième ou neuvième prise dans la gamme, quinte omise, deux notes ; tenus en trap, rejoués sur un
+   motif d'une mesure en drill et en boom bap), la contre-mélodie qui répond dans les silences sous la mélodie, la
+   nappe tenue, l'arpège en croches, la doublure à l'octave. Chaque couche joue selon sa présence dans la fiche,
+   deux fois moins au calme et une fois et demie à fond. **Retour d'écoute de l'étape 7** : rythmique et mélodie
+   aimées, mélodie « bien mais basique », mélodie plus forte que la batterie (à régler au mixage du DAW).
 9. Le jeu de l'instrument (glissés, vibrato) et le tri de candidats.
 10. Les autres styles, famille par famille, chacun fini à l'écoute.
 

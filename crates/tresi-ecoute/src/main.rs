@@ -1,8 +1,6 @@
 //! `tresi-ecoute [dossier] [boucles]` : écrit, pour la drill, le boom bap et la trap, des boucles complètes en
-//! fichiers MIDI (batterie, basse partagée, accords tenus, mélodie principale), pour juger la mélodie à l'écoute.
-//!
-//! Les accords y sont tenus, un par accord de la suite, à la disposition la plus proche de la précédente : c'est un
-//! support d'écoute, pas encore le compositeur d'accords du style (étape 8).
+//! fichiers MIDI (batterie, basse partagée, mélodie principale, accords et couches du style), pour les juger à
+//! l'écoute.
 
 mod midi;
 mod session;
@@ -18,8 +16,10 @@ const GUIDE: &str = "Chaque dossier est une boucle de 8 mesures.
 
 complet.mid : toute la boucle, une piste par instrument.
 
-Les fichiers numérotés (01-kick.mid, ..., 808.mid ou basse.mid, accords.mid, melodie.mid) : un instrument chacun,
-avec le tempo. Dans FL Studio, glisse chaque fichier sur le canal du son choisi.
+Les fichiers numérotés : un instrument chacun, avec le tempo. La batterie (kick, snare ou clap, hihat...), la 808
+ou la basse, la melodie, les accords, puis les couches qui jouent dans cette boucle : contre-melodie, nappe, arpege,
+doublure (selon le style et l'Energie, toutes ne jouent pas). Dans FL Studio, glisse chaque fichier sur le canal du
+son choisi.
 
 Partout, chaque coup de batterie est au C5 (do central), la note où un one-shot sonne à sa hauteur d'origine. La 808
 (ou la basse du boom bap) est écrite pour un sample accordé sur do : si elle sonne trop haut ou trop bas avec ton

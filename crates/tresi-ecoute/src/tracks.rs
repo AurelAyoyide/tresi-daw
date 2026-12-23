@@ -3,12 +3,7 @@
 use crate::midi::{MidiNote, Track};
 use tresi_melody::bass::SAMPLE_TO_PITCH;
 use tresi_rhythm::{Rhythm, Style as RhythmStyle, TrackKey};
-use tresi_session::groove::Groove;
-use tresi_session::harmony::Harmony;
-use tresi_session::layer::{Layer, LayerNote, Role};
-use tresi_style::Style;
-use tresi_theory::pitch::Pitch;
-use tresi_theory::voicing::{Range, minimum_movement};
+use tresi_session::layer::{Layer, Role};
 
 /// Le nom de chaque instrument de batterie.
 const fn drum(key: TrackKey) -> Option<&'static str> {
@@ -58,9 +53,9 @@ pub fn key_name(key: u64) -> &'static str {
     ["c", "cs", "d", "ds", "e", "f", "fs", "g", "gs", "a", "as", "b"][usize::try_from(key % 12).unwrap_or(0)]
 }
 
-/// Toutes les pistes : un instrument de batterie par piste, puis la basse, les accords, la mélodie. La basse est
-/// écrite pour un échantillon accordé sur do (une 808, ou la basse du boom bap) : elle sonne à sa vraie hauteur.
-pub fn all(rhythm: &Rhythm, bass: &Layer, chords: &Layer, lead: &Layer) -> Vec<Track> {
+/// Toutes les pistes : un instrument de batterie par piste, la basse, la mélodie, puis les couches qui jouent. La
+/// basse est écrite pour un échantillon accordé sur do (une 808, ou la basse du boom bap).
+pub fn all(rhythm: &Rhythm, bass: &Layer, lead: &Layer, layers: &[Layer]) -> Vec<Track> {
     let bass_name = if rhythm.style == RhythmStyle::BoomBap {
         "basse"
     } else {
@@ -68,9 +63,26 @@ pub fn all(rhythm: &Rhythm, bass: &Layer, chords: &Layer, lead: &Layer) -> Vec<T
     };
     let mut tracks = drums(rhythm);
     tracks.push(layer_track(bass_name, 1, 38, bass, -SAMPLE_TO_PITCH));
-    tracks.push(layer_track("accords", 2, 89, chords, 0));
     tracks.push(layer_track("melodie", 0, 0, lead, 0));
+    for (layer, channel) in layers.iter().zip(2_u8..) {
+        let (name, program) = role_name(layer.role());
+        tracks.push(layer_track(name, channel, program, layer, 0));
+    }
     tracks
+}
+
+/// Le nom de fichier d'une couche et son instrument General MIDI.
+const fn role_name(role: Role) -> (&'static str, u8) {
+    match role {
+        Role::Chords => ("accords", 4),
+        Role::Counter => ("contre-melodie", 11),
+        Role::Pad => ("nappe", 89),
+        Role::Arp => ("arpege", 9),
+        Role::Double => ("doublure", 98),
+        Role::Lead => ("melodie", 0),
+        Role::Bass => ("basse", 38),
+        Role::Drums => ("batterie", 0),
+    }
 }
 
 fn layer_track(name: &str, channel: u8, program: u8, layer: &Layer, shift: i32) -> Track {
@@ -90,32 +102,6 @@ fn layer_track(name: &str, channel: u8, program: u8, layer: &Layer, shift: i32) 
         program: Some(program),
         notes,
     }
-}
-
-/// Les accords tenus, chacun disposé au plus près du précédent dans le registre des accords du style.
-pub fn chords(style: &Style, groove: Groove, harmony: &Harmony) -> Result<Layer, String> {
-    let spec = style
-        .roles
-        .iter()
-        .find(|r| r.role == Role::Chords)
-        .ok_or("pas d'accords dans la fiche")?;
-    let (low, high) = (Pitch::new(spec.register.min), Pitch::new(spec.register.max));
-    let range = Range::new(low.ok_or("registre")?, high.ok_or("registre")?).map_err(|e| e.to_string())?;
-    let mut previous = vec![Pitch::new(style.voicing.center).ok_or("centre")?];
-    let mut notes = Vec::new();
-    for event in harmony.chords() {
-        let voices = minimum_movement(&previous, event.chord.classes(), range).map_err(|e| e.to_string())?;
-        let (start, length) = (event.start * 120, event.length * 120);
-        notes.extend(voices.iter().map(|&pitch| LayerNote {
-            start,
-            length,
-            pitch,
-            velocity: 72,
-            glide_from: None,
-        }));
-        previous = voices;
-    }
-    Layer::new(groove, Role::Chords, notes).map_err(|e| e.to_string())
 }
 
 #[cfg(test)]
@@ -138,8 +124,8 @@ mod tests {
                     let code = format!("{}-{version}-{seed}-{tempo}-{}-0", style.id(), (seed * 13) % 101);
                     let rhythm = tresi_rhythm::generate(&tresi_rhythm::parse_code(&code).expect("code"));
                     let empty = |role| Layer::new(rhythm.groove, role, Vec::new()).expect("couche");
-                    let (bass, chords, lead) = (empty(Role::Bass), empty(Role::Chords), empty(Role::Lead));
-                    for track in all(&rhythm, &bass, &chords, &lead).iter().filter(|t| t.channel == 9) {
+                    let (bass, lead) = (empty(Role::Bass), empty(Role::Lead));
+                    for track in all(&rhythm, &bass, &lead, &[]).iter().filter(|t| t.channel == 9) {
                         let around = track.notes.iter().all(|n| n.pitch.abs_diff(SAMPLE_ROOT) <= 12);
                         assert!(around, "{code} : {} loin du C5", track.name);
                         let on = track.notes.iter().all(|n| n.pitch == SAMPLE_ROOT);

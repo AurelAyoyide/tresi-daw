@@ -2,6 +2,17 @@
 //!
 //! - [`bass`] : la basse partagée, dont la batterie décide quand elle frappe et l'harmonie quelle note elle joue.
 //! - [`lead`] : la mélodie principale, écrite en phrases (accroche, réponse, retour, conclusion).
+//! - [`chords`] : les accords du style (voix, extensions, tenus ou rejoués).
+//! - [`counter`], [`pad`], [`arp`], [`double`] : la contre-mélodie dans les silences de la mélodie, la nappe, l'arpège
+//!   et la doublure à l'octave.
+//! - [`ensemble`] : quelles couches jouent, selon la fiche et l'Énergie.
 
+pub mod arp;
 pub mod bass;
+pub mod chords;
+pub mod counter;
+pub mod double;
+pub mod ensemble;
 pub mod lead;
+pub mod pad;
+pub mod support;

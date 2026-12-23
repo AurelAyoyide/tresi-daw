@@ -8,9 +8,11 @@
 
 use tresi_core::rng::Seed;
 use tresi_harmony::{HarmonyPlan, plan};
+use tresi_melody::ensemble::ensemble;
 use tresi_melody::lead::lead;
+use tresi_melody::support::Ctx;
 use tresi_session::groove::{Groove, Meter, Swing, Tempo};
-use tresi_session::layer::Layer;
+use tresi_session::layer::{Layer, Role};
 use tresi_session::request::{Amount, ChordSource, Request, StartFrom, StyleName};
 use tresi_style::{Style, StyleId};
 
@@ -140,4 +142,25 @@ pub fn mean(cases: &[Case], name: &str) -> Measure {
         short_percent: of.iter().map(|m| m.short_percent).sum::<f64>() / n,
         long_percent: of.iter().map(|m| m.long_percent).sum::<f64>() / n,
     }
+}
+
+/// La session telle qu'un compositeur de couche la lit.
+pub fn ctx(c: &Case) -> Ctx<'_> {
+    Ctx {
+        style: c.style,
+        request: &c.request,
+        groove: c.groove,
+        harmony: &c.plan.harmony,
+        melody_scale: c.plan.melody_scale,
+    }
+}
+
+/// Les couches d'accompagnement de la session.
+pub fn layers(c: &Case) -> Vec<Layer> {
+    ensemble(&ctx(c), &c.lead).expect("couches")
+}
+
+/// La couche de `role`, si elle joue.
+pub fn of(layers: &[Layer], role: Role) -> Option<&Layer> {
+    layers.iter().find(|l| l.role() == role)
 }

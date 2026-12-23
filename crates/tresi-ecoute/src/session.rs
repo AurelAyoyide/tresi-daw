@@ -5,7 +5,9 @@ use std::path::{Path, PathBuf};
 use tresi_core::rng::Seed;
 use tresi_harmony::plan;
 use tresi_melody::bass::shared_bass;
+use tresi_melody::ensemble::ensemble;
 use tresi_melody::lead::lead;
+use tresi_melody::support::Ctx;
 use tresi_rhythm::{Style as RhythmStyle, generate, parse_code};
 use tresi_session::request::{Amount, ChordSource, Request, StartFrom, StyleName};
 use tresi_style::StyleId;
@@ -24,6 +26,19 @@ fn rhythm_style(id: StyleId) -> RhythmStyle {
     }
 }
 
+/// La demande d'une boucle d'écoute : accords automatiques, ambiance moyenne.
+fn request(style: &str, seed: u64, key: u64, energy: u32) -> Result<Request, String> {
+    Ok(Request {
+        style: StyleName::new(style).map_err(|e| e.to_string())?,
+        seed: Seed::new(seed).ok_or("graine nulle")?,
+        key: PitchClass::new(u8::try_from(key).map_err(|e| e.to_string())?),
+        energy: Amount::new(energy).map_err(|e| e.to_string())?,
+        ambiance: Amount::MIDDLE,
+        start: StartFrom::Melody,
+        chords: ChordSource::Automatic,
+    })
+}
+
 /// Écrit la boucle numéro `index` du style `id` dans `folder` et rend son chemin.
 pub fn write(id: StyleId, index: u64, folder: &Path) -> Result<PathBuf, String> {
     let style = id.style();
@@ -36,20 +51,19 @@ pub fn write(id: StyleId, index: u64, folder: &Path) -> Result<PathBuf, String> 
     let tempo = style.groove.default_tempo;
     let code = format!("{}-{version}-{seed}-{tempo}-{energy}-{key}", rhythm_style.id());
     let rhythm = generate(&parse_code(&code).map_err(|e| format!("{code} : {e}"))?);
-    let request = Request {
-        style: StyleName::new(style.name).map_err(|e| e.to_string())?,
-        seed: Seed::new(seed).ok_or("graine nulle")?,
-        key: PitchClass::new(u8::try_from(key).map_err(|e| e.to_string())?),
-        energy: Amount::new(energy).map_err(|e| e.to_string())?,
-        ambiance: Amount::MIDDLE,
-        start: StartFrom::Melody,
-        chords: ChordSource::Automatic,
-    };
+    let request = request(style.name, seed, key, energy)?;
     let harmony = plan(style, &request, rhythm.groove).map_err(|e| e.to_string())?;
     let bass = shared_bass(&rhythm, &harmony.harmony).map_err(|e| e.to_string())?;
     let melody =
         lead(style, &request, rhythm.groove, &harmony.harmony, harmony.melody_scale).map_err(|e| e.to_string())?;
-    let chords = tracks::chords(style, rhythm.groove, &harmony.harmony)?;
+    let cx = Ctx {
+        style,
+        request: &request,
+        groove: rhythm.groove,
+        harmony: &harmony.harmony,
+        melody_scale: harmony.melody_scale,
+    };
+    let layers = ensemble(&cx, &melody).map_err(|e| e.to_string())?;
     let name = format!(
         "{}-{:02}-{}-e{energy}-{}",
         style.name,
@@ -60,7 +74,7 @@ pub fn write(id: StyleId, index: u64, folder: &Path) -> Result<PathBuf, String> 
     let parts = Parts {
         rhythm: &rhythm,
         bass: &bass,
-        chords: &chords,
+        layers: &layers,
         lead: &melody,
     };
     save(&folder.join(name), tempo, &parts)
@@ -70,7 +84,7 @@ pub fn write(id: StyleId, index: u64, folder: &Path) -> Result<PathBuf, String> 
 struct Parts<'a> {
     rhythm: &'a tresi_rhythm::Rhythm,
     bass: &'a tresi_session::layer::Layer,
-    chords: &'a tresi_session::layer::Layer,
+    layers: &'a [tresi_session::layer::Layer],
     lead: &'a tresi_session::layer::Layer,
 }
 
@@ -79,7 +93,7 @@ struct Parts<'a> {
 fn save(dir: &Path, tempo: u32, p: &Parts<'_>) -> Result<PathBuf, String> {
     let fail = |path: &Path, e: std::io::Error| format!("{} : {e}", path.display());
     std::fs::create_dir_all(dir).map_err(|e| fail(dir, e))?;
-    let all = tracks::all(p.rhythm, p.bass, p.chords, p.lead);
+    let all = tracks::all(p.rhythm, p.bass, p.lead, p.layers);
     let complete = dir.join("complet.mid");
     std::fs::write(&complete, midi::file(tempo, &all)).map_err(|e| fail(&complete, e))?;
     for (i, track) in all.iter().enumerate() {
