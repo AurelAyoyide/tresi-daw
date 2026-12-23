@@ -1,0 +1,55 @@
+//! La mesure : combien de temps, et quelle unité de temps.
+
+use crate::error::SessionError;
+
+/// Pas (doubles croches) dans une ronde.
+const STEPS_PER_WHOLE: u32 = 16;
+
+/// Une mesure : `beats` temps d'unité `unit` (4 pour la noire, 8 pour la croche).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub struct Meter {
+    beats: u32,
+    unit: u32,
+}
+
+impl Meter {
+    /// La mesure à 4/4.
+    pub const FOUR_FOUR: Self = Self { beats: 4, unit: 4 };
+
+    /// La mesure `beats`/`unit`.
+    ///
+    /// # Errors
+    ///
+    /// [`SessionError::InvalidMeter`] si `beats` n'est pas entre 1 et 16 ou si `unit` n'est pas 2, 4 ou 8.
+    pub const fn new(beats: u32, unit: u32) -> Result<Self, SessionError> {
+        if beats >= 1 && beats <= 16 && matches!(unit, 2 | 4 | 8) {
+            Ok(Self { beats, unit })
+        } else {
+            Err(SessionError::InvalidMeter)
+        }
+    }
+
+    /// Le nombre de temps.
+    #[must_use]
+    pub const fn beats(self) -> u32 {
+        self.beats
+    }
+
+    /// L'unité de temps.
+    #[must_use]
+    pub const fn unit(self) -> u32 {
+        self.unit
+    }
+
+    /// Pas par temps.
+    #[must_use]
+    pub const fn steps_per_beat(self) -> u32 {
+        STEPS_PER_WHOLE / self.unit
+    }
+
+    /// Pas par mesure.
+    #[must_use]
+    pub const fn steps_per_bar(self) -> u32 {
+        self.beats * self.steps_per_beat()
+    }
+}

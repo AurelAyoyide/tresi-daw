@@ -186,6 +186,15 @@ dependencies = [
  "serde_json",
  "sha2",
  "tresi-core",
+ "tresi-session",
+]
+
+[[package]]
+name = "tresi-session"
+version = "0.1.0"
+dependencies = [
+ "tresi-core",
+ "tresi-theory",
 ]
 
 [[package]]

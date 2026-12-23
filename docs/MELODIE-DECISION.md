@@ -159,7 +159,10 @@ Chaque étape finit par des tests verts, un commit, et un point avec l'utilisate
 1. Valider ce dossier.
 2. `tresi-theory` : gammes, accords, conduite des voix, avec leurs tests. **Fait le 2026-12-23** : 52 gammes, 139
    qualités d'accord (le même dictionnaire que le moteur 47), accords sur un degré, conduite des voix en entiers.
-3. `tresi-session` et le groove ; `tresi-rhythm` lit le groove (ses sorties de référence ne changent pas).
+3. `tresi-session` et le groove ; `tresi-rhythm` lit le groove (ses sorties de référence ne changent pas). **Fait le
+   2026-12-23** : le groove (tempo, mesure, ressenti, swing, appuis), l'harmonie, les couches et leurs rôles, la
+   demande ; le swing du boom bap et la longueur de chaque boucle viennent du groove, et un test vérifie que le clap
+   ou la caisse claire tombe sur chaque contretemps fort du groove.
 4. `tresi-style` : les fiches de drill, boom bap et trap.
 5. `tresi-harmony` : la suite d'accords de ces trois genres.
 6. La basse partagée, d'abord en trap (808 tenue et glissée, sur les accords).

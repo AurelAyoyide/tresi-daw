@@ -2,7 +2,8 @@
 
 use tresi_core::convert::{byte, tick};
 use tresi_core::num::{clamp, or_one, round_half_up as round};
-use tresi_core::time::{PPQ, STEP_TICKS, same_step, step_to_tick};
+use tresi_core::time::{STEP_TICKS, step_to_tick};
+use tresi_session::groove::Groove;
 
 use crate::draft::{Draft, sort_by_step};
 use crate::note::Note;
@@ -45,10 +46,9 @@ pub fn straight(mut notes: Vec<Draft>) -> Vec<Note> {
 
 /// Avec le swing du boom bap : la croche entre deux temps arrive en retard, les doubles croches entre les deux se
 /// placent au milieu.
-pub fn swung(mut notes: Vec<Draft>, swing: u32) -> Vec<Note> {
+pub fn swung(mut notes: Vec<Draft>, groove: Groove) -> Vec<Note> {
     sort_by_step(&mut notes);
-    let delay = ((f64::from(swing) - 50.0) / 100.0) * f64::from(PPQ);
-    let at = |step: f64| swing_tick(step, delay);
+    let at = |step: f64| groove.tick_of(step);
     (0..notes.len())
         .map(|i| {
             let n = notes[i];
@@ -69,24 +69,14 @@ pub fn swung(mut notes: Vec<Draft>, swing: u32) -> Vec<Note> {
         .collect()
 }
 
-fn swing_tick(step: f64, delay: f64) -> f64 {
-    let pos = ((step % 4.0) + 4.0) % 4.0;
-    let shift = if same_step(pos, 2.0) {
-        delay
-    } else if same_step(pos, 1.0) || same_step(pos, 3.0) {
-        delay / 2.0
-    } else {
-        0.0
-    };
-    round(step * f64::from(STEP_TICKS) + shift)
-}
-
 #[cfg(test)]
 mod tests {
     #[test]
     fn loop_is_eight_bars() {
         assert_eq!(super::LOOP_STEPS, f64::from(8 * tresi_core::time::STEPS_PER_BAR));
     }
+
+    use tresi_session::groove::{Feel, Groove, Meter, Swing, Tempo};
 
     use super::{straight, swung};
     use crate::draft::Draft;
@@ -103,7 +93,18 @@ mod tests {
 
     #[test]
     fn swing_delays_offbeat_eighths() {
-        let notes = swung(vec![Draft::hit(0.0, 90), Draft::hit(2.0, 90), Draft::hit(3.0, 90)], 54);
+        let groove = Groove::new(
+            Tempo::new(90).expect("tempo"),
+            Meter::FOUR_FOUR,
+            Feel::Normal,
+            Swing::new(54).expect("swing"),
+            8,
+        )
+        .expect("groove");
+        let notes = swung(
+            vec![Draft::hit(0.0, 90), Draft::hit(2.0, 90), Draft::hit(3.0, 90)],
+            groove,
+        );
         let starts: Vec<_> = notes.iter().map(|n| n.start_tick).collect();
         assert_eq!(starts, [0, 259, 370]);
     }

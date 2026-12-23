@@ -10,10 +10,12 @@ mod perc;
 mod snare;
 mod weights;
 
+use tresi_session::groove::Swing;
+
 use crate::note::{Extras, Rhythm, TrackKey};
 use crate::settings::Settings;
 use crate::style::Style;
-use crate::styles::common::{rhythm, stream};
+use crate::styles::common::{groove, rhythm, stream};
 use crate::ticks::straight;
 
 /// Une boucle de rage de 8 mesures, sept pistes.
@@ -45,5 +47,6 @@ pub fn generate(settings: &Settings) -> Rhythm {
         (TrackKey::Perc, straight(perc_notes)),
         (TrackKey::Bass808, straight(bass_notes)),
     ];
-    rhythm(Style::Rage, settings, Extras::Rage { hat_mode: mode }, tracks)
+    let groove = groove(Style::Rage, settings, Swing::STRAIGHT);
+    rhythm(Style::Rage, settings, groove, Extras::Rage { hat_mode: mode }, tracks)
 }

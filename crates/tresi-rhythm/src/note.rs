@@ -1,6 +1,7 @@
 //! Les notes et la boucle finale.
 
 use crate::style::Style;
+use tresi_session::groove::Groove;
 
 /// Une piste de rythme.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -107,6 +108,8 @@ pub struct Rhythm {
     pub energy: u32,
     /// La tonalité, de 0 (do) à 11.
     pub key: u32,
+    /// Le groove commun que la mélodie lira aussi (tempo, ressenti, swing, longueur).
+    pub groove: Groove,
     /// Le nombre de mesures (8).
     pub bars: u32,
     /// Ticks par noire (480).

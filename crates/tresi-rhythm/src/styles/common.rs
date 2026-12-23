@@ -1,14 +1,14 @@
 //! Ce que partagent les moteurs : la grille de cellules, les vélocités tirées, le flux de hasard d'une piste.
 
-use tresi_core::convert::{count, narrow, tick};
+use tresi_core::convert::{count, narrow};
 use tresi_core::num::round_half_up_i32 as round_i32;
 use tresi_core::rng::{Rng, mix_seed};
-use tresi_core::time::{PPQ, STEP_TICKS};
+use tresi_core::time::PPQ;
+use tresi_session::groove::{Groove, Meter, Swing, Tempo};
 
 use crate::note::{Extras, Note, Rhythm, TrackKey};
 use crate::settings::Settings;
 use crate::style::Style;
-use crate::ticks::LOOP_STEPS;
 
 /// Pas d'une cellule de deux mesures.
 pub const CELL: i32 = 32;
@@ -48,8 +48,24 @@ pub fn sorted(values: &[i32]) -> Vec<i32> {
     out
 }
 
+/// Le groove d'une boucle : le tempo des réglages, le ressenti du style, `swing`, 8 mesures à 4/4.
+///
+/// # Panics
+///
+/// Jamais : le tempo est déjà validé dans la plage du style, comprise dans celle du groove (un test le vérifie).
+pub fn groove(style: Style, settings: &Settings, swing: Swing) -> Groove {
+    let tempo = Tempo::new(settings.tempo).expect("tempo validé dans la plage du style");
+    Groove::new(tempo, Meter::FOUR_FOUR, style.feel(), swing, narrow(BARS)).expect("8 mesures")
+}
+
 /// La boucle finale d'un style.
-pub fn rhythm(style: Style, settings: &Settings, extras: Extras, tracks: Vec<(TrackKey, Vec<Note>)>) -> Rhythm {
+pub fn rhythm(
+    style: Style,
+    settings: &Settings,
+    groove: Groove,
+    extras: Extras,
+    tracks: Vec<(TrackKey, Vec<Note>)>,
+) -> Rhythm {
     Rhythm {
         style,
         engine_version: settings.version,
@@ -57,9 +73,10 @@ pub fn rhythm(style: Style, settings: &Settings, extras: Extras, tracks: Vec<(Tr
         tempo: settings.tempo,
         energy: settings.energy,
         key: settings.key,
-        bars: narrow(BARS),
+        groove,
+        bars: groove.bars(),
         ppq: PPQ,
-        loop_ticks: tick(LOOP_STEPS) * STEP_TICKS,
+        loop_ticks: groove.loop_ticks(),
         extras,
         tracks,
     }

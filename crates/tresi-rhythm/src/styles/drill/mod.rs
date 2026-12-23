@@ -8,10 +8,12 @@ mod perc;
 mod snare;
 mod weights;
 
+use tresi_session::groove::Swing;
+
 use crate::note::{Extras, Rhythm, TrackKey};
 use crate::settings::Settings;
 use crate::style::Style;
-use crate::styles::common::{rhythm, stream};
+use crate::styles::common::{groove, rhythm, stream};
 use crate::ticks::straight;
 
 /// Une boucle de drill de 8 mesures, cinq pistes.
@@ -38,5 +40,12 @@ pub fn generate(settings: &Settings) -> Rhythm {
         (TrackKey::Perc, straight(perc_notes)),
         (TrackKey::Bass808, straight(bass_notes)),
     ];
-    rhythm(Style::Drill, settings, Extras::Drill { snare_skip: snare.skip }, tracks)
+    let groove = groove(Style::Drill, settings, Swing::STRAIGHT);
+    rhythm(
+        Style::Drill,
+        settings,
+        groove,
+        Extras::Drill { snare_skip: snare.skip },
+        tracks,
+    )
 }

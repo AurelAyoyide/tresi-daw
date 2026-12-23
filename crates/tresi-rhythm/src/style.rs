@@ -2,6 +2,7 @@
 
 use crate::maturity::Maturity;
 use crate::note::TrackKey;
+use tresi_session::groove::Feel;
 
 /// Un style de rythme.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -167,6 +168,15 @@ impl Style {
         match self {
             Self::BoomBap => "Bass",
             _ => "808",
+        }
+    }
+
+    /// Le ressenti de son groove : mi-vitesse (contretemps fort sur le 3) sauf le boom bap (2 et 4).
+    #[must_use]
+    pub const fn feel(self) -> Feel {
+        match self {
+            Self::BoomBap => Feel::Normal,
+            Self::Drill | Self::Trap | Self::Rage => Feel::HalfTime,
         }
     }
 

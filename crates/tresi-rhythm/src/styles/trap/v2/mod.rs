@@ -12,11 +12,13 @@ use tresi_core::weights::pick;
 
 use super::shared::{cell_notes, claps, kick_notes, snare_roll};
 use super::weights::{PERC_V2, SNARE_EXTRA};
+use tresi_session::groove::Swing;
+
 use crate::draft::Draft;
 use crate::note::{Extras, Rhythm, TrackKey};
 use crate::settings::Settings;
 use crate::style::Style;
-use crate::styles::common::{CELL, CELL_ORDER, CELLS, CLAP, chance, rhythm, stream, vel};
+use crate::styles::common::{CELL, CELL_ORDER, CELLS, CLAP, chance, groove, rhythm, stream, vel};
 use crate::ticks::straight;
 
 /// Une boucle de trap 2, cinq pistes.
@@ -43,7 +45,8 @@ pub fn generate(settings: &Settings) -> Rhythm {
         (TrackKey::Perc, straight(percs)),
         (TrackKey::Bass808, straight(bass)),
     ];
-    rhythm(Style::Trap, settings, Extras::Trap, tracks)
+    let groove = groove(Style::Trap, settings, Swing::STRAIGHT);
+    rhythm(Style::Trap, settings, groove, Extras::Trap, tracks)
 }
 
 /// Le clap sur le 3 de chaque mesure, des coups d'appel sur le « et » du 1 ou du 4, un roulement en fin de boucle.
