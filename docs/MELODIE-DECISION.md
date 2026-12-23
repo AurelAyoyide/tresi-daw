@@ -173,6 +173,10 @@ Chaque étape finit par des tests verts, un commit, et un point avec l'utilisate
    contient leur second degré abaissé ou leur septième haussée) ; pour les entendre, la fiche devra recevoir des
    suites écrites dans ces gammes.
 6. La basse partagée, d'abord en trap (808 tenue et glissée, sur les accords).
+   **Fait le 2026-12-23** (`tresi-melody::bass`) : la 808 garde le rythme, les durées, la force et les glissés
+   validés à l'écoute ; chaque coup prend la note de l'accord qui sonne la plus proche de sa figure, et un glissé ne
+   dépasse jamais une octave. Vérifié pour les trois genres. **À juger à l'écoute** : le grave descend jusqu'au fa#0
+   (la figure de la rythmique, deux octaves sous l'échantillon) ; l'octave exacte dépendra des sons du DAW.
 7. La mélodie principale de ces trois genres, puis l'écoute.
 8. Les autres rôles (contre-mélodie, nappe, arpège, doublure), puis l'écoute.
 9. Le jeu de l'instrument (glissés, vibrato) et le tri de candidats.

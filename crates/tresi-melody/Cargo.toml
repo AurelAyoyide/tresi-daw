@@ -1,0 +1,21 @@
+[package]
+name = "tresi-melody"
+description = "Les compositeurs de rôle de Tresi : la basse partagée, puis la mélodie et les autres couches."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+tresi-core.workspace = true
+tresi-rhythm = { path = "../tresi-rhythm" }
+tresi-session.workspace = true
+tresi-theory.workspace = true
+
+[dev-dependencies]
+tresi-harmony = { path = "../tresi-harmony" }
+tresi-style.workspace = true
+
+[lints]
+workspace = true
