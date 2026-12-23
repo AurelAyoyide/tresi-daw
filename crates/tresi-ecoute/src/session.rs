@@ -23,6 +23,7 @@ fn rhythm_style(id: StyleId) -> RhythmStyle {
         StyleId::Drill => RhythmStyle::Drill,
         StyleId::BoomBap => RhythmStyle::BoomBap,
         StyleId::Trap => RhythmStyle::Trap,
+        StyleId::Rage => RhythmStyle::Rage,
     }
 }
 

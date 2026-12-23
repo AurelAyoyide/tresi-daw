@@ -197,7 +197,12 @@ Chaque étape finit par des tests verts, un commit, et un point avec l'utilisate
    glissés de la 808 sont enfin écrits dans les fichiers d'écoute (amplitude de 12 demi-tons). Avant, une vérification
    de la gamme : la mélodie sur un accord emprunté prend sa note altérée, la contre-mélodie ne frotte plus. **Retour
    d'écoute de l'étape 8** : « mid, une production lambda », mais un beat complet se génère.
-10. Les autres styles, famille par famille, chacun fini à l'écoute.
+10. Les autres styles, famille par famille, chacun fini à l'écoute. **Commencée le 2026-12-23 par la rage** : c'est
+   le seul autre style dont la rythmique est déjà en Rust (pas finie). Sa fiche reprend le profil plugg / rage du
+   moteur 47 et le ressenti mesuré au moteur 41 (1,27 attaque par seconde, 20 % de notes longues). Elle a révélé un
+   défaut commun : la mélodie ne tenait jamais deux temps (le plafond de tenue et le relâchement de 75 % l'en
+   empêchaient). Les notes longues jouent maintenant à la part du style, et le test du ressenti vérifie aussi qu'il
+   n'en manque pas. Les autres styles attendent leur rythmique en Rust.
 
 ## 9. Ce qui reste ouvert
 

@@ -12,7 +12,7 @@ même boucle de 8 mesures et le même fichier MIDI, octet par octet.
 | --- | --- |
 | Rythme : drill, boom bap, trap | fini (boucles validées à l'écoute) |
 | Rythme : rage | pas fini, voir `docs/rythmes/RAGE.md` |
-| Mélodie | étapes 2 à 9 sur 10 écrites (théorie, session et groove, fiches de style, harmonie, basse partagée, mélodie principale, couches, tri de candidats et jeu de l'instrument) ; écoutée deux fois (« bien mais basique », puis « mid, lambda »), pas encore validée ; architecture validée dans `docs/MELODIE-DECISION.md` |
+| Mélodie | étapes 2 à 9 sur 10 écrites (théorie, session et groove, fiches de style, harmonie, basse partagée, mélodie principale, couches, tri de candidats et jeu de l'instrument)  ; étape 10 commencée par la rage (fiche écrite, pas écoutée) ; écoutée deux fois (« bien mais basique », puis « mid, lambda »), pas encore validée ; architecture validée dans `docs/MELODIE-DECISION.md` |
 | Plateformes | moteur natif portable (Windows, Linux, macOS, Android, iOS) ; pas de web |
 
 ## Crates

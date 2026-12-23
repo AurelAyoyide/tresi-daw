@@ -1,4 +1,4 @@
-//! `tresi-ecoute [dossier] [boucles]` : écrit, pour la drill, le boom bap et la trap, des boucles complètes en
+//! `tresi-ecoute [dossier] [boucles]` : écrit, pour la drill, le boom bap, la trap et la rage, des boucles complètes en
 //! fichiers MIDI (batterie, basse partagée, mélodie principale, accords et couches du style), pour les juger à
 //! l'écoute.
 
@@ -25,7 +25,7 @@ Partout, chaque coup de batterie est au C5 (do central), la note où un one-shot
 (ou la basse du boom bap) est écrite pour un sample accordé sur do : si elle sonne trop haut ou trop bas avec ton
 sample, transpose-la d'une octave.
 
-Les glisses de la 808 (drill, trap) sont ecrits comme dans FL : la note d'ou la 808 glisse se prolonge sous la
+Les glisses de la 808 (drill, trap, rage) sont ecrits comme dans FL : la note d'ou la 808 glisse se prolonge sous la
 suivante (les deux notes se chevauchent). Pour les entendre, regle le canal de la 808 en Mono et coche Porta (FL :
 reglages du canal, onglet des fonctions diverses, zone Polyphony) ; le bouton du temps de portamento regle la duree
 du glisse. Sans ca, les notes qui se chevauchent sonnent ensemble. La melodie reste droite, sans glisse ni vibrato,
