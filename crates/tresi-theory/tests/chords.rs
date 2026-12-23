@@ -69,3 +69,32 @@ fn a_chord_knows_its_pitch_classes() {
     assert!(chord.contains(pc(7)));
     assert!(!chord.contains(pc(11)));
 }
+
+#[test]
+fn every_common_kind_has_a_name_in_the_dictionary() {
+    use tresi_theory::chord::ChordKind::{self, *};
+    let kinds: [ChordKind; 18] = [
+        Major,
+        Minor,
+        Diminished,
+        Augmented,
+        Sus2,
+        Sus4,
+        Power,
+        Major7,
+        Minor7,
+        Dominant7,
+        HalfDiminished7,
+        Diminished7,
+        MinorMajor7,
+        Major9,
+        Minor9,
+        Dominant9,
+        Add9,
+        Minor6,
+    ];
+    for kind in kinds {
+        assert!(kind.quality().is_some(), "{kind:?} n'est pas dans le dictionnaire");
+    }
+    assert_eq!(Minor7.quality().map(|q| q.symbol.as_str()), Some("m7"));
+}
