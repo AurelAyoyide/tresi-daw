@@ -1,5 +1,5 @@
 //! Boom bap des années 90 (moteurs 1 et 2) : kick, snare, charleston, shaker et une basse jazzy, avec le swing des
-//! croches tiré par la graine. Voir `docs/RYTHMIQUE-BOOM-BAP.md` à la racine du dépôt.
+//! croches tiré par la graine. Voir `docs/rythmes/BOOM-BAP.md`.
 
 mod bass;
 mod hat;

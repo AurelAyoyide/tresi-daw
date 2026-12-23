@@ -5,9 +5,10 @@ Statut : **plan validé par l'utilisateur le 2026-12-23 ; rythme porté** (voir 
 ## État du portage (2026-12-23)
 
 - **Indépendance.** Le Rust ne lit aucun fichier JavaScript et n'en parle pas : il ne connaît que ses sorties de
-  référence (`fixtures/golden-rhythm.jsonl`), de simples données. Le seul pont est `tools/rust-golden/`, hors de
-  `rust/`. Le script refuse d'écrire si le JavaScript a changé depuis le gel (sauf `--refreeze`, décision humaine),
-  et `npm test` vérifie le gel à chaque passage.
+  référence (`fixtures/golden-rhythm.jsonl`), de simples données. Depuis le 2026-12-23, il vit dans son propre dépôt
+  (`tresi-daw`). Le seul pont est `tools/rust-golden/` dans le projet web Tresi (`melodymind`) : il écrit ces données
+  ici, refuse d'écrire si le JavaScript a changé depuis le gel (sauf `--refreeze`, décision humaine), et le `npm test`
+  du projet web vérifie le gel à chaque passage.
 - **Propreté, vérifiée par un test.** Le crate `tresi-guard` fait échouer `cargo test` si une fonction dépasse 40 lignes
   ou un fichier 250 lignes, dans tout le workspace (sources et tests). Le plus long fichier fait 206 lignes.
   Les conversions entre nombres ne vivent que dans `tresi_core::convert` (fonctions nommées et vérifiées) ;
@@ -20,11 +21,11 @@ Statut : **plan validé par l'utilisateur le 2026-12-23 ; rythme porté** (voir 
   vérifié en le cassant exprès : un poids de kick changé de 0,1 à 0,11 donne 73 écarts, un glissé de 808 de 91 ticks
   au lieu de 90 en donne 3 741.
 - Écart avec le plan : les références versionnées sont des empreintes SHA-256 (2,5 Mo) ; les références en clair
-  pèsent 44 Mo, elles restent hors de git et se régénèrent avec `node tools/rust-golden/dump-rhythm.mjs --full`.
+  pèsent 44 Mo, elles restent hors de git et se régénèrent depuis le projet web avec `node tools/rust-golden/dump-rhythm.mjs --full`.
 - La liaison WASM rend la boucle et les styles en texte JSON (à lire avec `JSON.parse`), pas en objet.
 - Pas encore vérifié : la liaison WASM appelée depuis un navigateur (il faut `wasm-pack`, pas installé).
 
-Commandes, depuis `rust/` : `cargo test`, `cargo clippy --all-targets -- -D warnings`, `cargo fmt --all --check`,
+Commandes, à la racine du dépôt : `cargo test`, `cargo clippy --all-targets -- -D warnings`, `cargo fmt --all --check`,
 `cargo build -p tresi-wasm --target wasm32-unknown-unknown --release`. Rust 1.100.1 est épinglé dans
 `rust-toolchain.toml` (chaîne `x86_64-pc-windows-gnu` sur la machine de développement).
 
@@ -48,7 +49,7 @@ toute amélioration musicale viendra après, avec une nouvelle version de moteur
 ## 2. Arborescence
 
 ```
-rust/
+tresi-daw/                (ce dépôt ; à l'origine melodymind/rust/)
   Cargo.toml              workspace (resolver 2), lints communs, profil release
   rust-toolchain.toml     version de Rust épinglée
   crates/
@@ -60,8 +61,8 @@ rust/
   fixtures/
     golden-rhythm.jsonl   sorties de référence (données seules, voir section 6)
 
-tools/rust-golden/        hors de rust/ : le seul pont avec le JavaScript
-  dump-rhythm.mjs         lit le JS gelé, écrit rust/fixtures/golden-rhythm.jsonl
+melodymind/tools/rust-golden/   dans le projet web : le seul pont avec le JavaScript
+  dump-rhythm.mjs         lit le JS gelé, écrit tresi-daw/fixtures/golden-rhythm.jsonl
   codes.mjs               la liste des codes testés (déterministe)
   frozen-js.json          empreintes du JS gelé ; `npm test` lance `--check`
 ```
@@ -171,14 +172,14 @@ l'utilisateur à l'écoute, notée avec sa date.
 
 | Style | Boucle | Plus tard (hors de la boucle) | Doc |
 | --- | --- | --- | --- |
-| Drill (UK) | **finie** : drill 2 validée à l'écoute sur beaucoup de boucles (confirmé le 2026-12-23) | arrangement (intro, refrain, crash, toms) ; sons intégrés pas encore validés à l'écoute (8 one-shots de référence seulement) | `docs/RYTHMIQUE-DRILL.md` |
-| Boom bap | **finie** : boom bap 2 validé à l'écoute sur beaucoup de boucles (confirmé le 2026-12-23) | arrangement ; sons intégrés réglés à l'oreille, pas mesurés | `docs/RYTHMIQUE-BOOM-BAP.md` |
-| Trap d'Atlanta | **finie** : trap 4 validée à l'écoute sur beaucoup de boucles (confirmé le 2026-12-23) | arrangement ; sons intégrés ; règles tirées d'un petit lot (13 kits, un seul producteur pour la 808), à enrichir si un nouveau kit arrive | `docs/RYTHMIQUE-TRAP.md` |
-| Rage | **PAS FINIE** | il faut un ou deux autres kits (avec MIDI de batterie), le kick est une supposition, pas encore écoutée dans FL Studio | `docs/RYTHMIQUE-RAGE.md` |
+| Drill (UK) | **finie** : drill 2 validée à l'écoute sur beaucoup de boucles (confirmé le 2026-12-23) | arrangement (intro, refrain, crash, toms) ; sons intégrés pas encore validés à l'écoute (8 one-shots de référence seulement) | `docs/rythmes/DRILL.md` |
+| Boom bap | **finie** : boom bap 2 validé à l'écoute sur beaucoup de boucles (confirmé le 2026-12-23) | arrangement ; sons intégrés réglés à l'oreille, pas mesurés | `docs/rythmes/BOOM-BAP.md` |
+| Trap d'Atlanta | **finie** : trap 4 validée à l'écoute sur beaucoup de boucles (confirmé le 2026-12-23) | arrangement ; sons intégrés ; règles tirées d'un petit lot (13 kits, un seul producteur pour la 808), à enrichir si un nouveau kit arrive | `docs/rythmes/TRAP.md` |
+| Rage | **PAS FINIE** | il faut un ou deux autres kits (avec MIDI de batterie), le kick est une supposition, pas encore écoutée dans FL Studio | `docs/rythmes/RAGE.md` |
 
 Les autres genres de la même famille sont des styles à part, pas un manque de ceux-ci : drill de Chicago, de New York,
 française, trap mélodique, plugg, trap de Detroit, reggaeton, lo-fi… Ils ne sont pas commencés en rythmique (liste
-tenue dans `docs/RYTHMIQUE-FEUILLE-DE-ROUTE.md`). Le portage de la rage reprend la version 1 telle quelle : la parité
+tenue dans `docs/RYTHMIQUE-FEUILLE-DE-ROUTE.md` du projet web). Le portage de la rage reprend la version 1 telle quelle : la parité
 prouve la traduction, pas que le genre est fini.
 
 ## 5. `tresi-wasm`

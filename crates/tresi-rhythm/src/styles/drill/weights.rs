@@ -1,4 +1,4 @@
-//! Les poids de la drill, mesurés sur le kit (`docs/RYTHMIQUE-DRILL.md`).
+//! Les poids de la drill, mesurés sur le kit (`docs/rythmes/DRILL.md`).
 //! Chaque table suit l'ordre fixé par `tresi_core::weights` : positives croissantes, puis négatives.
 
 use tresi_core::weights::Weights;

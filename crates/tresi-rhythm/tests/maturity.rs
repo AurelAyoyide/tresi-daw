@@ -4,7 +4,7 @@
 mod common;
 
 use common::rust_dir;
-use tresi_rhythm::Style;
+use tresi_rhythm::{Maturity, Style};
 
 fn doc_row_label(style: Style) -> &'static str {
     match style {
@@ -35,4 +35,17 @@ fn only_rage_is_unfinished() {
         .map(|s| s.id())
         .collect();
     assert_eq!(unfinished, ["rage"]);
+}
+
+#[test]
+fn an_unfinished_genre_points_to_a_real_document() {
+    for style in Style::ALL {
+        if let Maturity::Unfinished { doc, .. } = style.maturity() {
+            assert!(
+                rust_dir().join(doc).is_file(),
+                "{} : le document {doc} n'existe pas",
+                style.id()
+            );
+        }
+    }
 }

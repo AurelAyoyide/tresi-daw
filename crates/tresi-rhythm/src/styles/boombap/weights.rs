@@ -1,4 +1,4 @@
-//! Les poids du boom bap, mesurés sur les kits (`docs/RYTHMIQUE-BOOM-BAP.md`).
+//! Les poids du boom bap, mesurés sur les kits (`docs/rythmes/BOOM-BAP.md`).
 //! Chaque table suit l'ordre fixé par `tresi_core::weights` : positives croissantes, puis négatives.
 
 use tresi_core::weights::Weights;

@@ -2,7 +2,7 @@
 //!
 //! « Fini » ne vaut que pour la boucle de rythme (8 mesures, ses pistes, ses règles). Ce qui viendra plus tard hors de
 //! la boucle (arrangement, sons intégrés) est noté dans `later`, pour ne pas le perdre. Le tableau de
-//! `rust/docs/ARCHITECTURE.md` dit la même chose : un test le vérifie.
+//! `docs/ARCHITECTURE.md` dit la même chose : un test le vérifie.
 
 use crate::style::Style;
 
@@ -55,7 +55,7 @@ pub(crate) const fn of(style: Style) -> Maturity {
         },
         Style::Rage => Maturity::Unfinished {
             missing: "un ou deux autres kits (avec MIDI de batterie) ; kick supposé ; pas encore écoutée dans FL Studio",
-            doc: "docs/RYTHMIQUE-RAGE.md",
+            doc: "docs/rythmes/RAGE.md",
         },
     }
 }

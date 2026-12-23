@@ -7,7 +7,7 @@ use std::path::PathBuf;
 use serde_json::Value;
 use sha2::{Digest, Sha256};
 
-/// La racine du workspace.
+/// La racine du dépôt (le workspace).
 pub fn rust_dir() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..").join("..")
 }
