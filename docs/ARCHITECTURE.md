@@ -8,7 +8,8 @@ Statut : **plan validé par l'utilisateur le 2026-12-23 ; rythme porté** (voir 
   référence (`fixtures/golden-rhythm.jsonl`), de simples données. Le seul pont est `tools/rust-golden/`, hors de
   `rust/`. Le script refuse d'écrire si le JavaScript a changé depuis le gel (sauf `--refreeze`, décision humaine),
   et `npm test` vérifie le gel à chaque passage.
-- **Propreté.** Plus aucune fonction au-delà de 40 lignes (291 fonctions), le plus long fichier fait 206 lignes.
+- **Propreté, vérifiée par un test.** Le crate `tresi-guard` fait échouer `cargo test` si une fonction dépasse 40 lignes
+  ou un fichier 250 lignes, dans tout le workspace (sources et tests). Le plus long fichier fait 206 lignes.
   Les conversions entre nombres ne vivent que dans `tresi_core::convert` (fonctions nommées et vérifiées) ;
   clippy refuse toute conversion `as` ailleurs. 11 tests de règles musicales disent quelle règle est cassée.
 
