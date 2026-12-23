@@ -24,6 +24,11 @@ son choisi.
 Partout, chaque coup de batterie est au C5 (do central), la note où un one-shot sonne à sa hauteur d'origine. La 808
 (ou la basse du boom bap) est écrite pour un sample accordé sur do : si elle sonne trop haut ou trop bas avec ton
 sample, transpose-la d'une octave.
+
+Les glisses de la 808 (drill, trap) sont ecrits en pitch bend, avec une amplitude de 12 demi-tons inscrite dans le
+fichier. Si ton sampler ignore cette amplitude, regle a la main l'amplitude du pitch bend de son canal sur 12
+demi-tons : sinon les glisses sonneront trop courts. La melodie reste droite, sans glisse ni vibrato, comme le veut
+le style.
 ";
 
 fn main() -> ExitCode {

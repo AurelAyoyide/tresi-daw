@@ -84,6 +84,7 @@ pub static TRAP: Style = Style {
         pulse: Pulse::Sixteenth,
         provenance: Convention,
     },
+    play: crate::play::RAP,
     roles: &[
         role(Role::Lead, 1.0, (67, 91), (1.5, 3.0), Measured),
         role(Role::Chords, 1.0, (43, 71), (0.5, 1.0), Measured),

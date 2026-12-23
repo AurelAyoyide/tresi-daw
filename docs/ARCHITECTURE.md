@@ -55,6 +55,7 @@ tresi-daw/                (ce dépôt ; à l'origine melodymind/rust/)
     tresi-rhythm/         les 4 styles de rythme, les codes, l'export MIDI
     tresi-harmony/        l'harmonie : tonalité, suite d'accords placée, gamme de la mélodie
     tresi-melody/         les compositeurs de rôle : la basse partagée, la mélodie principale, puis les couches
+    tresi-checks/         les mesures musicales et la note d'une mélodie (tests, tri de candidats)
     tresi-ecoute/         l'outil d'écoute : des boucles complètes en fichiers MIDI
     tresi-session/        le modèle commun : groove, harmonie, couches et rôles
     tresi-style/          les fiches de style : drill, boom bap, trap

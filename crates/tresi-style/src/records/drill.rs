@@ -88,6 +88,7 @@ pub static DRILL: Style = Style {
         pulse: Pulse::Sixteenth,
         provenance: Convention,
     },
+    play: crate::play::RAP,
     roles: &[
         // La mélodie principale : environ 2 attaques par mesure à 145 BPM (mesuré, moteur 41).
         role(Role::Lead, 1.0, (67, 91), (1.5, 3.0), Measured),

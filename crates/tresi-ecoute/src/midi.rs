@@ -1,5 +1,5 @@
-//! Les pistes d'écoute, écrites avec le MIDI de `tresi-core` : une piste de tempo, puis une piste par couche. Les
-//! glissés de 808 n'y sont pas : chaque note sonne à sa hauteur d'arrivée.
+//! Les pistes d'écoute, écrites avec le MIDI de `tresi-core` : une piste de tempo, puis une piste par couche. Le jeu
+//! de l'instrument (les glissés de la 808) y est écrit en pitch bend, avec son amplitude (RPN 0) en tête de piste.
 
 use tresi_core::midi::{TimedEvent, TrackWriter, smf_type1};
 use tresi_core::time::PPQ;
@@ -19,6 +19,10 @@ pub struct Track {
     pub channel: u8,
     pub program: Option<u8>,
     pub notes: Vec<MidiNote>,
+    /// La courbe de hauteur du canal : (tick, cents) ; vide pour un jeu droit.
+    pub bends: Vec<(u32, i32)>,
+    /// L'amplitude du pitch bend, en demi-tons.
+    pub bend_range: u8,
 }
 
 /// Le fichier MIDI de `tracks` au tempo `bpm`, en 4/4 : une piste de tempo, puis une piste par instrument.
@@ -71,7 +75,97 @@ fn chunk(mut writer: TrackWriter, track: &Track) -> Vec<u8> {
             0,
         ));
     }
+    if !track.bends.is_empty() {
+        events.extend(bend_events(track, channel));
+    }
     let end = events.iter().map(|e| e.tick).max().unwrap_or(0);
     writer.timed(events);
     writer.finish(end)
+}
+
+/// L'amplitude du pitch bend (RPN 0, puis RPN nul), puis chaque point de la courbe : à tick égal, après une fin de
+/// note et avant un début.
+fn bend_events(track: &Track, channel: u8) -> Vec<TimedEvent> {
+    let rpn = [
+        (101, 0),
+        (100, 0),
+        (6, track.bend_range),
+        (38, 0),
+        (101, 127),
+        (100, 127),
+    ];
+    let mut out: Vec<TimedEvent> = rpn
+        .iter()
+        .map(|&(cc, v)| TimedEvent::short(0, 0, 0xb0 | channel, cc, v))
+        .collect();
+    let full = f64::from(track.bend_range.max(1)) * 100.0;
+    for &(tick, cents) in &track.bends {
+        let value = (8192.0 + f64::from(cents) / full * 8191.0).clamp(0.0, 16383.0);
+        let value = u16::try_from(tresi_core::convert::int(tresi_core::num::round_half_up(value))).unwrap_or(8192);
+        out.push(TimedEvent::short(
+            tick,
+            1,
+            0xe0 | channel,
+            u8::try_from(value & 127).unwrap_or(0),
+            u8::try_from(value >> 7).unwrap_or(64),
+        ));
+    }
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{MidiNote, Track, single};
+
+    #[test]
+    fn a_glide_is_written_as_pitch_bend_with_its_range() {
+        let track = Track {
+            name: "808".into(),
+            channel: 1,
+            program: None,
+            notes: vec![MidiNote {
+                start: 0,
+                length: 480,
+                pitch: 36,
+                velocity: 100,
+            }],
+            bends: vec![(0, -1200), (45, -600), (90, 0)],
+            bend_range: 12,
+        };
+        let bytes = single(140, &track);
+        let has = |w: [u8; 3]| bytes.windows(3).any(|x| x == w);
+        assert!(
+            has([0xb1, 101, 0]) && has([0xb1, 100, 0]) && has([0xb1, 6, 12]),
+            "amplitude de 12 demi-tons"
+        );
+        assert!(has([0xe1, 1, 0]), "une octave plus bas : 8192 - 8191");
+        assert!(
+            has([0xe1, 1, 32]),
+            "une demi-octave plus bas : 8192 - 4095,5, arrondi à 4097"
+        );
+        assert!(has([0xe1, 0, 64]), "retour au centre");
+    }
+
+    #[test]
+    fn a_dry_track_writes_no_bend() {
+        let track = Track {
+            name: "melodie".into(),
+            channel: 0,
+            program: Some(0),
+            notes: vec![MidiNote {
+                start: 0,
+                length: 480,
+                pitch: 72,
+                velocity: 90,
+            }],
+            bends: Vec::new(),
+            bend_range: 2,
+        };
+        // Après les en-têtes du fichier et de la piste (22 octets) : la résolution 480 s'écrit 01 e0.
+        let events = &single(140, &track)[22..];
+        assert!(
+            !events.windows(2).any(|w| w == [0xb0, 6] || w[0] == 0xe0),
+            "ni amplitude ni courbe : {events:02x?}"
+        );
+    }
 }

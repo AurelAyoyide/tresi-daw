@@ -1,12 +1,13 @@
 //! Les fiches de style de Tresi.
 //!
 //! Une fiche réunit tout ce qui décrit un style pour la mélodie : son groove, ses gammes, ses suites d'accords, la
-//! disposition de ses accords, le ressenti de sa mélodie et le rôle de chaque couche. Ajouter un style, c'est écrire
+//! disposition de ses accords, le ressenti de sa mélodie, le jeu de ses instruments et le rôle de chaque couche. Ajouter un style, c'est écrire
 //! une fiche, et rien d'autre : les tests vérifient chaque fiche.
 //!
 //! Chaque valeur dit d'où elle vient : [`record::Provenance::Measured`] (mesurée sur des boucles ou dans le moteur 47,
 //! avec la source en commentaire) ou [`record::Provenance::Convention`] (usage de production, à régler à l'écoute).
 
+pub mod play;
 pub mod record;
 mod records;
 

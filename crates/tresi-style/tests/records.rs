@@ -186,3 +186,25 @@ fn every_melody_is_unfinished_until_heard_and_has_its_document() {
         assert!(root.join(s.doc).is_file(), "{} : {} manque", s.name, s.doc);
     }
 }
+
+#[test]
+fn the_play_of_each_instrument_stays_musical() {
+    for style in styles() {
+        for (role, e) in [("mélodie", style.play.lead), ("basse", style.play.bass)] {
+            let name = (style.name, role);
+            assert!(
+                e.glide.is_none_or(|g| (1..=480).contains(&g.ticks)),
+                "{name:?} : glissé"
+            );
+            assert!(
+                e.scoop
+                    .is_none_or(|s| s.cents <= 200 && s.ticks > 0 && s.ticks < s.min_ticks),
+                "{name:?} : scoop"
+            );
+            let vibrato = |v: tresi_style::play::Vibrato| {
+                v.cents <= 50 && (3.0..=8.0).contains(&v.rate_hz) && (0.0..1.0).contains(&v.delay)
+            };
+            assert!(e.vibrato.is_none_or(vibrato), "{name:?} : vibrato");
+        }
+    }
+}

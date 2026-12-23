@@ -180,6 +180,8 @@ pub struct Style {
     pub melody: MelodyFeel,
     /// La façon de phraser sa mélodie.
     pub phrasing: Phrasing,
+    /// Le jeu de ses instruments.
+    pub play: crate::play::Play,
     /// Ses couches, la mélodie principale en premier ; la batterie n'y est pas.
     pub roles: &'static [RoleSpec],
     /// Le document qui décrit le style et ses sources.

@@ -190,7 +190,13 @@ Chaque étape finit par des tests verts, un commit, et un point avec l'utilisate
    nappe tenue, l'arpège en croches, la doublure à l'octave. Chaque couche joue selon sa présence dans la fiche,
    deux fois moins au calme et une fois et demie à fond. **Retour d'écoute de l'étape 7** : rythmique et mélodie
    aimées, mélodie « bien mais basique », mélodie plus forte que la batterie (à régler au mixage du DAW).
-9. Le jeu de l'instrument (glissés, vibrato) et le tri de candidats.
+9. Le jeu de l'instrument (glissés, vibrato) et le tri de candidats. **Écrits le 2026-12-23** : `tresi-checks` note
+   une mélodie de 0 à 1 sur six dimensions ; la mélodie est écrite 8 fois et la mieux notée est gardée (note moyenne
+   de 0,73 à 0,85, aucune dimension ne recule). Le jeu (glissé, scoop, vibrato) est dans la fiche de chaque style et
+   devient du pitch bend ; drill, trap et boom bap gardent une mélodie droite (profil « dry » du moteur 47), et les
+   glissés de la 808 sont enfin écrits dans les fichiers d'écoute (amplitude de 12 demi-tons). Avant, une vérification
+   de la gamme : la mélodie sur un accord emprunté prend sa note altérée, la contre-mélodie ne frotte plus. **Retour
+   d'écoute de l'étape 8** : « mid, une production lambda », mais un beat complet se génère.
 10. Les autres styles, famille par famille, chacun fini à l'écoute.
 
 ## 9. Ce qui reste ouvert

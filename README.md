@@ -12,7 +12,7 @@ même boucle de 8 mesures et le même fichier MIDI, octet par octet.
 | --- | --- |
 | Rythme : drill, boom bap, trap | fini (boucles validées à l'écoute) |
 | Rythme : rage | pas fini, voir `docs/rythmes/RAGE.md` |
-| Mélodie | étapes 2 à 8 sur 10 écrites (théorie, session et groove, fiches de style, harmonie, basse partagée, mélodie principale, couches) ; écoutée une fois (« bien mais basique »), pas encore validée ; architecture validée dans `docs/MELODIE-DECISION.md` |
+| Mélodie | étapes 2 à 9 sur 10 écrites (théorie, session et groove, fiches de style, harmonie, basse partagée, mélodie principale, couches, tri de candidats et jeu de l'instrument) ; écoutée deux fois (« bien mais basique », puis « mid, lambda »), pas encore validée ; architecture validée dans `docs/MELODIE-DECISION.md` |
 | Plateformes | moteur natif portable (Windows, Linux, macOS, Android, iOS) ; pas de web |
 
 ## Crates
@@ -26,6 +26,8 @@ même boucle de 8 mesures et le même fichier MIDI, octet par octet.
   rythmique, et prend ses notes dans l'accord qui sonne) et la mélodie principale, écrite en phrases (accroche,
   réponse, retour, conclusion) au ressenti mesuré du style, puis les couches : accords du style, contre-mélodie dans
   les silences, nappe, arpège, doublure, qui jouent selon la fiche et l'Énergie.
+- `tresi-checks` : les mesures musicales, sans hasard : le ressenti d'une mélodie et sa note sur six dimensions
+  (ressenti, mouvement, variété, arc, ambitus, rythme), pour les tests et le tri de candidats.
 - `tresi-ecoute` : écrit des boucles complètes en MIDI pour juger la mélodie à l'écoute :
   `cargo run --release -p tresi-ecoute -- ecoute 6` (dossier `ecoute/`, ignoré par git) : un dossier par boucle,
   avec `complet.mid` et un fichier par instrument à glisser sur un canal d'échantillon (FL Studio…).

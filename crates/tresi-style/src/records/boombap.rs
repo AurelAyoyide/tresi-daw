@@ -87,6 +87,7 @@ pub static BOOM_BAP: Style = Style {
         pulse: Pulse::Laidback,
         provenance: Convention,
     },
+    play: crate::play::RAP,
     roles: &[
         // Environ 4 attaques par mesure à 90 BPM (mesuré, moteur 41).
         role(Role::Lead, 1.0, (62, 86), (3.0, 5.5), Measured),

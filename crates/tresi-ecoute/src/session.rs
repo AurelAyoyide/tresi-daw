@@ -75,6 +75,7 @@ pub fn write(id: StyleId, index: u64, folder: &Path) -> Result<PathBuf, String> 
         rhythm: &rhythm,
         bass: &bass,
         layers: &layers,
+        play: style.play,
         lead: &melody,
     };
     save(&folder.join(name), tempo, &parts)
@@ -85,6 +86,7 @@ struct Parts<'a> {
     rhythm: &'a tresi_rhythm::Rhythm,
     bass: &'a tresi_session::layer::Layer,
     layers: &'a [tresi_session::layer::Layer],
+    play: tresi_style::play::Play,
     lead: &'a tresi_session::layer::Layer,
 }
 
@@ -93,7 +95,7 @@ struct Parts<'a> {
 fn save(dir: &Path, tempo: u32, p: &Parts<'_>) -> Result<PathBuf, String> {
     let fail = |path: &Path, e: std::io::Error| format!("{} : {e}", path.display());
     std::fs::create_dir_all(dir).map_err(|e| fail(dir, e))?;
-    let all = tracks::all(p.rhythm, p.bass, p.lead, p.layers);
+    let all = tracks::all(p.rhythm, p.bass, p.lead, p.layers, p.play);
     let complete = dir.join("complet.mid");
     std::fs::write(&complete, midi::file(tempo, &all)).map_err(|e| fail(&complete, e))?;
     for (i, track) in all.iter().enumerate() {
@@ -147,6 +149,39 @@ mod tests {
                     file.display()
                 );
             }
+        }
+    }
+
+    /// La 808 de la drill et de la trap glisse (son amplitude de 12 demi-tons est écrite) ; la mélodie reste droite.
+    #[test]
+    fn the_808_glides_and_the_melody_stays_straight() {
+        let folder = std::env::temp_dir().join("tresi-ecoute-glisse");
+        let _ = std::fs::remove_dir_all(&folder);
+        for id in [StyleId::Drill, StyleId::Trap] {
+            let mut glided = 0;
+            for index in 0..6 {
+                let dir = write(id, index, &folder).expect("boucle");
+                for file in std::fs::read_dir(&dir)
+                    .expect("dossier")
+                    .map(|e| e.expect("fichier").path())
+                {
+                    let (name, bytes) = (file.display().to_string(), std::fs::read(&file).expect("fichier"));
+                    let range = bytes.windows(3).any(|w| w[0] & 0xf0 == 0xb0 && w[1] == 6 && w[2] == 12);
+                    if name.ends_with("808.mid") {
+                        glided += usize::from(range);
+                    } else if name.ends_with("melodie.mid") {
+                        assert!(
+                            !bytes.windows(2).any(|w| w[0] & 0xf0 == 0xb0 && w[1] == 6),
+                            "{name} : droite"
+                        );
+                    }
+                }
+            }
+            assert!(
+                glided >= 1,
+                "{} : la 808 glisse dans {glided} boucles sur 6",
+                id.style().name
+            );
         }
     }
 }

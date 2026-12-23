@@ -6,6 +6,7 @@
 //! - [`counter`], [`pad`], [`arp`], [`double`] : la contre-mélodie dans les silences de la mélodie, la nappe, l'arpège
 //!   et la doublure à l'octave.
 //! - [`ensemble`] : quelles couches jouent, selon la fiche et l'Énergie.
+//! - [`play`] : le jeu de l'instrument (glissé, scoop, vibrato), en courbes de hauteur posées sur les notes.
 
 pub mod arp;
 pub mod bass;
@@ -15,4 +16,5 @@ pub mod double;
 pub mod ensemble;
 pub mod lead;
 pub mod pad;
+pub mod play;
 pub mod support;
