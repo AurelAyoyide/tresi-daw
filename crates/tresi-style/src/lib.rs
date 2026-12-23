@@ -1,0 +1,45 @@
+//! Les fiches de style de Tresi.
+//!
+//! Une fiche réunit tout ce qui décrit un style pour la mélodie : son groove, ses gammes, ses suites d'accords, la
+//! disposition de ses accords, le ressenti de sa mélodie et le rôle de chaque couche. Ajouter un style, c'est écrire
+//! une fiche, et rien d'autre : les tests vérifient chaque fiche.
+//!
+//! Chaque valeur dit d'où elle vient : [`record::Provenance::Measured`] (mesurée sur des boucles ou dans le moteur 47,
+//! avec la source en commentaire) ou [`record::Provenance::Convention`] (usage de production, à régler à l'écoute).
+
+pub mod record;
+mod records;
+
+pub use record::Style;
+
+/// Un style qui a une fiche.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum StyleId {
+    /// Drill (UK).
+    Drill,
+    /// Boom bap des années 90.
+    BoomBap,
+    /// Trap d'Atlanta.
+    Trap,
+}
+
+impl StyleId {
+    /// Tous les styles qui ont une fiche.
+    pub const ALL: [Self; 3] = [Self::Drill, Self::BoomBap, Self::Trap];
+
+    /// Sa fiche.
+    #[must_use]
+    pub const fn style(self) -> &'static Style {
+        match self {
+            Self::Drill => &records::DRILL,
+            Self::BoomBap => &records::BOOM_BAP,
+            Self::Trap => &records::TRAP,
+        }
+    }
+
+    /// Le style dont le nom stable est `name` (« drill », « boombap », « trap »).
+    #[must_use]
+    pub fn from_name(name: &str) -> Option<Self> {
+        Self::ALL.into_iter().find(|id| id.style().name == name)
+    }
+}

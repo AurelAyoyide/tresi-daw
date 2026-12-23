@@ -54,6 +54,7 @@ tresi-daw/                (ce dépôt ; à l'origine melodymind/rust/)
     tresi-core/           sans dépendance : hasard, arrondi, conversions vérifiées, temps, MIDI
     tresi-rhythm/         les 4 styles de rythme, les codes, l'export MIDI
     tresi-session/        le modèle commun : groove, harmonie, couches et rôles
+    tresi-style/          les fiches de style : drill, boom bap, trap
     tresi-theory/         la théorie musicale : gammes, accords, conduite des voix ; sans hasard
     tresi-guard/          règles de taille du code, vérifiées par cargo test
     tresi-melody/         plus tard (voir docs/MELODIE-DECISION.md)

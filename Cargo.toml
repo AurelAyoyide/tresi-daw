@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/tresi-core", "crates/tresi-guard", "crates/tresi-rhythm", "crates/tresi-session", "crates/tresi-theory"]
+members = ["crates/tresi-core", "crates/tresi-guard", "crates/tresi-rhythm", "crates/tresi-session", "crates/tresi-style", "crates/tresi-theory"]
 
 [workspace.package]
 version = "0.1.0"

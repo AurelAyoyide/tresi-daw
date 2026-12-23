@@ -1,0 +1,95 @@
+//! Drill (UK) : sombre, à mi-vitesse, des accords courts et froids, une 808 qui glisse. Les suites et les gammes
+//! viennent du moteur 47 (profil drill) ; le ressenti de la mélodie est celui du moteur 41, mesuré
+//! (docs du projet web : RAPPORT-RESSENTI-MELODIES.md).
+
+use tresi_session::groove::Feel;
+use tresi_session::layer::Role;
+use tresi_theory::chord::ChordKind::{Dominant7, Major, Minor};
+use tresi_theory::scale::ScaleId;
+
+use super::steps::{borrowed, on, role};
+use crate::record::{GrooveSpec, Maturity, MelodyFeel, Progression, Provenance, Span, Style, VoicingSpec};
+
+use Provenance::{Convention, Measured};
+
+/// La fiche de la drill.
+pub static DRILL: Style = Style {
+    name: "drill",
+    label: "Drill",
+    maturity: Maturity::Unfinished,
+    // Tempos de la rythmique drill 2 (validée à l'écoute) ; pas de swing.
+    groove: GrooveSpec {
+        tempo: Span { min: 130, max: 155 },
+        default_tempo: 140,
+        feel: Feel::HalfTime,
+        swing: Span { min: 50, max: 50 },
+    },
+    // Le phrygien est la gamme par défaut du style dans le moteur 47 ; lui donner un poids double est une convention.
+    scales: &[
+        (ScaleId::Phrygian, 2),
+        (ScaleId::Minor, 1),
+        (ScaleId::Harmonic, 1),
+        (ScaleId::Major, 1),
+    ],
+    progressions: &[
+        Progression {
+            name: "dark_turnaround",
+            scale: ScaleId::Minor,
+            chords: &[on(0, Minor), on(5, Major), on(2, Major), on(6, Major)],
+            weight: 1,
+        },
+        Progression {
+            name: "cinematic_tension",
+            scale: ScaleId::Major,
+            chords: &[
+                on(5, Minor),
+                on(3, Major),
+                on(0, Major),
+                on(4, Major),
+                on(3, Major),
+                on(5, Minor),
+                on(4, Major),
+            ],
+            weight: 1,
+        },
+        Progression {
+            name: "dark_minor_cadence",
+            scale: ScaleId::Minor,
+            chords: &[on(0, Minor), on(6, Major), on(5, Major), borrowed(4, Dominant7)],
+            weight: 1,
+        },
+    ],
+    // « Cold minor shells » du moteur 47 : 2 ou 3 voix, rarement enrichies, souvent à deux notes.
+    voicing: VoicingSpec {
+        voices: Span { min: 2, max: 3 },
+        extension_chance: 0.08,
+        omit_chance: 0.24,
+        dyad_chance: 0.22,
+        center: 56,
+        max_spread: 22,
+        held: false,
+        provenance: Convention,
+    },
+    // Moteur 41, mesuré à 145 BPM : 1,24 attaque par seconde, 0,31 s de durée médiane, 37 % de croches, 3 % de notes longues.
+    melody: MelodyFeel {
+        attacks_per_second: 1.24,
+        median_seconds: 0.31,
+        short_percent: 37,
+        long_percent: 3,
+        half_time_from_bpm: Some(115),
+        provenance: Measured,
+    },
+    roles: &[
+        // La mélodie principale : environ 2 attaques par mesure à 145 BPM (mesuré, moteur 41).
+        role(Role::Lead, 1.0, (67, 91), (1.5, 3.0), Measured),
+        role(Role::Chords, 1.0, (45, 72), (1.0, 4.0), Convention),
+        // Le motif rapide de cloche ou d'arpège du moteur 43 : une boucle sur quatre, en croches.
+        role(Role::Arp, 0.25, (72, 96), (6.0, 8.0), Convention),
+        role(Role::Counter, 0.4, (60, 84), (0.5, 2.0), Convention),
+        role(Role::Pad, 0.5, (48, 76), (0.25, 1.0), Convention),
+        role(Role::Double, 0.3, (79, 103), (1.5, 3.0), Convention),
+        // La 808 : ses coups viennent de la batterie, ses notes de l'harmonie.
+        role(Role::Bass, 1.0, (24, 52), (2.0, 8.0), Convention),
+    ],
+    doc: "docs/rythmes/DRILL.md",
+};

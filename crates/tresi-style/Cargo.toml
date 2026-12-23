@@ -1,0 +1,18 @@
+[package]
+name = "tresi-style"
+description = "Les fiches de style de Tresi : tout ce qui décrit un style pour la mélodie, en un seul endroit."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+tresi-session.workspace = true
+tresi-theory.workspace = true
+
+[dev-dependencies]
+tresi-rhythm = { path = "../tresi-rhythm" }
+
+[lints]
+workspace = true

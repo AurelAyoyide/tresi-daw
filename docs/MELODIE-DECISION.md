@@ -163,7 +163,9 @@ Chaque étape finit par des tests verts, un commit, et un point avec l'utilisate
    2026-12-23** : le groove (tempo, mesure, ressenti, swing, appuis), l'harmonie, les couches et leurs rôles, la
    demande ; le swing du boom bap et la longueur de chaque boucle viennent du groove, et un test vérifie que le clap
    ou la caisse claire tombe sur chaque contretemps fort du groove.
-4. `tresi-style` : les fiches de drill, boom bap et trap.
+4. `tresi-style` : les fiches de drill, boom bap et trap. **Fait le 2026-12-23** : une fiche par style, en un seul
+   fichier ; chaque valeur dit si elle est mesurée (ressenti de la mélodie, accords tenus de la trap) ou une convention
+   à régler à l'écoute (rôles des couches) ; un test vérifie que chaque fiche dit le même groove que sa rythmique.
 5. `tresi-harmony` : la suite d'accords de ces trois genres.
 6. La basse partagée, d'abord en trap (808 tenue et glissée, sur les accords).
 7. La mélodie principale de ces trois genres, puis l'écoute.
