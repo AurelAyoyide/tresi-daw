@@ -21,20 +21,31 @@ pub struct Track {
     pub notes: Vec<MidiNote>,
 }
 
-/// Le fichier MIDI de `tracks` au tempo `bpm`, en 4/4.
+/// Le fichier MIDI de `tracks` au tempo `bpm`, en 4/4 : une piste de tempo, puis une piste par instrument.
 pub fn file(bpm: u32, tracks: &[Track]) -> Vec<u8> {
     let mut tempo = TrackWriter::new();
-    tempo.meta(0, 0x51, &(60_000_000 / bpm.max(1)).to_be_bytes()[1..]);
-    tempo.meta(0, 0x58, &[4, 2, 24, 8]);
+    write_tempo(&mut tempo, bpm);
     let mut chunks = vec![tempo.finish(0)];
-    chunks.extend(tracks.iter().map(chunk));
+    chunks.extend(tracks.iter().map(|t| chunk(TrackWriter::new(), t)));
     smf_type1(u16::try_from(PPQ).unwrap_or(480), &chunks)
 }
 
-/// Une piste ; à tick égal, une fin de note passe avant un début.
-fn chunk(track: &Track) -> Vec<u8> {
-    let channel = track.channel & 0x0f;
+/// Le fichier MIDI d'un seul instrument : une seule piste, qui porte aussi le tempo. Glissé sur un canal d'un
+/// séquenceur (FL Studio…), il se pose en entier sur ce canal.
+pub fn single(bpm: u32, track: &Track) -> Vec<u8> {
     let mut writer = TrackWriter::new();
+    write_tempo(&mut writer, bpm);
+    smf_type1(u16::try_from(PPQ).unwrap_or(480), &[chunk(writer, track)])
+}
+
+fn write_tempo(writer: &mut TrackWriter, bpm: u32) {
+    writer.meta(0, 0x51, &(60_000_000 / bpm.max(1)).to_be_bytes()[1..]);
+    writer.meta(0, 0x58, &[4, 2, 24, 8]);
+}
+
+/// Une piste ; à tick égal, une fin de note passe avant un début.
+fn chunk(mut writer: TrackWriter, track: &Track) -> Vec<u8> {
+    let channel = track.channel & 0x0f;
     writer.meta_text(0, 0x03, &track.name);
     let mut events = Vec::with_capacity(track.notes.len() * 2 + 1);
     if let Some(program) = track.program {

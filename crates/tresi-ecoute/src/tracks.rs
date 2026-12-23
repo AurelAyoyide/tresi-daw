@@ -1,6 +1,7 @@
 //! Les pistes MIDI d'une boucle.
 
 use crate::midi::{MidiNote, Track};
+use tresi_melody::bass::SAMPLE_TO_PITCH;
 use tresi_rhythm::{Rhythm, TrackKey};
 use tresi_session::groove::Groove;
 use tresi_session::harmony::Harmony;
@@ -9,17 +10,64 @@ use tresi_style::Style;
 use tresi_theory::pitch::Pitch;
 use tresi_theory::voicing::{Range, minimum_movement};
 
-/// La note General MIDI de chaque instrument de batterie.
-const fn drum_note(key: TrackKey) -> Option<u8> {
+/// Le nom de chaque instrument de batterie et sa note General MIDI (pour un kit de batterie).
+const fn drum(key: TrackKey) -> Option<(&'static str, u8)> {
     match key {
-        TrackKey::Kick => Some(36),
-        TrackKey::Snare => Some(38),
-        TrackKey::Clap => Some(39),
-        TrackKey::Hat => Some(42),
-        TrackKey::OpenHat => Some(46),
-        TrackKey::Perc => Some(70),
+        TrackKey::Kick => Some(("kick", 36)),
+        TrackKey::Snare => Some(("snare", 38)),
+        TrackKey::Clap => Some(("clap", 39)),
+        TrackKey::Hat => Some(("hihat", 42)),
+        TrackKey::OpenHat => Some(("openhat", 46)),
+        TrackKey::Perc => Some(("perc", 70)),
         TrackKey::Bass808 => None,
     }
+}
+
+/// Un échantillon se joue à sa hauteur d'origine sur le do central (60) : c'est la note où un échantillonneur
+/// (FL Studio, Ableton…) ne le transpose pas.
+const SAMPLE_ROOT: u8 = 60;
+
+/// Comment écrire les hauteurs : pour un kit General MIDI et des instruments de synthèse, ou pour des échantillons
+/// posés chacun sur son propre canal.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Target {
+    /// Tout dans un fichier : batterie aux notes General MIDI, basse à sa vraie hauteur.
+    GeneralMidi,
+    /// Un fichier par instrument : chaque coup de batterie au do central, la 808 à la hauteur de l'échantillon.
+    Samples,
+}
+
+/// Une piste par instrument de batterie.
+fn drums(rhythm: &Rhythm, target: Target) -> Vec<Track> {
+    let tracks = rhythm
+        .tracks
+        .iter()
+        .filter_map(|(key, notes)| drum(*key).map(|d| (d, notes)));
+    tracks
+        .filter(|(_, notes)| !notes.is_empty())
+        .map(|((name, general), notes)| {
+            let pitch = if target == Target::Samples {
+                SAMPLE_ROOT
+            } else {
+                general
+            };
+            let notes = notes
+                .iter()
+                .map(|n| MidiNote {
+                    start: n.start_tick,
+                    length: n.duration_ticks,
+                    pitch,
+                    velocity: n.velocity,
+                })
+                .collect();
+            Track {
+                name: name.into(),
+                channel: 9,
+                program: None,
+                notes,
+            }
+        })
+        .collect()
 }
 
 /// Le nom d'une tonalité, sans dièse ni bémol écrit (« c », « cs » pour do dièse…).
@@ -27,42 +75,24 @@ pub fn key_name(key: u64) -> &'static str {
     ["c", "cs", "d", "ds", "e", "f", "fs", "g", "gs", "a", "as", "b"][usize::try_from(key % 12).unwrap_or(0)]
 }
 
-/// Toutes les pistes : batterie, basse, accords, mélodie.
-pub fn all(rhythm: &Rhythm, bass: &Layer, chords: &Layer, lead: &Layer) -> Vec<Track> {
-    let drums = rhythm
-        .tracks
-        .iter()
-        .filter_map(|(key, notes)| drum_note(*key).map(|pitch| (pitch, notes)))
-        .flat_map(|(pitch, notes)| {
-            notes.iter().map(move |n| MidiNote {
-                start: n.start_tick,
-                length: n.duration_ticks,
-                pitch,
-                velocity: n.velocity,
-            })
-        })
-        .collect();
-    vec![
-        Track {
-            name: "batterie".into(),
-            channel: 9,
-            program: None,
-            notes: drums,
-        },
-        layer_track("basse", 1, 38, bass),
-        layer_track("accords", 2, 89, chords),
-        layer_track("melodie", 0, 0, lead),
-    ]
+/// Toutes les pistes : un instrument de batterie par piste, puis la basse, les accords, la mélodie.
+pub fn all(rhythm: &Rhythm, bass: &Layer, chords: &Layer, lead: &Layer, target: Target) -> Vec<Track> {
+    let shift = if target == Target::Samples { -SAMPLE_TO_PITCH } else { 0 };
+    let mut tracks = drums(rhythm, target);
+    tracks.push(layer_track("808", 1, 38, bass, shift));
+    tracks.push(layer_track("accords", 2, 89, chords, 0));
+    tracks.push(layer_track("melodie", 0, 0, lead, 0));
+    tracks
 }
 
-fn layer_track(name: &str, channel: u8, program: u8, layer: &Layer) -> Track {
+fn layer_track(name: &str, channel: u8, program: u8, layer: &Layer, shift: i32) -> Track {
     let notes = layer
         .notes()
         .iter()
         .map(|n| MidiNote {
             start: n.start,
             length: n.length,
-            pitch: n.pitch.value(),
+            pitch: u8::try_from((i32::from(n.pitch.value()) + shift).clamp(0, 127)).unwrap_or(0),
             velocity: n.velocity,
         })
         .collect();

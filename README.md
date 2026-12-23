@@ -26,7 +26,8 @@ même boucle de 8 mesures et le même fichier MIDI, octet par octet.
   rythmique, et prend ses notes dans l'accord qui sonne) et la mélodie principale, écrite en phrases (accroche,
   réponse, retour, conclusion) au ressenti mesuré du style.
 - `tresi-ecoute` : écrit des boucles complètes en MIDI pour juger la mélodie à l'écoute :
-  `cargo run --release -p tresi-ecoute -- ecoute 6` (dossier `ecoute/`, ignoré par git).
+  `cargo run --release -p tresi-ecoute -- ecoute 6` (dossier `ecoute/`, ignoré par git) : un dossier par boucle,
+  avec `complet.mid` et un fichier par instrument à glisser sur un canal d'échantillon (FL Studio…).
 - `tresi-session` : le modèle commun d'une session (groove, harmonie, couches et rôles) ; la batterie lit déjà son
   groove.
 - `tresi-style` : les fiches de style (drill, boom bap, trap) : groove, gammes, suites d'accords, disposition des

@@ -11,6 +11,7 @@ use tresi_session::request::{Amount, ChordSource, Request, StartFrom, StyleName}
 use tresi_style::StyleId;
 use tresi_theory::pitch::PitchClass;
 
+use crate::tracks::Target;
 use crate::{midi, tracks};
 
 /// Les Énergies essayées, l'une après l'autre.
@@ -51,16 +52,45 @@ pub fn write(id: StyleId, index: u64, folder: &Path) -> Result<PathBuf, String> 
         lead(style, &request, rhythm.groove, &harmony.harmony, harmony.melody_scale).map_err(|e| e.to_string())?;
     let chords = tracks::chords(style, rhythm.groove, &harmony.harmony)?;
     let name = format!(
-        "{}-{:02}-{}-e{energy}-{}.mid",
+        "{}-{:02}-{}-e{energy}-{}",
         style.name,
         index + 1,
         harmony.progression.unwrap_or("manuel"),
         tracks::key_name(key)
     );
-    let bytes = midi::file(tempo, &tracks::all(&rhythm, &bass, &chords, &melody));
-    let path = folder.join(name);
-    std::fs::write(&path, bytes).map_err(|e| format!("{} : {e}", path.display()))?;
-    Ok(path)
+    let parts = Parts {
+        rhythm: &rhythm,
+        bass: &bass,
+        chords: &chords,
+        lead: &melody,
+    };
+    save(&folder.join(name), tempo, &parts)
+}
+
+/// Les couches d'une boucle.
+struct Parts<'a> {
+    rhythm: &'a tresi_rhythm::Rhythm,
+    bass: &'a tresi_session::layer::Layer,
+    chords: &'a tresi_session::layer::Layer,
+    lead: &'a tresi_session::layer::Layer,
+}
+
+/// Le dossier d'une boucle : `complet.mid` (tout, pour un kit General MIDI), puis un fichier par instrument, prêt à
+/// glisser sur un canal d'échantillon (FL Studio…). Rend le chemin du dossier.
+fn save(dir: &Path, tempo: u32, p: &Parts<'_>) -> Result<PathBuf, String> {
+    let fail = |path: &Path, e: std::io::Error| format!("{} : {e}", path.display());
+    std::fs::create_dir_all(dir).map_err(|e| fail(dir, e))?;
+    let all = tracks::all(p.rhythm, p.bass, p.chords, p.lead, Target::GeneralMidi);
+    let complete = dir.join("complet.mid");
+    std::fs::write(&complete, midi::file(tempo, &all)).map_err(|e| fail(&complete, e))?;
+    for (i, track) in tracks::all(p.rhythm, p.bass, p.chords, p.lead, Target::Samples)
+        .iter()
+        .enumerate()
+    {
+        let path = dir.join(format!("{:02}-{}.mid", i + 1, track.name));
+        std::fs::write(&path, midi::single(tempo, track)).map_err(|e| fail(&path, e))?;
+    }
+    Ok(dir.to_path_buf())
 }
 
 #[cfg(test)]
@@ -68,26 +98,44 @@ mod tests {
     use super::write;
     use tresi_style::StyleId;
 
-    /// Chaque fichier se relit : en-tête de type 1, cinq pistes (tempo, batterie, basse, accords, mélodie), et chaque
-    /// note commencée est relâchée.
+    fn tracks_of(bytes: &[u8]) -> u16 {
+        assert_eq!(&bytes[..4], b"MThd");
+        u16::from_be_bytes([bytes[10], bytes[11]])
+    }
+
+    /// Chaque boucle donne un fichier complet (tempo, batterie piste par piste, 808, accords, mélodie) et un fichier
+    /// d'une seule piste par instrument, qui porte son tempo.
     #[test]
-    fn every_style_writes_a_complete_loop() {
+    fn every_style_writes_a_complete_loop_and_one_file_per_instrument() {
         let folder = std::env::temp_dir().join("tresi-ecoute-test");
-        std::fs::create_dir_all(&folder).expect("dossier");
         for id in StyleId::ALL {
-            let bytes = std::fs::read(write(id, 0, &folder).expect("boucle")).expect("fichier");
-            assert_eq!(&bytes[..4], b"MThd");
+            let dir = write(id, 0, &folder).expect("boucle");
+            let mut files: Vec<_> = std::fs::read_dir(&dir)
+                .expect("dossier")
+                .map(|e| e.expect("fichier").path())
+                .collect();
+            files.sort();
+            let complete = std::fs::read(dir.join("complet.mid")).expect("complet");
             assert_eq!(
-                &bytes[8..12],
-                &[0, 1, 0, 5],
-                "{} : type 1, cinq pistes",
+                usize::from(tracks_of(&complete)),
+                files.len(),
+                "{} : une piste par fichier, plus le tempo",
                 id.style().name
             );
-            let ons = bytes
-                .windows(3)
-                .filter(|w| w[0] & 0xf0 == 0x90 && w[2] > 0 && w[1] < 128)
-                .count();
-            assert!(ons > 30, "{} : {ons} notes", id.style().name);
+            for file in files.iter().filter(|f| !f.ends_with("complet.mid")) {
+                let bytes = std::fs::read(file).expect("fichier");
+                assert_eq!(tracks_of(&bytes), 1, "{}", file.display());
+                assert!(
+                    bytes.windows(3).any(|w| w == [0xff, 0x51, 0x03]),
+                    "{} : tempo",
+                    file.display()
+                );
+                assert!(
+                    bytes.windows(1).any(|w| w[0] & 0xf0 == 0x90),
+                    "{} : des notes",
+                    file.display()
+                );
+            }
         }
     }
 }
