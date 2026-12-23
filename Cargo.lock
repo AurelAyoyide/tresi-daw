@@ -180,6 +180,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "tresi-harmony"
+version = "0.1.0"
+dependencies = [
+ "tresi-core",
+ "tresi-session",
+ "tresi-style",
+ "tresi-theory",
+]
+
+[[package]]
 name = "tresi-rhythm"
 version = "0.1.0"
 dependencies = [

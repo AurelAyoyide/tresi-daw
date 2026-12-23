@@ -1,0 +1,17 @@
+[package]
+name = "tresi-harmony"
+description = "L'harmonie de Tresi : choisir la tonalité, la suite d'accords et la gamme de la mélodie, puis placer les accords."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+tresi-core.workspace = true
+tresi-session.workspace = true
+tresi-style.workspace = true
+tresi-theory.workspace = true
+
+[lints]
+workspace = true

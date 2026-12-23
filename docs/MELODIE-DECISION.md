@@ -166,7 +166,12 @@ Chaque étape finit par des tests verts, un commit, et un point avec l'utilisate
 4. `tresi-style` : les fiches de drill, boom bap et trap. **Fait le 2026-12-23** : une fiche par style, en un seul
    fichier ; chaque valeur dit si elle est mesurée (ressenti de la mélodie, accords tenus de la trap) ou une convention
    à régler à l'écoute (rôles des couches) ; un test vérifie que chaque fiche dit le même groove que sa rythmique.
-5. `tresi-harmony` : la suite d'accords de ces trois genres.
+5. `tresi-harmony` : la suite d'accords de ces trois genres. **Fait le 2026-12-23** : tonalité, suite tirée et
+   penchée par l'ambiance, un accord par mesure de mélodie (deux mesures de batterie en mi-vitesse), gamme de la
+   mélodie qui contient les notes des accords ; accords écrits joués tels quels. **Constat à juger à l'écoute** : avec
+   les suites actuelles, la mélodie de la drill n'est jamais en phrygien ni en mineur harmonique (aucune suite ne
+   contient leur second degré abaissé ou leur septième haussée) ; pour les entendre, la fiche devra recevoir des
+   suites écrites dans ces gammes.
 6. La basse partagée, d'abord en trap (808 tenue et glissée, sur les accords).
 7. La mélodie principale de ces trois genres, puis l'écoute.
 8. Les autres rôles (contre-mélodie, nappe, arpège, doublure), puis l'écoute.
