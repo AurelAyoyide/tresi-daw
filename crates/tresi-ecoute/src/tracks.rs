@@ -2,7 +2,7 @@
 
 use crate::midi::{MidiNote, Track};
 use tresi_melody::bass::SAMPLE_TO_PITCH;
-use tresi_melody::play::{bends, range};
+use tresi_melody::play::{bends, legato, range};
 use tresi_rhythm::{Rhythm, Style as RhythmStyle, TrackKey};
 use tresi_session::groove::Groove;
 use tresi_session::layer::{Layer, Role};
@@ -69,7 +69,16 @@ pub fn all(rhythm: &Rhythm, bass: &Layer, lead: &Layer, layers: &[Layer], play: 
     };
     let groove = rhythm.groove;
     let mut tracks = drums(rhythm);
-    tracks.push(layer_track(bass_name, 1, 38, bass, -SAMPLE_TO_PITCH, play.bass, groove));
+    let (bass, bass_play) = legato_bass(bass, play.bass, groove);
+    tracks.push(layer_track(
+        bass_name,
+        1,
+        38,
+        &bass,
+        -SAMPLE_TO_PITCH,
+        bass_play,
+        groove,
+    ));
     tracks.push(layer_track("melodie", 0, 0, lead, 0, play.lead, groove));
     for (layer, channel) in layers.iter().zip(2_u8..) {
         let (name, program) = role_name(layer.role());
@@ -81,6 +90,17 @@ pub fn all(rhythm: &Rhythm, bass: &Layer, lead: &Layer, layers: &[Layer], play: 
         tracks.push(layer_track(name, channel, program, layer, 0, expression, groove));
     }
     tracks
+}
+
+/// La basse avec ses glissés écrits en notes liées (la note d'où elle glisse passe sous la suivante), et le reste de
+/// son jeu : un séquenceur glisse alors d'une note à l'autre sur un canal en mono avec portamento, sans dépendre de
+/// l'amplitude de pitch bend qu'il lit.
+fn legato_bass(bass: &Layer, play: Expression, groove: Groove) -> (Layer, Expression) {
+    let Some(glide) = play.glide else {
+        return (bass.clone(), play);
+    };
+    let rest = Expression { glide: None, ..play };
+    Layer::new(groove, Role::Bass, legato(bass, glide)).map_or_else(|_| (bass.clone(), play), |layer| (layer, rest))
 }
 
 /// Le nom de fichier d'une couche et son instrument General MIDI.
@@ -160,6 +180,44 @@ mod tests {
                     }
                 }
             }
+        }
+    }
+
+    /// La 808 de la drill et de la trap glisse en notes liées, sans pitch bend ; la mélodie reste droite.
+    #[test]
+    fn the_808_glides_in_overlapping_notes() {
+        for (style, name) in [
+            (tresi_style::StyleId::Drill, "drill"),
+            (tresi_style::StyleId::Trap, "trap"),
+        ] {
+            let mut overlaps = 0;
+            for seed in 1..12_u64 {
+                let code = format!("{name}-1-{}-140-50-0", seed * 7_919);
+                let rhythm = tresi_rhythm::generate(&tresi_rhythm::parse_code(&code).expect("code"));
+                let request = tresi_session::request::Request {
+                    style: tresi_session::request::StyleName::new(name).expect("nom"),
+                    seed: tresi_core::rng::Seed::new(seed).expect("graine"),
+                    key: None,
+                    energy: tresi_session::request::Amount::MIDDLE,
+                    ambiance: tresi_session::request::Amount::MIDDLE,
+                    start: tresi_session::request::StartFrom::Rhythm,
+                    chords: tresi_session::request::ChordSource::Automatic,
+                };
+                let harmony = tresi_harmony::plan(style.style(), &request, rhythm.groove)
+                    .expect("harmonie")
+                    .harmony;
+                let bass = tresi_melody::bass::shared_bass(&rhythm, &harmony).expect("basse");
+                let lead = Layer::new(rhythm.groove, Role::Lead, Vec::new()).expect("couche");
+                let tracks = all(&rhythm, &bass, &lead, &[], style.style().play);
+                let track = tracks.iter().find(|t| t.name == "808").expect("808");
+                assert!(track.bends.is_empty(), "{code} : pas de pitch bend");
+                overlaps += track
+                    .notes
+                    .windows(2)
+                    .filter(|w| w[0].start + w[0].length > w[1].start)
+                    .count();
+            }
+            assert!(overlaps > 5, "{name} : {overlaps} glissés liés");
         }
     }
 }

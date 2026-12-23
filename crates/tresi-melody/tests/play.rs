@@ -6,7 +6,7 @@ use common::cases;
 use tresi_core::rng::Seed;
 use tresi_harmony::plan;
 use tresi_melody::bass::shared_bass;
-use tresi_melody::play::{Bend, bends, range};
+use tresi_melody::play::{Bend, bends, legato, range};
 use tresi_rhythm::{generate, parse_code};
 use tresi_session::groove::Groove;
 use tresi_session::layer::{Layer, LayerNote};
@@ -191,5 +191,43 @@ fn the_bend_range_is_one_of_the_usual_ones() {
     assert_eq!(
         [at(0), at(-150), at(200), at(-201), at(1200), at(-1201)],
         [2, 2, 2, 12, 12, 24]
+    );
+}
+
+#[test]
+fn legato_glides_overlap_the_note_they_slide_from() {
+    let glide = StyleId::Drill.style().play.bass.glide.expect("la 808 glisse");
+    let (mut glides, mut missed) = (0, 0);
+    for (bass, _) in basses() {
+        let (before, after) = (bass.notes(), legato(&bass, glide));
+        assert_eq!(before.len(), after.len());
+        for i in 0..before.len() {
+            let n = before[i];
+            assert_eq!((n.start, n.pitch), (after[i].start, after[i].pitch), "rien ne bouge");
+            let slides = i > 0 && n.glide_from.is_some_and(|f| f != n.pitch);
+            if slides && before[i - 1].pitch == n.glide_from.expect("glissé") {
+                let end = after[i - 1].start + after[i - 1].length;
+                assert!(
+                    end > n.start && end <= n.start + glide.ticks,
+                    "la note d'avant passe sous le glissé"
+                );
+                glides += 1;
+            } else if slides {
+                missed += 1;
+            }
+            let next_slides = before
+                .get(i + 1)
+                .is_some_and(|m| m.glide_from.is_some_and(|f| f == n.pitch && f != m.pitch));
+            if !next_slides {
+                assert_eq!(
+                    after[i].length, n.length,
+                    "une note sans glissé après elle garde sa durée"
+                );
+            }
+        }
+    }
+    assert!(
+        glides > 100 && missed == 0,
+        "{glides} glissés liés, {missed} sans la note d'où ils glissent"
     );
 }

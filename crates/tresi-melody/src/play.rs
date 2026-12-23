@@ -9,7 +9,7 @@ use tresi_core::num::round_half_up;
 use tresi_core::time::{PPQ, STEP_TICKS};
 use tresi_session::groove::Groove;
 use tresi_session::layer::{Layer, LayerNote};
-use tresi_style::play::{Expression, Vibrato};
+use tresi_style::play::{Expression, Glide, Vibrato};
 
 /// Un point de la courbe : à partir de `tick`, la hauteur jouée est la note écrite décalée de `cents`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -112,4 +112,22 @@ fn vibrato(n: &LayerNote, v: Vibrato, groove: Groove, settled: u32) -> Vec<Bend>
             }
         })
         .collect()
+}
+
+/// Les notes de `layer` avec leurs glissés écrits en notes liées : la note d'où une note glisse se prolonge sous elle
+/// de `glide.ticks` (sans dépasser la note qui glisse). C'est l'écriture d'usage d'une 808 dans un séquenceur : un
+/// canal en mono avec portamento glisse d'une note à l'autre quand elles se chevauchent, sans pitch bend.
+#[must_use]
+pub fn legato(layer: &Layer, glide: Glide) -> Vec<LayerNote> {
+    let mut notes = layer.notes().to_vec();
+    for i in 1..notes.len() {
+        let (previous, n) = (notes[i - 1], notes[i]);
+        if n.glide_from
+            .is_some_and(|from| from == previous.pitch && from != n.pitch)
+        {
+            let reach = n.start - previous.start + glide.ticks.min(n.length);
+            notes[i - 1].length = previous.length.max(reach);
+        }
+    }
+    notes
 }
