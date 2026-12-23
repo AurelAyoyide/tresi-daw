@@ -37,6 +37,8 @@ pub struct LayerNote {
     pub pitch: Pitch,
     /// La vélocité, de 1 à 127.
     pub velocity: u8,
+    /// La hauteur d'où la note glisse jusqu'à la sienne (une 808, un portamento), ou rien.
+    pub glide_from: Option<Pitch>,
 }
 
 /// Une couche : son rôle et ses notes, rangées par départ.

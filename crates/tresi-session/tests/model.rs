@@ -41,6 +41,7 @@ fn note(start: u32, pitch: u8, velocity: u8) -> LayerNote {
         length: 240,
         pitch: Pitch::new(pitch).expect("note"),
         velocity,
+        glide_from: None,
     }
 }
 
