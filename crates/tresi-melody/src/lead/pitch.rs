@@ -8,6 +8,7 @@ use tresi_core::convert::{int, position, small};
 use tresi_core::num::round_half_up;
 use tresi_core::rng::Rng;
 use tresi_theory::chord::Chord;
+use tresi_theory::pc_set::PitchClassSet;
 use tresi_theory::pitch::{Pitch, PitchClass};
 
 use super::rhythm::Hit;
@@ -132,7 +133,17 @@ impl Palette {
 
     /// Une note tenue à un demi-ton d'une note de l'accord, sans en être une, frotte.
     fn rubs(chord: &Chord, pitch: Pitch) -> bool {
-        !chord.contains(pitch.class()) && [1, -1].iter().any(|&d| chord.contains(pitch.class().transpose(d)))
+        crate::support::rubs(chord, pitch)
+    }
+
+    /// `pitch`, ou, sur un accord emprunté, la note altérée de l'accord qu'elle contredirait d'un demi-ton.
+    #[must_use]
+    pub fn borrow(&self, chord: &Chord, pitch: Pitch) -> Pitch {
+        let scale = self
+            .pool
+            .iter()
+            .fold(PitchClassSet::EMPTY, |set, p| set.with(p.class()));
+        crate::support::borrowed_twin(chord, scale, pitch).unwrap_or(pitch)
     }
 
     /// `pitch`, ou sa voisine de la gamme qui ne frotte pas si elle est tenue (deux cases ou plus).
@@ -193,7 +204,7 @@ pub fn pitches(rng: &mut Rng, palette: &Palette, phrase: &Phrase<'_>, shape: Sha
         } else {
             step(rng, palette, &out, target)
         };
-        out.push(palette.settle(chord, pitch, hit.length, previous));
+        out.push(palette.borrow(chord, palette.settle(chord, pitch, hit.length, previous)));
     }
     out
 }

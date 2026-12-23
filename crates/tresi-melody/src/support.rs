@@ -11,6 +11,7 @@ use tresi_session::request::Request;
 use tresi_style::Style;
 use tresi_style::record::RoleSpec;
 use tresi_theory::chord::Chord;
+use tresi_theory::pc_set::PitchClassSet;
 use tresi_theory::pitch::Pitch;
 use tresi_theory::scale::ScaleId;
 use tresi_theory::voicing::Range;
@@ -91,4 +92,25 @@ pub fn chord_at(harmony: &Harmony, step: u32) -> Chord {
 /// Une vélocité autour de `base`, à cinq près, bornée de 1 à 127.
 pub fn velocity(rng: &mut Rng, base: f64) -> u8 {
     byte(round_half_up((base + (rng.next_f64() - 0.5) * 10.0).clamp(1.0, 127.0)))
+}
+
+/// Vrai si `pitch`, sans être une note de `chord`, sonne à un demi-ton de l'une d'elles.
+#[must_use]
+pub fn rubs(chord: &Chord, pitch: Pitch) -> bool {
+    !chord.contains(pitch.class()) && [1, -1].iter().any(|&d| chord.contains(pitch.class().transpose(d)))
+}
+
+/// La note empruntée que `pitch` contredit : une note de `chord` hors de `scale`, à un demi-ton de `pitch`, qui n'est
+/// pas elle-même dans l'accord. Sur un accord emprunté, la mélodie prend cette note au lieu de la contredire.
+#[must_use]
+pub fn borrowed_twin(chord: &Chord, scale: PitchClassSet, pitch: Pitch) -> Option<Pitch> {
+    if chord.contains(pitch.class()) {
+        return None;
+    }
+    [1, -1].into_iter().find_map(|d| {
+        let class = pitch.class().transpose(d);
+        (chord.contains(class) && !scale.contains(class))
+            .then(|| pitch.transpose(d))
+            .flatten()
+    })
 }

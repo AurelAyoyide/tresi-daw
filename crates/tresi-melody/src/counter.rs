@@ -8,7 +8,7 @@ use tresi_session::layer::{Layer, LayerNote, Role};
 use tresi_theory::pitch::Pitch;
 use tresi_theory::voicing::Range;
 
-use crate::support::{Ctx, velocity};
+use crate::support::{Ctx, rubs, velocity};
 
 const SALT: u32 = 0x434f_554e;
 
@@ -110,18 +110,12 @@ fn round_up(tick: u32) -> u32 {
 }
 
 /// Un degré de la gamme de la mélodie à l'inverse de la mélodie : vers le bas si elle remonte, sinon vers le haut ;
-/// une note de l'accord si elle tombe sur un appui.
+/// une note de l'accord si elle tombe sur un appui, jamais une note qui frotte contre l'accord.
 fn step_away(cx: &Ctx<'_>, pool: &[Pitch], from: Pitch, rising: bool, at: u32) -> Pitch {
     let scale = cx.melody_scale.scale().classes(cx.harmony.tonic());
     let chord = cx.chord_at(at / STEP_TICKS);
     let strong = (at / STEP_TICKS).is_multiple_of(8);
-    let fits = |p: &Pitch| {
-        if strong {
-            chord.contains(p.class())
-        } else {
-            scale.contains(p.class())
-        }
-    };
+    let fits = |p: &Pitch| chord.contains(p.class()) || !strong && scale.contains(p.class()) && !rubs(&chord, *p);
     let toward: Vec<Pitch> = if rising {
         pool.iter()
             .rev()
