@@ -1,7 +1,7 @@
 # Tresi DAW
 
 Le moteur musical de Tresi, en Rust : des boucles et des fichiers MIDI reproductibles à partir d'un simple code, et
-à terme la base d'une station de travail audio (DAW).
+à terme la base d'une station de travail audio (DAW), native sur ordinateur et sur mobile.
 
 Un code de rythme comme `trap-4-118743-140-50-0` (style, version, graine, tempo, énergie, tonalité) donne toujours la
 même boucle de 8 mesures et le même fichier MIDI, octet par octet.
@@ -13,14 +13,13 @@ même boucle de 8 mesures et le même fichier MIDI, octet par octet.
 | Rythme : drill, boom bap, trap | fini (boucles validées à l'écoute) |
 | Rythme : rage | pas fini, voir `docs/rythmes/RAGE.md` |
 | Mélodie | pas encore portée |
-| Liaison navigateur (WASM) | compile, pas encore utilisée par une page |
+| Plateformes | moteur natif portable (Windows, Linux, macOS, Android, iOS) ; pas de web |
 
 ## Crates
 
 - `tresi-core` : hasard reproductible des graines, arrondi, conversions vérifiées, temps, écriture MIDI. Aucune
   dépendance.
 - `tresi-rhythm` : les styles de rythme, leurs codes, l'export MIDI.
-- `tresi-wasm` : la liaison navigateur (`wasm-bindgen`), mince.
 - `tresi-guard` : les règles de taille du code, vérifiées par `cargo test` (jamais embarqué).
 
 ## Commandes
@@ -29,7 +28,6 @@ même boucle de 8 mesures et le même fichier MIDI, octet par octet.
 cargo test
 cargo clippy --all-targets -- -D warnings
 cargo fmt --all --check
-cargo build -p tresi-wasm --target wasm32-unknown-unknown --release
 ```
 
 Rust 1.100.1 est épinglé dans `rust-toolchain.toml`.

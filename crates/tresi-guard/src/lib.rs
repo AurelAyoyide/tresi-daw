@@ -4,7 +4,7 @@
 //! - un fichier `.rs` fait au plus [`MAX_FILE_LINES`] lignes.
 //!
 //! Le test `tests/size.rs` parcourt tous les crates du workspace (sources et tests). Ce crate n'est utilisé par aucun
-//! autre : il ne part ni dans le WASM ni dans le moteur.
+//! autre : il ne part jamais dans le moteur.
 
 mod scan;
 

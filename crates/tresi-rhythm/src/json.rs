@@ -1,4 +1,4 @@
-//! La boucle en JSON compact, dans un ordre de clés fixé (sorties de référence et liaison WASM).
+//! La boucle en JSON compact, dans un ordre de clés fixé (sorties de référence, échanges avec une application).
 
 use std::fmt::{Display, Write};
 

@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/tresi-core", "crates/tresi-guard", "crates/tresi-rhythm", "crates/tresi-wasm"]
+members = ["crates/tresi-core", "crates/tresi-guard", "crates/tresi-rhythm"]
 
 [workspace.package]
 version = "0.1.0"
@@ -11,7 +11,6 @@ license = "UNLICENSED"
 
 [workspace.dependencies]
 tresi-core = { path = "crates/tresi-core" }
-tresi-rhythm = { path = "crates/tresi-rhythm" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

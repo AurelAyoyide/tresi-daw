@@ -14,19 +14,17 @@ Statut : **plan validé par l'utilisateur le 2026-12-23 ; rythme porté** (voir 
   Les conversions entre nombres ne vivent que dans `tresi_core::convert` (fonctions nommées et vérifiées) ;
   clippy refuse toute conversion `as` ailleurs. 11 tests de règles musicales disent quelle règle est cassée.
 
-- Fait : `tresi-core`, `tresi-rhythm` (drill, boom bap 1 et 2, trap 1 à 4 et ses 7 pistes, rage 1) et `tresi-wasm`
-  (compile pour `wasm32-unknown-unknown`, pas encore branché dans la page Rythmique).
+- Fait : `tresi-core`, `tresi-rhythm` (drill, boom bap 1 et 2, trap 1 à 4 et ses 7 pistes, rage 1) ; la liaison
+  navigateur `tresi-wasm` a existé puis a été retirée le 2026-12-23 (voir « Plateformes »).
 - Parité : **2 318 codes** comparés au JavaScript gelé, aucun écart (2 262 codes acceptés : la boucle, le MIDI complet
   et chaque piste seule, octet par octet, les noms de fichiers ; 56 codes refusés avec le même message). Le test a été
   vérifié en le cassant exprès : un poids de kick changé de 0,1 à 0,11 donne 73 écarts, un glissé de 808 de 91 ticks
   au lieu de 90 en donne 3 741.
 - Écart avec le plan : les références versionnées sont des empreintes SHA-256 (2,5 Mo) ; les références en clair
   pèsent 44 Mo, elles restent hors de git et se régénèrent depuis le projet web avec `node tools/rust-golden/dump-rhythm.mjs --full`.
-- La liaison WASM rend la boucle et les styles en texte JSON (à lire avec `JSON.parse`), pas en objet.
-- Pas encore vérifié : la liaison WASM appelée depuis un navigateur (il faut `wasm-pack`, pas installé).
 
 Commandes, à la racine du dépôt : `cargo test`, `cargo clippy --all-targets -- -D warnings`, `cargo fmt --all --check`,
-`cargo build -p tresi-wasm --target wasm32-unknown-unknown --release`. Rust 1.100.1 est épinglé dans
+Rust 1.100.1 est épinglé dans
 `rust-toolchain.toml` (chaîne `x86_64-pc-windows-gnu` sur la machine de développement).
 
 Le moteur JavaScript est gelé (mélodie moteur 47 ; rythmes drill 2, boom bap 2, trap 4, rage 1). Le portage en Rust
@@ -40,8 +38,8 @@ référence : tant que la parité n'est pas prouvée, c'est lui que l'applicatio
    trap 1 à 3) rejouent aussi leur boucle.
 2. **Code de niveau production.** Petits fichiers (cible 150 lignes, plafond 250), fonctions courtes (cible 40 lignes),
    un module par idée, aucun `unsafe`, erreurs typées, aucune panique sur une entrée utilisateur.
-3. **Un seul cœur, plusieurs sorties.** Le même code tourne en test natif (`cargo test`), dans le navigateur (WASM)
-   et plus tard dans un outil en ligne de commande.
+3. **Un seul cœur, toutes les plateformes natives.** Le même code tourne sous Windows, Linux, macOS, Android et iOS :
+   le moteur ne fait que des calculs (ni fichiers, ni réseau, ni appels au système). Pas de web dans ce dépôt.
 
 Ce qui n'est pas visé maintenant : changer un son, une règle ou un poids. Le portage est une traduction fidèle ;
 toute amélioration musicale viendra après, avec une nouvelle version de moteur.
@@ -55,7 +53,7 @@ tresi-daw/                (ce dépôt ; à l'origine melodymind/rust/)
   crates/
     tresi-core/           sans dépendance : hasard, arrondi, conversions vérifiées, temps, MIDI
     tresi-rhythm/         les 4 styles de rythme, les codes, l'export MIDI
-    tresi-wasm/           liaison navigateur (wasm-bindgen), mince
+    tresi-guard/          règles de taille du code, vérifiées par cargo test
     tresi-melody/         plus tard
   docs/ARCHITECTURE.md    ce plan
   fixtures/
@@ -67,9 +65,9 @@ melodymind/tools/rust-golden/   dans le projet web : le seul pont avec le JavaSc
   frozen-js.json          empreintes du JS gelé ; `npm test` lance `--check`
 ```
 
-Dépendances entre crates : `tresi-rhythm` dépend de `tresi-core` ; `tresi-wasm` dépend des deux ; rien ne dépend de
-`tresi-wasm`. `tresi-core` n'a aucune dépendance externe. Dépendances externes prévues : `wasm-bindgen` (liaison),
-`serde_json` en dépendance de test seulement (lecture des références). Pas de `thiserror` : les erreurs sont des
+Dépendances entre crates : `tresi-rhythm` dépend de `tresi-core` ; `tresi-guard` ne dépend de
+rien du moteur et rien ne dépend de lui. `tresi-core` n'a aucune dépendance externe. Dépendances externes : `serde_json` et `sha2` pour les tests seulement
+(lecture des références), `syn` et `proc-macro2` dans `tresi-guard` seulement. Pas de `thiserror` : les erreurs sont des
 `enum` écrites à la main, `Display` en français, comme les messages du JS.
 
 ## 3. `tresi-core`
@@ -166,7 +164,7 @@ pub enum Maturity {
 }
 ```
 
-`Style::maturity()` le rend, la liaison WASM l'expose (la page peut afficher « pas fini »), et un test vérifie que
+`Style::maturity()` le rend (une application peut afficher « pas fini »), et un test vérifie que
 le tableau ci-dessous et le code disent la même chose. Un genre ne passe à `Finished` que sur une validation de
 l'utilisateur à l'écoute, notée avec sa date.
 
@@ -182,17 +180,16 @@ française, trap mélodique, plugg, trap de Detroit, reggaeton, lo-fi… Ils ne 
 tenue dans `docs/RYTHMIQUE-FEUILLE-DE-ROUTE.md` du projet web). Le portage de la rage reprend la version 1 telle quelle : la parité
 prouve la traduction, pas que le genre est fini.
 
-## 5. `tresi-wasm`
+## 5. Plateformes
 
-Une couche mince, sans logique : chaque fonction lit, appelle `tresi-rhythm`, rend le résultat.
+Ce dépôt vise les applications natives : Windows, Linux, macOS, Android, iOS. Pas de web : l'application web de Tresi
+reste en JavaScript dans son propre projet.
 
-- `generate_rhythm(code: &str) -> Result<JsValue, JsError>` : la boucle, même forme d'objet que le JS ;
-- `rhythm_midi(code: &str, tracks: Option<Vec<String>>) -> Result<Vec<u8>, JsError>` : le fichier MIDI ;
-- `rhythm_file_name(code: &str, track: Option<String>) -> Result<String, JsError>` ;
-- `rhythm_styles() -> JsValue` : les styles, leurs plages de tempo, leurs pistes et leur état (fini ou pas fini).
-
-Construction avec `wasm-pack build --target web`. Le branchement dans la page Rythmique est une étape à part, après
-la parité, derrière un choix explicite : rien ne change pour l'utilisateur tant qu'elle n'est pas faite.
+- **Ordinateurs** : le futur DAW est une application Rust qui utilise directement les crates du moteur, sans liaison.
+- **Android et iOS** : une liaison vers Kotlin et Swift (par exemple UniFFI), dans un petit crate à part (`tresi-ffi`),
+  créé le jour où l'application mobile commence.
+- Une liaison navigateur (`tresi-wasm`) a existé au début ; elle a été retirée le 2026-12-23 (elle reste dans
+  l'historique git).
 
 ## 6. Tests
 
@@ -222,7 +219,6 @@ la parité, derrière un choix explicite : rien ne change pour l'utilisateur tan
 3. Script de références Node, puis les styles un par un, chacun fini quand sa parité passe : drill, boom bap, rage,
    trap (4 versions).
 4. Export MIDI et noms de fichiers, parité des fichiers entiers et des pistes seules.
-5. Liaison WASM qui compile (`wasm32-unknown-unknown`).
 
 **Fini quand** : la parité passe sur les 4 styles et toutes leurs versions, `cargo test` et `cargo clippy` sont propres,
 commits locaux seulement. Le moteur JavaScript n'est pas modifié (un test vérifie que `src/rhythm/` est identique au
@@ -234,7 +230,7 @@ Rust n'est pas installé, et les outils de compilation de Visual Studio non plus
 
 - **Proposé : `rustup` avec la chaîne `x86_64-pc-windows-gnu`**, qui apporte son propre éditeur de liens ; aucun
   autre logiciel à installer (environ 1 Go). Commande : `winget install Rustlang.Rustup`, puis
-  `rustup-init -y --default-host x86_64-pc-windows-gnu`, puis `rustup target add wasm32-unknown-unknown`.
+  `rustup-init -y --default-host x86_64-pc-windows-gnu`.
 - Autre choix : la chaîne `msvc`, la plus courante sous Windows, mais qui demande Visual Studio Build Tools
   (plusieurs Go).
 
