@@ -97,6 +97,7 @@ struct Parts<'a> {
 fn save(dir: &Path, tempo: u32, p: &Parts<'_>) -> Result<PathBuf, String> {
     let fail = |path: &Path, e: std::io::Error| format!("{} : {e}", path.display());
     std::fs::create_dir_all(dir).map_err(|e| fail(dir, e))?;
+    clear(dir).map_err(|e| fail(dir, e))?;
     let all = tracks::all(p.rhythm, p.bass, p.lead, p.layers, p.play);
     let complete = dir.join("complet.mid");
     std::fs::write(&complete, midi::file(tempo, &all)).map_err(|e| fail(&complete, e))?;
@@ -105,6 +106,18 @@ fn save(dir: &Path, tempo: u32, p: &Parts<'_>) -> Result<PathBuf, String> {
         std::fs::write(&path, midi::single(tempo, track)).map_err(|e| fail(&path, e))?;
     }
     Ok(dir.to_path_buf())
+}
+
+/// Retire les MIDI d'une écriture précédente : une boucle qui a moins de pistes qu'avant ne doit pas garder un
+/// ancien fichier (une piste d'une autre version, glissée par erreur dans FL Studio). Seuls les `.mid` partent.
+fn clear(dir: &Path) -> std::io::Result<()> {
+    for entry in std::fs::read_dir(dir)? {
+        let path = entry?.path();
+        if path.is_file() && path.extension().is_some_and(|e| e.eq_ignore_ascii_case("mid")) {
+            std::fs::remove_file(&path)?;
+        }
+    }
+    Ok(())
 }
 
 #[cfg(test)]
@@ -152,5 +165,19 @@ mod tests {
                 );
             }
         }
+    }
+
+    /// Réécrire une boucle retire les MIDI qui ne lui appartiennent plus, et seulement eux.
+    #[test]
+    fn rewriting_a_loop_drops_stale_midi_files() {
+        let folder = std::env::temp_dir().join("tresi-ecoute-stale");
+        let _ = std::fs::remove_dir_all(&folder);
+        let dir = write(StyleId::Trap, 1, &folder).expect("boucle");
+        std::fs::write(dir.join("99-ancienne.mid"), b"MThd").expect("vieux fichier");
+        std::fs::write(dir.join("notes.txt"), b"garde-moi").expect("note");
+        assert_eq!(write(StyleId::Trap, 1, &folder).expect("boucle"), dir);
+        assert!(!dir.join("99-ancienne.mid").exists(), "le vieux MIDI part");
+        assert!(dir.join("notes.txt").exists(), "un fichier qui n'est pas un MIDI reste");
+        assert!(dir.join("complet.mid").exists());
     }
 }
