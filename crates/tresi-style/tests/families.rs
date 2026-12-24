@@ -41,7 +41,8 @@ fn rhythm_codes_keep_their_drill_prefix() {
 }
 
 #[test]
-fn hood_trap_plugg_and_rage_belong_to_the_trap_family() {
+fn hood_trap_super_trap_plugg_and_rage_belong_to_the_trap_family() {
+    assert_eq!(StyleId::SuperTrap.family(), Family::Trap);
     assert_eq!(StyleId::Rage.family(), Family::Trap);
     assert_eq!(StyleId::HoodTrap.family(), Family::Trap);
     assert_eq!(StyleId::Trap.family(), Family::Trap);

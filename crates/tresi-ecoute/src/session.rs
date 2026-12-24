@@ -24,6 +24,7 @@ fn rhythm_style(id: StyleId) -> RhythmStyle {
         StyleId::BoomBap => RhythmStyle::BoomBap,
         StyleId::Trap => RhythmStyle::Trap,
         StyleId::HoodTrap => RhythmStyle::HoodTrap,
+        StyleId::SuperTrap => RhythmStyle::SuperTrap,
         StyleId::Rage => RhythmStyle::Rage,
     }
 }

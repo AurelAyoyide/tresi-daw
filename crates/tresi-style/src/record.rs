@@ -34,7 +34,7 @@ pub enum Family {
     Drill,
     /// Boom bap.
     BoomBap,
-    /// Trap et ses descendants (hood trap, plugg, rage).
+    /// Trap et ses descendants (hood trap, super trap, plugg, rage).
     Trap,
 }
 
