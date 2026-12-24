@@ -6,7 +6,7 @@ use tresi_core::weights::pick_index;
 use tresi_session::harmony::ChordEvent;
 use tresi_session::request::Amount;
 use tresi_style::Style;
-use tresi_style::record::Progression;
+use tresi_style::record::{ChordPace, Progression};
 use tresi_theory::pitch::{OCTAVE, PitchClass};
 use tresi_theory::scale::ScaleId;
 
@@ -27,6 +27,12 @@ pub fn progression<'a>(rng: &mut Rng, style: &'a Style, ambiance: Amount) -> &'a
         .collect();
     let index = pick_index(rng, &weights).unwrap_or(0);
     &style.progressions[index]
+}
+
+/// La durée des accords, tirée dans la fiche ; une mesure de mélodie si la fiche n'en dit rien.
+pub fn pace(rng: &mut Rng, style: &Style) -> ChordPace {
+    let weights: Vec<f64> = style.chord_pace.iter().map(|&(_, w)| f64::from(w)).collect();
+    pick_index(rng, &weights).map_or(ChordPace::MelodyBar, |i| style.chord_pace[i].0)
 }
 
 /// La gamme de la mélodie : une couleur de la fiche qui contient toutes les notes des accords non empruntés, tirée

@@ -1,11 +1,13 @@
 //! Les règles de l'harmonie, vérifiées sur des centaines de graines pour chaque style.
 
 use tresi_core::rng::Seed;
+use tresi_harmony::place::chord_steps;
 use tresi_harmony::{HarmonyPlan, plan};
 use tresi_session::error::SessionError;
 use tresi_session::groove::{Groove, Meter, Swing, Tempo};
 use tresi_session::harmony::ChordEvent;
 use tresi_session::request::{Amount, ChordSource, Request, StartFrom, StyleName};
+use tresi_style::record::ChordPace;
 use tresi_style::{Style, StyleId};
 use tresi_theory::chord::{Chord, ChordKind, on_degree};
 use tresi_theory::pitch::PitchClass;
@@ -76,27 +78,59 @@ fn chords_cover_the_whole_loop_end_to_end() {
 }
 
 #[test]
-fn a_chord_lasts_one_melody_bar() {
-    let trap = StyleId::Trap.style();
-    assert!(
-        auto(trap, 1, 50).harmony.chords().iter().all(|c| c.length == 32),
+fn a_chord_lasts_what_the_sheet_draws() {
+    let trap = groove(StyleId::Trap.style());
+    assert_eq!(
+        chord_steps(trap, 4, ChordPace::MelodyBar),
+        32,
         "mi-vitesse : deux mesures"
     );
-    let boombap = StyleId::BoomBap.style();
-    assert!(
-        auto(boombap, 1, 50).harmony.chords().iter().all(|c| c.length == 16),
-        "normal : une mesure"
+    assert_eq!(chord_steps(trap, 4, ChordPace::DrumBar), 16, "une mesure de batterie");
+    assert_eq!(
+        chord_steps(trap, 1, ChordPace::Held),
+        trap.loop_steps(),
+        "tenu : toute la boucle"
     );
-    let drill = StyleId::UkDrill.style();
-    let long = (0..SEEDS)
-        .map(|s| auto(drill, s, 50))
-        .find(|p| p.progression == Some("cinematic_tension"));
-    let long = long.expect("la suite de sept accords est tirée");
-    assert!(
-        long.harmony.chords().iter().all(|c| c.length == 16),
+    let boombap = groove(StyleId::BoomBap.style());
+    assert_eq!(chord_steps(boombap, 4, ChordPace::MelodyBar), 16, "normal : une mesure");
+    assert_eq!(
+        chord_steps(trap, 7, ChordPace::MelodyBar),
+        16,
         "sept accords : raccourcis de moitié"
     );
-    assert_eq!(long.harmony.chords().len(), 8);
+}
+
+/// La part (en %) des boucles dont la suite revient toutes les quatre mesures ou moins, et de celles qui tiennent un
+/// seul accord.
+fn paces(id: StyleId) -> (f64, f64) {
+    let style = id.style();
+    let (mut short, mut held) = (0.0, 0.0);
+    for seed in 0..SEEDS {
+        let chords = auto(style, seed, 50).harmony.chords().to_vec();
+        if chords.len() == 1 {
+            held += 1.0;
+        } else if chords.iter().all(|c| c.length <= 16) {
+            short += 1.0;
+        }
+    }
+    let total = f64::from(u32::try_from(SEEDS).expect("petit"));
+    (100.0 * short / total, 100.0 * held / total)
+}
+
+/// Mesuré sur les kits (`docs/mesures/MELODIES-REPRISES.md`) : la suite revient toutes les 4 mesures ou moins dans
+/// 66 % des boucles de trap et 63 % de UK drill ; un seul accord dans 10 % et 37 %.
+#[test]
+fn chords_turn_as_often_as_in_the_kits() {
+    let (short, held) = paces(StyleId::Trap);
+    assert!(
+        (56.0..=76.0).contains(&short) && (4.0..=17.0).contains(&held),
+        "trap : {short:.0} % / {held:.0} %"
+    );
+    let (short, held) = paces(StyleId::UkDrill);
+    assert!(
+        (53.0..=73.0).contains(&short) && (27.0..=47.0).contains(&held),
+        "UK drill : {short:.0} % / {held:.0} %"
+    );
 }
 
 #[test]

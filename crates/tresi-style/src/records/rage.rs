@@ -11,7 +11,8 @@ use tresi_theory::scale::ScaleId;
 use super::steps::{on, role};
 use crate::record::PhraseForm::{AaabClose, AabaClose, Aabc, AbAbClose, Abac};
 use crate::record::{
-    Family, GrooveSpec, Maturity, MelodyFeel, Phrasing, Progression, Provenance, Pulse, Span, Style, VoicingSpec,
+    ChordPace, Family, GrooveSpec, Maturity, MelodyFeel, Phrasing, Progression, Provenance, Pulse, Span, Style,
+    VoicingSpec,
 };
 
 use Provenance::{Convention, Measured};
@@ -65,6 +66,8 @@ pub static RAGE: Style = Style {
     ],
     // Moteur 47, « empilements de synthés larges » : 3 à 4 voix autour du mi bémol 3 sur 26 demi-tons, peu de
     // couleurs ajoutées. Tenus comme des nappes (convention : le moteur 47 les jouait en nappe).
+    // Un accord par mesure de mélodie : convention du moteur 47, pas encore mesurée pour ce style.
+    chord_pace: &[(ChordPace::MelodyBar, 1)],
     voicing: VoicingSpec {
         voices: Span { min: 3, max: 4 },
         extension_chance: 0.1,

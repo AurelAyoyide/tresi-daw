@@ -10,7 +10,8 @@ use tresi_theory::scale::ScaleId;
 use super::steps::{borrowed, on, role};
 use crate::record::PhraseForm::{Aaaa, Aabc, AbAbClose, AbAbVaried, Abab, Abcb};
 use crate::record::{
-    Family, GrooveSpec, Maturity, MelodyFeel, Phrasing, Progression, Provenance, Pulse, Span, Style, VoicingSpec,
+    ChordPace, Family, GrooveSpec, Maturity, MelodyFeel, Phrasing, Progression, Provenance, Pulse, Span, Style,
+    VoicingSpec,
 };
 
 use Provenance::{Convention, Measured};
@@ -64,6 +65,9 @@ pub static UK_DRILL: Style = Style {
         },
     ],
     // « Cold minor shells » du moteur 47 : 2 ou 3 voix, rarement enrichies, souvent à deux notes.
+    // Mesuré le 2026-12-24 sur les 27 mélodies du kit PRODBYLJS (docs/mesures/MELODIES-REPRISES.md) : la suite revient
+    // toutes les 2 ou 4 mesures dans 63 % des boucles, un seul accord dans 37 %, jamais toutes les 8 mesures.
+    chord_pace: &[(ChordPace::DrumBar, 63), (ChordPace::Held, 37)],
     voicing: VoicingSpec {
         voices: Span { min: 2, max: 3 },
         extension_chance: 0.08,

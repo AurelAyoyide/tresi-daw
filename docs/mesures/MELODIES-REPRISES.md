@@ -58,5 +58,12 @@ neuve.
   (`crates/tresi-style/src/records/trap.rs`, `uk_drill.rs`) ; le moteur sait reprendre une phrase telle quelle ou
   avec sa fin changée (`crates/tresi-melody/src/lead/form.rs`). Le test `crates/tresi-melody/tests/repeats.rs`
   vérifie la part de reprises et de fins neuves face au kit.
-- **La suite d'accords** : nos accords s'étalent sur toute la boucle sans jamais revenir, si bien qu'une phrase
-  reprise tombe sur un autre accord et change ses notes. C'est le chantier suivant de l'harmonie.
+- **La suite d'accords** (fait le 2026-12-24) : nos accords s'étalaient sur toute la boucle sans jamais revenir
+  (un accord par mesure de mélodie, soit deux mesures en mi-vitesse), si bien qu'une phrase reprise tombait sur un
+  autre accord et changeait ses notes. La fiche tire maintenant la durée des accords (`ChordPace`) : une mesure de
+  batterie (la suite revient toutes les 4 mesures), une mesure de mélodie, ou un seul accord tenu, avec les poids
+  mesurés en trap et en UK drill ; les autres styles gardent une mesure de mélodie. Le test
+  `chords_turn_as_often_as_in_the_kits` (`crates/tresi-harmony/tests/plan.rs`) vérifie les parts.
+- **Résultat sur les boucles d'écoute** (6 par style) : en trap, A B A B 2, A A B B 1, A B A C 1, A B C D 2 ; la
+  quatrième phrase rejoue une phrase d'avant dans 3 boucles sur 6, garde sa première mesure dans les 3 autres,
+  n'est jamais neuve.

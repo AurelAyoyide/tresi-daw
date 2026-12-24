@@ -206,6 +206,10 @@ Chaque étape finit par des tests verts, un commit, et un point avec l'utilisate
 
 ## 9. Ce qui reste ouvert
 
+- **Les reprises et la suite d'accords** (2026-12-24) : mesurées sur 127 vraies mélodies de trap et de UK drill
+  (`docs/mesures/MELODIES-REPRISES.md`). La mélodie reprend maintenant sa figure comme elles, et la suite d'accords
+  revient toutes les quatre mesures le plus souvent ; à juger à l'écoute.
+
 - **Le lead de synthé de la rage** (écoute du 2026-12-24) : comparée aux type beats de rage, notre rage n'a
   qu'une différence, la mélodie de synthé ; la rythmique tient. C'est un cas à servir dans le chantier de la mélodie.
 

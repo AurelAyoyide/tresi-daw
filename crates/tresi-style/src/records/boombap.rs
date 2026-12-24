@@ -10,7 +10,8 @@ use tresi_theory::scale::ScaleId;
 use super::steps::{borrowed, on, role};
 use crate::record::PhraseForm::{AaabClose, AabaClose, Aabc, AbAbClose, Abac};
 use crate::record::{
-    Family, GrooveSpec, Maturity, MelodyFeel, Phrasing, Progression, Provenance, Pulse, Span, Style, VoicingSpec,
+    ChordPace, Family, GrooveSpec, Maturity, MelodyFeel, Phrasing, Progression, Provenance, Pulse, Span, Style,
+    VoicingSpec,
 };
 
 use Provenance::{Convention, Measured};
@@ -63,6 +64,8 @@ pub static BOOM_BAP: Style = Style {
         },
     ],
     // « Septièmes poussiéreuses » de la fiche du moteur 47 : 3 ou 4 voix, souvent enrichies, rejouées.
+    // Un accord par mesure de mélodie : convention du moteur 47, pas encore mesurée pour ce style.
+    chord_pace: &[(ChordPace::MelodyBar, 1)],
     voicing: VoicingSpec {
         voices: Span { min: 3, max: 4 },
         extension_chance: 0.4,

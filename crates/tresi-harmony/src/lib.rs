@@ -1,7 +1,7 @@
 //! L'harmonie d'une session : la tonalité, la suite d'accords placée sur la boucle, et la gamme de la mélodie.
 //!
 //! - Accords automatiques : la suite est tirée dans la fiche du style, l'ambiance penche vers les gammes sombres ou
-//!   lumineuses ([`mood`]), et chaque accord dure une mesure de mélodie ([`place`]).
+//!   lumineuses ([`mood`]), et chaque accord dure ce que la fiche tire ([`place`]).
 //! - Accords écrits par l'utilisateur : ils sont joués tels quels ; seule la gamme de la mélodie est choisie.
 //!
 //! La gamme de la mélodie est une couleur de la fiche qui contient toutes les notes des accords (hors accords
@@ -34,6 +34,7 @@ pub struct HarmonyPlan {
 const KEY_SALT: u32 = 0x4b45;
 const PROGRESSION_SALT: u32 = 0x5052;
 const SCALE_SALT: u32 = 0x5343;
+const PACE_SALT: u32 = 0x5041;
 
 /// L'harmonie de `request` dans `style`, sur `groove`.
 ///
@@ -47,7 +48,8 @@ pub fn plan(style: &Style, request: &Request, groove: Groove) -> Result<HarmonyP
         ChordSource::Automatic => {
             let tonic = request.key.unwrap_or_else(|| choose::tonic(&mut rng(KEY_SALT)));
             let progression = choose::progression(&mut rng(PROGRESSION_SALT), style, ambiance);
-            let events = place::progression(progression, tonic, groove);
+            let pace = choose::pace(&mut rng(PACE_SALT), style);
+            let events = place::progression(progression, tonic, groove, pace);
             let melody_scale =
                 choose::melody_scale(&mut rng(SCALE_SALT), style, ambiance, tonic, &events, progression.scale);
             let harmony = Harmony::new(groove, tonic, progression.scale, events)?;

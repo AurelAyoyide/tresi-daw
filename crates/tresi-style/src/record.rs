@@ -101,6 +101,17 @@ pub struct Progression {
     pub weight: u32,
 }
 
+/// Combien de temps dure chaque accord de la suite.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum ChordPace {
+    /// Une mesure de mélodie : une mesure de batterie, deux en mi-vitesse.
+    MelodyBar,
+    /// Une mesure de batterie, même en mi-vitesse : une suite de quatre accords revient toutes les quatre mesures.
+    DrumBar,
+    /// Le premier accord de la suite, tenu toute la boucle.
+    Held,
+}
+
 /// La disposition des accords.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct VoicingSpec {
@@ -216,6 +227,8 @@ pub struct Style {
     pub scales: &'static [(ScaleId, u32)],
     /// Ses suites d'accords.
     pub progressions: &'static [Progression],
+    /// La durée de ses accords et son poids au tirage.
+    pub chord_pace: &'static [(ChordPace, u32)],
     /// La disposition de ses accords.
     pub voicing: VoicingSpec,
     /// Le ressenti de sa mélodie.

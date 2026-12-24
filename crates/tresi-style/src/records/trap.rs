@@ -11,7 +11,8 @@ use tresi_theory::scale::ScaleId;
 use super::steps::{borrowed, on, role};
 use crate::record::PhraseForm::{Aaaa, AaabClose, Aabb, Aabc, AbAbClose, AbAbVaried, Abab, Abcb};
 use crate::record::{
-    Family, GrooveSpec, Maturity, MelodyFeel, Phrasing, Progression, Provenance, Pulse, Span, Style, VoicingSpec,
+    ChordPace, Family, GrooveSpec, Maturity, MelodyFeel, Phrasing, Progression, Provenance, Pulse, Span, Style,
+    VoicingSpec,
 };
 
 use Provenance::{Convention, Measured};
@@ -62,6 +63,14 @@ pub static TRAP: Style = Style {
     ],
     // Mesuré au moteur 44 : 3 à 5 voix sur une vingtaine de demi-tons, une septième ou une neuvième dans environ deux
     // accords sur trois, tenus (une attaque par accord).
+    // Mesuré le 2026-12-24 sur les 100 mélodies de JRHITMAKER (docs/mesures/MELODIES-REPRISES.md) : la suite revient
+    // toutes les 1, 2 ou 4 mesures dans 66 % des boucles (hors accord unique), toutes les 8 dans 24 %, un seul accord
+    // dans 10 %.
+    chord_pace: &[
+        (ChordPace::DrumBar, 66),
+        (ChordPace::MelodyBar, 24),
+        (ChordPace::Held, 10),
+    ],
     voicing: VoicingSpec {
         voices: Span { min: 3, max: 5 },
         extension_chance: 0.62,
