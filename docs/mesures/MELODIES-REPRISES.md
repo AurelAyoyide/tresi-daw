@@ -67,3 +67,9 @@ neuve.
 - **Résultat sur les boucles d'écoute** (6 par style) : en trap, A B A B 2, A A B B 1, A B A C 1, A B C D 2 ; la
   quatrième phrase rejoue une phrase d'avant dans 3 boucles sur 6, garde sa première mesure dans les 3 autres,
   n'est jamais neuve.
+- **La couche d'accords rejoue le tour** (fait le 2026-12-24) : même à la bonne allure, nos accords ne se
+  répétaient pas, car chaque venue d'un accord retirait ses notes ajoutées (septième, neuvième, quinte omise) et sa
+  place. Un accord qui revient rejoue maintenant les notes de sa première venue (`crates/tresi-melody/src/chords.rs`,
+  test `crates/tresi-melody/tests/chord_cycle.rs`). Sur les boucles d'écoute, la couche d'accords se répète toutes
+  les 4 mesures dans 4 trap sur 6 (une tient un seul accord, une change toutes les deux mesures) et dans 4 UK drill
+  sur 6 (deux tiennent un seul accord, la dernière suit une suite de huit accords).

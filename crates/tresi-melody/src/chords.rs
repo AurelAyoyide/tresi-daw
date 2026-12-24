@@ -4,6 +4,9 @@
 //!   parfois allégé (la quinte omise) ou réduit à deux notes, selon la disposition de la fiche.
 //! - La place : chaque accord se pose au plus près du précédent (conduite des voix), autour du centre de la fiche et
 //!   sans dépasser son étendue.
+//! - Le retour : un accord qui revient rejoue les notes et la place de sa première venue, comme dans les vraies
+//!   boucles où la couche d'accords se répète à l'identique à chaque tour de la suite
+//!   (`docs/mesures/MELODIES-REPRISES.md`).
 //! - Le temps : tenu (une attaque par accord, la trap) ou rejoué selon un motif d'une mesure, répété (drill, boom bap).
 
 use tresi_core::convert::narrow;
@@ -38,12 +41,19 @@ pub fn chords(cx: &Ctx<'_>) -> Result<Layer, SessionError> {
         Some(comp_pattern(cx, &mut rng)?)
     };
     let mut previous = vec![Pitch::new(cx.style.voicing.center).ok_or(SessionError::InvalidNote)?];
+    let mut known: Vec<(&Chord, Vec<Pitch>)> = Vec::new();
     let mut notes = Vec::new();
     for event in cx.harmony.chords() {
-        let classes = tones(cx, &mut rng, &event.chord);
-        let voices = minimum_movement(&previous, classes, range)
-            .or_else(|_| minimum_movement(&previous, classes, wide))
-            .map_err(|_| SessionError::InvalidNote)?;
+        let voices = if let Some((_, voices)) = known.iter().find(|(chord, _)| **chord == event.chord) {
+            voices.clone()
+        } else {
+            let classes = tones(cx, &mut rng, &event.chord);
+            let voices = minimum_movement(&previous, classes, range)
+                .or_else(|_| minimum_movement(&previous, classes, wide))
+                .map_err(|_| SessionError::InvalidNote)?;
+            known.push((&event.chord, voices.clone()));
+            voices
+        };
         notes.extend(play(cx, &mut rng, event, &voices, pattern.as_deref()));
         previous = voices;
     }
