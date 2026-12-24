@@ -17,6 +17,8 @@ pub enum Style {
     HoodTrap,
     /// Rage underground (`rage-…`), pas fini.
     Rage,
+    /// Super trap (`supertrap-…`), pas finie, de la famille trap.
+    SuperTrap,
 }
 
 /// Plage de tempo d'un style, en BPM.
@@ -56,9 +58,16 @@ const SEVEN_TRACKS: &[TrackKey] = &[
 
 impl Style {
     /// Tous les styles, dans l'ordre de la page.
-    pub const ALL: [Self; 5] = [Self::UkDrill, Self::BoomBap, Self::Trap, Self::HoodTrap, Self::Rage];
+    pub const ALL: [Self; 6] = [
+        Self::UkDrill,
+        Self::BoomBap,
+        Self::Trap,
+        Self::HoodTrap,
+        Self::Rage,
+        Self::SuperTrap,
+    ];
 
-    /// Identifiant du style (`drill`, `boombap`, `trap`, `hoodtrap`, `rage`), aussi préfixe de ses codes.
+    /// Identifiant du style (`drill`, `boombap`, `trap`, `hoodtrap`, `rage`, `supertrap`), aussi préfixe de ses codes.
     #[must_use]
     pub const fn id(self) -> &'static str {
         match self {
@@ -67,6 +76,7 @@ impl Style {
             Self::Trap => "trap",
             Self::HoodTrap => "hoodtrap",
             Self::Rage => "rage",
+            Self::SuperTrap => "supertrap",
         }
     }
 
@@ -85,6 +95,7 @@ impl Style {
             Self::Trap => "trap",
             Self::HoodTrap => "hood trap",
             Self::Rage => "rage",
+            Self::SuperTrap => "super trap",
         }
     }
 
@@ -97,6 +108,7 @@ impl Style {
             Self::Trap => "trap",
             Self::HoodTrap => "hood-trap",
             Self::Rage => "rage",
+            Self::SuperTrap => "super-trap",
         }
     }
 
@@ -107,7 +119,7 @@ impl Style {
             Self::BoomBap => 2,
             Self::UkDrill => 3,
             Self::Trap => 5,
-            Self::HoodTrap | Self::Rage => 1,
+            Self::HoodTrap | Self::Rage | Self::SuperTrap => 1,
         }
     }
 
@@ -118,7 +130,7 @@ impl Style {
             Self::BoomBap => &[1, 2],
             Self::UkDrill => &[1, 2, 3],
             Self::Trap => &[1, 2, 3, 4, 5],
-            Self::HoodTrap | Self::Rage => &[1],
+            Self::HoodTrap | Self::Rage | Self::SuperTrap => &[1],
         }
     }
 
@@ -152,6 +164,12 @@ impl Style {
                 max: 170,
                 default: 145,
             },
+            // Les fichiers du kit vont de 105 à 200 BPM ; ses charlestons sont presque toutes à 144, ses claps à 156.
+            Self::SuperTrap => TempoRange {
+                min: 130,
+                max: 170,
+                default: 144,
+            },
         }
     }
 
@@ -170,7 +188,7 @@ impl Style {
         match self {
             Self::UkDrill | Self::BoomBap => FIVE_TRACKS,
             Self::HoodTrap => HOOD_TRACKS,
-            Self::Trap | Self::Rage => SEVEN_TRACKS,
+            Self::Trap | Self::Rage | Self::SuperTrap => SEVEN_TRACKS,
         }
     }
 
@@ -197,7 +215,7 @@ impl Style {
     pub const fn feel(self) -> Feel {
         match self {
             Self::BoomBap => Feel::Normal,
-            Self::UkDrill | Self::Trap | Self::HoodTrap | Self::Rage => Feel::HalfTime,
+            Self::UkDrill | Self::Trap | Self::HoodTrap | Self::Rage | Self::SuperTrap => Feel::HalfTime,
         }
     }
 

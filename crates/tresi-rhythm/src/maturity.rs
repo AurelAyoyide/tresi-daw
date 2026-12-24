@@ -57,6 +57,10 @@ pub(crate) const fn of(style: Style) -> Maturity {
             missing: "pas encore écouté ; un seul kit (10 grooves complets à 171 BPM, sans morceau titré)",
             doc: "docs/rythmes/HOOD-TRAP.md",
         },
+        Style::SuperTrap => Maturity::Unfinished {
+            missing: "pas encore écoutée ; un seul kit (DEMON DRUMS, sans morceau titré ni kick), reconnu à l'écoute par l'utilisateur",
+            doc: "docs/rythmes/SUPER-TRAP.md",
+        },
         Style::Rage => Maturity::Unfinished {
             missing: "un kit avec un MIDI de kick (deux kits mesurés, aucun n'en a) ; kick supposé ; pas encore écoutée dans FL Studio",
             doc: "docs/rythmes/RAGE.md",

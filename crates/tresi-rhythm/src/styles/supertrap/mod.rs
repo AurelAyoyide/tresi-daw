@@ -1,0 +1,77 @@
+//! Super trap (moteur 1, genre PAS FINI : pas encore écouté, voir `docs/rythmes/SUPER-TRAP.md`).
+//! Mesuré sur le kit DEMON DRUMS de `YUNGVLONESMOK`, que l'utilisateur reconnaît comme de la super trap : une 808
+//! courte qui monte en fin de cellule, une charleston très dense qui roule en sextolets et en triolets de doubles
+//! croches, le clap sur le 3, une snare de remplissage sur une phrase de 4 mesures. Le kit n'a pas de kick.
+
+mod hat;
+mod low;
+mod snare;
+mod weights;
+
+use tresi_core::rng::Rng;
+use tresi_core::weights::{Weights, pick};
+use tresi_session::groove::Swing;
+
+use crate::draft::{Draft, sort_by_step};
+use crate::note::{Extras, Rhythm, TrackKey};
+use crate::settings::Settings;
+use crate::style::Style;
+use crate::styles::common::{CELL, groove, rhythm, stream};
+use crate::ticks::straight;
+use weights::{VARIANT_808, VARIANT_HAT};
+
+/// Les deux cellules d'une piste, comme dans le kit : A, puis la même, la même avec une autre 2e mesure, ou une autre.
+fn pair(rng: &mut Rng, table: &Weights, draw: &mut impl FnMut(&mut Rng) -> Vec<Draft>) -> [Vec<Draft>; 2] {
+    let a = draw(rng);
+    let b = match pick(rng, table) {
+        0 => a.clone(),
+        1 => {
+            let mut b: Vec<Draft> = a.iter().copied().filter(|n| n.step < 16.0).collect();
+            b.extend(draw(rng).into_iter().filter(|n| n.step >= 16.0));
+            sort_by_step(&mut b);
+            b
+        }
+        _ => draw(rng),
+    };
+    [a, b]
+}
+
+/// La boucle de 8 mesures : A, B, A, B.
+fn place(cells: &[Vec<Draft>; 2]) -> Vec<Draft> {
+    (0..4)
+        .flat_map(|c: i32| {
+            cells[usize::from(c % 2 == 1)].iter().map(move |n| Draft {
+                step: n.step + f64::from(c * CELL),
+                ..*n
+            })
+        })
+        .collect()
+}
+
+/// Une boucle de super trap de 8 mesures, sept pistes.
+pub fn generate(settings: &Settings) -> Rhythm {
+    let e = settings.e();
+    let rng = |salt: u32| stream(settings, salt ^ 0x5354);
+    let (mut rk, mut rb, mut rc, mut rs) = (rng(0x4b53), rng(0x4253), rng(0x4353), rng(0x5353));
+    let (mut rh, mut ro, mut rp) = (rng(0x4853), rng(0x4f53), rng(0x5053));
+    let root = settings.root();
+    let mut bass = pair(&mut rb, VARIANT_808, &mut |r| low::cell(r, e, root));
+    for cell in &mut bass {
+        low::hold(&mut rb, cell);
+    }
+    let kicks = [low::kicks(&mut rk, &bass[0]), low::kicks(&mut rk, &bass[1])];
+    let hats = pair(&mut rh, VARIANT_HAT, &mut |r| hat::cell(r, e));
+    let opens = hat::opens(&mut ro, e);
+    let clap = snare::clap(&mut rc);
+    let tracks = vec![
+        (TrackKey::Kick, straight(place(&kicks))),
+        (TrackKey::Clap, straight(place(&[clap.clone(), clap]))),
+        (TrackKey::Snare, straight(snare::snare(&mut rs, e))),
+        (TrackKey::Hat, straight(place(&hats))),
+        (TrackKey::OpenHat, straight(place(&[opens.clone(), opens]))),
+        (TrackKey::Perc, straight(snare::perc(&mut rp, e))),
+        (TrackKey::Bass808, straight(place(&bass))),
+    ];
+    let groove = groove(Style::SuperTrap, settings, Swing::STRAIGHT);
+    rhythm(Style::SuperTrap, settings, groove, Extras::SuperTrap, tracks)
+}

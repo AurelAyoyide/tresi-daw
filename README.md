@@ -12,6 +12,7 @@ même boucle de 8 mesures et le même fichier MIDI, octet par octet.
 | --- | --- |
 | Rythme : UK drill, boom bap, trap | fini (boucles validées à l'écoute) |
 | Rythme : hood trap | pas fini (pas encore écouté), voir `docs/rythmes/HOOD-TRAP.md` |
+| Rythme : super trap | pas finie (pas encore écoutée, un seul kit), voir `docs/rythmes/SUPER-TRAP.md` |
 | Rythme : trap 5 (808 mesurée sur des MIDI de 808) | pas encore écoutée ; la trap 4 reste la version validée, voir `docs/rythmes/TRAP.md` |
 | Rythme : rage | pas fini, voir `docs/rythmes/RAGE.md` |
 | Mélodie | étapes 2 à 9 sur 10 écrites (théorie, session et groove, fiches de style, harmonie, basse partagée, mélodie principale, couches, tri de candidats et jeu de l'instrument)  ; étape 10 commencée par la rage (fiche écrite, pas écoutée) ; écoutée deux fois (« bien mais basique », puis « mid, lambda »), pas encore validée ; architecture validée dans `docs/MELODIE-DECISION.md` |

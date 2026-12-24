@@ -5,6 +5,7 @@ mod common;
 mod drill;
 mod hoodtrap;
 mod rage;
+mod supertrap;
 mod trap;
 
 use crate::note::Rhythm;
@@ -19,5 +20,6 @@ pub fn generate(style: Style, settings: &Settings) -> Rhythm {
         Style::Trap => trap::generate(settings),
         Style::HoodTrap => hoodtrap::generate(settings),
         Style::Rage => rage::generate(settings),
+        Style::SuperTrap => supertrap::generate(settings),
     }
 }

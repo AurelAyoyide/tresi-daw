@@ -26,8 +26,8 @@ kit n'ont pas été extraits.
   n'ont presque pas.
 
 Le terme ne se trouve dans aucune source sûre (recherche du 2026-12-24) et aucun morceau titré ne l'accompagne. Le
-kit **ne fonde donc pas encore de style** et **ne sert pas de contrôle pour la trap** : il est gardé pour une super
-trap, si des morceaux titrés ou un deuxième kit nommé arrivent.
+kit **ne sert pas de contrôle pour la trap**. Il donne ses règles à la **super trap 1**, marquée pas finie
+(`docs/rythmes/SUPER-TRAP.md`), comme l'a demandé l'utilisateur.
 
 ## 808 (25 fichiers de 125 à 170 BPM)
 

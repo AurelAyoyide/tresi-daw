@@ -14,7 +14,7 @@ Statut : **plan validé par l'utilisateur le 2026-12-23 ; rythme porté** (voir 
   Les conversions entre nombres ne vivent que dans `tresi_core::convert` (fonctions nommées et vérifiées) ;
   clippy refuse toute conversion `as` ailleurs. 11 tests de règles musicales disent quelle règle est cassée.
 
-- Fait : `tresi-core`, `tresi-rhythm` (UK drill 1 à 3, la 3 avec une 808 mesurée, boom bap 1 et 2, trap 1 à 5 et ses 7 pistes, la 5 avec une 808 mesurée, hood trap 1 mesuré sur le kit JayStacksBeats, rage 1) ; la liaison
+- Fait : `tresi-core`, `tresi-rhythm` (UK drill 1 à 3, la 3 avec une 808 mesurée, boom bap 1 et 2, trap 1 à 5 et ses 7 pistes, la 5 avec une 808 mesurée, hood trap 1 mesuré sur le kit JayStacksBeats, rage 1, super trap 1 mesurée sur le kit DEMON DRUMS) ; la liaison
   navigateur `tresi-wasm` a existé puis a été retirée le 2026-12-23 (voir « Plateformes »).
 - Parité : **2 318 codes** comparés au JavaScript gelé, aucun écart (2 262 codes acceptés : la boucle, le MIDI complet
   et chaque piste seule, octet par octet, les noms de fichiers ; 56 codes refusés avec le même message). Le test a été
@@ -181,6 +181,7 @@ l'utilisateur à l'écoute, notée avec sa date.
 | Trap d'Atlanta | **finie** : trap 4 validée à l'écoute sur beaucoup de boucles (confirmé le 2026-12-23) | arrangement ; sons intégrés ; trap 5 (808 mesurée sur les MIDI de ProofOnTheTrack, deux fois plus fournie) pas encore écoutée | `docs/rythmes/TRAP.md` |
 | Hood trap | **PAS FINIE** | pas encore écouté ; un seul kit (10 grooves complets à 171 BPM, sans morceau titré) | `docs/rythmes/HOOD-TRAP.md` |
 | Rage | **PAS FINIE** | deux kits mesurés (GoSipGreen, puis le morceau « POSE FOR THE PIC » de che, qui confirme la rage 1) ; il faut un kit avec un MIDI de kick, le kick est une supposition ; pas encore écoutée dans FL Studio | `docs/rythmes/RAGE.md` |
+| Super trap | **PAS FINIE** | un seul kit (DEMON DRUMS de YUNGVLONESMOK, reconnu comme de la super trap par l'utilisateur), sans morceau titré ni kick ; le kick est une supposition ; pas encore écoutée | `docs/rythmes/SUPER-TRAP.md` |
 
 Les sous-genres sont des styles à part, rangés dans une famille (`tresi_style::Family`), pas un manque de ceux-ci.
 La drill validée est la **UK drill** : elle a été mesurée sur un kit de UK drill. Son code de rythme garde le préfixe
