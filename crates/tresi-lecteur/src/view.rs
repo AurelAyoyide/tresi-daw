@@ -5,12 +5,16 @@ use eframe::egui::{self, Color32, CornerRadius, Key, Panel, RichText, ScrollArea
 use crate::app::App;
 use crate::song::Song;
 
+/// La largeur du nom du son d'une piste, et d'une flèche qui le change.
+const SOUND: f32 = 150.0;
+const ARROW: f32 = 22.0;
+
 impl eframe::App for App {
     fn ui(&mut self, ui: &mut Ui, _frame: &mut eframe::Frame) {
         if ui.input(|i| i.key_pressed(Key::Space)) && !ui.memory(|m| m.focused().is_some()) {
             self.toggle();
         }
-        Panel::left("boucles").default_size(220.0).show(ui, |ui| self.list(ui));
+        Panel::left("boucles").default_size(300.0).show(ui, |ui| self.list(ui));
         Panel::bottom("avis").show(ui, |ui| self.feedback(ui));
         egui::CentralPanel::default().show(ui, |ui| self.sequencer(ui));
         if self.player.as_ref().is_some_and(crate::audio::Player::playing) {
@@ -80,7 +84,7 @@ impl App {
         ui.horizontal(|ui| {
             let playing = self.player.as_ref().is_some_and(crate::audio::Player::playing);
             if ui
-                .button(RichText::new(if playing { "■ Stop" } else { "▶ Lecture" }).size(18.0))
+                .button(RichText::new(if playing { "Stop" } else { "Lecture" }).size(18.0))
                 .clicked()
             {
                 self.toggle();
@@ -95,8 +99,9 @@ impl App {
         let mut changed = false;
         let mut shift = 0;
         ui.horizontal(|ui| {
+            ui.spacing_mut().slider_width = 72.0;
             let t = &mut self.tracks[i];
-            ui.add_sized([110.0, 20.0], egui::Label::new(RichText::new(&t.name).strong()))
+            ui.add_sized([96.0, 20.0], egui::Label::new(RichText::new(&t.name).strong()))
                 .on_hover_text(format!("{} notes", t.notes));
             changed |= ui.toggle_value(&mut t.muted, "M").on_hover_text("muet").changed();
             changed |= ui.toggle_value(&mut t.solo, "S").on_hover_text("solo").changed();
@@ -106,9 +111,10 @@ impl App {
             if t.voice.kind.sampled() {
                 shift = arrows(ui);
                 let name = t.voice.sample.as_ref().map_or("aucun son", |s| s.name.as_str());
-                ui.add_sized([180.0, 20.0], egui::Label::new(name).truncate());
+                ui.add_sized([SOUND, 20.0], egui::Label::new(name).truncate());
             } else {
-                ui.add_sized([248.0, 20.0], egui::Label::new(RichText::new("synthé intégré").weak()));
+                let width = SOUND + 2.0 * ARROW + 2.0 * ui.spacing().item_spacing.x;
+                ui.add_sized([width, 20.0], egui::Label::new(RichText::new("synthé intégré").weak()));
             }
             lane(ui, song, i, progress);
         });
@@ -128,10 +134,22 @@ impl App {
                     .desired_width(460.0),
             );
             let open = self.current.is_some();
-            if ui.add_enabled(open, egui::Button::new("👍 C'est bon")).clicked() {
+            if ui
+                .add_enabled(
+                    open,
+                    egui::Button::new(RichText::new("C'est bon").color(Color32::from_rgb(40, 150, 70))),
+                )
+                .clicked()
+            {
                 self.review(true);
             }
-            if ui.add_enabled(open, egui::Button::new("👎 Pas bon")).clicked() {
+            if ui
+                .add_enabled(
+                    open,
+                    egui::Button::new(RichText::new("Pas bon").color(Color32::from_rgb(200, 60, 50))),
+                )
+                .clicked()
+            {
                 self.review(false);
             }
         });
@@ -141,8 +159,14 @@ impl App {
 
 /// Les flèches qui changent de son : -1, 0 ou 1.
 fn arrows(ui: &mut Ui) -> isize {
-    let back = ui.small_button("◀").on_hover_text("son précédent").clicked();
-    let next = ui.small_button("▶").on_hover_text("son suivant").clicked();
+    let back = ui
+        .add_sized([ARROW, 20.0], egui::Button::new("<"))
+        .on_hover_text("son précédent")
+        .clicked();
+    let next = ui
+        .add_sized([ARROW, 20.0], egui::Button::new(">"))
+        .on_hover_text("son suivant")
+        .clicked();
     isize::from(next) - isize::from(back)
 }
 
