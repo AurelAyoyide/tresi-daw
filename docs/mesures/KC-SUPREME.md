@@ -17,8 +17,10 @@ Chaque fichier porte un nom et un tempo, aucun style. Pas de 808 ni de groove co
 
 ## Kick
 
-- 2,4 coups par mesure (médiane), soit 4,8 par cellule de deux mesures : la trap 4 en joue 4,2 à l'Énergie 50, ses
-  stems 4,5.
+- Sur les 29 fichiers (75 à 156 BPM), 2,4 coups par mesure. **Dans la plage de la trap** (les 18 fichiers de 125 à
+  170 BPM, les seuls qui comptent pour elle), 2,24 par mesure, soit **4,5 par cellule** de deux mesures : autant que
+  les stems de la trap 4 (4,5) ; le moteur trap 4 en joue 4,2 à l'Énergie 50, la trap 5 4,8.
+- Les tempos (56 à 179 BPM pour tout le kit) disent que le kit couvre plusieurs styles ; aucun fichier ne le nomme.
 - Pas : 0 (22 %), 4 (18 %), 12 (15 %), 10 (14 %), 6 (13 %), 2 et 14 (6 %) ; **jamais sur le pas 8** (le clap), comme
   la trap 4 ; 95 % sur les croches.
 

@@ -49,7 +49,8 @@ fn the_808_plays_as_often_as_in_the_kit() {
         kicks += real(track(&r, TrackKey::Kick).len());
         cells += 4.0;
     }
-    // Kit : 5,2 notes de 808 par cellule, la fondamentale sur 63 % des notes ; 4,8 kicks par cellule chez KC Supreme.
+    // Kit : 5,2 notes de 808 par cellule, la fondamentale sur 63 % des notes ; 4,5 kicks par cellule chez KC Supreme
+    // (125 à 170 BPM).
     assert!(
         (4.8..=6.0).contains(&(bass / cells)),
         "808 par cellule : {}",

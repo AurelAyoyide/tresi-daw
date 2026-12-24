@@ -38,12 +38,14 @@ compté. Le kit DEMON DRUMS de YUNGVLONESMOK non plus : c'est probablement de la
 - leurs hauteurs, aux poids du kit : fondamentale 63 %, quinte 11 %, tierce mineure 6,6 %, seconde 5,6 %, quarte
   4,6 %, triton, sixte mineure du dessous, seconde du dessous, seconde mineure, sixte mineure ;
 - moins de kicks seuls (base 0,4 au lieu de 0,9), parce qu'une 808 plus fournie porte déjà plus de kicks : le total
-  reste celui du kit de KC Supreme (4,8 par cellule, `docs/mesures/KC-SUPREME.md`).
+  reste proche de celui du kit de KC Supreme (4,5 par cellule de 125 à 170 BPM, `docs/mesures/KC-SUPREME.md`). Le
+  réglage visait 4,8, la moyenne de tout le kit, avant qu'on ne compte que la plage de la trap ; l'écart (4,8 contre
+  4,5) tient dans la dispersion du kit et ne demande pas de trap 6.
 
 | Mesure (300 graines) | Kit | Trap 4 (Énergie 50) | Trap 5 (Énergie 15 / 50 / 85) |
 | --- | --- | --- | --- |
 | Notes de 808 par cellule | 5,2 | 2,7 | 3,7 / 5,4 / 7,2 |
-| Kicks par cellule | 4,8 (KC Supreme) | 4,2 | 3,3 / 4,8 / 6,4 |
+| Kicks par cellule | 4,5 (KC Supreme, 125 à 170 BPM) | 4,2 | 3,3 / 4,8 / 6,4 |
 | Notes de 808 sur la fondamentale | 63 % | 64 % | 73 % / 70 % / 67 % |
 | Départs de 808 sur un pas impair | 12 % | 0 % | 5 % / 7 % / 8 % |
 | Départs de 808 avec un kick | inconnu (fichiers séparés) | 70 % | 62 % / 61 % / 63 % |
