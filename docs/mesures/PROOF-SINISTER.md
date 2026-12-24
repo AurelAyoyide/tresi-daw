@@ -36,6 +36,10 @@ d'Atlanta ; « Flint Type » (2, à 189 BPM), le hood trap de Flint.
 ## Snare
 
 - Le clap sur le 3 (pas 8) : 58 % des coups ; puis 14 (18 %), 2 (7 %), 12 (6 %), 6 (4 %).
+- Sans le fichier « Ghost Snare Only » (des coups fantômes seuls, pas un motif de clap) : 61 % sur le pas 8, 16 % sur
+  14, 8 % sur 2. Même conclusion.
+- Les chiffres de la charleston comptent aussi le fichier « Flint Type » à 189 BPM ; la 808, elle, ne garde que les
+  fichiers de 125 à 170 BPM (le fichier Flint n'y est pas).
 
 ## Pour Tresi
 
