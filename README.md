@@ -1,5 +1,7 @@
 # Tresi DAW
 
+[![vérification](https://github.com/AurelAyoyide/tresi-daw/actions/workflows/verification.yml/badge.svg)](https://github.com/AurelAyoyide/tresi-daw/actions/workflows/verification.yml)
+
 Le moteur musical de Tresi, en Rust : des boucles et des fichiers MIDI reproductibles à partir d'un simple code, et
 à terme la base d'une station de travail audio (DAW), native sur ordinateur et sur mobile.
 
@@ -60,7 +62,8 @@ cargo clippy --all-targets -- -D warnings
 cargo fmt --all --check
 ```
 
-Rust 1.100.1 est épinglé dans `rust-toolchain.toml`.
+Rust 1.100.1 est épinglé dans `rust-toolchain.toml`. Les trois commandes tournent sur chaque envoi sur `main` et chaque demande de fusion
+(`.github/workflows/verification.yml`, sur Windows).
 
 ## Règles du code
 
