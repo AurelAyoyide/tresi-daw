@@ -1,6 +1,7 @@
 //! Les notes et la boucle finale.
 
 use crate::style::Style;
+use tresi_session::drums::Drums;
 use tresi_session::groove::Groove;
 
 /// Une piste de rythme.
@@ -134,5 +135,18 @@ impl Rhythm {
             .iter()
             .find(|(k, _)| *k == key)
             .map(|(_, notes)| notes.as_slice())
+    }
+
+    /// Ce que la mélodie entend de la boucle : ses kicks, et ses coups de snare et de clap.
+    #[must_use]
+    pub fn drums(&self) -> Drums {
+        let starts = |keys: &[TrackKey]| -> Vec<u32> {
+            keys.iter()
+                .filter_map(|&k| self.track(k))
+                .flatten()
+                .map(|n| n.start_tick)
+                .collect()
+        };
+        Drums::from_ticks(starts(&[TrackKey::Kick]), starts(&[TrackKey::Snare, TrackKey::Clap]))
     }
 }

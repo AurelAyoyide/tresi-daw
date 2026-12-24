@@ -6,10 +6,19 @@ mod common;
 use common::{Case, cases};
 use tresi_checks::score::{Score, score};
 use tresi_melody::lead::{draft, target};
+use tresi_session::drums::Drums;
 use tresi_style::StyleId;
 
 fn unsorted(c: &Case) -> Score {
-    let layer = draft(c.style, &c.request, c.groove, &c.plan.harmony, c.plan.melody_scale).expect("version");
+    let layer = draft(
+        c.style,
+        &c.request,
+        c.groove,
+        &Drums::none(),
+        &c.plan.harmony,
+        c.plan.melody_scale,
+    )
+    .expect("version");
     score(&layer, c.groove, target(c.style, &c.request))
 }
 

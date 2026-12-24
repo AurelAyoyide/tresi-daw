@@ -21,6 +21,7 @@ use tresi_checks::feel::Feel;
 use tresi_checks::score::score;
 use tresi_core::rng::{Rng, mix_seed};
 use tresi_core::weights::pick_index;
+use tresi_session::drums::Drums;
 use tresi_session::error::SessionError;
 use tresi_session::groove::Groove;
 use tresi_session::harmony::Harmony;
@@ -52,7 +53,8 @@ pub const CANDIDATES: u32 = 8;
 /// mêlée à `CANDIDATE_SALT + i`.
 const CANDIDATE_SALT: u32 = 0x4341_4e44;
 
-/// La mélodie principale de `request` dans `style`, sur `harmony`, dans la gamme `melody_scale` : la mieux notée de
+/// La mélodie principale de `request` dans `style`, sur `harmony`, dans la gamme `melody_scale`, avec la batterie
+/// `drums` (elle s'appuie sur ses kicks et laisse la place à ses snares ; [`Drums::none`] l'écrit seule) : la mieux notée de
 /// [`CANDIDATES`] versions (à égalité, la première), notées par [`tresi_checks::score`] face au ressenti du style.
 /// Une mélodie rapide (l'ostinato de UK drill, à la part de la fiche) s'écrit seule, sans tri : le tri juge le
 /// ressenti d'une mélodie lente. Toutes les versions ont la forme que tire la graine de la demande : les formes sont mesurées sur les vrais kits,
@@ -66,11 +68,19 @@ pub fn lead(
     style: &Style,
     request: &Request,
     groove: Groove,
+    drums: &Drums,
     harmony: &Harmony,
     melody_scale: ScaleId,
 ) -> Result<Layer, SessionError> {
+    let input = Input {
+        style,
+        groove,
+        drums,
+        harmony,
+        melody_scale,
+    };
     if ostinato::wanted(style, request) {
-        return written(style, request, groove, harmony, melody_scale, None);
+        return written(&input, request, None);
     }
     let (target, form) = (target(style, request), form(style, request));
     let mut best: Option<(f64, Layer)> = None;
@@ -83,7 +93,7 @@ pub fn lead(
             },
             ..request.clone()
         };
-        let layer = written(style, &version, groove, harmony, melody_scale, Some(form))?;
+        let layer = written(&input, &version, Some(form))?;
         let total = score(&layer, groove, target).total;
         if best.as_ref().is_none_or(|(b, _)| total > *b) {
             best = Some((total, layer));
@@ -122,22 +132,40 @@ pub fn draft(
     style: &Style,
     request: &Request,
     groove: Groove,
+    drums: &Drums,
     harmony: &Harmony,
     melody_scale: ScaleId,
 ) -> Result<Layer, SessionError> {
     let plan = (!ostinato::wanted(style, request)).then(|| form(style, request));
-    written(style, request, groove, harmony, melody_scale, plan)
+    let input = Input {
+        style,
+        groove,
+        drums,
+        harmony,
+        melody_scale,
+    };
+    written(&input, request, plan)
+}
+
+/// Ce que chaque version de la mélodie lit, la demande mise à part.
+#[derive(Clone, Copy)]
+struct Input<'a> {
+    style: &'a Style,
+    groove: Groove,
+    drums: &'a Drums,
+    harmony: &'a Harmony,
+    melody_scale: ScaleId,
 }
 
 /// La version de la mélodie que la graine de `request` écrit dans la forme `form`, ou la mélodie rapide sans forme.
-fn written(
-    style: &Style,
-    request: &Request,
-    groove: Groove,
-    harmony: &Harmony,
-    melody_scale: ScaleId,
-    form: Option<PhraseForm>,
-) -> Result<Layer, SessionError> {
+fn written(input: &Input<'_>, request: &Request, form: Option<PhraseForm>) -> Result<Layer, SessionError> {
+    let Input {
+        style,
+        groove,
+        drums,
+        harmony,
+        melody_scale,
+    } = *input;
     let spec = style
         .roles
         .iter()
@@ -150,7 +178,7 @@ fn written(
         return Err(SessionError::InvalidNote);
     }
     let grid = Grid::of(groove, &style.melody);
-    let weights = grid::weights(style.phrasing.pulse, grid.bar_cells);
+    let weights = grid::loop_weights(&grid::weights(style.phrasing.pulse, grid.bar_cells), grid, drums);
     let palette = Palette {
         pool,
         tonic: harmony.tonic(),

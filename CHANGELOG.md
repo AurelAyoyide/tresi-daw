@@ -16,6 +16,16 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+### Ajouté
+
+- **La mélodie entend la batterie** : elle s'appuie sur les kicks et laisse la place aux snares et aux claps
+  (`tresi_session::drums`, `Rhythm::drums`). Les facteurs sont une règle d'arrangement, pas encore mesurée : pas
+  finie.
+
+### Changé
+
+- `lead` et `draft` prennent la batterie (`&Drums`) ; `Drums::none()` écrit la mélodie seule, comme avant.
+
 ## [0.1.0] — 2026-12-24
 
 Première version : le moteur Rust remplace le moteur JavaScript (moteur 47) pour la boucle de 8 mesures.

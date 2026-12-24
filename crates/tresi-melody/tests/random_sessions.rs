@@ -74,8 +74,15 @@ fn session(d: &Draw) -> Result<(Layer, Layer, Vec<Layer>, u32), String> {
     };
     let harmony = plan(style, &request, rhythm.groove).map_err(|e| e.to_string())?;
     let bass = shared_bass(&rhythm, &harmony.harmony).map_err(|e| e.to_string())?;
-    let melody =
-        lead(style, &request, rhythm.groove, &harmony.harmony, harmony.melody_scale).map_err(|e| e.to_string())?;
+    let melody = lead(
+        style,
+        &request,
+        rhythm.groove,
+        &rhythm.drums(),
+        &harmony.harmony,
+        harmony.melody_scale,
+    )
+    .map_err(|e| e.to_string())?;
     let cx = Ctx {
         style,
         request: &request,

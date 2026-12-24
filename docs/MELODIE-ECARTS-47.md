@@ -46,6 +46,12 @@ pas tant qu'un kit d'un autre genre ne les montre pas.
 - Les mesures des vrais kits : les 100 mélodies de trap de JRHITMAKER (`docs/mesures/JRHITMAKER.md`) n'ont servi
   qu'aux gammes ; elles serviront de référence pour la densité, les sauts, l'étendue et la manière de varier.
 - La fenêtre d'écoute (`tresi-lecteur`) pour juger chaque essai.
+- **La mélodie entend la batterie** (2026-12-25, **pas finie**). Le moteur 47 écrivait la mélodie sur le groove seul,
+  sans savoir où tombaient le kick et la snare. Maintenant la batterie lui donne ses coups (`tresi_session::drums`) :
+  chaque case de la boucle pèse plus là où frappe un kick (× 1,3) et moins là où frappe une snare ou un clap
+  (× 0,6). Sur 12 boucles de chaque style, la mélodie attaque 15 % plus souvent avec un kick et 15 % moins souvent
+  sur une snare (`crates/tresi-melody/tests/with_drums.rs`). Les deux facteurs sont une règle d'arrangement, pas une
+  mesure : aucun kit n'a encore la mélodie et la batterie d'un même morceau. Il manque ces kits, puis l'écoute.
 
 Chaque point repris sera vérifié par un test et jugé à l'écoute ; le tableau est mis à jour à chaque reprise.
 
