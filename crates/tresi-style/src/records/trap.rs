@@ -29,13 +29,15 @@ pub static TRAP: Style = Style {
         feel: Feel::HalfTime,
         swing: Span { min: 50, max: 50 },
     },
-    // Le mineur est la gamme par défaut du style dans le moteur 47 ; lui donner un poids double est une convention.
+    // Mesuré le 2026-12-24 sur les 100 mélodies du kit Infrared de JRHITMAKER (trap d'Atlanta, 140 BPM,
+    // `docs/mesures/JRHITMAKER.md`) : mineur 47 %, phrygien 26 %, majeur 14 %, mineur harmonique 13 %. La pentatonique
+    // mineure tient dans le mineur et ne se sépare pas à la mesure : son petit poids est une convention.
     scales: &[
-        (ScaleId::Minor, 2),
-        (ScaleId::Phrygian, 1),
-        (ScaleId::Harmonic, 1),
+        (ScaleId::Minor, 9),
+        (ScaleId::Phrygian, 5),
+        (ScaleId::Harmonic, 3),
         (ScaleId::MinPenta, 1),
-        (ScaleId::Major, 1),
+        (ScaleId::Major, 3),
     ],
     progressions: &[
         Progression {
