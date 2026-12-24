@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/tresi-checks", "crates/tresi-core", "crates/tresi-ecoute", "crates/tresi-guard", "crates/tresi-harmony", "crates/tresi-melody", "crates/tresi-rhythm", "crates/tresi-session", "crates/tresi-style", "crates/tresi-theory"]
+members = ["crates/tresi-checks", "crates/tresi-core", "crates/tresi-ecoute", "crates/tresi-guard", "crates/tresi-harmony", "crates/tresi-lecteur", "crates/tresi-melody", "crates/tresi-rhythm", "crates/tresi-session", "crates/tresi-style", "crates/tresi-theory"]
 
 [workspace.package]
 version = "0.1.0"
@@ -25,9 +25,14 @@ all = { level = "deny", priority = -1 }
 pedantic = { level = "warn", priority = -1 }
 module_name_repetitions = "allow"
 
-# Le disque de la machine de développement est petit : pas d'informations de débogage complètes.
+# Le disque de la machine de développement est petit : aucune information de débogage (les tests tenaient 2 Go avec
+# les seules lignes, 0,8 Go sans).
 [profile.dev]
-debug = "line-tables-only"
+debug = false
+
+# La fenêtre d'écoute refait le rendu du son à chaque réglage : son code est optimisé même en mode debug.
+[profile.dev.package.tresi-lecteur]
+opt-level = 2
 
 [profile.release]
 lto = true

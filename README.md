@@ -34,6 +34,15 @@ même boucle de 8 mesures et le même fichier MIDI, octet par octet.
 - `tresi-ecoute` : écrit des boucles complètes en MIDI pour juger la mélodie à l'écoute :
   `cargo run --release -p tresi-ecoute -- ecoute 6` (dossier `ecoute/`, ignoré par git) : un dossier par boucle,
   avec `complet.mid` et un fichier par instrument à glisser sur un canal d'échantillon (FL Studio…).
+- `tresi-lecteur` : la fenêtre d'écoute, `cargo run --release -p tresi-lecteur`. Elle liste les boucles de `ecoute/`
+  (celles qui ont un `complet.mid`) et les joue en boucle : batterie et 808 avec de vrais sons du dossier `Packs` de
+  FL Studio (ou du dossier donné dans `TRESI_PACKS`) : `Aurel kits` (KICKS, SNARES, CLAPS, HI HATS, OPEN HATS, PERCS,
+  808s), et le kit boom bap de Clark Audio pour le boom bap. Les sons sont choisis d'office, toujours les mêmes pour
+  une même boucle ; la 808 est accordée sur sa note mesurée (les 117 808 de `Aurel kits` sont en do) et glisse comme
+  avec le Porta de FL quand deux notes se chevauchent. Les dossiers `Drums` de FL Studio ne servent pas : leurs WAV
+  sont compressés en Ogg Vorbis. Mélodie et couches jouent sur un petit synthé intégré. Chaque piste a son volume, muet, solo et ses flèches pour changer de son ; barre d'espace pour
+  lancer ou arrêter. « C'est bon » ou « Pas bon », avec une note, écrit l'avis et les sons entendus dans
+  `ecoute/AVIS.md`.
 - `tresi-session` : le modèle commun d'une session (groove, harmonie, couches et rôles) ; la batterie lit déjà son
   groove.
 - `tresi-style` : les fiches de style (UK drill, boom bap, trap, hood trap, rage, super trap), rangées en familles (drill, boom bap,
