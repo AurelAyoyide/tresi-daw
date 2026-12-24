@@ -4,15 +4,16 @@ use tresi_core::convert::position;
 use tresi_core::rng::Rng;
 
 use super::cell::{Cell, cell, mutate};
+use super::profile::Bass808;
 use crate::draft::{Draft, sort_by_step};
 use crate::styles::common::{CELL, CELL_ORDER, CELLS, chance, vel};
 use crate::ticks::LOOP_STEPS;
 
 /// Les notes de kick et de 808.
-pub fn notes(rk: &mut Rng, rb: &mut Rng, e: f64, root: i32) -> (Vec<Draft>, Vec<Draft>) {
-    let a = cell(rk, rb, e);
-    let b = mutate(rk, rb, e, &a);
-    let b2 = mutate(rk, rb, e, &b);
+pub fn notes(rk: &mut Rng, rb: &mut Rng, e: f64, root: i32, profile: &Bass808) -> (Vec<Draft>, Vec<Draft>) {
+    let a = cell(rk, rb, e, profile);
+    let b = mutate(rk, rb, e, &a, profile);
+    let b2 = mutate(rk, rb, e, &b, profile);
     let (kicks, mut bass) = play(rk, rb, &[a, b, b2], root);
     sort_by_step(&mut bass);
     add_glides(rb, e, &mut bass);

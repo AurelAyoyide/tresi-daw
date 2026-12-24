@@ -149,8 +149,8 @@ fn rage_claps_on_beat_three_and_adds_only_in_the_second_bar_of_a_cell() {
 }
 
 #[test]
-fn trap_3_and_4_keep_the_kick_off_the_clap() {
-    for (code, r) in loops(Style::Trap, &[3, 4]) {
+fn trap_3_to_5_keep_the_kick_off_the_clap() {
+    for (code, r) in loops(Style::Trap, &[3, 4, 5]) {
         for n in notes(&r, TrackKey::Kick) {
             assert_ne!(n.start_tick % BAR, 2 * BEAT, "{code} : kick sur le clap : {n:?}");
         }
@@ -158,8 +158,8 @@ fn trap_3_and_4_keep_the_kick_off_the_clap() {
 }
 
 #[test]
-fn trap_3_and_4_hold_each_808_until_the_next() {
-    for (code, r) in loops(Style::Trap, &[3, 4]) {
+fn trap_3_to_5_hold_each_808_until_the_next() {
+    for (code, r) in loops(Style::Trap, &[3, 4, 5]) {
         let bass = notes(&r, TrackKey::Bass808);
         for w in bass.windows(2) {
             assert!(

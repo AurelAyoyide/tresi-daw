@@ -1,4 +1,4 @@
-# Rythmique : trap d'Atlanta (moteur trap 4)
+# Rythmique : trap d'Atlanta (moteur trap 5)
 
 > Document de conception repris du projet web Tresi le 2026-12-23. Les chemins `src/…` et `tests/…` y désignent
 > l'ancien moteur JavaScript de ce projet, qui sert de référence ; ici, le style vit dans
@@ -10,6 +10,53 @@ comme variantes de la trap d'Atlanta (voir `docs/RYTHMIQUE-FEUILLE-DE-ROUTE.md`)
 Date : 22 décembre 2026. Moteur : `src/rhythm/trap-rhythm.js`. Test : `tests/rhythm/trap-rhythm.test.mjs`.
 Code : `trap-3-graine-tempo-énergie-tonalité`, tempo 130 à 160 (140 par défaut). Les codes `trap-1-…` et `trap-2-…`
 restent lus et rejouent exactement la boucle de leur version (huit empreintes SHA-256 figées dans le test).
+
+## Version 5 : une 808 mesurée sur des MIDI de 808 (2026-12-24)
+
+La trap 5 ne change que la 808 et, avec elle, le kick (`styles/trap/v3/profile.rs`) : le clap, la snare, la
+charleston, l'ouverte et la perc sont ceux de la trap 4, octet par octet (un test le vérifie). Les codes `trap-4-…`
+rejouent toujours la trap 4, validée à l'écoute ; les nouveaux codes sont des `trap-5-…`.
+
+**Pourquoi.** Les stems de la trap 3 donnaient 2,2 notes de 808 par cellule de deux mesures. Tous les MIDI de 808
+arrivés le 2026-12-24 en jouent deux à trois fois plus, de 125 à 170 BPM :
+
+| Kit (`docs/mesures/`) | Fichiers | Notes de 808 par cellule (médiane) | Source du style |
+| --- | --- | --- | --- |
+| ProofOnTheTrack, Sinister | 24 | 5,2 (5) | noms « Wheezy Type », « 4Pf, Lil Baby Type » : la trap d'Atlanta |
+| YUNGVLONESMOK, DEMON DRUMS | 25 | 6,6 (5) | aucune : contrôle |
+| « MIDI DRUM KIT », sans auteur | 6 (sans le fichier « DRILL ») | 6 (6) | aucune, styles mélangés : contrôle seulement |
+| che, « POSE FOR THE PIC » (rage) | 1 | 6 | un morceau de rage : contrôle |
+
+Seul le kit de ProofOnTheTrack donne les règles : c'est le seul dont les fichiers disent leur style. Les autres
+confirment l'ordre de grandeur. Le kit de macshooter49 (110 BPM, sans snare pour situer le contretemps) n'est pas
+compté.
+
+**Les règles.** Mêmes cellules, mêmes variantes B et B', mêmes glissés et mêmes tenues que la trap 4. Changent :
+
+- le nombre de départs en plus du 1 : `0,8 + 5 × Énergie + 2 × tirage`, arrondi, de 0 à 7 (trap 4 : de 0 à 4) ;
+- leurs places, aux poids du kit : 20 (17 %), 6 (13 %), 26 (8 %), 30, 12, 14, 28, 29, 24, 22, 18, 27 ;
+- leurs hauteurs, aux poids du kit : fondamentale 63 %, quinte 11 %, tierce mineure 6,6 %, seconde 5,6 %, quarte
+  4,6 %, triton, sixte mineure du dessous, seconde du dessous, seconde mineure, sixte mineure ;
+- moins de kicks seuls (base 0,4 au lieu de 0,9), parce qu'une 808 plus fournie porte déjà plus de kicks : le total
+  reste celui du kit de KC Supreme (4,8 par cellule, `docs/mesures/KC-SUPREME.md`).
+
+| Mesure (300 graines) | Kit | Trap 4 (Énergie 50) | Trap 5 (Énergie 15 / 50 / 85) |
+| --- | --- | --- | --- |
+| Notes de 808 par cellule | 5,2 | 2,7 | 3,7 / 5,4 / 7,2 |
+| Kicks par cellule | 4,8 (KC Supreme) | 4,2 | 3,3 / 4,8 / 6,4 |
+| Notes de 808 sur la fondamentale | 63 % | 64 % | 73 % / 70 % / 67 % |
+| Départs de 808 sur un pas impair | 12 % | 0 % | 5 % / 7 % / 8 % |
+| Départs de 808 avec un kick | inconnu (fichiers séparés) | 70 % | 62 % / 61 % / 63 % |
+
+Ce que ces kits ne disent pas : le lien entre la 808 et le kick (aucun groove complet) et les glissés (rien ne se
+chevauche dans ces MIDI). La trap 5 garde donc les règles de la trap 4 pour les deux.
+
+Ce qu'ils disent aussi, sans que la trap 5 le reprenne : leurs roulements de charleston changent d'un producteur à
+l'autre (quadruples croches chez ProofOnTheTrack, triolets de doubles croches chez KC Supreme, sextolets chez
+YUNGVLONESMOK) et presque toutes leurs charlestons changent de hauteur. La charleston de la trap 4, validée, reste.
+
+**Pas encore écoutée.** La trap 4 reste celle qui a été validée. Le test `crates/tresi-rhythm/tests/trap808.rs`
+vérifie ces chiffres et fige trois boucles.
 
 ## Version 4 : la perc sur les croches (2026-12-22)
 

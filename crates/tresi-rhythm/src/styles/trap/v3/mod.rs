@@ -1,10 +1,11 @@
-//! Trap, versions 3 et 4 : les stems mesurés élément par élément (2026-12-22). La 808 et le kick écrits ensemble par
+//! Trap, versions 3 à 5 : les stems mesurés élément par élément (2026-12-22). La 808 et le kick écrits ensemble par
 //! cellule de deux mesures, la charleston en trois manières avec ses roulements. La version 4 garde la perc sur les
-//! croches.
+//! croches ; la version 5 donne à la 808 les départs, les hauteurs et la densité des MIDI de `ProofOnTheTrack`.
 
 mod cell;
 mod hat;
 mod play;
+mod profile;
 
 use tresi_core::collections::OrderedSet;
 use tresi_core::convert::{count, position};
@@ -28,7 +29,7 @@ pub fn generate(settings: &Settings) -> Rhythm {
     let e = settings.e();
     let rng = |salt: u32| stream(settings, salt ^ 0x3300);
     let (mut rk, mut rs, mut rh, mut rp, mut rb) = (rng(0x4b54), rng(0x5354), rng(0x4854), rng(0x5054), rng(0x4254));
-    let (kicks, bass) = play::notes(&mut rk, &mut rb, e, settings.root());
+    let (kicks, bass) = play::notes(&mut rk, &mut rb, e, settings.root(), profile::of(settings.version));
     let snare = snare(&mut rs, e);
     let hats = hat::notes(&mut rh, e);
     let perc_weights = if settings.version >= 4 { PERC_V4 } else { PERC_V3 };

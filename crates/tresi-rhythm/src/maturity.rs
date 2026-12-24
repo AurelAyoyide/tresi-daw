@@ -50,7 +50,7 @@ pub(crate) const fn of(style: Style) -> Maturity {
             later: &[
                 ARRANGEMENT,
                 "sons intégrés",
-                "règles tirées d'un petit lot de kits, à enrichir",
+                "808 de la trap 5 (mesurée sur les MIDI de ProofOnTheTrack) pas encore écoutée",
             ],
         },
         Style::HoodTrap => Maturity::Unfinished {

@@ -1,5 +1,6 @@
-//! Trap d'Atlanta (moteurs 1 à 4). Un code `trap-1-…`, `trap-2-…` ou `trap-3-…` rejoue la boucle de sa version ;
-//! `trap-4-…` est la version 3 avec la perc sur les croches. Voir `docs/rythmes/TRAP.md`.
+//! Trap d'Atlanta (moteurs 1 à 5). Un code `trap-1-…` à `trap-4-…` rejoue la boucle de sa version ; `trap-4-…` est la
+//! version 3 avec la perc sur les croches, `trap-5-…` la version 4 avec une 808 mesurée sur des MIDI de 808.
+//! Voir `docs/rythmes/TRAP.md`.
 
 mod rolls;
 mod shared;

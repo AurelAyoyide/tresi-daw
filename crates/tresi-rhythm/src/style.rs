@@ -106,7 +106,7 @@ impl Style {
         match self {
             Self::BoomBap => 2,
             Self::UkDrill => 3,
-            Self::Trap => 4,
+            Self::Trap => 5,
             Self::HoodTrap | Self::Rage => 1,
         }
     }
@@ -117,7 +117,7 @@ impl Style {
         match self {
             Self::BoomBap => &[1, 2],
             Self::UkDrill => &[1, 2, 3],
-            Self::Trap => &[1, 2, 3, 4],
+            Self::Trap => &[1, 2, 3, 4, 5],
             Self::HoodTrap | Self::Rage => &[1],
         }
     }
