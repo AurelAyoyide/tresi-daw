@@ -16,6 +16,7 @@ tresi-style.workspace = true
 tresi-theory.workspace = true
 
 [dev-dependencies]
+proptest.workspace = true
 tresi-harmony = { path = "../tresi-harmony" }
 
 [lints]
