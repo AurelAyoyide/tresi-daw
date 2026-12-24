@@ -16,8 +16,13 @@ tresi-style.workspace = true
 tresi-theory.workspace = true
 
 [dev-dependencies]
+divan.workspace = true
 proptest.workspace = true
 tresi-harmony = { path = "../tresi-harmony" }
+
+[[bench]]
+name = "session"
+harness = false
 
 [lints]
 workspace = true

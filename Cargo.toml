@@ -17,6 +17,8 @@ tresi-style = { path = "crates/tresi-style" }
 tresi-theory = { path = "crates/tresi-theory" }
 # Les tests sur des entrées tirées au hasard (`tests/random_*.rs`) : sans les options qui écrivent sur le disque.
 proptest = { version = "1", default-features = false, features = ["std"] }
+# Les tests de vitesse (`benches/`), lancés par `cargo bench`.
+divan = "0.1"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
