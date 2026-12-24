@@ -94,6 +94,7 @@ pub static BOOM_BAP: Style = Style {
     phrasing: Phrasing {
         forms: &[(AbAbClose, 2), (Aabc, 2), (Abac, 2), (AabaClose, 2), (AaabClose, 1)],
         pulse: Pulse::Laidback,
+        ostinato_percent: 0,
         provenance: Convention,
     },
     play: crate::play::RAP,

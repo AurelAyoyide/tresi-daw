@@ -71,6 +71,9 @@ pub struct Phrasing {
     pub forms: &'static [(PhraseForm, u32)],
     /// La pulsation des attaques.
     pub pulse: Pulse,
+    /// La part, en %, des boucles dont la mélodie est rapide : une cellule de quatre hauteurs en croches, dans l'aigu,
+    /// qui revient à chaque mesure (l'ostinato de UK drill).
+    pub ostinato_percent: u32,
     /// D'où viennent ces valeurs.
     pub provenance: Provenance,
 }

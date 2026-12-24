@@ -3,7 +3,7 @@
 
 mod common;
 
-use common::{Case, case, cases, mean};
+use common::{Case, case, cases, mean, phrased};
 use tresi_melody::lead::grid::Grid;
 use tresi_session::layer::Role;
 use tresi_style::StyleId;
@@ -127,7 +127,7 @@ fn phrase_onsets(c: &Case) -> Vec<Vec<u32>> {
 /// une autre : elle ramène alors au début, comme la moitié des boucles mesurées.
 #[test]
 fn the_loop_ends_at_rest_or_replays_a_phrase() {
-    for c in cases(50, SEEDS) {
+    for c in phrased(50, SEEDS) {
         let phrases = phrase_onsets(&c);
         let (last, before) = phrases.split_last().expect("des phrases");
         let replays = before.contains(last);
@@ -203,7 +203,7 @@ fn the_melody_moves_but_stays_a_tune() {
 
 #[test]
 fn the_feel_matches_the_measures_of_each_style() {
-    let all = cases(50, SEEDS);
+    let all = phrased(50, SEEDS);
     for id in StyleId::ALL {
         let (style, got) = (id.style(), mean(&all, id.style().name));
         let want = style.melody;

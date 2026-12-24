@@ -108,6 +108,8 @@ pub static UK_DRILL: Style = Style {
             (Aabc, 1),
         ],
         pulse: Pulse::Sixteenth,
+        // mesuré le 2026-12-24 : 8 des 27 mélodies de PRODBYLJS sont rapides (le moteur 43 en comptait 6)
+        ostinato_percent: 30,
         provenance: Measured,
     },
     play: crate::play::RAP,
@@ -115,8 +117,8 @@ pub static UK_DRILL: Style = Style {
         // La mélodie principale : environ 2 attaques par mesure à 145 BPM (mesuré, moteur 41).
         role(Role::Lead, 1.0, (67, 91), (1.5, 3.0), Measured),
         role(Role::Chords, 1.0, (45, 72), (1.0, 4.0), Convention),
-        // Le motif rapide de cloche ou d'arpège du moteur 43 : une boucle sur quatre, en croches.
-        role(Role::Arp, 0.25, (72, 96), (6.0, 8.0), Convention),
+        // Pas d'arpège : le motif rapide de cloche ou d'arpège du moteur 43 est la mélodie rapide (`ostinato_percent`),
+        // mesurée sur le kit ; l'arpège de convention qui le remplaçait jouait par-dessus la mélodie.
         role(Role::Counter, 0.4, (60, 84), (0.5, 2.0), Convention),
         role(Role::Pad, 0.5, (48, 76), (0.25, 1.0), Convention),
         role(Role::Double, 0.3, (79, 103), (1.5, 3.0), Convention),

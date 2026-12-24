@@ -88,6 +88,7 @@ pub static SUPER_TRAP: Style = Style {
     phrasing: Phrasing {
         forms: &[(AaabClose, 3), (AabaClose, 2), (AbAbClose, 2), (Aabc, 1), (Abac, 1)],
         pulse: Pulse::Sixteenth,
+        ostinato_percent: 0,
         provenance: Convention,
     },
     play: crate::play::RAP,

@@ -114,6 +114,7 @@ pub static TRAP: Style = Style {
             (Abac, 1),
         ],
         pulse: Pulse::Sixteenth,
+        ostinato_percent: 0,
         provenance: Measured,
     },
     play: crate::play::RAP,

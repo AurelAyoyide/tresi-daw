@@ -10,19 +10,22 @@ use crate::{arp, chords, counter, double, pad};
 const SALT: u32 = 0x454e_5345;
 
 /// Les couches qui accompagnent `lead` : les accords, puis la contre-mélodie, la nappe, l'arpège et la doublure qui
-/// jouent.
+/// jouent. Sous une mélodie rapide (l'ostinato de UK drill), ni arpège ni contre-mélodie : la mélodie tient déjà
+/// l'aigu en croches et ne laisse pas de silence où répondre.
 ///
 /// # Errors
 ///
 /// [`SessionError::InvalidNote`] si une couche ne tient pas dans son registre.
 pub fn ensemble(cx: &Ctx<'_>, lead: &Layer) -> Result<Vec<Layer>, SessionError> {
     let mut layers = vec![chords::chords(cx)?];
+    let fast = crate::lead::fast(cx.style, cx.request);
     for (index, spec) in cx.style.roles.iter().enumerate() {
         let salt = SALT.wrapping_add(u32::try_from(index).unwrap_or(0));
         if !plays(cx, spec.presence, salt) {
             continue;
         }
         let layer = match spec.role {
+            Role::Counter | Role::Arp if fast => continue,
             Role::Counter => counter::counter(cx, lead)?,
             Role::Pad => pad::pad(cx)?,
             Role::Arp => arp::arp(cx)?,

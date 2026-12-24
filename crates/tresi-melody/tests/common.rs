@@ -189,3 +189,12 @@ pub fn top_line(c: &Case) -> (u32, Vec<Vec<(u32, u8)>>) {
     };
     (span, (0..g.phrases()).map(phrase).collect())
 }
+
+/// Les sessions de [`cases`] dont la mélodie est en phrases : la mélodie rapide (l'ostinato de UK drill) a ses
+/// propres mesures (`tests/ostinato.rs`).
+pub fn phrased(energy: u32, seeds: u64) -> Vec<Case> {
+    let all = cases(energy, seeds);
+    all.into_iter()
+        .filter(|c| !tresi_melody::lead::fast(c.style, &c.request))
+        .collect()
+}

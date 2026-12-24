@@ -19,13 +19,13 @@ octet. Ce tableau dit ce qui reste à reprendre, pour qu'on ne perde rien de ce 
 | Tri de candidats | `tresi-checks`, la mélodie écrite 8 fois |
 | Le motif repris (A, A', B…) — en partie : les formes mesurées reprennent une phrase telle quelle ou avec sa fin changée (2026-12-24) | `lead::form`, `docs/mesures/MELODIES-REPRISES.md` |
 | Le motif (`phrase-plan.js`, `melody.js`), sous la forme que mesurent les kits : un rythme gardé d'une phrase à l'autre, les notes qui suivent les accords, la reprise note pour note (2026-12-24) | `lead::replay`, `docs/mesures/MELODIES-REPRISES.md` |
+| L'ostinato de drill (`drill-ostinato.js`, moteur 43), remesuré sur le kit : 30 % des boucles, cellule de quatre hauteurs en croches dans l'aigu (2026-12-24) | `lead::ostinato`, `docs/mesures/MELODIES-REPRISES.md` |
 
 ## Pas encore repris (dans l'ordre où on les reprendra)
 
 | # | Savoir du moteur 47 | Fichier JS | Ce que ça apporte |
 | --- | --- | --- | --- |
 | 1 | Les transformations du motif : A' transposé, B renversé ; sommet placé entre 55 et 80 % de la phrase. Mesuré le 2026-12-24 : rares en trap et en UK drill (transposée dans 6 mélodies de trap sur 100, renversée dans 1 de UK drill sur 27) ; le motif y tient au rythme, repris ci-dessus. À reprendre pour les genres où elles se mesurent | `phrase-plan.js`, `melody.js` (« motif DNA ») | une boucle qui varie sans perdre son accroche |
-| 2 | L'ostinato de drill, mesuré sur 27 mélodies de UK drill : 1 mélodie sur 4, motif d'une mesure en croches dans l'aigu, cellule de 4 hauteurs | `drill-ostinato.js` (moteur 43) | la mélodie rapide typique de la UK drill |
 | 3 | Appoggiatures et retards : la note au-dessus sur le temps fort, résolue en descendant | `melodic-appoggiaturas.js` (moteur 32) | de la tension sur les temps forts au lieu de tomber toujours droit |
 | 4 | Notes de passage chromatiques, brèves, sur un temps faible | `chromatic-passing.js` (moteur 34) | des lignes moins scolaires |
 | 5 | Tensions sur les notes tenues (9e, 11e, 13e ; altérées si elles se résolvent) | `melodic-tensions.js` | la couleur soul et R&B ; peu utile pour les genres actuels |

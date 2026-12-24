@@ -98,7 +98,29 @@ sous la mélodie.
 | Un seul accord sur toute la boucle | 10 % | 37 % | 0 % |
 | La basse change à chaque mesure (7 changements sur 7) | 38 % | 37 % | 0 % |
 
+## La mélodie rapide de UK drill (mesuré le 2026-12-24)
+
+Une mélodie est rapide si sa ligne du dessus joue au moins 4 attaques par mesure (médiane) en notes d'une croche au
+plus. 8 des 27 mélodies de PRODBYLJS le sont (le moteur 43 en comptait 6).
+
+| | Kit (8 mélodies) | Notre UK drill (15 rapides sur 48 boucles) |
+| --- | --- | --- |
+| Part des boucles | 30 % | 31 % |
+| Sur la grille des croches | 100 % | 100 % |
+| Attaques par mesure (médiane) | 5 (de 4 à 8) | 6 (de 4 à 8) |
+| Durée d'une note | une croche | une croche |
+| Rythmes de mesure différents | 1 dans 6 mélodies sur 8 | 1 (la dernière mesure respire parfois) |
+| Mesures différentes sur 8 (médiane) | 2,5 | 2 |
+| Hauteurs par mesure (médiane) | 4 à 5 | 4 |
+| Intervalles plus grands que la tierce majeure | 49 % | 51 % |
+| Registre (médianes du plus grave et du plus aigu) | 73 et 85 | 78 et 86 |
+
 ## Ce qu'on en fait
+
+- **La mélodie rapide de UK drill** (fait le 2026-12-24) : `crates/tresi-melody/src/lead/ostinato.rs`, à la part de
+  la fiche (`ostinato_percent` : 30, penchée par l'Énergie comme au moteur 43). Sous elle, ni arpège ni
+  contre-mélodie ; l'arpège de convention de la fiche UK drill, qui tenait lieu de motif rapide, est retiré. Test :
+  `crates/tresi-melody/tests/ostinato.rs`.
 
 - **Le motif tient au rythme** (fait le 2026-12-24) : la fiche dit la part des boucles dont toutes les phrases aux
   notes neuves gardent le rythme de l'accroche, et la part des autres phrases qui le gardent seules
