@@ -1,7 +1,8 @@
 # La vérification de chaque envoi : le code est formaté, clippy (règles « pedantic », avertissements refusés) ne
 # trouve rien, et tous les tests passent, dont la garde des tailles (`tresi-guard` : fonctions de 40 lignes et
 # fichiers de 250 lignes au plus). Sur Windows, la machine du projet ; la chaîne Rust est celle de
-# `rust-toolchain.toml`.
+# `rust-toolchain.toml`. Deux autres tâches tournent à côté : la couverture des tests (refusée sous le seuil de
+# `COUVERTURE_MIN`) et les tests de vitesse, dont les temps vont dans le résumé de la vérification.
 name: vérification
 
 on:
@@ -19,6 +20,9 @@ concurrency:
 env:
   CARGO_TERM_COLOR: always
   CARGO_INCREMENTAL: 0
+  # La part des lignes que les tests exécutent, en pour cent : la vérification refuse un envoi qui la fait tomber
+  # sous ce seuil. Le relever quand la couverture monte, jamais le baisser pour faire passer un envoi.
+  COUVERTURE_MIN: 0
 
 jobs:
   verifier:
@@ -57,3 +61,94 @@ jobs:
 
       - name: Tests
         run: cargo test --workspace --locked
+
+  couverture:
+    name: couverture des tests
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      # Le dépôt est au format SHA-256 de Git, que actions/checkout ne sait pas récupérer : le code vient d'un
+      # git fetch du commit vérifié.
+      - name: Récupérer le commit
+        shell: bash
+        run: |
+          git init --quiet --object-format=sha256 .
+          git remote add origin "https://github.com/${{ github.repository }}.git"
+          git fetch --quiet --depth 1 origin "${{ github.sha }}"
+          git checkout --quiet --detach FETCH_HEAD
+
+      - name: Chaîne Rust de rust-toolchain.toml, avec les outils LLVM
+        run: |
+          rustup show active-toolchain || rustup toolchain install
+          rustup component add llvm-tools-preview
+
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-llvm-cov
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            target
+          key: couverture-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
+          restore-keys: couverture-${{ runner.os }}-
+
+      - name: Mesurer la couverture
+        shell: bash
+        run: |
+          cargo llvm-cov --workspace --locked --lcov --output-path lcov.info --fail-under-lines "$COUVERTURE_MIN"
+          {
+            echo '## Couverture des tests'
+            echo
+            echo '```'
+            cargo llvm-cov report --summary-only
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: couverture-lcov
+          path: lcov.info
+
+  vitesse:
+    name: tests de vitesse
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      # Le dépôt est au format SHA-256 de Git, que actions/checkout ne sait pas récupérer : le code vient d'un
+      # git fetch du commit vérifié.
+      - name: Récupérer le commit
+        shell: bash
+        run: |
+          git init --quiet --object-format=sha256 .
+          git remote add origin "https://github.com/${{ github.repository }}.git"
+          git fetch --quiet --depth 1 origin "${{ github.sha }}"
+          git checkout --quiet --detach FETCH_HEAD
+
+      - name: Chaîne Rust de rust-toolchain.toml
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            target
+          key: vitesse-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
+          restore-keys: vitesse-${{ runner.os }}-
+
+      - name: Mesurer chaque étape d'une boucle
+        shell: bash
+        run: |
+          cargo bench --locked -p tresi-melody --bench session | tee vitesse.txt
+          {
+            echo '## Tests de vitesse'
+            echo
+            echo '```'
+            cat vitesse.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
