@@ -86,11 +86,11 @@ Les règles :
 Dans le fichier pour FL Studio, un glissé dont la note de départ ne sonne plus est ouvert par une note d'appui à sa
 hauteur, puis la note qui glisse part une quadruple croche plus tard, par-dessus (`tresi_melody::play::legato`).
 
-**Pas encore écoutée.** La drill 2 reste celle qui a été validée.
+**Validée à l'écoute** par l'utilisateur le 2026-12-24, sur les boucles `ukdrill-01` à `06`.
 
 ## Ce qui n'est pas vérifié
 
-- **L'écoute** : faite. La drill 2 est validée à l'écoute par l'utilisateur sur beaucoup de boucles (confirmé le 2026-12-23).
+- **L'écoute** : faite. La drill 2 est validée à l'écoute par l'utilisateur sur beaucoup de boucles (confirmé le 2026-12-23), la drill 3 le 2026-12-24.
 - Les mélodies du kit n'ont pas servi : environ 1 mélodie sur 4 y est rapide (des cloches ou des arpèges en croches), et Tresi ne sait pas encore faire ce genre de drill. On ne le fera que si on peut le vérifier avec les chiffres du kit, sans dépendre de l'oreille.
 - La note de la 808 est cherchée par autocorrélation. Pour le son KINO, elle trouve Fa#1, et une analyse de fréquences le confirme. Pour le son KARMA, la fondamentale est très faible : la page dit Do1, mais le son le plus fort est un Sol2. Sur cette page, sans mélodie, ça ne s'entend pas.
 - Les autres styles (rap, boom bap, afro…) ne sont pas commencés : il n'y a pas de MIDI de référence pour eux.
