@@ -57,6 +57,20 @@ Le test `crates/tresi-rhythm/tests/hoodtrap.rs` vérifie ces chiffres, les accen
 répète, la 808 sur sa fondamentale, et fige l'empreinte de trois boucles : une boucle qui change demande un hood
 trap 2.
 
+## Un contrôle : deux fichiers « Flint Type » (2026-12-24)
+
+Le kit de ProofOnTheTrack (`docs/mesures/PROOF-SINISTER.md`) a une 808 et une charleston nommées « Flint Type »,
+à 189 BPM, hors du kit JayStacksBeats. Ce sont deux fichiers seuls, sans kick ni snare :
+
+- **808** : deux notes par cellule (pas 0 et 20), tenues. Le hood trap 1 en joue une sous chaque kick, environ six
+  par cellule : ce fichier est bien plus sobre.
+- **Charleston** : des croches régulières avec trois roulements courts par deux mesures, environ 9 coups par mesure.
+  Le hood trap 1 en joue 17,5 par cellule (8,8 par mesure) : même densité.
+
+Deux fichiers ne font pas une règle : le hood trap 1 ne change pas. Ils disent seulement que la 808 du style peut
+être bien plus clairsemée que dans le kit JayStacksBeats, et que le tempo monte au-delà des 180 du moteur. C'est à
+garder pour un hood trap 2, si un kit avec des grooves complets de Flint ou de Detroit arrive.
+
 ## Ce qui n'est pas vérifié
 
 - **L'écoute** : pas faite. Le genre n'est fini qu'après elle.
