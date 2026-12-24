@@ -11,6 +11,7 @@ fn doc_row_label(style: Style) -> &'static str {
         Style::UkDrill => "| UK drill |",
         Style::BoomBap => "| Boom bap |",
         Style::Trap => "| Trap d'Atlanta |",
+        Style::HoodTrap => "| Hood trap |",
         Style::Rage => "| Rage |",
     }
 }
@@ -28,13 +29,13 @@ fn code_and_plan_agree() {
 }
 
 #[test]
-fn only_rage_is_unfinished() {
+fn only_hood_trap_and_rage_are_unfinished() {
     let unfinished: Vec<&str> = Style::ALL
         .iter()
         .filter(|s| !s.maturity().is_finished())
         .map(|s| s.id())
         .collect();
-    assert_eq!(unfinished, ["rage"]);
+    assert_eq!(unfinished, ["hoodtrap", "rage"]);
 }
 
 #[test]

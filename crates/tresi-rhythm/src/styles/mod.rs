@@ -3,6 +3,7 @@
 mod boombap;
 mod common;
 mod drill;
+mod hoodtrap;
 mod rage;
 mod trap;
 
@@ -16,6 +17,7 @@ pub fn generate(style: Style, settings: &Settings) -> Rhythm {
         Style::UkDrill => drill::generate(settings),
         Style::BoomBap => boombap::generate(settings),
         Style::Trap => trap::generate(settings),
+        Style::HoodTrap => hoodtrap::generate(settings),
         Style::Rage => rage::generate(settings),
     }
 }

@@ -86,6 +86,8 @@ pub enum Extras {
     },
     /// Trap : rien de plus.
     Trap,
+    /// Hood trap : rien de plus.
+    HoodTrap,
     /// Rage : la manière de jouer la charleston (0, 1 ou 2).
     Rage {
         /// Façon de jouer le charleston (`hatMode`).

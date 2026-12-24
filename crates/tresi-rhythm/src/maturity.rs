@@ -53,6 +53,10 @@ pub(crate) const fn of(style: Style) -> Maturity {
                 "règles tirées d'un petit lot de kits, à enrichir",
             ],
         },
+        Style::HoodTrap => Maturity::Unfinished {
+            missing: "pas encore écouté ; un seul kit (10 grooves complets à 171 BPM, sans morceau titré)",
+            doc: "docs/rythmes/HOOD-TRAP.md",
+        },
         Style::Rage => Maturity::Unfinished {
             missing: "un ou deux autres kits (avec MIDI de batterie) ; kick supposé ; pas encore écoutée dans FL Studio",
             doc: "docs/rythmes/RAGE.md",

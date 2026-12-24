@@ -176,7 +176,7 @@ fn style_settings_stay_in_their_range() {
         match r.extras {
             Extras::BoomBap { swing } => assert!((51..=58).contains(&swing), "{code} : swing {swing}"),
             Extras::Rage { hat_mode } => assert!((0..=2).contains(&hat_mode), "{code} : manière {hat_mode}"),
-            Extras::Drill { .. } | Extras::Trap => {}
+            Extras::Drill { .. } | Extras::Trap | Extras::HoodTrap => {}
         }
     }
 }

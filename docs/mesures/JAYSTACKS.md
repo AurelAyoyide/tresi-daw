@@ -38,3 +38,5 @@ Deux fichiers de drill sont illisibles.
 
 - 2026-12-24 : la 808 de la drill 3, mesurée sur les 46 morceaux UK du dossier bonus qui ont une 808
   (`docs/rythmes/DRILL.md`, version 3).
+- 2026-12-24 : le hood trap 1, mesuré sur les 10 grooves complets à 171 BPM du dossier hood trap
+  (`docs/rythmes/HOOD-TRAP.md`).

@@ -13,6 +13,8 @@ pub enum Style {
     BoomBap,
     /// Trap d'Atlanta (`trap-…`).
     Trap,
+    /// Hood trap (`hoodtrap-…`), pas fini, de la famille trap.
+    HoodTrap,
     /// Rage underground (`rage-…`), pas fini.
     Rage,
 }
@@ -35,6 +37,13 @@ const FIVE_TRACKS: &[TrackKey] = &[
     TrackKey::Perc,
     TrackKey::Bass808,
 ];
+const HOOD_TRACKS: &[TrackKey] = &[
+    TrackKey::Kick,
+    TrackKey::Snare,
+    TrackKey::Hat,
+    TrackKey::OpenHat,
+    TrackKey::Bass808,
+];
 const SEVEN_TRACKS: &[TrackKey] = &[
     TrackKey::Kick,
     TrackKey::Clap,
@@ -47,15 +56,16 @@ const SEVEN_TRACKS: &[TrackKey] = &[
 
 impl Style {
     /// Tous les styles, dans l'ordre de la page.
-    pub const ALL: [Self; 4] = [Self::UkDrill, Self::BoomBap, Self::Trap, Self::Rage];
+    pub const ALL: [Self; 5] = [Self::UkDrill, Self::BoomBap, Self::Trap, Self::HoodTrap, Self::Rage];
 
-    /// Identifiant du style (`drill`, `boombap`, `trap`, `rage`), aussi préfixe de ses codes.
+    /// Identifiant du style (`drill`, `boombap`, `trap`, `hoodtrap`, `rage`), aussi préfixe de ses codes.
     #[must_use]
     pub const fn id(self) -> &'static str {
         match self {
             Self::UkDrill => "drill",
             Self::BoomBap => "boombap",
             Self::Trap => "trap",
+            Self::HoodTrap => "hoodtrap",
             Self::Rage => "rage",
         }
     }
@@ -73,6 +83,7 @@ impl Style {
             Self::UkDrill => "drill",
             Self::BoomBap => "boom bap",
             Self::Trap => "trap",
+            Self::HoodTrap => "hood trap",
             Self::Rage => "rage",
         }
     }
@@ -84,6 +95,7 @@ impl Style {
             Self::UkDrill => "uk-drill",
             Self::BoomBap => "boom-bap",
             Self::Trap => "trap",
+            Self::HoodTrap => "hood-trap",
             Self::Rage => "rage",
         }
     }
@@ -95,7 +107,7 @@ impl Style {
             Self::BoomBap => 2,
             Self::UkDrill => 3,
             Self::Trap => 4,
-            Self::Rage => 1,
+            Self::HoodTrap | Self::Rage => 1,
         }
     }
 
@@ -106,7 +118,7 @@ impl Style {
             Self::BoomBap => &[1, 2],
             Self::UkDrill => &[1, 2, 3],
             Self::Trap => &[1, 2, 3, 4],
-            Self::Rage => &[1],
+            Self::HoodTrap | Self::Rage => &[1],
         }
     }
 
@@ -128,6 +140,12 @@ impl Style {
                 min: 130,
                 max: 160,
                 default: 140,
+            },
+            // Les 10 grooves complets du kit sont à 171 BPM (85,5 ressentis), ses fichiers seuls de 127 à 155.
+            Self::HoodTrap => TempoRange {
+                min: 140,
+                max: 180,
+                default: 171,
             },
             Self::Rage => TempoRange {
                 min: 130,
@@ -151,6 +169,7 @@ impl Style {
     pub const fn tracks(self) -> &'static [TrackKey] {
         match self {
             Self::UkDrill | Self::BoomBap => FIVE_TRACKS,
+            Self::HoodTrap => HOOD_TRACKS,
             Self::Trap | Self::Rage => SEVEN_TRACKS,
         }
     }
@@ -178,7 +197,7 @@ impl Style {
     pub const fn feel(self) -> Feel {
         match self {
             Self::BoomBap => Feel::Normal,
-            Self::UkDrill | Self::Trap | Self::Rage => Feel::HalfTime,
+            Self::UkDrill | Self::Trap | Self::HoodTrap | Self::Rage => Feel::HalfTime,
         }
     }
 
