@@ -20,6 +20,7 @@ la place des coups. Elle n'est **pas** rangée dans la trap de base : elle a son
 | # | Kit | Date | Ce qu'on en a tiré | Licence |
 |---|---|---|---|---|
 | 1 | GoSipGreen Stash Kit Vol. 1 (RENAI et avntgrd, 2026), gratuit | 2026-12-23 | 19 MIDI de batterie à 141-146 BPM, 91 sons isolés | aucune licence générale ; un mot « faites des trucs, taguez-nous » ; le dossier des boucles et samples est marqué « NOT ROYALTY FREE », il n'a pas été ouvert |
+| 2 | « POSE FOR THE PIC » de che (BABYXPROD et BANGTOZZY) | 2026-12-24 | la batterie complète d'un morceau titré, 140 BPM, 10 MIDI (`docs/mesures/CHE-POSE-FOR-THE-PIC.md`) | aucune ; gardé hors du dépôt, seuls les chiffres sont ici |
 
 Le kit se présente lui-même « dans le style de Che, Boolymon, 2hollis, Pink ». Il contient aussi 6 MIDI à 103 BPM
 (dont une snare dembow, du reggaeton), 3 à 121 BPM et 6 MIDI de mélodie : **pas utilisés** pour la rage.
@@ -44,6 +45,21 @@ Chaque MIDI fait 8 mesures : une phrase de 4 mesures jouée deux fois, la 2e mes
 Sons isolés (médianes) : kick saturé (18 % des échantillons écrêtés), ~180 ms, ~55 Hz ; 808 saturée, médiane 3,4 s ;
 clap ~120 ms, 6,6 kHz ; snare ~65 ms, 4,9 kHz ; charleston ~80 ms, 8,3 kHz ; ouverte ~400 ms ; rim ~55 ms, 1,9 kHz.
 
+## Ce que dit le kit 2 (un morceau titré, 2026-12-24)
+
+Il confirme le kit 1 et le moteur rage 1, sans rien qui demande une rage 2 :
+
+| Élément | Kit 2 | Rage 1 |
+|---|---|---|
+| Clap / snare | sur le 3 de chaque mesure, coups en plus sur 14 et 2 | sur le 3, coups en plus sur 12, 14, 6, 4 |
+| Charleston | 8,5 coups par mesure, croches et doubles croches | trois manières, ~5 ou ~9 coups par mesure |
+| Ouverte | une par mesure environ | 0,6 à 1,2 par mesure |
+| 808 | 3 notes par mesure, sur les croches, tenues ; fondamentale, sixte mineure, quinte | ~2,7 par mesure ; fondamentale, quinte, +2, +3, +8 |
+| Kick | **aucune piste de kick** | un kick sous chaque départ de 808 |
+
+Un seul morceau ne fait pas une statistique : le kit 2 compte comme un contrôle. Il ne tranche pas la question du
+kick : le grave tient sur la 808 seule (ou son échantillon porte l'attaque).
+
 ## Ce que fait le moteur rage 1
 
 - 8 mesures, cellules de 2 mesures A B A B'. Tempo 130 à 170, 145 par défaut. Sept pistes, comme la trap.
@@ -54,9 +70,10 @@ clap ~120 ms, 6,6 kHz ; snare ~65 ms, 4,9 kHz ; charleston ~80 ms, 8,3 kHz ; ouv
 
 ## Ce qui manque (à faire avec le prochain kit de rage)
 
-1. **Le kick** : le moteur le colle aux départs de la 808, parce que le kit n'a pas de MIDI de kick. C'est une
-   supposition. Un kit avec un MIDI de kick (ou des stems) dira si c'est juste.
-2. **Le tempo** : le kit est à 141-146 BPM. Les boucles « rage » qu'on trouve en ligne vont jusqu'à 150-165. Garder
+1. **Le kick** : le moteur le colle aux départs de la 808, parce que le kit 1 n'a pas de MIDI de kick. C'est une
+   supposition. Le kit 2, un morceau titré, n'a pas de kick non plus : la 808 y tient le grave seule. Un kit avec un
+   MIDI de kick (ou des stems) dira si le kick est là.
+2. **Le tempo** : les kits sont à 140-146 BPM. Les boucles « rage » qu'on trouve en ligne vont jusqu'à 150-165. Garder
    130 à 170 tant qu'on n'a pas d'autre mesure.
 3. **Les glissés de 808** : les MIDI du kit n'en ont pas (ou pas lisibles). Le moteur en met peu, comme la trap.
 4. **Le son** : seuls les sons isolés d'un kit ont réglé le kit intégré. Ce qui fait la rage (les synthés, la
