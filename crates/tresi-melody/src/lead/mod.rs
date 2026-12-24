@@ -9,6 +9,7 @@
 
 pub mod form;
 pub mod grid;
+mod notes;
 pub mod pitch;
 pub mod rhythm;
 mod write;

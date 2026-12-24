@@ -90,42 +90,55 @@ fn held_notes_never_rub_against_the_chord() {
     }
 }
 
+/// Les départs des notes de chaque phrase, comptés depuis le début de la phrase ; chaque note finit dans sa phrase.
+fn phrase_onsets(c: &Case) -> Vec<Vec<u32>> {
+    let g = grid(c);
+    let phrase_ticks = g.phrase_cells * g.cell * 120;
+    (0..g.phrases())
+        .map(|k| {
+            let from = u32::try_from(k).expect("petit") * phrase_ticks;
+            let inside = c
+                .lead
+                .notes()
+                .iter()
+                .filter(|n| n.start >= from && n.start < from + phrase_ticks);
+            inside
+                .inspect(|n| assert!(n.start + n.length <= from + phrase_ticks, "{} {}", c.style.name, c.seed))
+                .map(|n| n.start - from)
+                .collect()
+        })
+        .collect()
+}
+
+/// La boucle finit au repos (la tonique ou la fondamentale de l'accord), sauf quand sa dernière phrase en rejoue
+/// une autre : elle ramène alors au début, comme la moitié des boucles mesurées.
 #[test]
-fn the_loop_ends_at_rest() {
+fn the_loop_ends_at_rest_or_replays_a_phrase() {
     for c in cases(50, SEEDS) {
-        let last = c.lead.notes().last().expect("des notes");
-        let chord = chord(&c, last.start);
-        let rest = [c.plan.harmony.tonic(), chord.root];
+        let phrases = phrase_onsets(&c);
+        let (last, before) = phrases.split_last().expect("des phrases");
+        let replays = before.contains(last);
+        let note = c.lead.notes().last().expect("des notes");
+        let rest = [c.plan.harmony.tonic(), chord(&c, note.start).root];
         assert!(
-            rest.contains(&last.pitch.class()),
+            replays || rest.contains(&note.pitch.class()),
             "{} {} : finit sur {}",
             c.style.name,
             c.seed,
-            last.pitch
+            note.pitch
         );
     }
 }
 
+/// Les phrases respirent, et l'accroche revient : entière, ou par sa première moitié (sa rime).
 #[test]
 fn phrases_breathe_and_the_hook_comes_back() {
     for c in cases(50, SEEDS) {
         let g = grid(&c);
-        let phrase_ticks = g.phrase_cells * g.cell * 120;
-        let phrases: Vec<Vec<u32>> = (0..g.phrases())
-            .map(|k| {
-                let from = u32::try_from(k).expect("petit") * phrase_ticks;
-                let inside = c
-                    .lead
-                    .notes()
-                    .iter()
-                    .filter(|n| n.start >= from && n.start < from + phrase_ticks);
-                inside
-                    .inspect(|n| assert!(n.start + n.length <= from + phrase_ticks, "{} {}", c.style.name, c.seed))
-                    .map(|n| n.start - from)
-                    .collect()
-            })
-            .collect();
-        let again = (1..phrases.len()).any(|k| phrases[k] == phrases[0]);
+        let half = g.phrase_cells / 2 * g.cell * 120;
+        let phrases = phrase_onsets(&c);
+        let rhyme = |p: &Vec<u32>| p.iter().copied().filter(|&t| t < half).collect::<Vec<_>>();
+        let again = (1..phrases.len()).any(|k| rhyme(&phrases[k]) == rhyme(&phrases[0]));
         assert!(
             again,
             "{} {} : l'accroche ne revient pas ({phrases:?})",

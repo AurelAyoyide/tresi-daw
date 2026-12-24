@@ -17,6 +17,7 @@ octet. Ce tableau dit ce qui reste à reprendre, pour qu'on ne perde rien de ce 
 | Contre-mélodie qui répond dans les silences (`counter-response.js`) | `tresi-melody::counter` |
 | Glissés et vibrato, profil « dry » | `tresi-melody::play` |
 | Tri de candidats | `tresi-checks`, la mélodie écrite 8 fois |
+| Le motif repris (A, A', B…) — en partie : les formes mesurées reprennent une phrase telle quelle ou avec sa fin changée (2026-12-24) | `lead::form`, `docs/mesures/MELODIES-REPRISES.md` |
 
 ## Pas encore repris (dans l'ordre où on les reprendra)
 

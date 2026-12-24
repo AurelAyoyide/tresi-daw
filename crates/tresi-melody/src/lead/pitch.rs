@@ -211,6 +211,12 @@ pub fn pitches(rng: &mut Rng, palette: &Palette, phrase: &Phrase<'_>, shape: Sha
 
 /// Une note reprise : gardée telle quelle, sauf sur un appui où elle prend la note de l'accord la plus proche.
 fn refit(palette: &Palette, chord: &Chord, kept: Pitch, anchor: bool, previous: Option<Pitch>) -> Pitch {
+    // Une note empruntée à l'accord où la phrase a été écrite revient dans la gamme si l'accord du moment ne l'a pas.
+    let kept = if palette.pool.contains(&kept) || chord.contains(kept.class()) {
+        kept
+    } else {
+        palette.at(small(palette.index_near(kept)))
+    };
     if anchor && !chord.contains(kept.class()) {
         palette.chord_tone_near(chord, kept, previous, MAX_LEAP).unwrap_or(kept)
     } else {

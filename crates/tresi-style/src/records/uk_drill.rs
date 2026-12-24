@@ -8,7 +8,7 @@ use tresi_theory::chord::ChordKind::{Dominant7, Major, Minor};
 use tresi_theory::scale::ScaleId;
 
 use super::steps::{borrowed, on, role};
-use crate::record::PhraseForm::{AaabClose, AabaClose, Aabc, AbAbClose, Abac};
+use crate::record::PhraseForm::{Aaaa, Aabc, AbAbClose, AbAbVaried, Abab, Abcb};
 use crate::record::{
     Family, GrooveSpec, Maturity, MelodyFeel, Phrasing, Progression, Provenance, Pulse, Span, Style, VoicingSpec,
 };
@@ -83,11 +83,20 @@ pub static UK_DRILL: Style = Style {
         half_time_from_bpm: Some(115),
         provenance: Measured,
     },
-    // Moteur 47, famille « double croche » : formes de boucle et pulsation de la mélodie (convention, à l'écoute).
+    // Formes de boucle mesurées le 2026-12-24 sur les 27 mélodies du kit PRODBYLJS (le kit de UK drill du moteur 43),
+    // par phrases de deux mesures (docs/mesures/MELODIES-REPRISES.md) : A B A B 11, A A A A 5, A B A C 4,
+    // A B A' B' 4, A B C B 2, A A B C 1. La pulsation reste celle du moteur 47 (famille « double croche »).
     phrasing: Phrasing {
-        forms: &[(AaabClose, 3), (AabaClose, 2), (AbAbClose, 2), (Aabc, 1), (Abac, 1)],
+        forms: &[
+            (Abab, 11),
+            (Aaaa, 5),
+            (AbAbClose, 4),
+            (AbAbVaried, 4),
+            (Abcb, 2),
+            (Aabc, 1),
+        ],
         pulse: Pulse::Sixteenth,
-        provenance: Convention,
+        provenance: Measured,
     },
     play: crate::play::RAP,
     roles: &[

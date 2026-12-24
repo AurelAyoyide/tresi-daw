@@ -152,6 +152,16 @@ pub enum PhraseForm {
     Aabc,
     /// A, B, A, puis une phrase nouvelle.
     Abac,
+    /// A, B, puis A et B reprises telles quelles (sur l'accord du moment).
+    Abab,
+    /// A, A, puis B, B.
+    Aabb,
+    /// A quatre fois.
+    Aaaa,
+    /// A, B, une phrase nouvelle, puis B reprise.
+    Abcb,
+    /// A, B, puis A et B variées : chacune garde sa première moitié et change la fin.
+    AbAbVaried,
 }
 
 /// Où la mélodie pose ses attaques dans la mesure.

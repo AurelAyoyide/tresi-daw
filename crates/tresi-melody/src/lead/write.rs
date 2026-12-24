@@ -1,9 +1,7 @@
 //! L'écriture de la boucle, phrase après phrase, selon la forme.
 
-use tresi_core::convert::{byte, int, narrow, tick};
-use tresi_core::num::round_half_up;
+use tresi_core::convert::{int, narrow};
 use tresi_core::rng::Rng;
-use tresi_core::time::STEP_TICKS;
 use tresi_session::layer::LayerNote;
 use tresi_style::record::PhraseForm;
 use tresi_theory::chord::Chord;
@@ -23,15 +21,15 @@ struct At {
 
 /// Une phrase écrite : son rythme, ses hauteurs, son dessin.
 #[derive(Clone)]
-struct Written {
-    hits: Vec<Hit>,
-    pitches: Vec<Pitch>,
-    shape: Shape,
+pub(super) struct Written {
+    pub(super) hits: Vec<Hit>,
+    pub(super) pitches: Vec<Pitch>,
+    pub(super) shape: Shape,
 }
 
 /// Les notes de la boucle entière.
 pub(super) fn loop_notes(cx: &Context<'_>, form: PhraseForm) -> Vec<LayerNote> {
-    let mut hook: Option<Written> = None;
+    let mut played: Vec<Written> = Vec::new();
     let mut notes: Vec<LayerNote> = Vec::new();
     for (unit, &kind) in form::plan(form, cx.grid.phrases()).iter().enumerate() {
         let offset = narrow::<u32, usize>(unit) * cx.grid.phrase_cells;
@@ -40,22 +38,61 @@ pub(super) fn loop_notes(cx: &Context<'_>, form: PhraseForm) -> Vec<LayerNote> {
             offset,
             before: notes.last().map(|n| n.pitch),
         };
-        let written = match (&hook, kind) {
-            (Some(h), Kind::Hook) => repeat(cx, h, at, h.pitches.len(), h.shape),
-            (Some(h), Kind::HookClose) => {
-                let shape = Shape {
-                    cadence: Cadence::Close,
-                    ..h.shape
-                };
-                repeat(cx, h, at, h.pitches.len().saturating_sub(2), shape)
-            }
-            (Some(h), Kind::Answer | Kind::Close) => answer(cx, &mut r, h, at, kind),
-            _ => fresh(cx, &mut r, at, kind),
-        };
-        notes.extend(to_notes(cx, &mut r, offset, &written));
-        hook.get_or_insert(written);
+        let written = write(cx, &mut r, &played, at, kind);
+        notes.extend(super::notes::to_notes(cx, &mut r, offset, &written));
+        played.push(written);
     }
     notes
+}
+
+/// Une phrase de la boucle, selon son rôle et les phrases déjà jouées (`played`, la première est l'accroche).
+fn write(cx: &Context<'_>, r: &mut Rng, played: &[Written], at: At, kind: Kind) -> Written {
+    let Some(hook) = played.first() else {
+        return fresh(cx, r, at, kind);
+    };
+    match kind {
+        Kind::Hook => repeat(cx, hook, at, hook.pitches.len(), hook.shape),
+        Kind::HookClose => {
+            let shape = Shape {
+                cadence: Cadence::Close,
+                ..hook.shape
+            };
+            repeat(cx, hook, at, hook.pitches.len().saturating_sub(2), shape)
+        }
+        Kind::Answer | Kind::Close => answer(cx, r, hook, at, kind),
+        Kind::Again(i) => {
+            let p = played.get(i).unwrap_or(hook);
+            repeat(cx, p, at, p.pitches.len(), p.shape)
+        }
+        Kind::Varied(i) => varied(cx, r, played.get(i).unwrap_or(hook), at),
+        Kind::Fresh | Kind::FreshOpen => fresh(cx, r, at, kind),
+    }
+}
+
+/// `phrase` reprise avec sa première moitié (rythme et hauteurs) et une fin réécrite, qui conclut si elle finit la
+/// boucle.
+fn varied(cx: &Context<'_>, r: &mut Rng, phrase: &Written, at: At) -> Written {
+    let spec = spec(cx, r, at.offset, Kind::Varied(0));
+    let hits = rhythm::answer(r, &spec, &phrase.hits);
+    let half = cells_at(cx, at.offset) / 2;
+    let prefix: Vec<Pitch> = phrase
+        .hits
+        .iter()
+        .zip(&phrase.pitches)
+        .take_while(|(h, _)| h.cell < half)
+        .map(|(_, &p)| p)
+        .collect();
+    let cadence = if spec.last {
+        Cadence::Close
+    } else {
+        phrase.shape.cadence
+    };
+    let shape = Shape {
+        cadence,
+        ..phrase.shape
+    };
+    let pitches = compose(cx, r, at, &hits, shape, &prefix);
+    Written { hits, pitches, shape }
 }
 
 fn cells_at(cx: &Context<'_>, offset: u32) -> u32 {
@@ -120,15 +157,6 @@ pub(super) const ENERGY_STACCATO: f64 = 0.15;
 /// notes longues du style multipliée d'autant (réglée sur la mesure du ressenti).
 const LONG_REACH: f64 = 4.0;
 
-fn lift(kind: Kind) -> i32 {
-    match kind {
-        Kind::Hook => 0,
-        Kind::Answer => -1,
-        Kind::Close | Kind::HookClose => 1,
-        Kind::Fresh => 2,
-    }
-}
-
 fn fresh(cx: &Context<'_>, r: &mut Rng, at: At, kind: Kind) -> Written {
     let offset = at.offset;
     let spec = spec(cx, r, offset, kind);
@@ -139,7 +167,7 @@ fn fresh(cx: &Context<'_>, r: &mut Rng, at: At, kind: Kind) -> Written {
     let shape = Shape {
         contour,
         span,
-        register: lift(kind),
+        register: kind.lift(),
         cadence,
     };
     let pitches = compose(cx, r, at, &hits, shape, &[]);
@@ -162,7 +190,7 @@ fn answer(cx: &Context<'_>, r: &mut Rng, hook: &Written, at: At, kind: Kind) -> 
     let cadence = if kind.closes() { Cadence::Close } else { Cadence::Open };
     let shape = Shape {
         contour,
-        register: lift(kind),
+        register: kind.lift(),
         cadence,
         ..hook.shape
     };
@@ -212,36 +240,4 @@ fn compose(cx: &Context<'_>, r: &mut Rng, at: At, hits: &[Hit], shape: Shape, pr
 /// L'accord qui sonne sur la case `cell` de la boucle.
 fn chord_at(cx: &Context<'_>, cell: u32) -> Chord {
     crate::support::chord_at(cx.harmony, cell * cx.grid.cell)
-}
-
-/// Une note se relâche un peu avant la suivante, comme sous les doigts : elle sonne cette part de sa place (réglé sur
-/// la durée médiane mesurée au moteur 41). La dernière note d'une phrase et une note longue résonnent jusqu'au bout.
-const GATE: f64 = 0.75;
-
-/// Les notes d'une phrase posées sur le vrai tempo (avec le swing du groove), avec leur force.
-fn to_notes(cx: &Context<'_>, r: &mut Rng, offset: u32, written: &Written) -> Vec<LayerNote> {
-    let energy = f64::from(cx.request.energy.get());
-    let at = |cell: u32| cx.groove.tick_of(f64::from(cell * cx.grid.cell));
-    let last = written.hits.len().saturating_sub(1);
-    let mut out = Vec::with_capacity(written.hits.len());
-    for (i, (hit, &pitch)) in written.hits.iter().zip(&written.pitches).enumerate() {
-        let (start, end) = (at(offset + hit.cell), at(offset + hit.cell + hit.length));
-        let gate = if i == last || hit.length > cx.grid.hold() {
-            1.0
-        } else {
-            GATE
-        };
-        let accent = if cx.grid.is_anchor(hit.cell) { 6.0 } else { 0.0 };
-        let velocity = (74.0 + 0.22 * energy + accent + (r.next_f64() - 0.5) * 10.0).clamp(1.0, 127.0);
-        let length = tick(round_half_up((end - start) * gate)).max(STEP_TICKS / 2);
-        let start = tick(round_half_up(start));
-        out.push(LayerNote {
-            start,
-            length,
-            pitch,
-            velocity: byte(round_half_up(velocity)),
-            glide_from: None,
-        });
-    }
-    out
 }
