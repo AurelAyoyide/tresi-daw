@@ -5,7 +5,7 @@ use tresi_session::layer::Role;
 use tresi_theory::chord::ChordKind;
 use tresi_theory::scale::ScaleId;
 
-pub use crate::phrasing::{MelodyFeel, PhraseForm, Phrasing, Pulse};
+pub use crate::phrasing::{MelodyFeel, PhraseForm, Phrasing, Pulse, Touch};
 
 /// D'où vient une valeur.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]

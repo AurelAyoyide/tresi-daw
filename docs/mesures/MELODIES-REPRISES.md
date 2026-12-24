@@ -115,8 +115,33 @@ plus. 8 des 27 mélodies de PRODBYLJS le sont (le moteur 43 en comptait 6).
 | Intervalles plus grands que la tierce majeure | 49 % | 51 % |
 | Registre (médianes du plus grave et du plus aigu) | 73 et 85 | 78 et 86 |
 
+## Le toucher, les appuis et les ornements (mesuré le 2026-12-24)
+
+Sur la ligne du dessus des mêmes mélodies, comparée à nos boucles (40 par style, mélodie et accords lus ensemble).
+Scripts du bloc-notes : `human.py`, `nudge.py`, `late.py`, `appog.py`, `tens.py`.
+
+| | Kit trap | Notre trap | Kit UK drill | Notre UK drill |
+| --- | --- | --- | --- | --- |
+| Écart type des forces d'une mélodie (médiane) | 8,7 | réglé sur 8,7 | 5,2 | réglé sur 5,2 |
+| Force sur les temps contre hors des temps | 78 / 79 | sans appui | 87 / 76 | appui de 11 |
+| Mélodies jouées en arrière du temps | 31 % | réglé sur 31 % | 19 % (5) | réglé sur 19 % |
+| Dans celles-ci, notes en retard | 35 % | réglé sur 35 % | 29 % | réglé sur 29 % |
+| Retard (médiane, plus grand), en millièmes de temps | 42, 115 | tiré de 10 à 115 | 21, 73 | tiré de 10 à 73 |
+| Notes en avance | 21 sur 7 283 | aucune | aucune | aucune |
+| Phrases rejouées qui gardent leurs forces | 108 sur 111 | toutes | 27 sur 44 | toutes |
+| Appoggiatures (note étrangère sur un temps, résolue d'un degré vers le bas) | 1,4 % des notes d'un temps | 1,0 % | 1,9 % | 0 % |
+| Passages chromatiques (un demi-ton bref entre deux notes à un ton) | aucun sur 190 paires | aucun | aucun sur 50 | aucun |
+| Ornements (une triple croche juste avant une note voisine) | 9 notes sur 4 478 | aucun | aucun | aucun |
+| Notes tenues qui sont une 9e, 11e ou 13e de l'accord | 17 % | 16 % | 27 % | 7 % |
+
+Les appoggiatures, les passages chromatiques et les ornements du moteur 47 ne se mesurent pas dans ces deux genres :
+on ne les ajoute pas ici. Les retards ne sont pas un tremblement : ils tiennent à des mélodies entières jouées en
+arrière, et toujours en retard.
+
 ## Ce qu'on en fait
 
+- **Le toucher** (fait le 2026-12-24) : `Touch` de la fiche, joué par `crates/tresi-melody/src/lead/notes.rs`, tiré
+  du contenu de la phrase pour qu'une reprise garde ses forces. Test : `crates/tresi-melody/tests/touch.rs`.
 - **La mélodie rapide de UK drill** (fait le 2026-12-24) : `crates/tresi-melody/src/lead/ostinato.rs`, à la part de
   la fiche (`ostinato_percent` : 30, penchée par l'Énergie comme au moteur 43). Sous elle, ni arpège ni
   contre-mélodie ; l'arpège de convention de la fiche UK drill, qui tenait lieu de motif rapide, est retiré. Test :

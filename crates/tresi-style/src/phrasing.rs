@@ -24,8 +24,37 @@ pub struct MelodyFeel {
     /// La part, en %, des phrases reprises sur d'autres accords qui se rejouent telles quelles ; les autres recalent
     /// leurs appuis sur l'accord du moment. Sur les mêmes accords, une reprise se rejoue toujours telle quelle.
     pub literal_repeat_percent: u32,
+    /// Comment la mélodie est jouée : ses forces et son placement.
+    pub touch: Touch,
     /// D'où viennent ces valeurs.
     pub provenance: Provenance,
+}
+
+/// Comment la mélodie est jouée : l'écart de ses forces, l'appui des temps, et les mélodies jouées en arrière du
+/// temps (un retard toujours, jamais une avance : 713 notes contre 21 dans le kit de trap).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Touch {
+    /// L'écart type visé des forces d'une mélodie.
+    pub velocity_spread: f64,
+    /// De combien une note posée sur un temps est plus forte.
+    pub beat_accent: f64,
+    /// La part, en %, des mélodies jouées en arrière du temps.
+    pub laid_back_percent: u32,
+    /// Dans celles-ci, la part, en %, des notes en retard.
+    pub late_note_percent: u32,
+    /// Le plus grand retard, en millièmes de temps (le plus petit en vaut 10).
+    pub late_most: f64,
+}
+
+impl Touch {
+    /// Le toucher d'avant la mesure : une force à cinq près, les temps appuyés de 6, tout sur la grille.
+    pub const STEADY: Self = Self {
+        velocity_spread: 2.9,
+        beat_accent: 6.0,
+        laid_back_percent: 0,
+        late_note_percent: 0,
+        late_most: 0.0,
+    };
 }
 
 /// La forme d'une boucle de quatre phrases : la phrase d'accroche (A), sa réponse (B), une phrase nouvelle (C).

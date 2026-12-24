@@ -10,7 +10,7 @@ use tresi_theory::scale::ScaleId;
 use super::steps::{borrowed, on, role};
 use crate::record::PhraseForm::{AaabClose, AabaClose, Aabc, AbAbClose, Abac};
 use crate::record::{
-    ChordPace, Family, GrooveSpec, Maturity, MelodyFeel, Phrasing, Progression, Provenance, Pulse, Span, Style,
+    ChordPace, Family, GrooveSpec, Maturity, MelodyFeel, Phrasing, Progression, Provenance, Pulse, Span, Style, Touch,
     VoicingSpec,
 };
 
@@ -82,6 +82,7 @@ pub static HOOD_TRAP: Style = Style {
         kept_rhythm_percent: 0,
         // pas mesuré : une reprise sur d'autres accords recale ses appuis, comme avant
         literal_repeat_percent: 0,
+        touch: Touch::STEADY,
         provenance: Convention,
     },
     // Moteur 47, famille « double croche » : formes de boucle et pulsation de la mélodie (convention, à l'écoute).

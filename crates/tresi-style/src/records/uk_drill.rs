@@ -10,7 +10,7 @@ use tresi_theory::scale::ScaleId;
 use super::steps::{borrowed, on, role};
 use crate::record::PhraseForm::{Aaaa, Aabc, AbAbVaried, Abab, Abac, Abcb, Abcd};
 use crate::record::{
-    ChordPace, Family, GrooveSpec, Maturity, MelodyFeel, Phrasing, Progression, Provenance, Pulse, Span, Style,
+    ChordPace, Family, GrooveSpec, Maturity, MelodyFeel, Phrasing, Progression, Provenance, Pulse, Span, Style, Touch,
     VoicingSpec,
 };
 
@@ -92,6 +92,15 @@ pub static UK_DRILL: Style = Style {
         // les formes sont mesurées sur la reprise note pour note de la ligne du dessus : une reprise reste telle
         // quelle, même sur d'autres accords
         literal_repeat_percent: 100,
+        // mesuré le 2026-12-24 sur les 27 mélodies de PRODBYLJS : écart type des forces 5,2, les temps plus forts de
+        // 11 (87 contre 76) ; 5 mélodies jouées en arrière, 29 % de leurs notes en retard, de 10 à 73 millièmes
+        touch: Touch {
+            velocity_spread: 5.2,
+            beat_accent: 11.0,
+            laid_back_percent: 19,
+            late_note_percent: 29,
+            late_most: 73.0,
+        },
         provenance: Measured,
     },
     // Formes de boucle mesurées le 2026-12-24 sur la ligne du dessus des 27 mélodies du kit PRODBYLJS (le kit de UK

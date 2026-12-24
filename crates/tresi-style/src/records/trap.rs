@@ -11,7 +11,7 @@ use tresi_theory::scale::ScaleId;
 use super::steps::{borrowed, on, role};
 use crate::record::PhraseForm::{Aaaa, AabaClose, Aabb, Aabc, AbAbVaried, Abab, Abac, Abcb, Abcd};
 use crate::record::{
-    ChordPace, Family, GrooveSpec, Maturity, MelodyFeel, Phrasing, Progression, Provenance, Pulse, Span, Style,
+    ChordPace, Family, GrooveSpec, Maturity, MelodyFeel, Phrasing, Progression, Provenance, Pulse, Span, Style, Touch,
     VoicingSpec,
 };
 
@@ -95,6 +95,15 @@ pub static TRAP: Style = Style {
         // les formes sont mesurées sur la reprise note pour note de la ligne du dessus : une reprise reste telle
         // quelle, même sur d'autres accords
         literal_repeat_percent: 100,
+        // mesuré le 2026-12-24 sur les 100 mélodies de JRHITMAKER : écart type des forces 8,7, les temps pas plus
+        // forts (78 contre 79) ; 31 mélodies jouées en arrière, 35 % de leurs notes en retard, de 10 à 115 millièmes
+        touch: Touch {
+            velocity_spread: 8.7,
+            beat_accent: 0.0,
+            laid_back_percent: 31,
+            late_note_percent: 35,
+            late_most: 115.0,
+        },
         provenance: Measured,
     },
     // Formes de boucle mesurées le 2026-12-24 sur la ligne du dessus des 100 mélodies de JRHITMAKER, par phrases de

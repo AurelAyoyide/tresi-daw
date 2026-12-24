@@ -11,7 +11,7 @@ use tresi_theory::scale::ScaleId;
 use super::steps::{on, role};
 use crate::record::PhraseForm::{AaabClose, AabaClose, Aabc, AbAbClose, Abac};
 use crate::record::{
-    ChordPace, Family, GrooveSpec, Maturity, MelodyFeel, Phrasing, Progression, Provenance, Pulse, Span, Style,
+    ChordPace, Family, GrooveSpec, Maturity, MelodyFeel, Phrasing, Progression, Provenance, Pulse, Span, Style, Touch,
     VoicingSpec,
 };
 
@@ -91,6 +91,7 @@ pub static RAGE: Style = Style {
         kept_rhythm_percent: 0,
         // pas mesuré : une reprise sur d'autres accords recale ses appuis, comme avant
         literal_repeat_percent: 0,
+        touch: Touch::STEADY,
         provenance: Measured,
     },
     // Moteur 47, famille « double croche » : comme la trap (convention, à l'écoute).
