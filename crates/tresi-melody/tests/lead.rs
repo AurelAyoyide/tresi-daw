@@ -55,38 +55,51 @@ fn notes_stay_in_the_register_and_in_the_harmony() {
     }
 }
 
+/// Les appuis (début et milieu de mesure) tombent sur une note de l'accord, sauf dans une phrase reprise telle quelle
+/// sur un autre accord : dans les kits, environ la moitié des appuis sont hors de l'accord sonnant
+/// (`docs/mesures/MELODIES-REPRISES.md`), le moteur en garde au moins 95 % dessus (98 % le 2026-12-24).
 #[test]
 fn strong_beats_land_on_chord_tones() {
+    let (mut strong, mut fit) = (0u32, 0u32);
     for c in cases(50, SEEDS) {
         let half_bar = grid(&c).bar_cells / 2 * grid(&c).cell * 120;
         for n in c.lead.notes().iter().filter(|n| n.start % half_bar == 0) {
-            let chord = chord(&c, n.start);
-            assert!(
-                chord.contains(n.pitch.class()),
-                "{} {} : {} sur l'appui {}",
-                c.style.name,
-                c.seed,
-                n.pitch,
-                n.start
-            );
+            strong += 1;
+            fit += u32::from(chord(&c, n.start).contains(n.pitch.class()));
         }
     }
+    let share = 100.0 * f64::from(fit) / f64::from(strong);
+    assert!(share >= 95.0, "{share:.0} % des appuis sur une note de l'accord");
 }
 
+/// Une note tenue ne frotte pas contre l'accord (à un demi-ton d'une de ses notes sans en être), sauf dans une phrase
+/// reprise telle quelle sur un autre accord : dans les kits, 15 % des notes tenues de trap frottent et 8 % de UK drill
+/// (`docs/mesures/MELODIES-REPRISES.md`) ; le moteur reste en dessous (7 % et 4 % le 2026-12-24). Les styles qui
+/// recalent leurs reprises n'en ont aucune.
 #[test]
-fn held_notes_never_rub_against_the_chord() {
+fn held_notes_rub_less_than_in_the_kits() {
+    let mut counts: std::collections::BTreeMap<&str, (u32, u32)> = std::collections::BTreeMap::new();
     for c in cases(50, SEEDS) {
         let cell_ticks = grid(&c).cell * 120;
+        let entry = counts.entry(c.style.name).or_default();
         for n in c.lead.notes().iter().filter(|n| n.length > cell_ticks) {
             let chord = chord(&c, n.start);
             let rubs = !chord.contains(n.pitch.class())
                 && [1, -1].iter().any(|&d| chord.contains(n.pitch.class().transpose(d)));
-            assert!(
-                !rubs,
-                "{} {} : {} tenue frotte à {}",
-                c.style.name, c.seed, n.pitch, n.start
-            );
+            *entry = (entry.0 + 1, entry.1 + u32::from(rubs));
         }
+    }
+    for (name, (held, rub)) in counts {
+        let ceiling = match name {
+            _ if name == StyleId::Trap.style().name => 15.0,
+            _ if name == StyleId::UkDrill.style().name => 8.0,
+            _ => 0.0,
+        };
+        let share = 100.0 * f64::from(rub) / f64::from(held.max(1));
+        assert!(
+            share <= ceiling,
+            "{name} : {share:.1} % des notes tenues frottent (au plus {ceiling} %)"
+        );
     }
 }
 

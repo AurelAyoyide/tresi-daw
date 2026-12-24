@@ -77,6 +77,11 @@ pub static HOOD_TRAP: Style = Style {
         short_percent: 40,
         long_percent: 6,
         half_time_from_bpm: Some(115),
+        // pas mesuré : la réponse et la phrase nouvelle tirent leur propre rythme, comme avant
+        rhythm_loop_percent: 0,
+        kept_rhythm_percent: 0,
+        // pas mesuré : une reprise sur d'autres accords recale ses appuis, comme avant
+        literal_repeat_percent: 0,
         provenance: Convention,
     },
     // Moteur 47, famille « double croche » : formes de boucle et pulsation de la mélodie (convention, à l'écoute).

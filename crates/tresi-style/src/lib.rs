@@ -7,6 +7,7 @@
 //! Chaque valeur dit d'où elle vient : [`record::Provenance::Measured`] (mesurée sur des boucles ou dans le moteur 47,
 //! avec la source en commentaire) ou [`record::Provenance::Convention`] (usage de production, à régler à l'écoute).
 
+mod phrasing;
 pub mod play;
 pub mod record;
 mod records;

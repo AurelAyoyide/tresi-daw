@@ -56,6 +56,7 @@ const fn kinds(form: PhraseForm) -> [Kind; 4] {
         PhraseForm::Aaaa => [Hook, Again(0), Again(0), Again(0)],
         PhraseForm::Abcb => [Hook, Answer, FreshOpen, Again(1)],
         PhraseForm::AbAbVaried => [Hook, Answer, Varied(0), Varied(1)],
+        PhraseForm::Abcd => [Hook, Answer, FreshOpen, Fresh],
     }
 }
 

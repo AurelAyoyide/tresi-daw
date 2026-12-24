@@ -83,6 +83,11 @@ pub static BOOM_BAP: Style = Style {
         short_percent: 45,
         long_percent: 2,
         half_time_from_bpm: None,
+        // pas mesuré : la réponse et la phrase nouvelle tirent leur propre rythme, comme avant
+        rhythm_loop_percent: 0,
+        kept_rhythm_percent: 0,
+        // pas mesuré : une reprise sur d'autres accords recale ses appuis, comme avant
+        literal_repeat_percent: 0,
         provenance: Measured,
     },
     // Moteur 47, famille « en arrière du temps » : formes de boucle et pulsation de la mélodie (convention, à l'écoute).

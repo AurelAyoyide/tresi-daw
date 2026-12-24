@@ -43,6 +43,52 @@ La quatrième phrase :
 Dans la trap, la forme « A B C D » est donc le plus souvent A B A' B' : la quatrième phrase n'y est presque jamais
 neuve.
 
+Ces formes comptent toutes les notes, accords compris : une phrase reprise sur d'autres accords y compte pour neuve.
+Elles sont remplacées par celles de la ligne du dessus (ci-dessous), la mélodie qu'on entend.
+
+## La ligne du dessus : formes, rythme, notes (mesuré le 2026-12-24, second passage)
+
+La ligne du dessus est la note la plus haute de chaque attaque. Une lettre par phrase de deux mesures ; une même
+lettre, la même phrase note pour note.
+
+| Forme de la ligne du dessus | Trap | UK drill |
+| --- | --- | --- |
+| A B A B | 26 % | 33 % |
+| A A B B | 21 % | 0 % |
+| A B C D | 21 % (13 gardent le début d'une phrase d'avant, 8 toutes neuves) | 11 % |
+| A A A A | 14 % | 26 % |
+| A A B C | 8 % | 4 % |
+| A B C B | 6 % | 11 % |
+| A B A C | 1 % | 15 % |
+| autres | 3 % | 0 % |
+
+La quatrième phrase rejoue une phrase d'avant dans 70 % des boucles (trap et UK drill) ; elle ne garde même pas la
+première moitié d'une phrase d'avant dans 12 % et 19 %.
+
+**Le motif tient d'abord au rythme.** Le nombre de rythmes de phrase différents sur les quatre phrases :
+
+| | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- |
+| Trap (kit) | 39 % | 43 % | 13 % | 5 % |
+| Notre trap avant ce réglage | 6 % | 27 % | 29 % | 38 % |
+| UK drill (kit) | 52 % | 30 % | 15 % | 4 % |
+| Notre UK drill avant ce réglage | 4 % | 37 % | 46 % | 13 % |
+
+Une phrase aux notes neuves garde le rythme de l'accroche dans 33 % des cas en trap et 38 % en UK drill (le moteur :
+12 % et 9 %). Le choix se fait par boucle : toutes ses phrases neuves le gardent dans 29 % des boucles de trap qui en
+ont (35 % en UK drill), certaines seulement dans 16 % (20 %), aucune dans 55 % (45 %). Une phrase variée (même
+début, fin changée) garde le rythme de sa fin dans 37 % des cas en trap, 33 % en UK drill.
+
+**Les transformations du moteur 47 sont rares.** Une phrase de même rythme dont toutes les notes montent ou descendent
+d'un même nombre de degrés (transposée) : 6 mélodies de trap sur 100, 2 de UK drill sur 27. Renversée : 1 mélodie de
+UK drill, aucune de trap. La variation courante garde le rythme et change environ un quart des notes, le plus
+souvent d'une octave (36 % des notes changées en trap), sinon d'un à cinq demi-tons.
+
+**Les notes contre l'accord.** Environ la moitié des appuis (début et milieu de mesure) ne sont pas des notes de
+l'accord sonnant dessous (52 % en trap, 47 % en UK drill) ; 15 % des notes tenues de trap frottent (à un demi-ton
+d'une note de l'accord sans en être), 8 % de UK drill. Mesure approchée : l'accord est lu dans les notes qui sonnent
+sous la mélodie.
+
 ## La suite d'accords (la note la plus grave de chaque mesure)
 
 | | Trap | UK drill | Nos accords avant ce réglage |
@@ -53,6 +99,23 @@ neuve.
 | La basse change à chaque mesure (7 changements sur 7) | 38 % | 37 % | 0 % |
 
 ## Ce qu'on en fait
+
+- **Le motif tient au rythme** (fait le 2026-12-24) : la fiche dit la part des boucles dont toutes les phrases aux
+  notes neuves gardent le rythme de l'accroche, et la part des autres phrases qui le gardent seules
+  (`rhythm_loop_percent`, `kept_rhythm_percent` : 29 et 10 en trap, 35 et 15 en UK drill) ; une fin variée le garde
+  à la même part (`crates/tresi-melody/src/lead/replay.rs`). Sur 300 sessions : une phrase neuve garde le rythme dans
+  32 % des cas en trap, 36 % en UK drill ; 73 % et 76 % des boucles ont un ou deux rythmes (kits : 82 %). Test :
+  `crates/tresi-melody/tests/kept_rhythm.rs`.
+- **Les formes de la ligne du dessus** (fait le 2026-12-24) : les fiches trap et UK drill tirent les formes du tableau
+  ci-dessus (forme nouvelle `Abcd`), et une phrase reprise se rejoue note pour note, même sur d'autres accords, puisque
+  ces formes comptent la reprise note pour note (`literal_repeat_percent` : 100 ; les autres styles recalent leurs
+  reprises comme avant). Une forme est tirée une fois par mélodie : les huit versions qu'on trie l'ont toutes. Le tri,
+  qui veut une mélodie qui monte vers un sommet, écartait les boucles qui reprennent leur phrase (la quatrième rejouée
+  dans 55 % des mélodies de trap gardées, 68 % des versions écrites). La quatrième phrase se rejoue maintenant dans
+  62 % des boucles de trap et 69 % de UK drill (kits : 70 %). Une reprise sur un autre accord garde ses appuis hors
+  de l'accord et ses notes tenues qui frottent, moins que dans les kits : 98 % des appuis sont sur l'accord, 7 % des
+  notes tenues de trap frottent et 4 % de UK drill (`crates/tresi-melody/tests/lead.rs`) ; le heurt contre une note
+  empruntée de l'accord reste interdit.
 
 - **Les formes de la mélodie** (fait le 2026-12-24) : la fiche trap et la fiche UK drill tirent les formes mesurées
   (`crates/tresi-style/src/records/trap.rs`, `uk_drill.rs`) ; le moteur sait reprendre une phrase telle quelle ou

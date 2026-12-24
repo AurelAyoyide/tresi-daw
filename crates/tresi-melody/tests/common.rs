@@ -169,3 +169,23 @@ pub fn basses() -> Vec<(Layer, Groove)> {
     }
     out
 }
+
+/// La ligne du dessus de chaque phrase de la mélodie principale, comme on la mesure sur les kits : chaque attaque
+/// (en ticks depuis le début de la phrase) et la note la plus haute qu'elle joue ; puis la durée d'une phrase en ticks.
+pub fn top_line(c: &Case) -> (u32, Vec<Vec<(u32, u8)>>) {
+    let g = tresi_melody::lead::grid::Grid::of(c.groove, &c.style.melody);
+    let span = g.phrase_cells * g.cell * 120;
+    let phrase = |k: usize| {
+        let from = u32::try_from(k).expect("petit") * span;
+        let mut line: Vec<(u32, u8)> = Vec::new();
+        for n in c.lead.notes().iter().filter(|n| (from..from + span).contains(&n.start)) {
+            match line.iter_mut().find(|(t, _)| *t == n.start - from) {
+                Some(top) => top.1 = top.1.max(n.pitch.value()),
+                None => line.push((n.start - from, n.pitch.value())),
+            }
+        }
+        line.sort_unstable();
+        line
+    };
+    (span, (0..g.phrases()).map(phrase).collect())
+}

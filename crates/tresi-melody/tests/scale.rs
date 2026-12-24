@@ -1,5 +1,7 @@
 //! Rien ne sonne hors de la gamme : chaque note est dans la gamme de la mélodie ou dans l'accord qui sonne, aucune
-//! note mélodique ne contredit d'un demi-ton une note empruntée de l'accord, aucune note tenue ne frotte.
+//! note mélodique ne contredit d'un demi-ton une note empruntée de l'accord, aucune note tenue ne frotte. En trap et
+//! en UK drill, une phrase reprise telle quelle sur un autre accord peut frotter, moins que dans les kits : la mélodie
+//! et sa doublure sont plafonnées par `tests/lead.rs`.
 
 mod common;
 
@@ -53,8 +55,9 @@ fn melodic_notes_never_contradict_the_chord() {
                         borrowed_twin(&chord, scale, n.pitch).is_none(),
                         "{name:?} : contre une note empruntée"
                     );
+                    let literal = c.style.melody.literal_repeat_percent > 0 && layer.role() != Role::Counter;
                     assert!(
-                        n.length < 240 || !rubs(&chord, n.pitch),
+                        literal || n.length < 240 || !rubs(&chord, n.pitch),
                         "{name:?} : tenue, elle frotte contre l'accord"
                     );
                     checked += 1;

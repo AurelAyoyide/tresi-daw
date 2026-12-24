@@ -86,6 +86,11 @@ pub static RAGE: Style = Style {
         short_percent: 14,
         long_percent: 20,
         half_time_from_bpm: Some(115),
+        // pas mesuré : la réponse et la phrase nouvelle tirent leur propre rythme, comme avant
+        rhythm_loop_percent: 0,
+        kept_rhythm_percent: 0,
+        // pas mesuré : une reprise sur d'autres accords recale ses appuis, comme avant
+        literal_repeat_percent: 0,
         provenance: Measured,
     },
     // Moteur 47, famille « double croche » : comme la trap (convention, à l'écoute).

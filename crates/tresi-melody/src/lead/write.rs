@@ -10,13 +10,13 @@ use tresi_theory::pitch::Pitch;
 use super::form::{self, Kind};
 use super::pitch::{self, Cadence, Contour, Phrase, Shape};
 use super::rhythm::{self, Hit, Spec};
-use super::{Context, rng};
+use super::{Context, replay, rng};
 
 /// Où commence une phrase : sa première case dans la boucle et la dernière note jouée avant elle.
 #[derive(Clone, Copy)]
-struct At {
-    offset: u32,
-    before: Option<Pitch>,
+pub(super) struct At {
+    pub(super) offset: u32,
+    pub(super) before: Option<Pitch>,
 }
 
 /// Une phrase écrite : son rythme, ses hauteurs, son dessin.
@@ -25,6 +25,8 @@ pub(super) struct Written {
     pub(super) hits: Vec<Hit>,
     pub(super) pitches: Vec<Pitch>,
     pub(super) shape: Shape,
+    /// La case de la boucle où elle a été écrite : ses accords sont ceux de cette place.
+    pub(super) offset: u32,
 }
 
 /// Les notes de la boucle entière.
@@ -48,32 +50,33 @@ pub(super) fn loop_notes(cx: &Context<'_>, form: PhraseForm) -> Vec<LayerNote> {
 /// Une phrase de la boucle, selon son rôle et les phrases déjà jouées (`played`, la première est l'accroche).
 fn write(cx: &Context<'_>, r: &mut Rng, played: &[Written], at: At, kind: Kind) -> Written {
     let Some(hook) = played.first() else {
-        return fresh(cx, r, at, kind);
+        return fresh(cx, r, at, kind, None);
     };
     match kind {
-        Kind::Hook => repeat(cx, hook, at, hook.pitches.len(), hook.shape),
+        Kind::Hook => replay::repeat(cx, hook, at, hook.pitches.len(), hook.shape),
         Kind::HookClose => {
             let shape = Shape {
                 cadence: Cadence::Close,
                 ..hook.shape
             };
-            repeat(cx, hook, at, hook.pitches.len().saturating_sub(2), shape)
+            replay::repeat(cx, hook, at, hook.pitches.len().saturating_sub(2), shape)
         }
         Kind::Answer | Kind::Close => answer(cx, r, hook, at, kind),
+        Kind::Fresh | Kind::FreshOpen => fresh(cx, r, at, kind, Some(hook)),
         Kind::Again(i) => {
             let p = played.get(i).unwrap_or(hook);
-            repeat(cx, p, at, p.pitches.len(), p.shape)
+            replay::repeat(cx, p, at, p.pitches.len(), p.shape)
         }
         Kind::Varied(i) => varied(cx, r, played.get(i).unwrap_or(hook), at),
-        Kind::Fresh | Kind::FreshOpen => fresh(cx, r, at, kind),
     }
 }
 
 /// `phrase` reprise avec sa première moitié (rythme et hauteurs) et une fin réécrite, qui conclut si elle finit la
-/// boucle.
+/// boucle ; la fin garde parfois son rythme et ne change que ses notes, à la même part qu'une phrase neuve.
 fn varied(cx: &Context<'_>, r: &mut Rng, phrase: &Written, at: At) -> Written {
     let spec = spec(cx, r, at.offset, Kind::Varied(0));
-    let hits = rhythm::answer(r, &spec, &phrase.hits);
+    let hits = replay::kept_rhythm(cx, &spec, at.offset, Some(phrase))
+        .unwrap_or_else(|| rhythm::answer(r, &spec, &phrase.hits));
     let half = cells_at(cx, at.offset) / 2;
     let prefix: Vec<Pitch> = phrase
         .hits
@@ -92,10 +95,15 @@ fn varied(cx: &Context<'_>, r: &mut Rng, phrase: &Written, at: At) -> Written {
         ..phrase.shape
     };
     let pitches = compose(cx, r, at, &hits, shape, &prefix);
-    Written { hits, pitches, shape }
+    Written {
+        hits,
+        pitches,
+        shape,
+        offset: at.offset,
+    }
 }
 
-fn cells_at(cx: &Context<'_>, offset: u32) -> u32 {
+pub(super) fn cells_at(cx: &Context<'_>, offset: u32) -> u32 {
     cx.grid.phrase_cells.min(cx.grid.loop_cells - offset)
 }
 
@@ -107,7 +115,7 @@ fn spec<'a>(cx: &'a Context<'_>, r: &mut Rng, offset: u32, kind: Kind) -> Spec<'
     let feel = &cx.style.melody;
     let lean = (f64::from(cx.request.energy.get()) - 50.0) / 50.0;
     let seconds = f64::from(cells) * cx.grid.cell_seconds(cx.groove.tempo().bpm());
-    let attacks = vary(r, feel.attacks_per_second * seconds * (1.0 + ENERGY_PACE * lean));
+    let attacks = rhythm::vary(r, feel.attacks_per_second * seconds * (1.0 + ENERGY_PACE * lean));
     let short = f64::from(feel.short_percent) / 100.0;
     let piqued = if cx.grid.cell > 1 {
         short - SLOW_NEIGHBOUR_SHORT
@@ -130,19 +138,6 @@ fn spec<'a>(cx: &'a Context<'_>, r: &mut Rng, offset: u32, kind: Kind) -> Spec<'
     }
 }
 
-/// `exact` arrondi au hasard selon sa partie décimale, puis une de plus ou de moins une fois sur quatre chacune.
-fn vary(r: &mut Rng, exact: f64) -> f64 {
-    let base = exact.floor() + if r.next_f64() < exact - exact.floor() { 1.0 } else { 0.0 };
-    let roll = r.next_f64();
-    base + if roll < 0.25 {
-        -1.0
-    } else if roll >= 0.75 {
-        1.0
-    } else {
-        0.0
-    }
-}
-
 /// De combien l'Énergie au bout presse ou retient la mélodie (moteur 41 : drill de 1,2 à 1,6 attaque par seconde).
 pub(super) const ENERGY_PACE: f64 = 0.25;
 /// La part des notes courtes mesurées qui vient d'une note piquée ; les autres viennent d'attaques rapprochées.
@@ -157,10 +152,10 @@ pub(super) const ENERGY_STACCATO: f64 = 0.15;
 /// notes longues du style multipliée d'autant (réglée sur la mesure du ressenti).
 const LONG_REACH: f64 = 4.0;
 
-fn fresh(cx: &Context<'_>, r: &mut Rng, at: At, kind: Kind) -> Written {
+fn fresh(cx: &Context<'_>, r: &mut Rng, at: At, kind: Kind, hook: Option<&Written>) -> Written {
     let offset = at.offset;
     let spec = spec(cx, r, offset, kind);
-    let hits = rhythm::phrase(r, &spec);
+    let hits = replay::kept_rhythm(cx, &spec, offset, hook).unwrap_or_else(|| rhythm::phrase(r, &spec));
     let contour = Contour::ALL[narrow::<usize, i32>(int((r.next_f64() * 5.0).floor()))];
     let span = 4 + int((r.next_f64() * 4.0).floor());
     let cadence = if kind.closes() { Cadence::Close } else { Cadence::Open };
@@ -171,13 +166,19 @@ fn fresh(cx: &Context<'_>, r: &mut Rng, at: At, kind: Kind) -> Written {
         cadence,
     };
     let pitches = compose(cx, r, at, &hits, shape, &[]);
-    Written { hits, pitches, shape }
+    Written {
+        hits,
+        pitches,
+        shape,
+        offset: at.offset,
+    }
 }
 
 fn answer(cx: &Context<'_>, r: &mut Rng, hook: &Written, at: At, kind: Kind) -> Written {
     let offset = at.offset;
     let spec = spec(cx, r, offset, kind);
-    let hits = rhythm::answer(r, &spec, &hook.hits);
+    let hits =
+        replay::kept_rhythm(cx, &spec, offset, Some(hook)).unwrap_or_else(|| rhythm::answer(r, &spec, &hook.hits));
     let rhyme = cells_at(cx, offset) / 2;
     let shift = [-1, 1, -2, 2, 0][narrow::<usize, i32>(int((r.next_f64() * 5.0).floor()))];
     let kept = hook.hits.iter().zip(&hook.pitches).take_while(|(h, _)| h.cell < rhyme);
@@ -195,21 +196,12 @@ fn answer(cx: &Context<'_>, r: &mut Rng, hook: &Written, at: At, kind: Kind) -> 
         ..hook.shape
     };
     let pitches = compose(cx, r, at, &hits, shape, &prefix);
-    Written { hits, pitches, shape }
-}
-
-fn repeat(cx: &Context<'_>, hook: &Written, at: At, keep: usize, shape: Shape) -> Written {
-    let offset = at.offset;
-    let hits: Vec<Hit> = hook
-        .hits
-        .iter()
-        .copied()
-        .filter(|h| h.cell < cells_at(cx, offset))
-        .collect();
-    let prefix = &hook.pitches[..keep.min(hits.len())];
-    let mut r = rng(cx.request, 0x5245_5045 ^ offset);
-    let pitches = compose(cx, &mut r, at, &hits, shape, prefix);
-    Written { hits, pitches, shape }
+    Written {
+        hits,
+        pitches,
+        shape,
+        offset: at.offset,
+    }
 }
 
 /// `pitch` déplacée de `degrees` degrés dans la gamme de la mélodie.
@@ -220,7 +212,14 @@ fn shifted(cx: &Context<'_>, pitch: Pitch, degrees: i32) -> Pitch {
     pool[narrow::<usize, i32>(moved.clamp(0, narrow::<i32, usize>(pool.len()) - 1))]
 }
 
-fn compose(cx: &Context<'_>, r: &mut Rng, at: At, hits: &[Hit], shape: Shape, prefix: &[Pitch]) -> Vec<Pitch> {
+pub(super) fn compose(
+    cx: &Context<'_>,
+    r: &mut Rng,
+    at: At,
+    hits: &[Hit],
+    shape: Shape,
+    prefix: &[Pitch],
+) -> Vec<Pitch> {
     let chords: Vec<Chord> = hits.iter().map(|h| chord_at(cx, at.offset + h.cell)).collect();
     let last = hits.len().saturating_sub(1);
     let anchors: Vec<bool> = hits
@@ -238,6 +237,6 @@ fn compose(cx: &Context<'_>, r: &mut Rng, at: At, hits: &[Hit], shape: Shape, pr
 }
 
 /// L'accord qui sonne sur la case `cell` de la boucle.
-fn chord_at(cx: &Context<'_>, cell: u32) -> Chord {
+pub(super) fn chord_at(cx: &Context<'_>, cell: u32) -> Chord {
     crate::support::chord_at(cx.harmony, cell * cx.grid.cell)
 }

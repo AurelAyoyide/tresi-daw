@@ -9,7 +9,7 @@ use tresi_theory::chord::ChordKind::{Dominant7, Major, Minor};
 use tresi_theory::scale::ScaleId;
 
 use super::steps::{borrowed, on, role};
-use crate::record::PhraseForm::{Aaaa, AaabClose, Aabb, Aabc, AbAbClose, AbAbVaried, Abab, Abcb};
+use crate::record::PhraseForm::{Aaaa, AabaClose, Aabb, Aabc, AbAbVaried, Abab, Abac, Abcb, Abcd};
 use crate::record::{
     ChordPace, Family, GrooveSpec, Maturity, MelodyFeel, Phrasing, Progression, Provenance, Pulse, Span, Style,
     VoicingSpec,
@@ -88,21 +88,30 @@ pub static TRAP: Style = Style {
         short_percent: 40,
         long_percent: 6,
         half_time_from_bpm: Some(115),
+        // mesuré sur les 100 mélodies de JRHITMAKER (`docs/mesures/MELODIES-REPRISES.md`) : toutes les
+        // phrases neuves gardent le rythme dans 29 % des boucles, certaines dans 16 %
+        rhythm_loop_percent: 29,
+        kept_rhythm_percent: 10,
+        // les formes sont mesurées sur la reprise note pour note de la ligne du dessus : une reprise reste telle
+        // quelle, même sur d'autres accords
+        literal_repeat_percent: 100,
         provenance: Measured,
     },
-    // Formes de boucle mesurées le 2026-12-24 sur les 100 mélodies de JRHITMAKER, par phrases de deux mesures
-    // (docs/mesures/MELODIES-REPRISES.md) : A B A' B' 40, A B A B 24, A A B B 19, A B C B 6, A A A A 4, A A B C 3,
-    // A B A C 1, A A A B 1. La pulsation reste celle du moteur 47 (famille « double croche »).
+    // Formes de boucle mesurées le 2026-12-24 sur la ligne du dessus des 100 mélodies de JRHITMAKER, par phrases de
+    // deux mesures (docs/mesures/MELODIES-REPRISES.md) ; une boucle A B A A n'a pas de forme à elle et n'est pas
+    // comptée. Mesurées d'abord sur toutes les notes, accords compris, elles comptaient pour neuves des phrases
+    // reprises sur d'autres accords. La pulsation reste celle du moteur 47 (famille « double croche »).
     phrasing: Phrasing {
         forms: &[
-            (AbAbVaried, 40),
-            (Abab, 24),
-            (Aabb, 19),
+            (Abab, 26),
+            (Aabb, 21),
+            (Aaaa, 14),
+            (AbAbVaried, 13),
+            (Abcd, 8),
+            (Aabc, 8),
             (Abcb, 6),
-            (Aaaa, 4),
-            (Aabc, 3),
-            (AbAbClose, 1),
-            (AaabClose, 1),
+            (AabaClose, 2),
+            (Abac, 1),
         ],
         pulse: Pulse::Sixteenth,
         provenance: Measured,

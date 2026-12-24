@@ -5,6 +5,8 @@ use tresi_session::layer::Role;
 use tresi_theory::chord::ChordKind;
 use tresi_theory::scale::ScaleId;
 
+pub use crate::phrasing::{MelodyFeel, PhraseForm, Phrasing, Pulse};
+
 /// D'où vient une valeur.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Provenance {
@@ -129,68 +131,6 @@ pub struct VoicingSpec {
     pub max_spread: u8,
     /// Vrai si l'accord est tenu (une attaque par accord), faux s'il est rejoué selon le rythme du style.
     pub held: bool,
-    /// D'où viennent ces valeurs.
-    pub provenance: Provenance,
-}
-
-/// Le ressenti visé de la mélodie principale, à énergie moyenne.
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub struct MelodyFeel {
-    /// Attaques par seconde (deux notes jouées ensemble comptent une fois).
-    pub attacks_per_second: f64,
-    /// La durée médiane d'une note, en secondes.
-    pub median_seconds: f64,
-    /// La part de notes d'une croche ou moins, en %.
-    pub short_percent: u32,
-    /// La part de notes de deux temps ou plus, en %.
-    pub long_percent: u32,
-    /// Sous ce tempo, une mélodie mi-vitesse se compose comme une mélodie normale (le style est déjà lent).
-    pub half_time_from_bpm: Option<u32>,
-    /// D'où viennent ces valeurs.
-    pub provenance: Provenance,
-}
-
-/// La forme d'une boucle de quatre phrases : la phrase d'accroche (A), sa réponse (B), une phrase nouvelle (C).
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-pub enum PhraseForm {
-    /// A, B, A, puis B qui conclut.
-    AbAbClose,
-    /// A, A, B, puis A qui conclut.
-    AabaClose,
-    /// A trois fois, puis B qui conclut.
-    AaabClose,
-    /// A, A, B, puis une phrase nouvelle.
-    Aabc,
-    /// A, B, A, puis une phrase nouvelle.
-    Abac,
-    /// A, B, puis A et B reprises telles quelles (sur l'accord du moment).
-    Abab,
-    /// A, A, puis B, B.
-    Aabb,
-    /// A quatre fois.
-    Aaaa,
-    /// A, B, une phrase nouvelle, puis B reprise.
-    Abcb,
-    /// A, B, puis A et B variées : chacune garde sa première moitié et change la fin.
-    AbAbVaried,
-}
-
-/// Où la mélodie pose ses attaques dans la mesure.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-pub enum Pulse {
-    /// Les doubles croches comptent davantage (trap, drill).
-    Sixteenth,
-    /// En arrière du temps : moins de doubles croches, la croche du contretemps appuyée (boom bap).
-    Laidback,
-}
-
-/// La façon de phraser la mélodie principale.
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub struct Phrasing {
-    /// Les formes de boucle et leur poids au tirage.
-    pub forms: &'static [(PhraseForm, u32)],
-    /// La pulsation des attaques.
-    pub pulse: Pulse,
     /// D'où viennent ces valeurs.
     pub provenance: Provenance,
 }

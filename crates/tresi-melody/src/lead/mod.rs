@@ -11,6 +11,7 @@ pub mod form;
 pub mod grid;
 mod notes;
 pub mod pitch;
+mod replay;
 pub mod rhythm;
 mod write;
 
@@ -51,6 +52,8 @@ const CANDIDATE_SALT: u32 = 0x4341_4e44;
 
 /// La mélodie principale de `request` dans `style`, sur `harmony`, dans la gamme `melody_scale` : la mieux notée de
 /// [`CANDIDATES`] versions (à égalité, la première), notées par [`tresi_checks::score`] face au ressenti du style.
+/// Toutes les versions ont la forme que tire la graine de la demande : les formes sont mesurées sur les vrais kits,
+/// et le tri, qui préfère une mélodie qui monte vers un sommet, écartait les boucles qui reprennent leur phrase.
 ///
 /// # Errors
 ///
@@ -63,7 +66,7 @@ pub fn lead(
     harmony: &Harmony,
     melody_scale: ScaleId,
 ) -> Result<Layer, SessionError> {
-    let target = target(style, request);
+    let (target, form) = (target(style, request), form(style, request));
     let mut best: Option<(f64, Layer)> = None;
     for i in 0..CANDIDATES {
         let version = Request {
@@ -74,7 +77,7 @@ pub fn lead(
             },
             ..request.clone()
         };
-        let layer = draft(style, &version, groove, harmony, melody_scale)?;
+        let layer = written(style, &version, groove, harmony, melody_scale, form)?;
         let total = score(&layer, groove, target).total;
         if best.as_ref().is_none_or(|(b, _)| total > *b) {
             best = Some((total, layer));
@@ -109,6 +112,18 @@ pub fn draft(
     harmony: &Harmony,
     melody_scale: ScaleId,
 ) -> Result<Layer, SessionError> {
+    written(style, request, groove, harmony, melody_scale, form(style, request))
+}
+
+/// La version de la mélodie que la graine de `request` écrit dans la forme `form`.
+fn written(
+    style: &Style,
+    request: &Request,
+    groove: Groove,
+    harmony: &Harmony,
+    melody_scale: ScaleId,
+    form: PhraseForm,
+) -> Result<Layer, SessionError> {
     let spec = style
         .roles
         .iter()
@@ -135,7 +150,7 @@ pub fn draft(
         weights,
         palette,
     };
-    let notes = write::loop_notes(&context, form(style, request));
+    let notes = write::loop_notes(&context, form);
     Layer::new(groove, Role::Lead, notes)
 }
 

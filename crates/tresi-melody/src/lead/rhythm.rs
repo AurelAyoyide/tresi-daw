@@ -40,6 +40,19 @@ pub struct Spec<'a> {
     pub last: bool,
 }
 
+/// `exact` arrondi au hasard selon sa partie décimale, puis une de plus ou de moins une fois sur quatre chacune.
+pub fn vary(r: &mut Rng, exact: f64) -> f64 {
+    let base = exact.floor() + if r.next_f64() < exact - exact.floor() { 1.0 } else { 0.0 };
+    let roll = r.next_f64();
+    base + if roll < 0.25 {
+        -1.0
+    } else if roll >= 0.75 {
+        1.0
+    } else {
+        0.0
+    }
+}
+
 /// Le plus long trou, en cases, à l'intérieur d'une phrase (deux temps).
 const MAX_GAP: u32 = 8;
 
@@ -51,6 +64,22 @@ pub fn phrase(rng: &mut Rng, spec: &Spec<'_>) -> Vec<Hit> {
     let mut onsets = vec![start];
     onsets.extend(sample(rng, spec, &span, spec.attacks.saturating_sub(1)));
     durations(rng, spec, &tidy(spec, onsets))
+}
+
+/// Le rythme de `hook` repris tel quel par une phrase aux notes neuves, jusqu'au souffle de fin de `spec` : les
+/// attaques qui tombent dedans sont gardées, la dernière raccourcie s'il le faut ; rien si moins de deux restent.
+#[must_use]
+pub fn kept(spec: &Spec<'_>, hook: &[Hit]) -> Option<Vec<Hit>> {
+    let end = spec.cells - spec.breath;
+    let hits: Vec<Hit> = hook
+        .iter()
+        .filter(|h| h.cell < end)
+        .map(|h| Hit {
+            cell: h.cell,
+            length: h.length.min(end - h.cell).max(1),
+        })
+        .collect();
+    (hits.len() >= 2).then_some(hits)
 }
 
 /// Le rythme d'une réponse : elle garde les attaques de la première moitié de `hook` (la rime) et retire le reste.

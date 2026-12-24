@@ -1,0 +1,76 @@
+//! La façon dont la mélodie principale d'un style sonne et se construit : son ressenti et ses formes de boucle.
+
+use crate::record::Provenance;
+
+/// Le ressenti visé de la mélodie principale, à énergie moyenne.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct MelodyFeel {
+    /// Attaques par seconde (deux notes jouées ensemble comptent une fois).
+    pub attacks_per_second: f64,
+    /// La durée médiane d'une note, en secondes.
+    pub median_seconds: f64,
+    /// La part de notes d'une croche ou moins, en %.
+    pub short_percent: u32,
+    /// La part de notes de deux temps ou plus, en %.
+    pub long_percent: u32,
+    /// Sous ce tempo, une mélodie mi-vitesse se compose comme une mélodie normale (le style est déjà lent).
+    pub half_time_from_bpm: Option<u32>,
+    /// La part, en %, des boucles dont toutes les phrases aux notes neuves (réponse, phrase nouvelle, fin variée)
+    /// gardent le rythme de l'accroche : le motif d'une boucle tient d'abord à son rythme, les notes suivent les
+    /// accords.
+    pub rhythm_loop_percent: u32,
+    /// Dans les autres boucles, la part, en %, de ces phrases qui gardent ce rythme seules.
+    pub kept_rhythm_percent: u32,
+    /// La part, en %, des phrases reprises sur d'autres accords qui se rejouent telles quelles ; les autres recalent
+    /// leurs appuis sur l'accord du moment. Sur les mêmes accords, une reprise se rejoue toujours telle quelle.
+    pub literal_repeat_percent: u32,
+    /// D'où viennent ces valeurs.
+    pub provenance: Provenance,
+}
+
+/// La forme d'une boucle de quatre phrases : la phrase d'accroche (A), sa réponse (B), une phrase nouvelle (C).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum PhraseForm {
+    /// A, B, A, puis B qui conclut.
+    AbAbClose,
+    /// A, A, B, puis A qui conclut.
+    AabaClose,
+    /// A trois fois, puis B qui conclut.
+    AaabClose,
+    /// A, A, B, puis une phrase nouvelle.
+    Aabc,
+    /// A, B, A, puis une phrase nouvelle.
+    Abac,
+    /// A, B, puis A et B reprises telles quelles (sur l'accord du moment).
+    Abab,
+    /// A, A, puis B, B.
+    Aabb,
+    /// A quatre fois.
+    Aaaa,
+    /// A, B, une phrase nouvelle, puis B reprise.
+    Abcb,
+    /// A, B, puis A et B variées : chacune garde sa première moitié et change la fin.
+    AbAbVaried,
+    /// A, B, puis deux phrases nouvelles, la dernière qui conclut.
+    Abcd,
+}
+
+/// Où la mélodie pose ses attaques dans la mesure.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum Pulse {
+    /// Les doubles croches comptent davantage (trap, drill).
+    Sixteenth,
+    /// En arrière du temps : moins de doubles croches, la croche du contretemps appuyée (boom bap).
+    Laidback,
+}
+
+/// La façon de phraser la mélodie principale.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Phrasing {
+    /// Les formes de boucle et leur poids au tirage.
+    pub forms: &'static [(PhraseForm, u32)],
+    /// La pulsation des attaques.
+    pub pulse: Pulse,
+    /// D'où viennent ces valeurs.
+    pub provenance: Provenance,
+}
