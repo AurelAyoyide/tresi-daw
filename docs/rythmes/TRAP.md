@@ -23,13 +23,13 @@ arrivés le 2026-12-24 en jouent deux à trois fois plus, de 125 à 170 BPM :
 | Kit (`docs/mesures/`) | Fichiers | Notes de 808 par cellule (médiane) | Source du style |
 | --- | --- | --- | --- |
 | ProofOnTheTrack, Sinister | 24 | 5,2 (5) | noms « Wheezy Type », « 4Pf, Lil Baby Type » : la trap d'Atlanta |
-| YUNGVLONESMOK, DEMON DRUMS | 25 | 6,6 (5) | aucune : contrôle |
 | « MIDI DRUM KIT », sans auteur | 6 (sans le fichier « DRILL ») | 6 (6) | aucune, styles mélangés : contrôle seulement |
 | che, « POSE FOR THE PIC » (rage) | 1 | 6 | un morceau de rage : contrôle |
 
 Seul le kit de ProofOnTheTrack donne les règles : c'est le seul dont les fichiers disent leur style. Les autres
 confirment l'ordre de grandeur. Le kit de macshooter49 (110 BPM, sans snare pour situer le contretemps) n'est pas
-compté.
+compté. Le kit DEMON DRUMS de YUNGVLONESMOK non plus : c'est probablement de la « super trap », un autre style
+(`docs/mesures/D3M0N.md`).
 
 **Les règles.** Mêmes cellules, mêmes variantes B et B', mêmes glissés et mêmes tenues que la trap 4. Changent :
 
@@ -52,8 +52,9 @@ Ce que ces kits ne disent pas : le lien entre la 808 et le kick (aucun groove co
 chevauche dans ces MIDI). La trap 5 garde donc les règles de la trap 4 pour les deux.
 
 Ce qu'ils disent aussi, sans que la trap 5 le reprenne : leurs roulements de charleston changent d'un producteur à
-l'autre (quadruples croches chez ProofOnTheTrack, triolets de doubles croches chez KC Supreme, sextolets chez
-YUNGVLONESMOK) et presque toutes leurs charlestons changent de hauteur. La charleston de la trap 4, validée, reste.
+l'autre (quadruples croches chez ProofOnTheTrack, triolets de doubles croches chez KC Supreme ; les sextolets de
+YUNGVLONESMOK sont ceux de la super trap probable) et presque toutes leurs charlestons changent de hauteur. La
+charleston de la trap 4, validée, reste.
 
 **Pas encore écoutée.** La trap 4 reste celle qui a été validée. Le test `crates/tresi-rhythm/tests/trap808.rs`
 vérifie ces chiffres et fige trois boucles.

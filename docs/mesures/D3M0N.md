@@ -14,8 +14,20 @@ kit n'ont pas été extraits.
 | Ouverte | 4 | 149 à 170 | Trop peu |
 | Perc | 7 | 120 à 180 | Trop peu |
 
-Aucun nom de style ni de morceau (un fichier d'ouverte s'appelle « SUPERTRAP ») : le kit ne fonde aucun sous-genre.
-Il sert de contrôle pour la trap.
+## De quel style est ce kit ?
+
+**Probablement de la « super trap », pas de la trap d'Atlanta.** C'est l'avis de l'utilisateur à l'écoute
+(2026-12-24), et le kit va dans ce sens :
+
+- un fichier d'ouverte s'appelle « SUPERTRAP » ;
+- beaucoup de noms parlent d'espace (« SPACE », « NEW PLANET TYPE SHIT », « PURPLE PLANET », « ALIEN ») ;
+- les mesures s'écartent de la trap (voir plus bas) : une 808 aux notes courtes (médiane 2 pas contre 6), une
+  charleston plus dense (13,5 contre 10 à 12 par mesure), des roulements en sextolets (56 %), que les kits de trap
+  n'ont presque pas.
+
+Le terme ne se trouve dans aucune source sûre (recherche du 2026-12-24) et aucun morceau titré ne l'accompagne. Le
+kit **ne fonde donc pas encore de style** et **ne sert pas de contrôle pour la trap** : il est gardé pour une super
+trap, si des morceaux titrés ou un deuxième kit nommé arrivent.
 
 ## 808 (25 fichiers de 125 à 170 BPM)
 
