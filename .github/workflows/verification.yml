@@ -26,7 +26,15 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      # Le dépôt est au format SHA-256 de Git, que actions/checkout ne sait pas récupérer : le code vient d'un
+      # git fetch du commit vérifié.
+      - name: Récupérer le commit
+        shell: bash
+        run: |
+          git init --quiet --object-format=sha256 .
+          git remote add origin "https://github.com/${{ github.repository }}.git"
+          git fetch --quiet --depth 1 origin "${{ github.sha }}"
+          git checkout --quiet --detach FETCH_HEAD
 
       - name: Chaîne Rust de rust-toolchain.toml
         run: rustup show active-toolchain || rustup toolchain install
