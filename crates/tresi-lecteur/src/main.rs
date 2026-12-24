@@ -1,6 +1,6 @@
 //! Tresi lecteur : une fenêtre pour écouter les boucles de `ecoute/` avec de vrais sons.
 //!
-//! Lancer depuis le dossier du projet : `cargo run --release -p tresi-lecteur`. Les sons viennent du dossier `Packs`
+//! Lancer depuis le dossier du projet : `cargo run -p tresi-lecteur`. Les sons viennent du dossier `Packs`
 //! de FL Studio (ou de `TRESI_PACKS`) ; la mélodie et les couches jouent sur un petit synthé intégré.
 
 #![windows_subsystem = "windows"]

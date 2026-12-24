@@ -34,7 +34,7 @@ même boucle de 8 mesures et le même fichier MIDI, octet par octet.
 - `tresi-ecoute` : écrit des boucles complètes en MIDI pour juger la mélodie à l'écoute :
   `cargo run --release -p tresi-ecoute -- ecoute 6` (dossier `ecoute/`, ignoré par git) : un dossier par boucle,
   avec `complet.mid` et un fichier par instrument à glisser sur un canal d'échantillon (FL Studio…).
-- `tresi-lecteur` : la fenêtre d'écoute, `cargo run --release -p tresi-lecteur`. Elle liste les boucles de `ecoute/`
+- `tresi-lecteur` : la fenêtre d'écoute, `cargo run -p tresi-lecteur`. Elle liste les boucles de `ecoute/`
   (celles qui ont un `complet.mid`) et les joue en boucle : batterie et 808 avec de vrais sons du dossier `Packs` de
   FL Studio (ou du dossier donné dans `TRESI_PACKS`) : `Aurel kits` (KICKS, SNARES, CLAPS, HI HATS, OPEN HATS, PERCS,
   808s), et le kit boom bap de Clark Audio pour le boom bap. Les sons sont choisis d'office, toujours les mêmes pour
