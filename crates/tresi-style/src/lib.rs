@@ -22,13 +22,15 @@ pub enum StyleId {
     BoomBap,
     /// Trap d'Atlanta.
     Trap,
+    /// Hood trap, de la famille trap (pas fini : sa rythmique n'est pas encore écoutée).
+    HoodTrap,
     /// Plugg et rage (pas finie : sa rythmique non plus).
     Rage,
 }
 
 impl StyleId {
     /// Tous les styles qui ont une fiche.
-    pub const ALL: [Self; 4] = [Self::UkDrill, Self::BoomBap, Self::Trap, Self::Rage];
+    pub const ALL: [Self; 5] = [Self::UkDrill, Self::BoomBap, Self::Trap, Self::HoodTrap, Self::Rage];
 
     /// Sa fiche.
     #[must_use]
@@ -37,6 +39,7 @@ impl StyleId {
             Self::UkDrill => &records::UK_DRILL,
             Self::BoomBap => &records::BOOM_BAP,
             Self::Trap => &records::TRAP,
+            Self::HoodTrap => &records::HOOD_TRAP,
             Self::Rage => &records::RAGE,
         }
     }
@@ -47,7 +50,7 @@ impl StyleId {
         self.style().family
     }
 
-    /// Le style dont le nom stable est `name` (« ukdrill », « boombap », « trap », « rage »).
+    /// Le style dont le nom stable est `name` (« ukdrill », « boombap », « trap », « hoodtrap », « rage »).
     #[must_use]
     pub fn from_name(name: &str) -> Option<Self> {
         Self::ALL.into_iter().find(|id| id.style().name == name)

@@ -8,6 +8,7 @@ fn rhythm_of(id: StyleId) -> Rhythm {
         StyleId::UkDrill => Rhythm::UkDrill,
         StyleId::BoomBap => Rhythm::BoomBap,
         StyleId::Trap => Rhythm::Trap,
+        StyleId::HoodTrap => Rhythm::HoodTrap,
         StyleId::Rage => Rhythm::Rage,
     }
 }

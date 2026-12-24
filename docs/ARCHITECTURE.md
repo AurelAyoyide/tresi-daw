@@ -58,7 +58,7 @@ tresi-daw/                (ce dépôt ; à l'origine melodymind/rust/)
     tresi-checks/         les mesures musicales et la note d'une mélodie (tests, tri de candidats)
     tresi-ecoute/         l'outil d'écoute : des boucles complètes en fichiers MIDI
     tresi-session/        le modèle commun : groove, harmonie, couches et rôles
-    tresi-style/          les fiches de style et leurs familles : UK drill, boom bap, trap, rage
+    tresi-style/          les fiches de style et leurs familles : UK drill, boom bap, trap, hood trap, rage
     tresi-theory/         la théorie musicale : gammes, accords, conduite des voix ; sans hasard
     tresi-guard/          règles de taille du code, vérifiées par cargo test
   docs/ARCHITECTURE.md    ce plan
