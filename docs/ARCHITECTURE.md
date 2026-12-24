@@ -75,8 +75,8 @@ melodymind/tools/rust-golden/   dans le projet web : le seul pont avec le JavaSc
 Dépendances entre crates : `tresi-rhythm` dépend de `tresi-core` ; `tresi-guard` ne dépend de
 rien du moteur et rien ne dépend de lui. `tresi-core` n'a aucune dépendance externe. Dépendances externes : `serde_json` et `sha2` pour les tests seulement
 (lecture des références), `syn` et `proc-macro2` dans `tresi-guard` seulement ; `eframe` (fenêtre), `cpal` (son),
-`hound` (WAV) et `midly` (MIDI) dans `tresi-lecteur` seulement, sous licences MIT ou Apache-2.0 ; rien du moteur n'en
-dépend. Pas de `thiserror` : les erreurs sont des
+`hound` (WAV), `lewton` (Ogg Vorbis, et son `ogg`) et `midly` (MIDI) dans `tresi-lecteur` seulement, sous licences
+MIT ou Apache-2.0 (BSD-3-Clause pour `ogg`) ; rien du moteur n'en dépend. Pas de `thiserror` : les erreurs sont des
 `enum` écrites à la main, `Display` en français, comme les messages du JS.
 
 ## 3. `tresi-core`

@@ -43,6 +43,7 @@ fn voice(kind: Kind, sample: Arc<Sample>) -> Voice {
     Voice {
         kind,
         sample: Some(sample),
+        instrument: None,
         gain: 1.0,
         audible: true,
     }

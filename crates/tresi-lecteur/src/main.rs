@@ -7,6 +7,7 @@
 
 mod app;
 mod audio;
+mod instrument;
 mod kind;
 mod library;
 mod loops;
@@ -15,6 +16,7 @@ mod render;
 mod song;
 mod synth;
 mod view;
+mod vorbis;
 
 fn main() -> eframe::Result {
     let options = eframe::NativeOptions {

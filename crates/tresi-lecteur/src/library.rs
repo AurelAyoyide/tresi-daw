@@ -35,7 +35,7 @@ pub fn files(packs: &Path, kind: Kind, boom_bap: bool) -> Vec<PathBuf> {
     for folder in kind.folders(boom_bap) {
         let mut out = Vec::new();
         wavs(&packs.join(folder), &mut out);
-        out.retain(|p| hound::WavReader::open(p).is_ok());
+        out.retain(|p| readable(p));
         if !out.is_empty() {
             out.sort();
             return out;
@@ -44,7 +44,7 @@ pub fn files(packs: &Path, kind: Kind, boom_bap: bool) -> Vec<PathBuf> {
     Vec::new()
 }
 
-fn wavs(dir: &Path, out: &mut Vec<PathBuf>) {
+pub fn wavs(dir: &Path, out: &mut Vec<PathBuf>) {
     let Ok(entries) = std::fs::read_dir(dir) else { return };
     for path in entries.filter_map(Result::ok).map(|e| e.path()) {
         if path.is_dir() {
@@ -55,9 +55,28 @@ fn wavs(dir: &Path, out: &mut Vec<PathBuf>) {
     }
 }
 
-/// Lit un WAV en mono (la moyenne des canaux), de -1 à 1.
+/// Lit un WAV en mono (la moyenne des canaux), de -1 à 1 : PCM ou compressé en Ogg Vorbis comme ceux de FL Studio.
+/// La note d'une 808 vient de son nom, sinon de sa mesure, sinon do 5.
 pub fn load(path: &Path) -> Result<Sample, String> {
-    let mut reader = hound::WavReader::open(path).map_err(|e| format!("{} : {e}", path.display()))?;
+    let bytes = std::fs::read(path).map_err(|e| format!("{} : {e}", path.display()))?;
+    let (data, rate) = if crate::vorbis::is_vorbis(&bytes) {
+        crate::vorbis::decode(&bytes)
+    } else {
+        pcm(&bytes)
+    }
+    .map_err(|e| format!("{} : {e}", path.display()))?;
+    let name = path
+        .file_stem()
+        .map_or_else(String::new, |s| s.to_string_lossy().into_owned());
+    let root = named_root(&name)
+        .or_else(|| crate::pitch::root(&data, rate))
+        .unwrap_or(60);
+    Ok(Sample { name, data, rate, root })
+}
+
+/// Un WAV PCM (entiers ou flottants) en mono, et sa fréquence.
+fn pcm(bytes: &[u8]) -> Result<(Vec<f64>, u32), String> {
+    let mut reader = hound::WavReader::new(std::io::Cursor::new(bytes)).map_err(|e| e.to_string())?;
     let spec = reader.spec();
     let raw: Vec<f64> = match spec.sample_format {
         hound::SampleFormat::Float => reader.samples::<f32>().filter_map(Result::ok).map(f64::from).collect(),
@@ -72,22 +91,17 @@ pub fn load(path: &Path) -> Result<Sample, String> {
     };
     let channels = usize::from(spec.channels.max(1));
     let scale = 1.0 / f64::from(spec.channels.max(1));
-    let data: Vec<f64> = raw
-        .chunks(channels)
-        .map(|frame| frame.iter().sum::<f64>() * scale)
-        .collect();
-    let name = path
-        .file_stem()
-        .map_or_else(String::new, |s| s.to_string_lossy().into_owned());
-    let root = named_root(&name)
-        .or_else(|| crate::pitch::root(&data, spec.sample_rate))
-        .unwrap_or(60);
-    Ok(Sample {
-        root,
-        name,
-        data,
-        rate: spec.sample_rate,
-    })
+    Ok((
+        raw.chunks(channels)
+            .map(|frame| frame.iter().sum::<f64>() * scale)
+            .collect(),
+        spec.sample_rate,
+    ))
+}
+
+/// Vrai si le fichier se lit : un WAV PCM, ou un WAV compressé en Ogg Vorbis.
+fn readable(path: &Path) -> bool {
+    hound::WavReader::open(path).is_ok() || std::fs::read(path).is_ok_and(|bytes| crate::vorbis::is_vorbis(&bytes))
 }
 
 /// La note d'accord d'un échantillon d'après son nom (« 808 Boom (F#) », « `Bass_G_` », « 808 - Am ») : la note la plus

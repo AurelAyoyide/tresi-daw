@@ -5,6 +5,7 @@ use std::path::PathBuf;
 use std::sync::Arc;
 
 use crate::audio::Player;
+use crate::instrument::{self, Instrument};
 use crate::kind::Kind;
 use crate::library::{self, Sample};
 use crate::loops;
@@ -22,6 +23,18 @@ pub struct Track {
     pub muted: bool,
 }
 
+impl Track {
+    /// Le nom de ce qui joue la piste : son échantillon, son instrument, ou le synthé intégré.
+    pub fn sound(&self) -> String {
+        match (&self.voice.sample, &self.voice.instrument) {
+            (Some(s), _) => s.name.clone(),
+            (None, Some(i)) => i.name.clone(),
+            (None, None) if self.voice.kind.sampled() => "aucun son".into(),
+            (None, None) => "synthé intégré".into(),
+        }
+    }
+}
+
 /// Tout ce que montre la fenêtre.
 pub struct App {
     pub ecoute: Option<PathBuf>,
@@ -35,6 +48,7 @@ pub struct App {
     pub player: Option<Player>,
     files: HashMap<(Kind, bool), Vec<PathBuf>>,
     cache: HashMap<PathBuf, Arc<Sample>>,
+    instruments: HashMap<usize, Option<Arc<Instrument>>>,
     /// Le nom de la boucle en cours d'ouverture ou ouverte.
     opening: String,
 }
@@ -58,6 +72,7 @@ impl App {
             player,
             files: HashMap::new(),
             cache: HashMap::new(),
+            instruments: HashMap::new(),
             opening: String::new(),
         };
         app.rescan();
@@ -98,7 +113,9 @@ impl App {
     fn track(&mut self, song: &str, name: &str, notes: usize) -> Track {
         let kind = Kind::of(name);
         let count = self.choices(kind).len();
-        let pick = if count == 0 {
+        let pick = if let Kind::Tone(t) = kind {
+            instrument::default_for(t)
+        } else if count == 0 {
             0
         } else {
             usize::try_from(hash(&format!("{song}/{name}")) % u64::try_from(count).unwrap_or(1)).unwrap_or(0)
@@ -106,6 +123,7 @@ impl App {
         let voice = Voice {
             kind,
             sample: None,
+            instrument: None,
             gain: if kind.sampled() { 0.8 } else { 0.6 },
             audible: true,
         };
@@ -118,7 +136,22 @@ impl App {
             muted: false,
         };
         track.voice.sample = self.sample(kind, pick);
+        track.voice.instrument = self.instrument(kind, pick);
         track
+    }
+
+    /// L'instrument `pick` de [`instrument::CHOICES`] pour une piste mélodique, chargé une fois ; le synthé intégré
+    /// (aucun) au-delà de la liste ou si l'instrument ne se charge pas.
+    fn instrument(&mut self, kind: Kind, pick: usize) -> Option<Arc<Instrument>> {
+        let (Kind::Tone(_), Some(packs)) = (kind, self.packs.clone()) else {
+            return None;
+        };
+        let folder = *instrument::CHOICES.get(pick)?;
+        let loaded = self
+            .instruments
+            .entry(pick)
+            .or_insert_with(|| Instrument::load(&packs, folder).map(Arc::new));
+        loaded.clone()
     }
 
     /// Les échantillons d'un genre de son, lus une fois.
@@ -154,13 +187,19 @@ impl App {
         let Some(kind) = self.tracks.get(track).map(|t| t.voice.kind) else {
             return;
         };
-        let count = self.choices(kind).len();
+        // Une piste mélodique passe d'un instrument à l'autre, puis au synthé intégré (le rang qui suit la liste).
+        let count = if kind.sampled() {
+            self.choices(kind).len()
+        } else {
+            instrument::CHOICES.len() + 1
+        };
         if count == 0 {
             return;
         }
         let pick = self.tracks[track].pick.checked_add_signed(step).unwrap_or(count - 1) % count;
         self.tracks[track].pick = pick;
         self.tracks[track].voice.sample = self.sample(kind, pick);
+        self.tracks[track].voice.instrument = self.instrument(kind, pick);
         self.refresh();
     }
 
@@ -179,10 +218,7 @@ impl App {
 
     /// Le nom du son de chaque piste échantillonnée, pour l'avis.
     pub fn sounds(&self) -> String {
-        let named = self
-            .tracks
-            .iter()
-            .filter_map(|t| t.voice.sample.as_ref().map(|s| format!("{} = {}", t.name, s.name)));
+        let named = self.tracks.iter().map(|t| format!("{} = {}", t.name, t.sound()));
         named.collect::<Vec<_>>().join(", ")
     }
 

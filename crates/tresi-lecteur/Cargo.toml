@@ -12,6 +12,7 @@ tresi-core.workspace = true
 cpal = "0.18"
 eframe = { version = "0.38", default-features = false, features = ["default_fonts", "glow"] }
 hound = "3.5"
+lewton = "0.10"
 midly = "0.5"
 
 [lints]

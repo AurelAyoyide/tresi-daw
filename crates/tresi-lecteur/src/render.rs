@@ -5,7 +5,8 @@ use std::sync::Arc;
 
 use tresi_core::convert::count;
 
-use crate::kind::Kind;
+use crate::instrument::Instrument;
+use crate::kind::{Kind, Timbre};
 use crate::library::Sample;
 use crate::song::{Note, Part, Song};
 use crate::synth::tone;
@@ -15,6 +16,8 @@ use crate::synth::tone;
 pub struct Voice {
     pub kind: Kind,
     pub sample: Option<Arc<Sample>>,
+    /// L'instrument d'une piste mélodique ; le synthé intégré s'il n'y en a pas.
+    pub instrument: Option<Arc<Instrument>>,
     pub gain: f64,
     pub audible: bool,
 }
@@ -50,16 +53,7 @@ pub fn render(song: &Song, voices: &[Voice], rate: u32) -> Vec<f64> {
         }
         match (voice.kind, &voice.sample) {
             (Kind::Bass808, Some(s)) => bass(&mut out, &clock, part, s, voice.gain),
-            (Kind::Tone(t), _) => {
-                for n in &part.notes {
-                    let seconds = f64::from(n.len) * spt;
-                    add(
-                        &mut out,
-                        clock.at(n.start),
-                        &tone(t, n.key, force(n, voice.gain) * 0.5, seconds, rate),
-                    );
-                }
-            }
+            (Kind::Tone(t), _) => tones(&mut out, &clock, part, voice, t),
             (kind, Some(s)) => drums(&mut out, &clock, part, s, voice.gain, kind == Kind::OpenHat),
             (_, None) => {}
         }
@@ -68,6 +62,39 @@ pub fn render(song: &Song, voices: &[Voice], rate: u32) -> Vec<f64> {
         *x = (*x * 0.8).tanh();
     }
     out
+}
+
+/// Une piste mélodique : sur son instrument, chaque note prend l'échantillon le plus proche, accordé à sa hauteur et
+/// relâché en 120 ms après sa fin ; sans instrument, le synthé intégré.
+fn tones(out: &mut [f64], clock: &Clock, part: &Part, voice: &Voice, timbre: Timbre) {
+    let rate = u32::try_from(count(clock.rate.floor())).unwrap_or(48_000);
+    let release = count((0.12 * clock.rate).floor()).max(1);
+    for n in &part.notes {
+        let seconds = f64::from(n.len) * clock.seconds_per_tick;
+        let Some((key, s)) = voice.instrument.as_ref().and_then(|i| i.zone(n.key)) else {
+            add(
+                out,
+                clock.at(n.start),
+                &tone(timbre, n.key, force(n, voice.gain) * 0.5, seconds, rate),
+            );
+            continue;
+        };
+        let step = 2f64.powf((f64::from(n.key) - f64::from(key)) / 12.0) * f64::from(s.rate) / clock.rate;
+        let held = count((seconds * clock.rate).floor());
+        let span = (held + release).min(count((real(s.data.len()) / step).floor()));
+        let level = force(n, voice.gain) * 0.6;
+        let sound: Vec<f64> = (0..span)
+            .map(|k| {
+                let fade = if k > held {
+                    1.0 - real(k - held) / real(release)
+                } else {
+                    1.0
+                };
+                read(&s.data, real(k) * step) * level * fade
+            })
+            .collect();
+        add(out, clock.at(n.start), &sound);
+    }
 }
 
 fn force(n: &Note, gain: f64) -> f64 {

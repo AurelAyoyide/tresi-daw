@@ -38,8 +38,10 @@ même boucle de 8 mesures et le même fichier MIDI, octet par octet.
   FL Studio (ou du dossier donné dans `TRESI_PACKS`) : `Aurel kits` (KICKS, SNARES, CLAPS, HI HATS, OPEN HATS, PERCS,
   808s), et le kit boom bap de Clark Audio pour le boom bap. Les sons sont choisis d'office, toujours les mêmes pour
   une même boucle ; la 808 est accordée sur sa note mesurée (les 117 808 de `Aurel kits` sont en do) et glisse comme
-  avec le Porta de FL quand deux notes se chevauchent. Les dossiers `Drums` de FL Studio ne servent pas : leurs WAV
-  sont compressés en Ogg Vorbis. Mélodie et couches jouent sur un petit synthé intégré. Chaque piste a son volume, muet, solo et ses flèches pour changer de son ; barre d'espace pour
+  avec le Porta de FL quand deux notes se chevauchent. Mélodie et couches jouent sur les instruments de FL Studio
+  (`Packs/Instruments` : pianos, cordes, cuivres, bois, guitares, basses ; le piano `Grand` d'office), chaque note sur
+  l'échantillon le plus proche, accordé à sa hauteur mesurée ; les flèches passent d'un instrument à l'autre, puis au
+  petit synthé intégré. Ces WAV sont compressés en Ogg Vorbis, que le lecteur décode. Chaque piste a son volume, muet, solo et ses flèches pour changer de son ; barre d'espace pour
   lancer ou arrêter. « C'est bon » ou « Pas bon », avec une note, écrit l'avis et les sons entendus dans
   `ecoute/AVIS.md`.
 - `tresi-session` : le modèle commun d'une session (groove, harmonie, couches et rôles) ; la batterie lit déjà son

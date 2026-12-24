@@ -34,6 +34,13 @@ debug = false
 [profile.dev.package.tresi-lecteur]
 opt-level = 2
 
+# Le décodeur Vorbis des sons de FL Studio : sans optimisation, un piano de 86 échantillons se charge en 90 s.
+[profile.dev.package.lewton]
+opt-level = 3
+
+[profile.dev.package.ogg]
+opt-level = 3
+
 [profile.release]
 lto = true
 codegen-units = 1

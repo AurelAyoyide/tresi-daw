@@ -108,14 +108,8 @@ impl App {
             changed |= ui
                 .add(Slider::new(&mut t.voice.gain, 0.0..=1.0).show_value(false))
                 .drag_stopped();
-            if t.voice.kind.sampled() {
-                shift = arrows(ui);
-                let name = t.voice.sample.as_ref().map_or("aucun son", |s| s.name.as_str());
-                ui.add_sized([SOUND, 20.0], egui::Label::new(name).truncate());
-            } else {
-                let width = SOUND + 2.0 * ARROW + 2.0 * ui.spacing().item_spacing.x;
-                ui.add_sized([width, 20.0], egui::Label::new(RichText::new("synthé intégré").weak()));
-            }
+            shift = arrows(ui);
+            ui.add_sized([SOUND, 20.0], egui::Label::new(t.sound()).truncate());
             lane(ui, song, i, progress);
         });
         if shift != 0 {
