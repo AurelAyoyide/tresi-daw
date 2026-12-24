@@ -52,6 +52,11 @@ pas tant qu'un kit d'un autre genre ne les montre pas.
   (× 0,6). Sur 12 boucles de chaque style, la mélodie attaque 15 % plus souvent avec un kick et 15 % moins souvent
   sur une snare (`crates/tresi-melody/tests/with_drums.rs`). Les deux facteurs sont une règle d'arrangement, pas une
   mesure : aucun kit n'a encore la mélodie et la batterie d'un même morceau. Il manque ces kits, puis l'écoute.
+- **Dans les deux sens** (`tresi_melody::duo`, réglage `Request::start`). La batterie d'abord : la boucle du code,
+  puis la mélodie qui l'entend. La mélodie d'abord : la mélodie s'écrit seule, puis la batterie est choisie parmi 8
+  boucles du même style, tempo et groove, celle dont les kicks tombent le plus avec ses attaques et les snares le
+  moins (`duo::fit`). Le moteur de rythme ne change pas : la batterie choisie est celle d'un vrai code
+  (`tests/duo.rs`). Les boucles d'écoute alternent les deux sens (`batterie-d-abord`, `melodie-d-abord`).
 
 Chaque point repris sera vérifié par un test et jugé à l'écoute ; le tableau est mis à jour à chaque reprise.
 

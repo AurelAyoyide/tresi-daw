@@ -5,10 +5,10 @@ use std::path::{Path, PathBuf};
 use tresi_core::rng::Seed;
 use tresi_harmony::plan;
 use tresi_melody::bass::shared_bass;
+use tresi_melody::duo::pair;
 use tresi_melody::ensemble::ensemble;
-use tresi_melody::lead::lead;
 use tresi_melody::support::Ctx;
-use tresi_rhythm::{Style as RhythmStyle, generate, parse_code};
+use tresi_rhythm::{Rhythm, RhythmCode, Style as RhythmStyle, generate, parse_code};
 use tresi_session::layer::Layer;
 use tresi_session::request::{Amount, ChordSource, Request, StartFrom, StyleName};
 use tresi_style::StyleId;
@@ -30,29 +30,39 @@ fn rhythm_style(id: StyleId) -> RhythmStyle {
     }
 }
 
-/// La demande d'une boucle d'écoute : accords automatiques, ambiance moyenne.
-fn request(style: &str, seed: u64, key: u64, energy: u32) -> Result<Request, String> {
+/// La demande d'une boucle d'écoute, dans l'ordre `start` : accords automatiques, ambiance moyenne.
+fn request(style: &str, seed: u64, key: u64, energy: u32, start: StartFrom) -> Result<Request, String> {
     Ok(Request {
         style: StyleName::new(style).map_err(|e| e.to_string())?,
         seed: Seed::new(seed).ok_or("graine nulle")?,
         key: PitchClass::new(u8::try_from(key).map_err(|e| e.to_string())?),
         energy: Amount::new(energy).map_err(|e| e.to_string())?,
         ambiance: Amount::MIDDLE,
-        start: StartFrom::Melody,
+        start,
         chords: ChordSource::Automatic,
     })
 }
 
-/// La batterie du style `id`, jouée par la version actuelle de son moteur : c'est elle qu'on écoute (les anciennes
-/// sont gardées par les tests).
-fn drums(id: StyleId, seed: u64, tempo: u32, energy: u32, key: u64) -> Result<tresi_rhythm::Rhythm, String> {
+/// Le code de rythme du style `id`, pour la version actuelle de son moteur : c'est elle qu'on écoute (les
+/// anciennes sont gardées par les tests).
+fn code(id: StyleId, seed: u64, tempo: u32, energy: u32, key: u64) -> Result<RhythmCode, String> {
     let rhythm_style = rhythm_style(id);
-    let code = format!(
+    let text = format!(
         "{}-{}-{seed}-{tempo}-{energy}-{key}",
         rhythm_style.id(),
         rhythm_style.version()
     );
-    Ok(generate(&parse_code(&code).map_err(|e| format!("{code} : {e}"))?))
+    parse_code(&text).map_err(|e| format!("{text} : {e}"))
+}
+
+/// Dans quel ordre s'écrit la boucle numéro `index` : la batterie d'abord pour les boucles impaires (1, 3…), la
+/// mélodie d'abord pour les paires ; et le mot qui le dit dans le nom de la boucle.
+const fn order(index: u64) -> (StartFrom, &'static str) {
+    if index.is_multiple_of(2) {
+        (StartFrom::Rhythm, "batterie-d-abord")
+    } else {
+        (StartFrom::Melody, "melodie-d-abord")
+    }
 }
 
 /// Écrit la boucle numéro `index` du style `id` dans `folder` et rend son chemin.
@@ -60,18 +70,14 @@ pub fn write(id: StyleId, index: u64, folder: &Path) -> Result<PathBuf, String> 
     let style = id.style();
     let energy = ENERGIES[usize::try_from(index % 3).map_err(|e| e.to_string())?];
     let (seed, key, tempo) = (1_000 + index * 7_919, (index * 5) % 12, style.groove.default_tempo);
-    let rhythm = drums(id, seed, tempo, energy, key)?;
-    let request = request(style.name, seed, key, energy)?;
-    let harmony = plan(style, &request, rhythm.groove).map_err(|e| e.to_string())?;
+    let code = code(id, seed, tempo, energy, key)?;
+    let (start, said) = order(index);
+    let request = request(style.name, seed, key, energy, start)?;
+    let harmony = plan(style, &request, generate(&code).groove).map_err(|e| e.to_string())?;
+    let (rhythm, melody, layers) = tunes(style, &request, &code, &harmony)?;
     let bass = shared_bass(&rhythm, &harmony.harmony).map_err(|e| e.to_string())?;
-    let (melody, layers) = tunes(style, &request, &rhythm, &harmony)?;
-    let name = format!(
-        "{}-{:02}-{}-e{energy}-{}",
-        style.name,
-        index + 1,
-        harmony.progression.unwrap_or("manuel"),
-        tracks::key_name(key)
-    );
+    let (progression, key) = (harmony.progression.unwrap_or("manuel"), tracks::key_name(key));
+    let name = format!("{}-{:02}-{said}-{progression}-e{energy}-{key}", style.name, index + 1);
     let parts = Parts {
         rhythm: &rhythm,
         bass: &bass,
@@ -82,29 +88,29 @@ pub fn write(id: StyleId, index: u64, folder: &Path) -> Result<PathBuf, String> 
     save(&folder.join(name), tempo, &parts)
 }
 
-/// La mélodie principale, qui entend la batterie de `rhythm`, et les couches qui l'accompagnent.
+/// La batterie et la mélodie principale dans l'ordre de `request`, et les couches qui accompagnent la mélodie.
 fn tunes(
     style: &tresi_style::Style,
     request: &Request,
-    rhythm: &tresi_rhythm::Rhythm,
+    code: &RhythmCode,
     harmony: &tresi_harmony::HarmonyPlan,
-) -> Result<(Layer, Vec<Layer>), String> {
-    let (groove, scale) = (rhythm.groove, harmony.melody_scale);
-    let melody = lead(style, request, groove, &rhythm.drums(), &harmony.harmony, scale).map_err(|e| e.to_string())?;
+) -> Result<(Rhythm, Layer, Vec<Layer>), String> {
+    let (rhythm, melody) =
+        pair(style, request, code, &harmony.harmony, harmony.melody_scale).map_err(|e| e.to_string())?;
     let cx = Ctx {
         style,
         request,
-        groove,
+        groove: rhythm.groove,
         harmony: &harmony.harmony,
-        melody_scale: scale,
+        melody_scale: harmony.melody_scale,
     };
     let layers = ensemble(&cx, &melody).map_err(|e| e.to_string())?;
-    Ok((melody, layers))
+    Ok((rhythm, melody, layers))
 }
 
 /// Les couches d'une boucle.
 struct Parts<'a> {
-    rhythm: &'a tresi_rhythm::Rhythm,
+    rhythm: &'a Rhythm,
     bass: &'a tresi_session::layer::Layer,
     layers: &'a [tresi_session::layer::Layer],
     play: tresi_style::play::Play,
