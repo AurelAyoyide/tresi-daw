@@ -1,10 +1,10 @@
-# Rythmique : la rage (genre PAS FINI)
+# Rythmique : la rage (finie le 2026-12-24)
 
 > Document de conception repris du projet web Tresi le 2026-12-23. Les chemins `src/…` et `tests/…` y désignent
 > l'ancien moteur JavaScript de ce projet, qui sert de référence ; ici, le style vit dans
 > `crates/tresi-rhythm/src/styles/rage/`.
 
-> **État : pas fini.** Un seul kit mesuré (décidé avec l'utilisateur le 2026-12-23). Le style est dans la page
+> **État : finie le 2026-12-24** (voir l'écoute plus bas). Avant : un seul kit mesuré (décidé avec l'utilisateur le 2026-12-23). Le style est dans la page
 > Rythmique (`rage-1-…`), marqué `unfinished: true` dans `src/rhythm/rhythm-styles.js`. Il faut au moins un ou
 > deux autres kits de rage, de préférence avec des MIDI de batterie, avant de le dire fini. Il n'a pas encore été
 > validé à l'écoute.
@@ -12,7 +12,7 @@
 > **Écoute du 2026-12-24** : l'utilisateur a comparé avec des type beats de rage. « La seule différence, c'est au
 > niveau de la mélodie de synthé ; sinon la rythmique, je pense qu'on l'a. » La rythmique tient donc à l'oreille,
 > kick compris ; l'écart est dans la mélodie (le lead de synthé de la rage), à traiter dans le chantier de la
-> mélodie. Le style reste marqué pas fini jusqu'à ce que l'utilisateur le dise fini.
+> mélodie. L'utilisateur l'a dite finie le même jour.
 
 La rage underground actuelle (Che, Boolymon, 2hollis, Pink) : une base de trap, plus dure et plus électronique.
 Le genre est né en 2021 avec « Miss the Rage » (Trippie Redd et Playboi Carti), un mélange de trap et d'EDM. Ce qui

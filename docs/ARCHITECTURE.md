@@ -183,7 +183,7 @@ l'utilisateur à l'écoute, notée avec sa date.
 | Boom bap | **finie** : boom bap 2 validé à l'écoute sur beaucoup de boucles (confirmé le 2026-12-23) | arrangement ; sons intégrés réglés à l'oreille, pas mesurés | `docs/rythmes/BOOM-BAP.md` |
 | Trap d'Atlanta | **finie** : trap 4 validée à l'écoute sur beaucoup de boucles (confirmé le 2026-12-23) | arrangement ; sons intégrés ; trap 5 (808 mesurée sur les MIDI de ProofOnTheTrack, deux fois plus fournie) pas encore écoutée | `docs/rythmes/TRAP.md` |
 | Hood trap | **PAS FINIE** | pas encore écouté ; un seul kit (10 grooves complets à 171 BPM, sans morceau titré) | `docs/rythmes/HOOD-TRAP.md` |
-| Rage | **PAS FINIE** | deux kits mesurés (GoSipGreen, puis le morceau « POSE FOR THE PIC » de che, qui confirme la rage 1) ; il faut un kit avec un MIDI de kick, le kick est une supposition ; pas encore écoutée dans FL Studio | `docs/rythmes/RAGE.md` |
+| Rage | **finie** : rage 1 validée à l'écoute le 2026-12-24, comparée à des type beats de rage (« la rythmique, je pense qu'on l'a ») ; deux kits mesurés (GoSipGreen, puis le morceau « POSE FOR THE PIC » de che) | arrangement ; kick supposé (aucun kit n'a de MIDI de kick), accepté à l'écoute ; le lead de synthé, seul écart avec les type beats, relève de la mélodie | `docs/rythmes/RAGE.md` |
 | Super trap | **PAS FINIE** | un seul kit (DEMON DRUMS de YUNGVLONESMOK, reconnu comme de la super trap par l'utilisateur), sans morceau titré ni kick ; le kick est une supposition ; pas encore écoutée | `docs/rythmes/SUPER-TRAP.md` |
 
 Les sous-genres sont des styles à part, rangés dans une famille (`tresi_style::Family`), pas un manque de ceux-ci.

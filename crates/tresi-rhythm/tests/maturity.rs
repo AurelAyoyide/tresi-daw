@@ -30,13 +30,13 @@ fn code_and_plan_agree() {
 }
 
 #[test]
-fn only_hood_trap_rage_and_super_trap_are_unfinished() {
+fn only_hood_trap_and_super_trap_are_unfinished() {
     let unfinished: Vec<&str> = Style::ALL
         .iter()
         .filter(|s| !s.maturity().is_finished())
         .map(|s| s.id())
         .collect();
-    assert_eq!(unfinished, ["hoodtrap", "rage", "supertrap"]);
+    assert_eq!(unfinished, ["hoodtrap", "supertrap"]);
 }
 
 #[test]

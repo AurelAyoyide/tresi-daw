@@ -61,9 +61,13 @@ pub(crate) const fn of(style: Style) -> Maturity {
             missing: "pas encore écoutée ; un seul kit (DEMON DRUMS, sans morceau titré ni kick), reconnu à l'écoute par l'utilisateur",
             doc: "docs/rythmes/SUPER-TRAP.md",
         },
-        Style::Rage => Maturity::Unfinished {
-            missing: "un kit avec un MIDI de kick (deux kits mesurés, aucun n'en a) ; kick supposé ; pas encore écoutée dans FL Studio",
-            doc: "docs/rythmes/RAGE.md",
+        Style::Rage => Maturity::Finished {
+            validated_on: "2026-12-24",
+            later: &[
+                ARRANGEMENT,
+                "kick supposé (aucun des deux kits mesurés n'a de MIDI de kick), accepté à l'écoute",
+                "le lead de synthé, qui fait l'écart avec les type beats : chantier de la mélodie",
+            ],
         },
     }
 }
