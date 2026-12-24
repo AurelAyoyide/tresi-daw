@@ -180,7 +180,7 @@ l'utilisateur à l'écoute, notée avec sa date.
 | Boom bap | **finie** : boom bap 2 validé à l'écoute sur beaucoup de boucles (confirmé le 2026-12-23) | arrangement ; sons intégrés réglés à l'oreille, pas mesurés | `docs/rythmes/BOOM-BAP.md` |
 | Trap d'Atlanta | **finie** : trap 4 validée à l'écoute sur beaucoup de boucles (confirmé le 2026-12-23) | arrangement ; sons intégrés ; règles tirées d'un petit lot (13 kits, un seul producteur pour la 808), à enrichir si un nouveau kit arrive | `docs/rythmes/TRAP.md` |
 | Hood trap | **PAS FINIE** | pas encore écouté ; un seul kit (10 grooves complets à 171 BPM, sans morceau titré) | `docs/rythmes/HOOD-TRAP.md` |
-| Rage | **PAS FINIE** | il faut un ou deux autres kits (avec MIDI de batterie), le kick est une supposition, pas encore écoutée dans FL Studio | `docs/rythmes/RAGE.md` |
+| Rage | **PAS FINIE** | deux kits mesurés (GoSipGreen, puis le morceau « POSE FOR THE PIC » de che, qui confirme la rage 1) ; il faut un kit avec un MIDI de kick, le kick est une supposition ; pas encore écoutée dans FL Studio | `docs/rythmes/RAGE.md` |
 
 Les sous-genres sont des styles à part, rangés dans une famille (`tresi_style::Family`), pas un manque de ceux-ci.
 La drill validée est la **UK drill** : elle a été mesurée sur un kit de UK drill. Son code de rythme garde le préfixe

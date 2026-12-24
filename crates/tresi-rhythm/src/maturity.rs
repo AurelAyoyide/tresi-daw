@@ -58,7 +58,7 @@ pub(crate) const fn of(style: Style) -> Maturity {
             doc: "docs/rythmes/HOOD-TRAP.md",
         },
         Style::Rage => Maturity::Unfinished {
-            missing: "un ou deux autres kits (avec MIDI de batterie) ; kick supposé ; pas encore écoutée dans FL Studio",
+            missing: "un kit avec un MIDI de kick (deux kits mesurés, aucun n'en a) ; kick supposé ; pas encore écoutée dans FL Studio",
             doc: "docs/rythmes/RAGE.md",
         },
     }
