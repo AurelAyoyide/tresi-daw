@@ -1,0 +1,45 @@
+# Journal des changements
+
+Toutes les évolutions notables de Tresi. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et
+la numérotation suit [SemVer](https://semver.org/lang/fr/) : tant que la version commence par 0, une version mineure
+peut changer une sortie.
+
+Deux numéros vivent à côté de celui-ci et ne se confondent pas avec lui :
+
+- **la version de chaque moteur de rythme** (`trap-5-…`, `drill-3-…`) est inscrite dans le code d'une boucle ; un
+  moteur qui change sa sortie prend un nouveau numéro, et les anciens codes rejouent toujours leur boucle à l'octet
+  près (`crates/tresi-rhythm/tests/golden.rs`) ;
+- **la version du dépôt** (ce fichier, `Cargo.toml`) dit ce que contient l'ensemble ; chaque version publiée a son
+  étiquette Git `vX.Y.Z` et sa page de publication sur GitHub.
+
+Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Cargo.toml` a sa section ici.
+
+## [Non publié]
+
+## [0.1.0] — 2026-12-24
+
+Première version : le moteur Rust remplace le moteur JavaScript (moteur 47) pour la boucle de 8 mesures.
+
+### Ajouté
+
+- **Rythme.** Les moteurs de UK drill (versions 1 à 3), boom bap (1 et 2), trap (1 à 5), hood trap, super trap et
+  rage, identiques octet par octet au JavaScript pour les anciens codes, puis mesurés sur des kits du commerce pour
+  les nouvelles versions (`docs/mesures/`).
+- **Théorie et harmonie.** Gammes, accords, conduite des voix ; tonalité, suite d'accords qui tourne comme dans les
+  boucles mesurées, accord qui revient rejoué avec les mêmes notes.
+- **Session.** Le modèle commun : demande, groove partagé par la batterie et la mélodie, couches et rôles.
+- **Mélodie.** La basse partagée et ses glissés de 808 ; la mélodie principale écrite en phrases (accroche, réponse,
+  retour, conclusion), écrite 8 fois et notée ; le motif repris au rythme et note pour note, la reprise transposée ;
+  la mélodie rapide de UK drill ; le toucher mesuré (forces, appui des temps, jeu en arrière du temps) ; les
+  tensions tenues ; les couches du style (contre-mélodie, nappe, arpège, doublure). Bilan face au moteur 47 :
+  `docs/MELODIE-ECARTS-47.md`.
+- **Styles.** Les fiches de chaque style, rangées en familles.
+- **Écoute.** `tresi-ecoute` écrit des boucles complètes en MIDI, un fichier par instrument ; `tresi-lecteur` les
+  joue avec de vrais sons.
+- **Qualité.** Vérification à chaque envoi (formatage, clippy « pedantic » sans avertissement, tous les tests) ;
+  garde des tailles (fonctions de 40 lignes, fichiers de 250) ; tests sur des entrées tirées au hasard (codes de
+  rythme et sessions complètes) ; tests de vitesse de chaque étape ; mesure de la couverture des tests ; ce journal
+  et les versions publiées ; la branche principale protégée, où tout entre par une demande de fusion vérifiée.
+
+[Non publié]: https://github.com/AurelAyoyide/tresi-daw/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/AurelAyoyide/tresi-daw/releases/tag/v0.1.0

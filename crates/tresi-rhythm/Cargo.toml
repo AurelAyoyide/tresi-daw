@@ -12,6 +12,7 @@ tresi-core.workspace = true
 tresi-session.workspace = true
 
 [dev-dependencies]
+proptest.workspace = true
 serde_json = "1"
 sha2 = "0.10"
 

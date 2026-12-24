@@ -60,10 +60,21 @@ même boucle de 8 mesures et le même fichier MIDI, octet par octet.
 cargo test
 cargo clippy --all-targets -- -D warnings
 cargo fmt --all --check
+cargo bench -p tresi-melody
+cargo llvm-cov --workspace
 ```
 
-Rust 1.100.1 est épinglé dans `rust-toolchain.toml`. Les trois commandes tournent sur chaque envoi sur `main` et chaque demande de fusion
-(`.github/workflows/verification.yml`, sur Windows).
+Rust 1.100.1 est épinglé dans `rust-toolchain.toml`. La vérification (`.github/workflows/verification.yml`, sur
+Windows) tourne sur chaque demande de fusion et chaque envoi sur `main` : les trois premières commandes, la
+couverture des tests (refusée sous le seuil `COUVERTURE_MIN`) et les tests de vitesse, dont les temps vont dans son
+résumé.
+
+## Comment un changement entre
+
+- `main` est protégée : rien n'y entre sans une demande de fusion dont la vérification est verte, ni envoi forcé ni
+  suppression.
+- Chaque version publiée a son étiquette `vX.Y.Z`, sa page de publication sur GitHub et sa section dans
+  `CHANGELOG.md` ; un test vérifie que la version de `Cargo.toml` y figure.
 
 ## Règles du code
 
@@ -71,6 +82,8 @@ Rust 1.100.1 est épinglé dans `rust-toolchain.toml`. Les trois commandes tourn
 - Clippy en mode strict (`pedantic`), avertissements bloquants, aucun `unsafe`.
 - Aucune conversion `as` entre nombres hors de `tresi_core::convert`.
 - Erreurs typées, messages en français.
+- Les entrées tirées au hasard (`tests/random_*.rs`, avec `proptest`) : n'importe quel code de rythme est lu sans
+  planter, n'importe quelle demande donne une session complète, dans la boucle, toujours la même.
 - Les sorties de référence (`fixtures/golden-rhythm.jsonl`, 2 318 codes) doivent rester identiques : une boucle qui
   change est un bogue, ou une nouvelle version du moteur.
 
