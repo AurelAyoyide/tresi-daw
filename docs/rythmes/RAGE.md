@@ -9,6 +9,11 @@
 > deux autres kits de rage, de préférence avec des MIDI de batterie, avant de le dire fini. Il n'a pas encore été
 > validé à l'écoute.
 
+> **Écoute du 2026-12-24** : l'utilisateur a comparé avec des type beats de rage. « La seule différence, c'est au
+> niveau de la mélodie de synthé ; sinon la rythmique, je pense qu'on l'a. » La rythmique tient donc à l'oreille,
+> kick compris ; l'écart est dans la mélodie (le lead de synthé de la rage), à traiter dans le chantier de la
+> mélodie. Le style reste marqué pas fini jusqu'à ce que l'utilisateur le dise fini.
+
 La rage underground actuelle (Che, Boolymon, 2hollis, Pink) : une base de trap, plus dure et plus électronique.
 Le genre est né en 2021 avec « Miss the Rage » (Trippie Redd et Playboi Carti), un mélange de trap et d'EDM. Ce qui
 la distingue de la trap tient surtout aux **sons** (kick et 808 saturés, 808 longues, gros synthés), beaucoup moins à

@@ -206,6 +206,9 @@ Chaque étape finit par des tests verts, un commit, et un point avec l'utilisate
 
 ## 9. Ce qui reste ouvert
 
+- **Le lead de synthé de la rage** (écoute du 2026-12-24) : comparée aux type beats de rage, notre rage n'a
+  qu'une différence, la mélodie de synthé ; la rythmique tient. C'est un cas à servir dans le chantier de la mélodie.
+
 - **Les familles et les sous-genres** (décidé le 2026-12-24) : un style appartient à une famille (drill, boom bap,
   trap) ; chaque sous-genre a sa propre fiche. La drill d'avant est devenue la UK drill, sans rien changer à ce
   qu'elle joue. Un sous-genre ne naît que d'une source sûre : le kit JayStacksBeats donne 59 grooves de UK drill et 8
