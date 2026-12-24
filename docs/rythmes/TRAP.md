@@ -38,14 +38,16 @@ compté. Le kit DEMON DRUMS de YUNGVLONESMOK non plus : c'est probablement de la
 - leurs hauteurs, aux poids du kit : fondamentale 63 %, quinte 11 %, tierce mineure 6,6 %, seconde 5,6 %, quarte
   4,6 %, triton, sixte mineure du dessous, seconde du dessous, seconde mineure, sixte mineure ;
 - moins de kicks seuls (base 0,4 au lieu de 0,9), parce qu'une 808 plus fournie porte déjà plus de kicks : le total
-  reste proche de celui du kit de KC Supreme (4,5 par cellule de 125 à 170 BPM, `docs/mesures/KC-SUPREME.md`). Le
-  réglage visait 4,8, la moyenne de tout le kit, avant qu'on ne compte que la plage de la trap ; l'écart (4,8 contre
-  4,5) tient dans la dispersion du kit et ne demande pas de trap 6.
+  reste proche de celui des stems de la trap 4, validée (4,5 par cellule), la seule source sûre pour le kick. Le
+  kit de KC Supreme donne aussi 4,5 de 125 à 170 BPM, mais son style n'est pas sûr (aucun nom de style, des
+  fichiers de 56 à 179 BPM) : il ne sert que de contrôle. Le réglage visait 4,8, la moyenne de tout ce kit, avant
+  que son style ne soit mis en doute ; l'écart (4,8 contre 4,5) tient dans la dispersion et ne demande pas de
+  trap 6.
 
 | Mesure (300 graines) | Kit | Trap 4 (Énergie 50) | Trap 5 (Énergie 15 / 50 / 85) |
 | --- | --- | --- | --- |
 | Notes de 808 par cellule | 5,2 | 2,7 | 3,7 / 5,4 / 7,2 |
-| Kicks par cellule | 4,5 (KC Supreme, 125 à 170 BPM) | 4,2 | 3,3 / 4,8 / 6,4 |
+| Kicks par cellule | 4,5 (stems de la trap 4 ; KC Supreme en contrôle) | 4,2 | 3,3 / 4,8 / 6,4 |
 | Notes de 808 sur la fondamentale | 63 % | 64 % | 73 % / 70 % / 67 % |
 | Départs de 808 sur un pas impair | 12 % | 0 % | 5 % / 7 % / 8 % |
 | Départs de 808 avec un kick | inconnu (fichiers séparés) | 70 % | 62 % / 61 % / 63 % |
@@ -54,7 +56,7 @@ Ce que ces kits ne disent pas : le lien entre la 808 et le kick (aucun groove co
 chevauche dans ces MIDI). La trap 5 garde donc les règles de la trap 4 pour les deux.
 
 Ce qu'ils disent aussi, sans que la trap 5 le reprenne : leurs roulements de charleston changent d'un producteur à
-l'autre (quadruples croches chez ProofOnTheTrack, triolets de doubles croches chez KC Supreme ; les sextolets de
+l'autre (quadruples croches chez ProofOnTheTrack, triolets de doubles croches chez KC Supreme, de style incertain ; les sextolets de
 YUNGVLONESMOK sont ceux de la super trap probable) et presque toutes leurs charlestons changent de hauteur. La
 charleston de la trap 4, validée, reste.
 

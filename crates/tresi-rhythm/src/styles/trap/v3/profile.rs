@@ -86,7 +86,7 @@ pub const PROOF: Bass808 = Bass808 {
     spread: 2.0,
     max: 7.0,
     // Une 808 plus fournie porte déjà plus de kicks : moins de kicks seuls, pour rester près des 4,5 kicks par
-    // cellule du kit de KC Supreme de 125 à 170 BPM (`docs/mesures/KC-SUPREME.md`) ; le moteur en joue 4,8.
+    // cellule des stems de la trap 4, validée ; le moteur en joue 4,8 (voir `docs/rythmes/TRAP.md`).
     kick_base: 0.4,
 };
 
