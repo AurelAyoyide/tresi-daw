@@ -2,7 +2,9 @@
 //!
 //! - Ses notes : une phrase reprise se rejoue note pour note sur les mêmes accords qu'à sa première venue ; sur
 //!   d'autres accords, telle quelle à la part de la fiche (toujours en trap et en UK drill, dont les formes sont
-//!   mesurées sur la reprise note pour note), sinon ses appuis se recalent sur l'accord du moment.
+//!   mesurées sur la reprise note pour note), sinon ses appuis se recalent sur l'accord du moment. Sur d'autres
+//!   accords, elle se rejoue parfois transposée, toutes ses notes décalées d'un même nombre de degrés vers l'accord du
+//!   moment (6 mélodies de trap sur 100, 2 de UK drill sur 27).
 //! - Son rythme : une phrase aux notes neuves garde parfois celui de l'accroche, le motif de la boucle.
 
 use tresi_theory::chord::Chord;
@@ -10,7 +12,7 @@ use tresi_theory::pitch::Pitch;
 
 use super::pitch::Shape;
 use super::rhythm::{self, Hit, Spec};
-use super::write::{At, Written, cells_at, chord_at, compose};
+use super::write::{At, Written, cells_at, chord_at, compose, shifted};
 use super::{Context, rng};
 
 /// `source` reprise à la place `at`, avec ses `keep` premières hauteurs et le dessin `shape` ; reprise entière
@@ -24,11 +26,12 @@ pub(super) fn repeat(cx: &Context<'_>, source: &Written, at: At, keep: usize, sh
         .filter(|h| h.cell < cells_at(cx, offset))
         .collect();
     let pitches = if keep >= source.pitches.len() && literal(cx, source, offset, &hits) {
+        let shift = transposition(cx, source, offset, &hits);
         let notes = hits.iter().zip(&source.pitches);
         notes
             .map(|(h, &p)| {
                 let chord = chord_at(cx, offset + h.cell);
-                cx.palette.borrow(&chord, in_scale(cx, &chord, p))
+                cx.palette.borrow(&chord, in_scale(cx, &chord, shifted(cx, p, shift)))
             })
             .collect()
     } else {
@@ -50,6 +53,28 @@ fn literal(cx: &Context<'_>, source: &Written, offset: u32, hits: &[Hit]) -> boo
         .all(|h| chord_at(cx, offset + h.cell) == chord_at(cx, source.offset + h.cell));
     let share = f64::from(cx.style.melody.literal_repeat_percent) / 100.0;
     same || rng(cx.request, 0x4C49_5445 ^ offset).next_f64() < share
+}
+
+/// De combien de degrés une reprise note pour note se décale : aucun sur les mêmes accords ; sur d'autres, à la part
+/// de la fiche, le décalage d'un ou deux degrés qui pose le plus de ses appuis sur l'accord du moment.
+fn transposition(cx: &Context<'_>, source: &Written, offset: u32, hits: &[Hit]) -> i32 {
+    let moved = hits
+        .iter()
+        .any(|h| chord_at(cx, offset + h.cell) != chord_at(cx, source.offset + h.cell));
+    let share = f64::from(cx.style.melody.transposed_repeat_percent) / 100.0;
+    if !moved || share <= 0.0 || rng(cx.request, 0x5452_414E ^ offset).next_f64() >= share {
+        return 0;
+    }
+    let off_chord = |shift: i32| {
+        let anchors = hits
+            .iter()
+            .zip(&source.pitches)
+            .filter(|(h, _)| cx.grid.is_anchor(h.cell));
+        anchors
+            .filter(|(h, p)| !chord_at(cx, offset + h.cell).contains(shifted(cx, **p, shift).class()))
+            .count()
+    };
+    [1, -1, 2, -2].into_iter().min_by_key(|&s| off_chord(s)).unwrap_or(0)
 }
 
 /// Une note rejouée telle quelle, sauf une note empruntée hors de la gamme que l'accord du moment n'a pas : elle

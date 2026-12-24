@@ -97,6 +97,10 @@ pub static TRAP: Style = Style {
         literal_repeat_percent: 100,
         // mesuré le 2026-12-24 sur les 100 mélodies de JRHITMAKER : écart type des forces 8,7, les temps pas plus
         // forts (78 contre 79) ; 31 mélodies jouées en arrière, 35 % de leurs notes en retard, de 10 à 115 millièmes
+        // mesuré le 2026-12-24 : 6 des 100 mélodies du kit rejouent une phrase transposée (le moteur : 1 %) ; 5 % des
+        // reprises sur d'autres accords en donnent 7 %
+        transposed_repeat_percent: 5,
+        held_tension_percent: 0,
         touch: Touch {
             velocity_spread: 8.7,
             beat_accent: 0.0,

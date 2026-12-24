@@ -10,6 +10,7 @@ use tresi_theory::pitch::Pitch;
 use super::form::{self, Kind};
 use super::pitch::{self, Cadence, Contour, Phrase, Shape};
 use super::rhythm::{self, Hit, Spec};
+use super::tension::Tension;
 use super::{Context, replay, rng};
 
 /// Où commence une phrase : sa première case dans la boucle et la dernière note jouée avant elle.
@@ -205,7 +206,7 @@ fn answer(cx: &Context<'_>, r: &mut Rng, hook: &Written, at: At, kind: Kind) -> 
 }
 
 /// `pitch` déplacée de `degrees` degrés dans la gamme de la mélodie.
-fn shifted(cx: &Context<'_>, pitch: Pitch, degrees: i32) -> Pitch {
+pub(super) fn shifted(cx: &Context<'_>, pitch: Pitch, degrees: i32) -> Pitch {
     let pool = &cx.palette.pool;
     let index = pool.iter().position(|&p| p == pitch).unwrap_or(pool.len() / 2);
     let moved = narrow::<i32, usize>(index) + degrees;
@@ -232,6 +233,10 @@ pub(super) fn compose(
         chords: &chords,
         anchors: &anchors,
         before: at.before,
+        tension: Tension {
+            share: f64::from(cx.style.melody.held_tension_percent) / 100.0,
+            from_cells: (4 / cx.grid.cell).max(1),
+        },
     };
     pitch::pitches(r, &cx.palette, &phrase, shape, prefix)
 }

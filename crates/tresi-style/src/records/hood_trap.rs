@@ -82,6 +82,8 @@ pub static HOOD_TRAP: Style = Style {
         kept_rhythm_percent: 0,
         // pas mesuré : une reprise sur d'autres accords recale ses appuis, comme avant
         literal_repeat_percent: 0,
+        transposed_repeat_percent: 0,
+        held_tension_percent: 0,
         touch: Touch::STEADY,
         provenance: Convention,
     },

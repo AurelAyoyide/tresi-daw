@@ -12,6 +12,7 @@ use tresi_theory::pc_set::PitchClassSet;
 use tresi_theory::pitch::{Pitch, PitchClass};
 
 use super::rhythm::Hit;
+use super::tension::{self, Tension};
 
 /// Le plus grand saut entre deux notes d'appui, en demi-tons (une quinte).
 pub const MAX_LEAP: u8 = 7;
@@ -131,11 +132,6 @@ impl Palette {
         list.into_iter().min_by_key(|p| p.distance(goal))
     }
 
-    /// Une note tenue à un demi-ton d'une note de l'accord, sans en être une, frotte.
-    fn rubs(chord: &Chord, pitch: Pitch) -> bool {
-        crate::support::rubs(chord, pitch)
-    }
-
     /// `pitch`, ou, sur un accord emprunté, la note altérée de l'accord qu'elle contredirait d'un demi-ton.
     #[must_use]
     pub fn borrow(&self, chord: &Chord, pitch: Pitch) -> Pitch {
@@ -149,13 +145,13 @@ impl Palette {
     /// `pitch`, ou sa voisine de la gamme qui ne frotte pas si elle est tenue (deux cases ou plus).
     #[must_use]
     pub fn settle(&self, chord: &Chord, pitch: Pitch, length: u32, previous: Option<Pitch>) -> Pitch {
-        if length < 2 || !Self::rubs(chord, pitch) {
+        if length < 2 || !crate::support::rubs(chord, pitch) {
             return pitch;
         }
         let index = small(self.index_near(pitch));
         let neighbour = [self.at(index - 1), self.at(index + 1)]
             .into_iter()
-            .filter(|&p| !Self::rubs(chord, p) && previous.is_none_or(|q| q.distance(p) <= MAX_LEAP))
+            .filter(|&p| !crate::support::rubs(chord, p) && previous.is_none_or(|q| q.distance(p) <= MAX_LEAP))
             .min_by_key(|p| (p.distance(pitch), *p));
         neighbour
             .or_else(|| self.chord_tone_near(chord, pitch, previous, MAX_LEAP))
@@ -173,6 +169,8 @@ pub struct Phrase<'a> {
     pub anchors: &'a [bool],
     /// La dernière note de la phrase d'avant : la phrase repart sans grand saut.
     pub before: Option<Pitch>,
+    /// Quand une note d'appui tenue prend une tension au lieu d'une note de l'accord.
+    pub tension: Tension,
 }
 
 /// Les hauteurs de `phrase` ; les premières notes reprennent `prefix` (recalées sur l'accord aux appuis).
@@ -197,6 +195,8 @@ pub fn pitches(rng: &mut Rng, palette: &Palette, phrase: &Phrase<'_>, shape: Sha
             palette
                 .cadence_note(chord, shape.cadence, previous, target)
                 .unwrap_or(target)
+        } else if phrase.anchors[i] && phrase.tension.wanted(rng, hit.length) {
+            tension::held(palette, chord, target, previous, MAX_LEAP)
         } else if phrase.anchors[i] || out.is_empty() {
             palette
                 .chord_tone_near(chord, target, previous, MAX_LEAP)

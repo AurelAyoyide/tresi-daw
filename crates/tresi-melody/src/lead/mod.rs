@@ -14,6 +14,7 @@ mod ostinato;
 pub mod pitch;
 mod replay;
 pub mod rhythm;
+pub mod tension;
 mod write;
 
 use tresi_checks::feel::Feel;

@@ -132,7 +132,7 @@ Scripts du bloc-notes : `human.py`, `nudge.py`, `late.py`, `appog.py`, `tens.py`
 | Appoggiatures (note étrangère sur un temps, résolue d'un degré vers le bas) | 1,4 % des notes d'un temps | 1,0 % | 1,9 % | 0 % |
 | Passages chromatiques (un demi-ton bref entre deux notes à un ton) | aucun sur 190 paires | aucun | aucun sur 50 | aucun |
 | Ornements (une triple croche juste avant une note voisine) | 9 notes sur 4 478 | aucun | aucun | aucun |
-| Notes tenues qui sont une 9e, 11e ou 13e de l'accord | 17 % | 16 % | 27 % | 7 % |
+| Notes tenues qui sont une 9e, 11e ou 13e de l'accord (aucune ne frotte dans les kits) | 17 % | 16 % | 27 % | 7 %, puis 28 % |
 
 Les appoggiatures, les passages chromatiques et les ornements du moteur 47 ne se mesurent pas dans ces deux genres :
 on ne les ajoute pas ici. Les retards ne sont pas un tremblement : ils tiennent à des mélodies entières jouées en
@@ -140,6 +140,13 @@ arrière, et toujours en retard.
 
 ## Ce qu'on en fait
 
+- **Les reprises transposées** (fait le 2026-12-24) : `crates/tresi-melody/src/lead/replay.rs`, à la part de la
+  fiche (`transposed_repeat_percent` : 5 en trap et en UK drill), une reprise sur d'autres accords décalée d'un ou deux
+  degrés vers l'accord du moment. Mélodies qui en ont : 7 % en trap (kit 6 %, avant 1 %), 7 % en UK drill (kit 7 %,
+  avant aucune). Test : `crates/tresi-melody/tests/transposed.rs`.
+- **Les tensions tenues de UK drill** (fait le 2026-12-24) : `crates/tresi-melody/src/lead/tension.rs`, à la part
+  de la fiche (`held_tension_percent` : 80 des appuis tenus, qui donnent 28 % des notes tenues). Les réglages du rythme
+  gardé de la UK drill sont recalés (25 et 10) pour rester sur le kit. Test : `crates/tresi-melody/tests/tension.rs`.
 - **Le toucher** (fait le 2026-12-24) : `Touch` de la fiche, joué par `crates/tresi-melody/src/lead/notes.rs`, tiré
   du contenu de la phrase pour qu'une reprise garde ses forces. Test : `crates/tresi-melody/tests/touch.rs`.
 - **La mélodie rapide de UK drill** (fait le 2026-12-24) : `crates/tresi-melody/src/lead/ostinato.rs`, à la part de

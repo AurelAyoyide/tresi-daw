@@ -86,12 +86,22 @@ pub static UK_DRILL: Style = Style {
         long_percent: 3,
         half_time_from_bpm: Some(115),
         // mesuré sur les 27 mélodies de PRODBYLJS (`docs/mesures/MELODIES-REPRISES.md`) : toutes les
-        // phrases neuves gardent le rythme dans 35 % des boucles, certaines dans 20 %
-        rhythm_loop_percent: 35,
-        kept_rhythm_percent: 15,
+        // phrases neuves gardent le rythme dans 35 % des boucles, certaines dans 20 %. Réglé plus bas (25 et 10) : la
+        // mélodie rapide garde déjà son rythme, et les tensions font des phrases neuves au rythme de l'accroche qui
+        // retombaient sur elle ; le moteur mesure ainsi 40 % de phrases neuves au rythme gardé (kit 38 %), 82 % de
+        // boucles à deux rythmes au plus (kit 82 %), 32 % de boucles entières (kit 35 %), le 2026-12-24
+        rhythm_loop_percent: 25,
+        kept_rhythm_percent: 10,
         // les formes sont mesurées sur la reprise note pour note de la ligne du dessus : une reprise reste telle
         // quelle, même sur d'autres accords
         literal_repeat_percent: 100,
+        // mesuré le 2026-12-24 : 27 % des notes tenues du kit sont une 9e, 11e ou 13e, aucune ne frotte ; le moteur
+        // en écrivait 7 %. Les reprises et les fins de phrase ne tirent pas : 80 % des appuis tenus en donnent 28 %.
+        // La trap en écrit déjà presque autant que son kit (16 % contre 17 %).
+        // mesuré le 2026-12-24 : 2 des 27 mélodies du kit rejouent une phrase transposée (le moteur : aucune) ; 5 %
+        // des reprises sur d'autres accords en donnent 7 %
+        transposed_repeat_percent: 5,
+        held_tension_percent: 80,
         // mesuré le 2026-12-24 sur les 27 mélodies de PRODBYLJS : écart type des forces 5,2, les temps plus forts de
         // 11 (87 contre 76) ; 5 mélodies jouées en arrière, 29 % de leurs notes en retard, de 10 à 73 millièmes
         touch: Touch {

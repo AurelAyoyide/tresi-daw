@@ -1,9 +1,14 @@
-# Ce que le moteur 47 savait faire et que le moteur Rust n'a pas encore
+# Ce que le moteur 47 savait faire, et où il en est en Rust
 
-Inventaire du 2026-12-24, avant le chantier « finir le moteur de mélodie ». Le moteur 47 est le moteur JavaScript du
-projet web (`melodymind/src`, gelé) ; il fait environ 10 000 lignes pour la mélodie, l'harmonie et le jeu, le moteur
-Rust environ 1 900. La décision (`docs/MELODIE-DECISION.md`) reprend son savoir, pas son code : aucune parité octet par
-octet. Ce tableau dit ce qui reste à reprendre, pour qu'on ne perde rien de ce qui faisait sa qualité.
+Inventaire du 2026-12-24, avant le chantier « finir le moteur de mélodie » ; bilan le même jour, à la fin du chantier.
+Le moteur 47 est le moteur JavaScript du projet web (`melodymind/src`, gelé) ; il fait environ 10 000 lignes pour la
+mélodie, l'harmonie et le jeu. La décision (`docs/MELODIE-DECISION.md`) reprend son savoir, pas son code : aucune
+parité octet par octet. Chaque savoir est remesuré sur les kits avant d'être repris : un savoir que les kits ne
+montrent pas n'est pas ajouté, il est noté plus bas avec sa mesure.
+
+**Bilan.** Pour la boucle (mélodie, accords, couches, jeu), tout le savoir du moteur 47 est repris, ou mesuré absent
+des genres actuels. Ce qui reste du moteur 47 est hors de la boucle (le morceau entier, l'import, les propositions),
+listé à la fin.
 
 ## Déjà repris
 
@@ -21,6 +26,8 @@ octet. Ce tableau dit ce qui reste à reprendre, pour qu'on ne perde rien de ce 
 | Le motif (`phrase-plan.js`, `melody.js`), sous la forme que mesurent les kits : un rythme gardé d'une phrase à l'autre, les notes qui suivent les accords, la reprise note pour note (2026-12-24) | `lead::replay`, `docs/mesures/MELODIES-REPRISES.md` |
 | L'ostinato de drill (`drill-ostinato.js`, moteur 43), remesuré sur le kit : 30 % des boucles, cellule de quatre hauteurs en croches dans l'aigu (2026-12-24) | `lead::ostinato`, `docs/mesures/MELODIES-REPRISES.md` |
 | L'humanisation (`humanize.js`), remesurée : l'écart des forces, l'appui des temps, des mélodies entières jouées en arrière du temps (2026-12-24) | `Touch` des fiches, `lead::notes` |
+| Les tensions tenues (`melodic-tensions.js`), remesurées : en UK drill, 27 % des notes tenues sont une 9e, 11e ou 13e qui ne frotte pas ; la trap en avait déjà autant que son kit (2026-12-24) | `lead::tension` |
+| Les transformations du motif (`phrase-plan.js`, `melody.js`), remesurées : la reprise transposée, à la part des kits (6 % des mélodies de trap, 7 % de UK drill) ; la réponse reprend le début de l'accroche décalé d'un ou deux degrés (2026-12-24) | `lead::replay`, `lead::write` |
 
 ## Mesurés et absents des genres actuels
 
@@ -32,13 +39,7 @@ pas tant qu'un kit d'un autre genre ne les montre pas.
 | Appoggiatures et retards : la note au-dessus sur le temps fort, résolue en descendant | `melodic-appoggiaturas.js` (moteur 32) | 1,4 % des notes d'un temps en trap, 1,9 % en UK drill ; nos boucles : 1,0 % et 0 % |
 | Notes de passage chromatiques, brèves, sur un temps faible | `chromatic-passing.js` (moteur 34) | aucune sur 240 occasions |
 | Ornements bornés dans la gamme | `ornaments.js` | 9 notes sur 4 478 en trap, aucune en UK drill |
-
-## Pas encore repris (dans l'ordre où on les reprendra)
-
-| # | Savoir du moteur 47 | Fichier JS | Ce que ça apporte |
-| --- | --- | --- | --- |
-| 1 | Les transformations du motif : A' transposé, B renversé ; sommet placé entre 55 et 80 % de la phrase. Mesuré le 2026-12-24 : rares en trap et en UK drill (transposée dans 6 mélodies de trap sur 100, renversée dans 1 de UK drill sur 27) ; le motif y tient au rythme, repris ci-dessus. À reprendre pour les genres où elles se mesurent | `phrase-plan.js`, `melody.js` (« motif DNA ») | une boucle qui varie sans perdre son accroche |
-| 5 | Tensions sur les notes tenues (9e, 11e, 13e ; altérées si elles se résolvent) | `melodic-tensions.js` | la couleur soul et R&B ; peu utile pour les genres actuels |
+| Le motif renversé (B, l'accroche à l'envers) | `phrase-plan.js` | 1 mélodie de UK drill sur 27, aucune de trap |
 
 ## Ce qui est nouveau en Rust et n'existait pas en 47
 
@@ -47,3 +48,18 @@ pas tant qu'un kit d'un autre genre ne les montre pas.
 - La fenêtre d'écoute (`tresi-lecteur`) pour juger chaque essai.
 
 Chaque point repris sera vérifié par un test et jugé à l'écoute ; le tableau est mis à jour à chaque reprise.
+
+## Hors de la boucle : pas encore commencé
+
+Le moteur 47 savait aussi faire un morceau entier et travailler sur la musique de l'utilisateur. La décision le range
+après la boucle, dans un module à part (`tresi-arrange`, `docs/MELODIE-DECISION.md`). Rien n'en est repris.
+
+| Savoir du moteur 47 | Fichier JS |
+| --- | --- |
+| La structure d'un morceau : intro, couplet, refrain, pont, et l'arrangement de chaque section | `song/structure.js`, `song/arrangement.js`, `song/orchestrator.js` |
+| La modulation entre sections, par un accord pivot | `song/modulation.js` |
+| L'import d'une mélodie MIDI et la proposition d'accords dessous (tonalité par profils de Krumhansl et Kessler) | `midi/analyze-import.js`, `midi/suggest-chords.js` |
+| Plusieurs propositions classées selon les préférences de l'utilisateur | `composition/proposals.js`, `projects/preference-ranking.js` |
+| Le guide vocal : une ligne chantable bornée par l'instrument | `composition/topline-guide.js` |
+| L'enrichissement des accords par un musicien de séance, les micro-intervalles de certains styles | `theory/harmonic-enrichment.js`, `theory/microtones.js` |
+

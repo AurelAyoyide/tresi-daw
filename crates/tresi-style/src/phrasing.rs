@@ -24,6 +24,12 @@ pub struct MelodyFeel {
     /// La part, en %, des phrases reprises sur d'autres accords qui se rejouent telles quelles ; les autres recalent
     /// leurs appuis sur l'accord du moment. Sur les mêmes accords, une reprise se rejoue toujours telle quelle.
     pub literal_repeat_percent: u32,
+    /// Parmi celles-ci, la part, en %, qui se rejouent transposées : toutes leurs notes décalées d'un même nombre de
+    /// degrés, vers l'accord du moment.
+    pub transposed_repeat_percent: u32,
+    /// La part, en %, des notes d'appui tenues d'un temps ou plus qui prennent une neuvième, une onzième ou une
+    /// treizième de l'accord (sans frotter) au lieu d'une de ses notes.
+    pub held_tension_percent: u32,
     /// Comment la mélodie est jouée : ses forces et son placement.
     pub touch: Touch,
     /// D'où viennent ces valeurs.
