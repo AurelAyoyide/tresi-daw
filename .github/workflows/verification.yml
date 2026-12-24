@@ -21,8 +21,9 @@ env:
   CARGO_TERM_COLOR: always
   CARGO_INCREMENTAL: 0
   # La part des lignes que les tests exécutent, en pour cent : la vérification refuse un envoi qui la fait tomber
-  # sous ce seuil. Le relever quand la couverture monte, jamais le baisser pour faire passer un envoi.
-  COUVERTURE_MIN: 0
+  # sous ce seuil (89 % le 2026-12-24). Le relever quand la couverture monte, jamais le baisser pour faire passer un
+  # envoi.
+  COUVERTURE_MIN: 88
 
 jobs:
   verifier:
