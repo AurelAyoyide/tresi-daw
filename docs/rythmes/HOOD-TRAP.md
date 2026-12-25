@@ -246,6 +246,10 @@ revenaient, même sur des boucles bonnes ; le moteur 6 (`styles/hoodtrap/v6.rs`)
 | « trop de roulements sur la hihat » | 10 | les charlestons du kit de JayStacks jouent deux fois moins, et sans roulement |
 | « pas des open hats partout » | 42 | la charleston ouverte dans 3 boucles sur 10 (1 sur 2 avant) |
 
+**Validé le 2026-12-26** : l'utilisateur a aimé toutes les boucles écoutées du moteur 5 et a jugé le genre fini. Le
+moteur 6 ne change que ce que ses remarques visaient ; ses boucles n'ont pas été notées une par une. Une remarque sur
+une boucle du moteur 6 se corrige dans un moteur 7.
+
 ## Ce qui n'est pas vérifié
 
 - **L'écoute du moteur 4** : pas faite. Le genre n'est fini qu'après elle.
