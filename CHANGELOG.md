@@ -18,11 +18,12 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ### Ajouté
 
-- **La mélodie entend la batterie** : elle s'appuie sur les kicks et laisse la place aux snares et aux claps
-  (`tresi_session::drums`, `Rhythm::drums`). Les facteurs sont une règle d'arrangement, pas encore mesurée : pas
-  finie.
+- **La mélodie entend la batterie** : elle s'appuie un peu sur les kicks (× 1,1, mesuré sur 18 morceaux du kit
+  Billboard, `docs/mesures/BILLBOARD.md`) ; la snare ne change rien (`tresi_session::drums`, `Rhythm::drums`). Pas
+  finie : l'écart est faible.
+- Les 33 archives du 2026-12-25 inventoriées (`docs/mesures/KITS-2026-12-25.md`).
 - **Dans les deux sens** (`tresi_melody::duo::pair`, réglage `Request::start`) : la batterie d'abord, puis la mélodie
-  qui l'entend ; ou la mélodie d'abord, puis la batterie qui lui va le mieux parmi 8 boucles du même groove. Les
+  qui l'entend ; ou la mélodie d'abord, puis la batterie dont les kicks tombent le plus avec elle, parmi 8 boucles du même groove. Les
   boucles d'écoute alternent les deux.
 
 ### Changé

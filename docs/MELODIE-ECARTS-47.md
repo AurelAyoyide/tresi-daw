@@ -48,10 +48,10 @@ pas tant qu'un kit d'un autre genre ne les montre pas.
 - La fenêtre d'écoute (`tresi-lecteur`) pour juger chaque essai.
 - **La mélodie entend la batterie** (2026-12-25, **pas finie**). Le moteur 47 écrivait la mélodie sur le groove seul,
   sans savoir où tombaient le kick et la snare. Maintenant la batterie lui donne ses coups (`tresi_session::drums`) :
-  chaque case de la boucle pèse plus là où frappe un kick (× 1,3) et moins là où frappe une snare ou un clap
-  (× 0,6). Sur 12 boucles de chaque style, la mélodie attaque 15 % plus souvent avec un kick et 15 % moins souvent
-  sur une snare (`crates/tresi-melody/tests/with_drums.rs`). Les deux facteurs sont une règle d'arrangement, pas une
-  mesure : aucun kit n'a encore la mélodie et la batterie d'un même morceau. Il manque ces kits, puis l'écoute.
+  chaque case de la boucle pèse un peu plus là où frappe un kick (× 1,1), mesuré sur les 18 morceaux du kit
+  Billboard qui ont mélodie et batterie d'un même titre (`docs/mesures/BILLBOARD.md`) ; la snare ne change rien,
+  ces morceaux ne l'évitent pas. Sur 12 boucles de chaque style, la mélodie attaque 7 % plus souvent avec un kick
+  (`crates/tresi-melody/tests/with_drums.rs`). L'écart mesuré est faible : à confirmer sur d'autres titres.
 - **Dans les deux sens** (`tresi_melody::duo`, réglage `Request::start`). La batterie d'abord : la boucle du code,
   puis la mélodie qui l'entend. La mélodie d'abord : la mélodie s'écrit seule, puis la batterie est choisie parmi 8
   boucles du même style, tempo et groove, celle dont les kicks tombent le plus avec ses attaques et les snares le
