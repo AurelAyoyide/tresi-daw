@@ -18,6 +18,9 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ### Ajouté
 
+- **Hood trap 6** (`hoodtrap-6-…`) : les retouches de l'écoute du hood trap 5 (27 boucles bonnes sur 30) : toujours
+  un peu de clap, moins de coups forts, des pages de deux mesures qui diffèrent, des charlestons sans roulement et
+  moins d'ouvertes. Les codes `hoodtrap-1-…` à `hoodtrap-5-…` rejouent leur boucle.
 - **Hood trap 5** (`hoodtrap-5-…`, PAS FINI) : les variations de trois vidéos de recette : grosse caisse parfois
   allégée, coup fort sur chaque 3, charleston ouverte une boucle sur deux, charlestons en accents, vox repérée sur
   la piste d'effets. Les codes `hoodtrap-1-…` à `hoodtrap-4-…` rejouent leur boucle.

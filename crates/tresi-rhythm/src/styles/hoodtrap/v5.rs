@@ -29,7 +29,7 @@ const BAR: i32 = 16;
 /// Les charlestons : aucune, celles du hood trap 4, la fin de phrase seule, le doublé des pas 4 et 5.
 const HATS: [f64; 4] = [3.0, 1.0, 1.0, 1.0];
 /// Les placements de la charleston ouverte dans une mesure impaire (vidéos 1, 2 et 3).
-const OPEN: [&[i32]; 3] = [&[8], &[4], &[0, 12]];
+pub(super) const OPEN: [&[i32]; 3] = [&[8], &[4], &[0, 12]];
 
 /// La grosse caisse : le rebond entier (`JSewell`), ou quatre fois sur dix le 1 des mesures impaires et les coups des
 /// paires, avec une fois sur trois une levée sur le pas 14 des impaires.
@@ -67,7 +67,7 @@ fn layer(rng: &mut Rng) -> Vec<Draft> {
 }
 
 /// Quatre doubles croches à la fin de la mesure `bar`.
-fn fill(rng: &mut Rng, bar: i32, lo: i32, hi: i32) -> Vec<Draft> {
+pub(super) fn fill(rng: &mut Rng, bar: i32, lo: i32, hi: i32) -> Vec<Draft> {
     (12..16)
         .map(|s| Draft::hit(f64::from(bar * BAR + s), vel(rng, lo, hi)))
         .collect()
@@ -111,7 +111,7 @@ fn open_hat(rng: &mut Rng) -> Vec<Draft> {
 }
 
 /// L'impact sur le 1, et une boucle sur deux le 2 de chaque mesure impaire (la vox des vidéos).
-fn effects(rng: &mut Rng) -> Vec<Draft> {
+pub(super) fn effects(rng: &mut Rng) -> Vec<Draft> {
     let mut out = vec![Draft::hit(0.0, vel(rng, 100, 116))];
     if chance(rng, 0.5) {
         out.extend(

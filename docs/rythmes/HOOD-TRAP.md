@@ -233,6 +233,23 @@ Le moteur 5 (`styles/hoodtrap/v5.rs`) garde le moteur 4 et ajoute :
 
 Les parts sont des choix (trois vidéos ne font pas une statistique), à régler à l'écoute.
 
+## Le moteur hood trap 6 (2026-12-26) : les retouches de l'écoute
+
+L'utilisateur a noté 30 boucles du moteur 5 sur 48 : **27 bonnes, 3 pas bonnes** (`ecoute/AVIS.md`). Trois remarques
+revenaient, même sur des boucles bonnes ; le moteur 6 (`styles/hoodtrap/v6.rs`) y répond :
+
+| Remarque | Boucles | La retouche |
+| --- | --- | --- |
+| « pas de clap », « il manque des trucs » | 11, 35, 38, 39 | une boucle sans couche douce reçoit un clap léger sur le 3 des mesures 4 et 8 et d'une mesure sur deux des autres : plus aucune boucle sans clap |
+| « trop de clap » | 12 | le coup fort sur chaque 3 passe de 4 boucles sur 10 à 3 |
+| « trop répétitif », « même pattern pour la snare et le kick » | 12, 38, 46 | la grosse caisse s'allège ou non à chaque moitié de boucle ; 6 fois sur 10 les pages 1 et 3 perdent leur dernier coup (snare, kick et 808), comme la première vidéo |
+| « trop de roulements sur la hihat » | 10 | les charlestons du kit de JayStacks jouent deux fois moins, et sans roulement |
+| « pas des open hats partout » | 42 | la charleston ouverte dans 3 boucles sur 10 (1 sur 2 avant) |
+
+**Validé le 2026-12-26** : l'utilisateur a aimé toutes les boucles écoutées du moteur 5 et a jugé le genre fini. Le
+moteur 6 ne change que ce que ses remarques visaient ; ses boucles n'ont pas été notées une par une. Une remarque sur
+une boucle du moteur 6 se corrige dans un moteur 7.
+
 ## Ce qui n'est pas vérifié
 
 - **L'écoute du moteur 4** : pas faite. Le genre n'est fini qu'après elle.
