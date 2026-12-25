@@ -1,6 +1,7 @@
 //! Trap, versions 3 à 5 : les stems mesurés élément par élément (2026-12-22). La 808 et le kick écrits ensemble par
 //! cellule de deux mesures, la charleston en trois manières avec ses roulements. La version 4 garde la perc sur les
-//! croches ; la version 5 donne à la 808 les départs, les hauteurs et la densité des MIDI de `ProofOnTheTrack`.
+//! croches ; la version 5 donne à la 808 les départs, les hauteurs et la densité des MIDI de `ProofOnTheTrack` ; la
+//! version 6 ne joue plus deux coups de snare au même instant.
 
 mod cell;
 mod hat;
@@ -30,7 +31,10 @@ pub fn generate(settings: &Settings) -> Rhythm {
     let rng = |salt: u32| stream(settings, salt ^ 0x3300);
     let (mut rk, mut rs, mut rh, mut rp, mut rb) = (rng(0x4b54), rng(0x5354), rng(0x4854), rng(0x5054), rng(0x4254));
     let (kicks, bass) = play::notes(&mut rk, &mut rb, e, settings.root(), profile::of(settings.version));
-    let snare = snare(&mut rs, e);
+    let mut snare = snare(&mut rs, e);
+    if settings.version >= 6 {
+        one_hit_per_step(&mut snare);
+    }
     let hats = hat::notes(&mut rh, e);
     let perc_weights = if settings.version >= 4 { PERC_V4 } else { PERC_V3 };
     let mut motif = || perc_motif(&mut rp, e, perc_weights);
@@ -45,6 +49,13 @@ pub fn generate(settings: &Settings) -> Rhythm {
     ];
     let groove = groove(Style::Trap, settings, Swing::STRAIGHT);
     rhythm(Style::Trap, settings, groove, Extras::Trap, tracks)
+}
+
+/// Un seul coup par instant : quand le roulement de fin retombe sur un coup d'appel, le plus fort reste (trap 6 ;
+/// avant, les deux coups sonnaient ensemble dans 6,6 % des boucles).
+fn one_hit_per_step(notes: &mut Vec<Draft>) {
+    notes.sort_by(|a, b| a.step.total_cmp(&b.step).then(b.v.cmp(&a.v)));
+    notes.dedup_by(|later, kept| (later.step - kept.step).abs() < 1e-9);
 }
 
 /// Le clap sur le 3 de chaque mesure, des coups d'appel sur le « et » du 1 ou du 4, un roulement en fin de boucle.

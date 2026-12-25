@@ -1,4 +1,4 @@
-# Rythmique : trap d'Atlanta (moteur trap 5)
+# Rythmique : trap d'Atlanta (moteur trap 6)
 
 > Document de conception repris du projet web Tresi le 2026-12-23. Les chemins `src/…` et `tests/…` y désignent
 > l'ancien moteur JavaScript de ce projet, qui sert de référence ; ici, le style vit dans
@@ -10,6 +10,15 @@ comme variantes de la trap d'Atlanta (voir `docs/RYTHMIQUE-FEUILLE-DE-ROUTE.md`)
 Date : 22 décembre 2026. Moteur : `src/rhythm/trap-rhythm.js`. Test : `tests/rhythm/trap-rhythm.test.mjs`.
 Code : `trap-3-graine-tempo-énergie-tonalité`, tempo 130 à 160 (140 par défaut). Les codes `trap-1-…` et `trap-2-…`
 restent lus et rejouent exactement la boucle de leur version (huit empreintes SHA-256 figées dans le test).
+
+## Version 6 : jamais deux snares au même instant (2026-12-26)
+
+Le contrôleur (`crates/tresi-rhythm/src/critic.rs`, voir `docs/rythmes/SUPER-TRAP.md`) a trouvé un vrai défaut dans
+la trap 4 et la trap 5 : le roulement de snare de fin de boucle retombait parfois sur un coup d'appel déjà posé au
+même tick, et les deux coups sonnaient ensemble. C'était le cas de 197 boucles sur 3 000. La trap 6 ne garde que le
+plus fort des deux. Rien d'autre ne change : sur 300 graines, le kick, le clap, la charleston, l'ouverte, la perc et
+la 808 sont ceux de la trap 5 (`tests/trap6.rs`). Les codes `trap-4-…` et `trap-5-…` rejouent leur boucle, défaut
+compris.
 
 ## Version 5 : une 808 mesurée sur des MIDI de 808 (2026-12-24)
 

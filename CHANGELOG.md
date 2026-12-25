@@ -18,6 +18,8 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ### Ajouté
 
+- **Trap 6** (`trap-6-…`) : la trap 5 sans deux coups de snare au même instant. C'était le cas d'environ une boucle
+  sur quinze, trouvé par le contrôleur. Les codes `trap-1-…` à `trap-5-…` rejouent leur boucle.
 - **Super trap 2** (`supertrap-2-…`, PAS FINIE) : des charlestons qui changent de hauteur, des coups graves dans les
   roulements, des croches simples une cellule sur quatre, peu d'ouvertes, une seconde snare. Le lecteur joue la
   hauteur des coups. Les codes `supertrap-1-…` rejouent leur boucle. Au plus un roulement de charleston par mesure,
