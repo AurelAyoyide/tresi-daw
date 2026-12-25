@@ -21,6 +21,9 @@ pub struct Hit {
 pub struct Spec<'a> {
     /// Les cases de la phrase.
     pub cells: u32,
+    /// La longueur d'une case, en doubles croches (1, ou 2 en mi-vitesse) : l'entrée et le souffle se comptent en
+    /// doubles croches du vrai tempo, pas en cases.
+    pub cell: u32,
     /// La première case de la phrase dans la boucle.
     pub offset: u32,
     /// Le poids de chaque case de la boucle (sa place dans la mesure et la batterie qui y frappe).
@@ -53,12 +56,20 @@ pub fn vary(r: &mut Rng, exact: f64) -> f64 {
     }
 }
 
-/// Le plus long trou, en cases, à l'intérieur d'une phrase (deux temps).
+/// Le plus long trou, en cases, à l'intérieur d'une phrase (deux temps, quatre en mi-vitesse) : il garde la vitesse
+/// de la mélodie à la main de l'Énergie.
 const MAX_GAP: u32 = 8;
+
+/// `steps` doubles croches du vrai tempo, en cases de la phrase (arrondi au-dessus). Une mélodie mi-vitesse se compose
+/// sur des cases de deux doubles croches, mais son entrée reste celle du vrai tempo : les vrais leads de trap ont 9 %
+/// de silence (kit Billboard, `docs/mesures/LEADS.md`), Tresi en laissait plus de 50 % en doublant chaque silence.
+fn in_cells(spec: &Spec<'_>, steps: u32) -> u32 {
+    steps.div_ceil(spec.cell.max(1))
+}
 
 /// Le rythme d'une nouvelle phrase.
 pub fn phrase(rng: &mut Rng, spec: &Spec<'_>) -> Vec<Hit> {
-    let start = entry(rng).min(spec.cells / 2);
+    let start = in_cells(spec, entry(rng)).min(spec.cells / 2);
     let end = spec.cells - spec.breath;
     let span: Vec<u32> = (start + 1..end.saturating_sub(1)).collect();
     let mut onsets = vec![start];
@@ -97,8 +108,8 @@ pub fn answer(rng: &mut Rng, spec: &Spec<'_>, hook: &[Hit]) -> Vec<Hit> {
     durations(rng, spec, &tidy(spec, onsets))
 }
 
-/// La case d'entrée : sur le temps (3 fois sur 10), juste après (une croche ou trois doubles croches), ou en retard
-/// d'un temps.
+/// L'entrée, en doubles croches : sur le temps (3 fois sur 10), juste après (une croche ou trois doubles croches), ou
+/// en retard d'un temps.
 fn entry(rng: &mut Rng) -> u32 {
     let roll = rng.next_f64();
     if roll < 0.3 {

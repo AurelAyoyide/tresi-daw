@@ -125,9 +125,11 @@ fn spec<'a>(cx: &'a Context<'_>, r: &mut Rng, offset: u32, kind: Kind) -> Spec<'
     };
     let staccato = (piqued + ENERGY_STACCATO * lean).clamp(0.0, 0.9);
     let attacks = narrow::<usize, i32>(int(attacks).clamp(2, narrow::<i32, u32>(cells / 2).max(2)));
-    let breath = if kind.closes() { 3 } else { 2 };
+    // le souffle de fin, en doubles croches du vrai tempo (une croche, ou trois doubles croches avant la fin)
+    let breath = (if kind.closes() { 3_u32 } else { 2 }).div_ceil(cx.grid.cell);
     Spec {
         cells,
+        cell: cx.grid.cell,
         offset,
         weights: &cx.weights,
         attacks,

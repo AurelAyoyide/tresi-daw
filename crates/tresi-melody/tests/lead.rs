@@ -80,9 +80,11 @@ fn strong_beats_land_on_chord_tones() {
 fn held_notes_rub_less_than_in_the_kits() {
     let mut counts: std::collections::BTreeMap<&str, (u32, u32)> = std::collections::BTreeMap::new();
     for c in cases(50, SEEDS) {
-        let cell_ticks = grid(&c).cell * 120;
+        // tenue : deux cases ou plus, comme le moteur la juge ; le swing allonge une note d'une case, jouée liée, un
+        // peu au-delà d'une case
+        let held_ticks = grid(&c).cell * 120 * 3 / 2;
         let entry = counts.entry(c.style.name).or_default();
-        for n in c.lead.notes().iter().filter(|n| n.length > cell_ticks) {
+        for n in c.lead.notes().iter().filter(|n| n.length > held_ticks) {
             let chord = chord(&c, n.start);
             let rubs = !chord.contains(n.pitch.class())
                 && [1, -1].iter().any(|&d| chord.contains(n.pitch.class().transpose(d)));

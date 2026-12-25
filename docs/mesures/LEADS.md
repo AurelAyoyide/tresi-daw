@@ -1,0 +1,75 @@
+# Les vraies mélodies contre celle de Tresi (2026-12-26)
+
+À l'écoute (2026-12-25), la mélodie de Tresi sonnait « basique ». Cette page mesure pourquoi, en comparant la ligne
+du dessus des vraies mélodies des kits du 2026-12-25 (`KITS-2026-12-25.md`) à celle de 24 boucles d'écoute par style.
+
+## Les sources
+
+| Source | Fichiers | Genre | Sûr ? |
+| --- | --- | --- | --- |
+| Billboard, morceaux de trap titrés (21 Savage, Drake, Lil Baby, Travis Scott…) | 34 leads à une note | trap | oui : titres et artistes |
+| JRHITMAKER (déjà mesuré, `JRHITMAKER.md`) | 99 | trap | oui |
+| pxnk0r collection vol. 2 | 429 | trap probable (même famille que Misraith) | non |
+| Misraith | 25 | trap, d'une scène plus jeune (page du kit) | oui, mais gardé à part |
+| Smash29k (leads) | 7 | inconnu | non |
+
+Règle du projet : on ne règle un style que sur une source sûre. Seule la trap est réglée ici (Billboard). Les sources
+inconnues servent seulement à voir ce que **toutes** les vraies mélodies font, quel que soit le genre.
+
+## Ce qui a été mesuré
+
+Médianes par fichier, la ligne du dessus seulement (la note la plus haute à chaque attaque), sur la boucle repliée.
+
+| Mesure | pxnk0r | Misraith | Smash29k | Billboard trap | JRHITMAKER | Tresi trap avant | Tresi trap après |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Attaques par mesure | 5,5 | 5,0 | 3,0 | 3,5 | 4,5 | 2,0 | 2,9 |
+| Silence | 4 % | 19 % | 49 % | 12,5 % | 6 % | 59 % | 49 % |
+| Notes répétées | 0 % | 4 % | 17 % | 3 % | 0 % | 22 % | 9,5 % |
+| Sauts de 5 demi-tons ou plus | 45 % | 24 % | 21 % | 7 % | 54 % | 18 % | 16 % |
+| Étendue (demi-tons) | 15 | 14 | 8 | 9 | 23 | 8 | 10,5 |
+| Changements de sens | 57 % | 47 % | 32 % | 50 % | 59 % | 33 % | 42 % |
+| Mesures rejouées note pour note | 75 % | 75 % | 50 % | 50 % | 50 % | 25 % | 37,5 % |
+| Notes suivies d'un silence | 3,5 % | 34 % | 33 % | 0 % | 6 % | 69 % | 66 % |
+
+En secondes, sur les 34 leads de trap de Billboard : **1,76 attaque par seconde**, durée médiane **0,24 s**, 50 % de
+notes d'une croche ou moins, aucune note de deux temps, 9 % de silence. Tresi trap avant : 1,17 attaque par seconde
+et 59 % de silence. Après : 1,71 attaque par seconde, 0,24 s, 50 %, mais encore 49 % de silence.
+
+## Ce que ça dit
+
+Toutes les vraies sources sont d'accord sur quatre points, et Tresi était à côté sur les quatre :
+
+1. **Elles changent de note à presque chaque attaque** (0 à 4 % de notes répétées, 17 % pour Smash29k). Tresi en
+   rejouait 17 à 25 %.
+2. **Elles jouent lié** : peu ou pas de silence entre deux notes d'une phrase. Tresi laissait un trou derrière plus de
+   la moitié des notes.
+3. **Elles bougent plus** : plus de changements de sens, une étendue plus large.
+4. **Elles se répètent plus** : la moitié ou les trois quarts des mesures rejouent une mesure d'avant note pour note.
+
+## Ce qui a changé dans le moteur
+
+- **Moins de notes répétées.** Un pas dans la gamme rejoue la même note 3 fois sur 100 (12 avant). Sur un appui,
+  rejouer la note d'avant coûte autant que s'en éloigner de quatre demi-tons. Une retouche (accord, frottement,
+  emprunt) qui retombe sur la note d'avant prend la note de l'accord la plus proche. Les notes reprises d'une phrase
+  d'avant et la dernière note d'une phrase ne sont pas touchées.
+- **Les silences au vrai tempo.** Une mélodie à mi-vitesse (au-dessus de 115 BPM en trap) se compose sur des cases de
+  deux doubles croches. L'entrée de la phrase et le souffle de fin se comptaient en cases, donc doublaient. Ils se
+  comptent maintenant en doubles croches du vrai tempo. En rage, le silence passe de 42 à 32 %.
+- **La trap suit Billboard** (PAS FINI) : 1,76 attaque par seconde, 0,24 s, 50 % de notes courtes, 2 % de notes
+  longues. La fiche suivait JRHITMAKER (1,24 attaque, 0,3 s).
+- **Une mélodie en arrière du temps se tire une fois par boucle**, pas pour chacune des 8 versions comparées. Avant,
+  le tri écartait les versions en arrière quand la mélodie devenait plus dense (18 % au lieu de 31 %).
+
+## Ce qui n'a pas marché, et ce qui reste
+
+- **Jouer plus lié en allongeant les notes** (chaque note tient jusqu'à la suivante, ou relâchée à 95 % au lieu de
+  75 %) : les notes deviennent trop longues pour la durée médiane mesurée (0,52 s au lieu de 0,31 en UK drill). Les
+  vraies mélodies sont liées **parce qu'elles enchaînent des traits rapides** : durées courtes et collées. Pour y
+  arriver, il faut que le rythme du lead écrive des traits de doubles croches, pas qu'on allonge ses notes. C'est le
+  prochain gros chantier, à juger à l'oreille.
+- **Le silence de la trap reste à 49 %** contre 9 % chez Billboard, pour la même raison.
+- **Les mesures rejouées note pour note** restent sous les vraies sources (12 à 50 % contre 50 à 75 %).
+- **Hood trap et super trap** ont la fiche de mélodie de l'ancienne trap. Aucune source sûre pour les régler.
+
+Scripts de mesure : hors du dépôt (`leads.py`, `bbfeel.py` dans le dossier de travail), sur les kits extraits dans
+`tresi-sources/`.

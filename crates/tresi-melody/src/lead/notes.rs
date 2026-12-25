@@ -32,7 +32,7 @@ pub(super) fn to_notes(cx: &Context<'_>, r: &mut Rng, offset: u32, written: &Wri
     let touch = cx.style.melody.touch;
     let energy = f64::from(cx.request.energy.get());
     let at = |cell: u32| cx.groove.tick_of(f64::from(cell * cx.grid.cell));
-    let late_share = if laid_back(cx) {
+    let late_share = if cx.laid_back {
         f64::from(touch.late_note_percent) / 100.0
     } else {
         0.0
@@ -69,10 +69,10 @@ pub(super) fn to_notes(cx: &Context<'_>, r: &mut Rng, offset: u32, written: &Wri
     out
 }
 
-/// Vrai si cette mélodie est jouée en arrière du temps, à la part de la fiche.
-fn laid_back(cx: &Context<'_>) -> bool {
-    let share = f64::from(cx.style.melody.touch.laid_back_percent) / 100.0;
-    super::rng(cx.request, LAID_BACK_SALT).next_f64() < share
+/// Vrai si la mélodie de `request` est jouée en arrière du temps, à la part de la fiche.
+pub(super) fn laid_back(style: &tresi_style::Style, request: &tresi_session::request::Request) -> bool {
+    let share = f64::from(style.melody.touch.laid_back_percent) / 100.0;
+    super::rng(request, LAID_BACK_SALT).next_f64() < share
 }
 
 /// Un retard, en ticks : de 10 millièmes de temps à `most`, tiré vers les petites valeurs.
