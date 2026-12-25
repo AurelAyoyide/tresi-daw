@@ -100,5 +100,35 @@ maintenant une phrase A' comme une reprise (`tests/common.rs`, `replays`). La tr
 rejouent les mesures 1 et 2. Un quart des mesures de batterie est donc une copie (hood trap : 69 %, super trap :
 37,5 %). La changer demande une nouvelle version de chaque moteur de rythme.
 
+## Les traits (2026-12-26)
+
+Toutes les vraies mélodies mesurées enchaînent des **traits** : au moins trois notes liées, à une croche ou moins
+l'une de l'autre. Tresi n'en écrivait aucun en trap, en rage ni en UK drill : ses notes tirées une à une sur les cases
+les plus appuyées tombaient rarement côte à côte.
+
+Médianes par fichier ; un trait compte au moins 3 notes, sans silence d'une double croche entre elles.
+
+| Mesure | pxnk0r | Misraith | Smash29k | Billboard trap | JRHITMAKER | Tresi trap avant | Tresi trap après | Tresi UK drill avant | Tresi UK drill après |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Notes dans un trait | 67,5 % | 36 % | 54,5 % | 50 % | 62 % | 0 % | 50 % | 0 % | 60 % |
+| Traits par 8 mesures | 4,0 | 2,0 | 4,4 | 4,0 | 6,0 | 0 | 4,1 | 0 | 2,0 |
+| Notes détachées | 3,5 % | 34 % | 33 % | 0 % | 6 % | 63 % | 50 % | 58 % | 58 % |
+
+Ce qui change (`lead::run`) : une phrase aux notes neuves enchaîne un trait à la part de la fiche (`run_percent`) :
+de 3 à 5 notes, une croche du vrai tempo l'une de l'autre, jamais piquées, le départ tiré selon le poids des cases.
+Le trait prend sa place dans les attaques de la phrase (la vitesse ne change pas) et en laisse toujours au moins
+deux libres : sans elles, toutes les phrases d'une boucle prenaient le même rythme. En mi-vitesse, des croches qui
+se suivent ne comptent plus comme des doubles croches (la règle des trois doubles croches de suite au plus).
+
+- **Trap** : 80 % (Billboard, source sûre). Comme deux phrases tombent plus souvent sur le même rythme, la part des
+  boucles qui gardent le rythme de l'accroche partout passe de 29 à 18 % pour rester près du kit.
+- **UK drill** : 80 %, PAS FINI (aucune mélodie sûre de UK drill).
+- **Rage, hood trap, super trap** : 0. Leurs phrases ont trop peu de notes (2 à 4) pour un trait qui en laisse deux
+  libres. Leur mélodie ne change pas.
+- **Boom bap** : 0. Jugé « parfait » à l'écoute ; il enchaîne déjà des notes rapprochées (26 % dans un trait).
+
+Ce qui reste : le **silence** (44 % en trap contre 12,5 % chez Billboard) et les notes détachées viennent maintenant
+surtout des trous entre les traits : Tresi joue 3 attaques par mesure en trap, les vraies mélodies 3,5 à 5,5.
+
 Scripts de mesure : hors du dépôt (`leads.py`, `bbfeel.py` dans le dossier de travail), sur les kits extraits dans
 `tresi-sources/`.

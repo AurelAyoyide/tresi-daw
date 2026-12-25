@@ -40,6 +40,10 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
   motif rapide de UK drill change l'ordre de ses notes d'une mesure à l'autre. Les mesures de mélodie rejouées note
   pour note passent de 37,5 à 0 % en trap, et de 62,5 à 12,5 % en UK drill. Les notes tenues ne bougent pas. Une
   même graine donne donc encore une autre mélodie.
+- **Des traits dans la mélodie** (`lead::run`) : une phrase enchaîne de 3 à 5 notes liées, une croche l'une de
+  l'autre, comme toutes les vraies mélodies mesurées. En trap, 50 % des notes sont dans un trait (Billboard : 50 %,
+  avant : 0) et les notes détachées passent de 63 à 50 %. UK drill aussi (PAS FINI). Rage, hood trap, super trap et
+  boom bap ne changent pas (`docs/mesures/LEADS.md`).
 - **`tresi-ecoute` efface les boucles d'avant** avant d'écrire les nouvelles (chaque sous-dossier qui contient un
   `complet.mid`) : à l'écoute, on ne cherche plus lesquelles sont les nouvelles.
 - **La contre-mélodie ne frotte plus** quand sa seconde note n'a pas de pas possible : elle prenait la note d'avant,

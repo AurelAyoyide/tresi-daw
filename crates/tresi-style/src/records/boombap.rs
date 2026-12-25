@@ -82,6 +82,9 @@ pub static BOOM_BAP: Style = Style {
         median_seconds: 0.34,
         short_percent: 45,
         long_percent: 2,
+        // pas de trait ajouté : la mélodie de boom bap est jugée « parfaite » à l'écoute (2026-12-26) et enchaîne
+        // déjà des notes rapprochées sur la grille normale
+        run_percent: 0,
         half_time_from_bpm: None,
         // pas mesuré : la réponse et la phrase nouvelle tirent leur propre rythme, comme avant
         rhythm_loop_percent: 0,

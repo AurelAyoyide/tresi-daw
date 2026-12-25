@@ -84,6 +84,9 @@ pub static UK_DRILL: Style = Style {
         median_seconds: 0.31,
         short_percent: 37,
         long_percent: 3,
+        // PAS FINI : aucune mélodie sûre de ce style ; toutes les vraies mélodies mesurées enchaînent des traits (de 36
+        // à 67 % de leurs notes, `docs/mesures/LEADS.md`), on prend la part de la trap
+        run_percent: 80,
         half_time_from_bpm: Some(115),
         // mesuré sur les 27 mélodies de PRODBYLJS (`docs/mesures/MELODIES-REPRISES.md`) : toutes les
         // phrases neuves gardent le rythme dans 35 % des boucles, certaines dans 20 %. Réglé plus bas (25 et 10) : la

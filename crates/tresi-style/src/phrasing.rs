@@ -13,6 +13,9 @@ pub struct MelodyFeel {
     pub short_percent: u32,
     /// La part de notes de deux temps ou plus, en %.
     pub long_percent: u32,
+    /// La part, en %, des phrases aux notes neuves qui enchaînent un trait : de 3 à 5 notes liées, à une croche
+    /// l'une de l'autre.
+    pub run_percent: u32,
     /// Sous ce tempo, une mélodie mi-vitesse se compose comme une mélodie normale (le style est déjà lent).
     pub half_time_from_bpm: Option<u32>,
     /// La part, en %, des boucles dont toutes les phrases aux notes neuves (réponse, phrase nouvelle, fin variée)

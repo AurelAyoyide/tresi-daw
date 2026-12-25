@@ -76,6 +76,9 @@ pub static HOOD_TRAP: Style = Style {
         median_seconds: 0.3,
         short_percent: 40,
         long_percent: 6,
+        // PAS FINI : pas de trait, ses phrases ont trop peu de notes (un trait en laisse au moins deux libres) ;
+        // toutes les vraies mélodies mesurées en enchaînent, à revoir avec une source sûre de ce style
+        run_percent: 0,
         half_time_from_bpm: Some(115),
         // pas mesuré : la réponse et la phrase nouvelle tirent leur propre rythme, comme avant
         rhythm_loop_percent: 0,
