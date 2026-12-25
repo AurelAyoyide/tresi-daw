@@ -95,7 +95,8 @@ impl Style {
         match self {
             Self::BoomBap => 2,
             Self::UkDrill => 3,
-            Self::Trap | Self::HoodTrap => 5,
+            Self::Trap => 5,
+            Self::HoodTrap => 6,
             Self::Rage | Self::SuperTrap => 1,
         }
     }
@@ -106,7 +107,8 @@ impl Style {
         match self {
             Self::BoomBap => &[1, 2],
             Self::UkDrill => &[1, 2, 3],
-            Self::Trap | Self::HoodTrap => &[1, 2, 3, 4, 5],
+            Self::Trap => &[1, 2, 3, 4, 5],
+            Self::HoodTrap => &[1, 2, 3, 4, 5, 6],
             Self::Rage | Self::SuperTrap => &[1],
         }
     }
@@ -168,7 +170,7 @@ impl Style {
             Self::HoodTrap if version == 2 => HOOD2_TRACKS,
             Self::HoodTrap if version == 3 => HOOD3_TRACKS,
             Self::HoodTrap if version == 4 => HOOD4_TRACKS,
-            Self::HoodTrap => HOOD5_TRACKS,
+            Self::HoodTrap => HOOD5_TRACKS, // 5 et 6
             Self::Trap | Self::Rage | Self::SuperTrap => SEVEN_TRACKS,
         }
     }
