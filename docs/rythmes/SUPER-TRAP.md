@@ -114,6 +114,31 @@ subdivision du temps (multiple de 15 ou de 20 ticks à 480 par noire). Seul le s
 La mélodie de la trap et de la UK drill joue certaines notes légèrement en retard (au plus 0,115 temps, mesuré sur
 de vraies mélodies) : c'est le petit décalage voulu, qui reste dans les temps.
 
+### Deuxième écoute du moteur 2 (2026-12-26) : 1 bonne sur 10, et le contrôleur
+
+La règle des subdivisions ne suffisait pas : une note peut tomber sur une subdivision et sonner à côté. Les avis
+disaient « trop de roulements de charleston », « trop longs », « de la pagaille », « le 2ᵉ roulement de snare pas
+dans les temps », « la première snare pas dans les temps ». La lecture des MIDI l'a confirmé : des roulements de
+charleston de 2 à 4 pas au 1/6 de pas, jusqu'à deux par mesure ; des roulements de snare en triolets de noire
+(2/3 de pas) qui partaient d'un contretemps ; des snares fortes seules sur un contretemps de double croche (le pas 13) ;
+deux coups de snare au même tick.
+
+Corrections, toujours dans la version 2 (la PR n'est pas fusionnée) :
+
+- au plus **un roulement de charleston par mesure**, plus souvent avec l'Énergie (de 20 % à 60 %), qui part d'une
+  croche et dure une croche, en triples croches, en triolets de triples croches ou en triolets de doubles croches ;
+- les roulements de snare et de 808 sont **refaits** sur la croche qui précède la note où ils retombent (en triples
+  croches ou en triolets de doubles croches pour la snare, en triolets pour la 808) ; au plus 3 pour la snare et un
+  par cellule de deux mesures pour la 808 ; une snare forte seule sur un contretemps recule d'une double croche.
+
+**Le contrôleur** (`crates/tresi-rhythm/src/critic.rs`) cherche ces erreurs dans une boucle avant toute écoute : note
+hors des temps, deux coups au même tick, coup fort isolé sur un contretemps, roulement parti hors d'une croche ou
+plus long qu'une noire, trop de roulements, quatre cellules identiques. `tests/critic.rs` le passe sur 100 boucles
+de chaque genre. Ce que l'oreille a déjà validé dans un genre y est écrit à part, avec sa raison (les triolets de
+la drill, les roulements de la rage et de la trap 4). Un vrai défaut ancien y est aussi, figé : deux snares au même
+tick dans 4 boucles sur 100 de la trap 4. `tresi-ecoute` ne donne plus que les boucles les plus risquées, choisies
+parmi cinq fois plus de candidates.
+
 ## Ce qui n'est pas vérifié
 
 - **L'écoute du moteur 2** : pas faite.

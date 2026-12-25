@@ -4,6 +4,7 @@
 mod common;
 
 use common::sha256;
+use tresi_rhythm::critic::issues;
 use tresi_rhythm::{Rhythm, TrackKey, generate, parse_code, rhythm_midi};
 
 /// Ticks d'un pas ; la note d'un coup sans hauteur (do 5).
@@ -44,24 +45,12 @@ fn hats_change_pitch_and_sometimes_go_low() {
     assert!((40..=120).contains(&plain), "boucles en croches simples : {plain}");
 }
 
-/// La snare et la 808 ne roulent que vers une croche : la note qui suit un coup hors de la grille tombe sur un pas pair.
+/// Aucune erreur connue du contrôleur, même à l'Énergie la plus haute : les roulements partent d'une croche, rien
+/// ne tombe hors des temps, pas de coup fort isolé sur un contretemps.
 #[test]
-fn rolls_land_on_an_eighth() {
-    for r in loops(80) {
-        for key in [TrackKey::Snare, TrackKey::Bass808] {
-            let t: Vec<u32> = r.track(key).unwrap_or_default().iter().map(|n| n.start_tick).collect();
-            for (i, &tick) in t.iter().enumerate() {
-                if !tick.is_multiple_of(STEP) {
-                    let next = t[i + 1..].iter().find(|x| x.is_multiple_of(STEP));
-                    assert!(
-                        next.is_some_and(|x| x.is_multiple_of(2 * STEP)),
-                        "{} {} : {tick}",
-                        r.seed,
-                        key.id()
-                    );
-                }
-            }
-        }
+fn no_known_mistake_even_at_high_energy() {
+    for r in loops(95) {
+        assert_eq!(issues(&r), Vec::<String>::new(), "{}", r.seed);
     }
 }
 
@@ -79,15 +68,15 @@ fn super_trap_2_codes_replay_their_loop() {
     for (code, expected) in [
         (
             "supertrap-2-1-144-50-0",
-            "107c5974254e5fb72fedaf3a2a518c6ed98705171e24ab250cdc90d6d6d432eb",
+            "2a525ce1b76063970d99bc94339671c1d38dc541934ddd0fb5b5f93657ae2f60",
         ),
         (
             "supertrap-2-118743-130-20-7",
-            "709b5bc7f1567de35138af26b46371308a77bf9777ddeb9a148d469263e6a4b6",
+            "5073e08fa952e201810a4afea02514ce29acc6fbec1b9999aaeaa459af538d9f",
         ),
         (
             "supertrap-2-99-170-90-11",
-            "1c239dfd39b48f68ecebad7c70c43f53b14489e76cf12e195f93692c68908c77",
+            "22539e03c0f8eee81276971cf92ce85629519605eb6577efc103790df503e08a",
         ),
     ] {
         let r = generate(&parse_code(code).expect("code"));

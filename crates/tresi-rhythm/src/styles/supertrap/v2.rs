@@ -13,18 +13,17 @@
 //!
 //! Après l'écoute (« les roulements de charleston pas tout le temps dans les temps », « le roulement de snare pas
 //! dans les temps avec les 808 », « trop répétitif », « des ouvertes pas conventionnelles ») : les roulements partent
-//! d'une croche et retombent sur la suivante, la snare et la 808 ne roulent que vers une croche, la seconde moitié de
+//! d'une croche et retombent sur la suivante, la snare et la 808 roulent sur la croche qui précède une croche, la seconde moitié de
 //! la boucle change la seconde mesure de ses cellules de charleston, et les ouvertes suivent une figure fixe.
 
 use tresi_core::rng::Rng;
 use tresi_core::time::ONE_SHOT_NOTE;
 
-use tresi_core::convert::{count, small};
-use tresi_core::num::{clamp, round_half_up as round};
-use tresi_core::weights::pick;
+use tresi_core::convert::{int, small};
+use tresi_core::num::round_half_up as round;
 
 use super::hat::roll;
-use super::weights::{HAT_ON, HAT_ROLL_EVERY};
+use super::weights::HAT_ON;
 use crate::draft::{Draft, sort_by_step};
 use crate::styles::common::{chance, index, vel};
 
@@ -58,21 +57,17 @@ fn pitch(rng: &mut Rng, notes: &mut [Draft]) {
     }
 }
 
-/// Une mesure de charleston au pas `at` : comme au moteur 1, mais chaque roulement part d'une croche (un pas pair)
-/// et dure une croche, parfois une noire, pour retomber sur une croche.
+/// Une mesure de charleston au pas `at` : la grille du kit, et au plus un roulement (un peu plus souvent avec
+/// l'Énergie), qui part d'une croche et dure une croche, en triples croches, en triolets de triples croches ou en
+/// triolets de doubles croches (« trop de roulements », « trop longs », « de la pagaille » à l'écoute).
 fn bar(rng: &mut Rng, e: f64, at: i32) -> Vec<Draft> {
-    let rolls = count(clamp(round(0.2 + 1.6 * e + rng.next_f64()), 0.0, 4.0));
     let mut taken = [false; 16];
     let mut out = Vec::new();
-    for _ in 0..rolls {
+    if chance(rng, 0.2 + 0.4 * e) {
         let start = 2 * index(rng, 8);
-        let span = if chance(rng, 0.2) { 4 } else { 2 };
-        if start + span > 16 || taken[start..start + span].iter().any(|&t| t) {
-            continue;
-        }
-        taken[start..start + span].fill(true);
-        let every = f64::from(pick(rng, HAT_ROLL_EVERY).max(4)) / 24.0;
-        out.extend(roll(rng, f64::from(at + small(start)), f64::from(small(span)), every));
+        taken[start..start + 2].fill(true);
+        let every = [0.5, 0.5, 0.5, 1.0 / 3.0, 1.0 / 3.0, 2.0 / 3.0, 2.0 / 3.0][index(rng, 7)];
+        out.extend(roll(rng, f64::from(at + small(start)), 2.0, every));
     }
     for (s, &p) in HAT_ON.iter().enumerate() {
         if chance(rng, p) && !taken[s] {
@@ -116,16 +111,42 @@ pub fn answer(rng: &mut Rng, e: f64, cell: &[Draft]) -> Vec<Draft> {
     out
 }
 
-/// Retire les coups hors de la grille qui roulent vers un pas impair : un roulement ne retombe que sur une croche.
-pub fn land_on_eighths(notes: &mut Vec<Draft>) {
-    let grid: Vec<f64> = notes.iter().map(|n| n.step).filter(|s| s.fract() == 0.0).collect();
-    notes.retain(|n| {
-        n.step.fract() == 0.0
-            || grid
-                .iter()
-                .find(|&&g| g > n.step)
-                .is_some_and(|&g| (g / 2.0).fract() == 0.0)
-    });
+/// Refait les roulements d'une piste pour qu'ils partent d'une croche et retombent sur la suivante : chaque groupe
+/// de coups hors de la grille est remplacé par un roulement sur la croche qui précède la note où il retombait, si
+/// cette note est sur une croche ; sinon il est retiré. `every` est l'écart des coups du nouveau roulement. Les coups
+/// forts isolés sur un contretemps de double croche reculent d'une double croche, et deux coups au même pas n'en
+/// font plus qu'un. Au plus `most` roulements : les suivants sont retirés.
+pub fn tidy(notes: &mut Vec<Draft>, every: f64, roll_v: i32, most: usize) {
+    let mut out: Vec<Draft> = Vec::new();
+    let mut made = 0;
+    for (i, n) in notes.iter().enumerate() {
+        if n.step.fract() != 0.0 {
+            continue;
+        }
+        let before_off = i > 0 && notes[i - 1].step.fract() != 0.0;
+        let mut kept = *n;
+        let odd = (n.step % 2.0 - 1.0).abs() < 1e-9;
+        let alone = !notes
+            .iter()
+            .any(|m| m.step.fract() == 0.0 && ((m.step - n.step).abs() - 1.0).abs() < 1e-9);
+        if odd && alone && n.v >= 90 {
+            kept.step -= 1.0;
+        }
+        if before_off && !odd && made < most {
+            made += 1;
+            for k in 0..int(round(2.0 / every)) {
+                out.push(Draft {
+                    step: n.step - 2.0 + f64::from(k) * every,
+                    v: roll_v + 6 * k,
+                    ..*n
+                });
+            }
+        }
+        out.push(kept);
+    }
+    sort_by_step(&mut out);
+    out.dedup_by(|a, b| (a.step - b.step).abs() < 1e-9);
+    *notes = out;
 }
 
 /// Les figures d'ouvertes d'une cellule, choisies une fois pour la boucle : aucune, une sur le contretemps du 2 ou

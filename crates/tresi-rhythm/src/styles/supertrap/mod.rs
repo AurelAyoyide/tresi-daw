@@ -72,7 +72,7 @@ fn snares(rs: &mut Rng, e: f64, two: bool) -> Vec<Draft> {
         let seconds = [v2::second(rs), v2::second(rs)];
         out.extend(place(&seconds));
         sort_by_step(&mut out);
-        v2::land_on_eighths(&mut out);
+        v2::tidy(&mut out, if rs.next_f64() < 0.6 { 0.5 } else { 2.0 / 3.0 }, 72, 3);
     }
     out
 }
@@ -88,7 +88,7 @@ pub fn generate(settings: &Settings) -> Rhythm {
     for cell in &mut bass {
         low::hold(&mut rb, cell);
         if settings.version >= 2 {
-            v2::land_on_eighths(cell);
+            v2::tidy(cell, 2.0 / 3.0, 84, 1);
         }
     }
     let kicks = [low::kicks(&mut rk, &bass[0]), low::kicks(&mut rk, &bass[1])];

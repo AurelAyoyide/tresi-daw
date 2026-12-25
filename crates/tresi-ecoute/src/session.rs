@@ -66,6 +66,20 @@ const fn order(index: u64) -> (StartFrom, &'static str) {
 }
 
 /// Écrit la boucle numéro `index` du style `id` dans `folder`, au tempo donné (celui du style sinon), et rend son
+/// Ce que risque la batterie de la boucle numéro `index` à l'oreille (`tresi_rhythm::critic::risk`), et ses erreurs
+/// connues (`critic::issues`, aucune pour un moteur actuel).
+pub fn risk(id: StyleId, index: u64, tempo: Option<u32>) -> Result<(u32, Vec<String>), String> {
+    let style = id.style();
+    let energy = ENERGIES[usize::try_from(index % 3).map_err(|e| e.to_string())?];
+    let tempo = tempo.unwrap_or(style.groove.default_tempo);
+    let (seed, key) = (1_000 + index * 7_919, (index * 5) % 12);
+    let rhythm = generate(&code(id, seed, tempo, energy, key)?);
+    Ok((
+        tresi_rhythm::critic::risk(&rhythm),
+        tresi_rhythm::critic::issues(&rhythm),
+    ))
+}
+
 /// chemin.
 pub fn write(id: StyleId, index: u64, folder: &Path, tempo: Option<u32>) -> Result<PathBuf, String> {
     let style = id.style();
