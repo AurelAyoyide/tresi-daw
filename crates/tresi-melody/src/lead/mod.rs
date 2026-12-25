@@ -45,6 +45,9 @@ struct Context<'a> {
     grid: Grid,
     weights: Vec<f64>,
     palette: Palette,
+    /// Vrai si la mélodie est jouée en arrière du temps : tiré une fois de la demande, pas de chaque version, pour que
+    /// le tri ne choisisse pas entre une version en arrière et une version à l'heure.
+    laid_back: bool,
 }
 
 /// Le nombre de versions écrites avant d'en garder une.
@@ -79,6 +82,7 @@ pub fn lead(
         drums,
         harmony,
         melody_scale,
+        laid_back: notes::laid_back(style, request),
     };
     if ostinato::wanted(style, request) {
         return written(&input, request, None);
@@ -144,6 +148,7 @@ pub fn draft(
         drums,
         harmony,
         melody_scale,
+        laid_back: notes::laid_back(style, request),
     };
     written(&input, request, plan)
 }
@@ -156,6 +161,7 @@ struct Input<'a> {
     drums: &'a Drums,
     harmony: &'a Harmony,
     melody_scale: ScaleId,
+    laid_back: bool,
 }
 
 /// La version de la mélodie que la graine de `request` écrit dans la forme `form`, ou la mélodie rapide sans forme.
@@ -166,6 +172,7 @@ fn written(input: &Input<'_>, request: &Request, form: Option<PhraseForm>) -> Re
         drums,
         harmony,
         melody_scale,
+        laid_back,
     } = *input;
     let spec = style
         .roles
@@ -192,6 +199,7 @@ fn written(input: &Input<'_>, request: &Request, form: Option<PhraseForm>) -> Re
         grid,
         weights,
         palette,
+        laid_back,
     };
     let notes = form.map_or_else(|| ostinato::notes(&context), |f| write::loop_notes(&context, f));
     Layer::new(groove, Role::Lead, notes)
