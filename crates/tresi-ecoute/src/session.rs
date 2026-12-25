@@ -65,11 +65,13 @@ const fn order(index: u64) -> (StartFrom, &'static str) {
     }
 }
 
-/// Écrit la boucle numéro `index` du style `id` dans `folder` et rend son chemin.
-pub fn write(id: StyleId, index: u64, folder: &Path) -> Result<PathBuf, String> {
+/// Écrit la boucle numéro `index` du style `id` dans `folder`, au tempo donné (celui du style sinon), et rend son
+/// chemin.
+pub fn write(id: StyleId, index: u64, folder: &Path, tempo: Option<u32>) -> Result<PathBuf, String> {
     let style = id.style();
     let energy = ENERGIES[usize::try_from(index % 3).map_err(|e| e.to_string())?];
-    let (seed, key, tempo) = (1_000 + index * 7_919, (index * 5) % 12, style.groove.default_tempo);
+    let tempo = tempo.unwrap_or(style.groove.default_tempo);
+    let (seed, key) = (1_000 + index * 7_919, (index * 5) % 12);
     let code = code(id, seed, tempo, energy, key)?;
     let (start, said) = order(index);
     let request = request(style.name, seed, key, energy, start)?;
@@ -77,7 +79,11 @@ pub fn write(id: StyleId, index: u64, folder: &Path) -> Result<PathBuf, String> 
     let (rhythm, melody, layers) = tunes(style, &request, &code, &harmony)?;
     let bass = shared_bass(&rhythm, &harmony.harmony).map_err(|e| e.to_string())?;
     let (progression, key) = (harmony.progression.unwrap_or("manuel"), tracks::key_name(key));
-    let name = format!("{}-{:02}-{said}-{progression}-e{energy}-{key}", style.name, index + 1);
+    let name = format!(
+        "{}-{:02}-{tempo}bpm-{said}-{progression}-e{energy}-{key}",
+        style.name,
+        index + 1
+    );
     let parts = Parts {
         rhythm: &rhythm,
         bass: &bass,
@@ -162,7 +168,7 @@ mod tests {
         let folder = std::env::temp_dir().join("tresi-ecoute-test");
         let _ = std::fs::remove_dir_all(&folder);
         for id in StyleId::ALL {
-            let dir = write(id, 0, &folder).expect("boucle");
+            let dir = write(id, 0, &folder, None).expect("boucle");
             let mut files: Vec<_> = std::fs::read_dir(&dir)
                 .expect("dossier")
                 .map(|e| e.expect("fichier").path())
@@ -197,10 +203,10 @@ mod tests {
     fn rewriting_a_loop_drops_stale_midi_files() {
         let folder = std::env::temp_dir().join("tresi-ecoute-stale");
         let _ = std::fs::remove_dir_all(&folder);
-        let dir = write(StyleId::Trap, 1, &folder).expect("boucle");
+        let dir = write(StyleId::Trap, 1, &folder, None).expect("boucle");
         std::fs::write(dir.join("99-ancienne.mid"), b"MThd").expect("vieux fichier");
         std::fs::write(dir.join("notes.txt"), b"garde-moi").expect("note");
-        assert_eq!(write(StyleId::Trap, 1, &folder).expect("boucle"), dir);
+        assert_eq!(write(StyleId::Trap, 1, &folder, None).expect("boucle"), dir);
         assert!(!dir.join("99-ancienne.mid").exists(), "le vieux MIDI part");
         assert!(dir.join("notes.txt").exists(), "un fichier qui n'est pas un MIDI reste");
         assert!(dir.join("complet.mid").exists());

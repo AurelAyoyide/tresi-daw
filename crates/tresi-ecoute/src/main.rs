@@ -1,6 +1,8 @@
-//! `tresi-ecoute [dossier] [boucles]` : écrit, pour la drill, le boom bap, la trap et la rage, des boucles complètes en
-//! fichiers MIDI (batterie, basse partagée, mélodie principale, accords et couches du style), pour les juger à
-//! l'écoute. Les boucles d'avant du dossier sont effacées d'abord : il ne reste que les nouvelles.
+//! `tresi-ecoute [dossier] [boucles] [style] [tempos]` : écrit, pour chaque style (ou le seul `style` donné, par
+//! exemple `hoodtrap`), des boucles complètes en fichiers MIDI (batterie, basse partagée, mélodie principale, accords
+//! et couches du style), pour les juger à l'écoute. `tempos` (par exemple `145,155,165`) fait tourner les boucles
+//! sur ces tempos ; sans lui, chaque style joue à son tempo par défaut. Les boucles d'avant du dossier sont effacées
+//! d'abord : il ne reste que les nouvelles.
 
 mod midi;
 mod session;
@@ -36,6 +38,13 @@ fn main() -> ExitCode {
     let mut args = std::env::args().skip(1);
     let folder = PathBuf::from(args.next().unwrap_or_else(|| "ecoute".to_owned()));
     let loops: u64 = args.next().and_then(|n| n.parse().ok()).unwrap_or(6);
+    let Some(styles) = styles(args.next().as_deref()) else {
+        eprintln!("style inconnu");
+        return ExitCode::FAILURE;
+    };
+    let tempos: Vec<u32> = args.next().map_or_else(Vec::new, |t| {
+        t.split(',').filter_map(|x| x.trim().parse().ok()).collect()
+    });
     if let Err(error) = std::fs::create_dir_all(&folder) {
         eprintln!("impossible de créer {} : {error}", folder.display());
         return ExitCode::FAILURE;
@@ -51,9 +60,10 @@ fn main() -> ExitCode {
         eprintln!("impossible d'écrire le guide : {error}");
         return ExitCode::FAILURE;
     }
-    for id in StyleId::ALL {
+    for id in styles {
         for index in 0..loops {
-            match session::write(id, index, &folder) {
+            let tempo = (!tempos.is_empty()).then(|| tempos[usize::try_from(index).unwrap_or_default() % tempos.len()]);
+            match session::write(id, index, &folder, tempo) {
                 Ok(path) => println!("{}", path.display()),
                 Err(error) => {
                     eprintln!("{} {index} : {error}", id.style().name);
@@ -63,6 +73,15 @@ fn main() -> ExitCode {
         }
     }
     ExitCode::SUCCESS
+}
+
+/// Les styles à écrire : tous, ou le seul nommé (`hoodtrap`…) ; rien si le nom est inconnu.
+fn styles(only: Option<&str>) -> Option<Vec<StyleId>> {
+    let styles: Vec<StyleId> = StyleId::ALL
+        .into_iter()
+        .filter(|id| only.is_none_or(|name| name == id.style().name))
+        .collect();
+    (!styles.is_empty()).then_some(styles)
 }
 
 /// Efface les boucles d'une écoute précédente : chaque sous-dossier de `folder` qui contient un `complet.mid`. Le reste
