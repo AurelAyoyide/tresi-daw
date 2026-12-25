@@ -1,8 +1,9 @@
-# Rythmique : hood trap (moteur hood trap 1)
+# Rythmique : hood trap (moteurs hood trap 1 et 2)
 
-État : **PAS FINI**, pas encore écouté. Code : `hoodtrap-1-graine-tempo-énergie-tonalité`, tempo 140 à 180 (171 par
-défaut). Le style vit dans `crates/tresi-rhythm/src/styles/hoodtrap/` ; il appartient à la famille trap. Cinq
-pistes : kick, snare, charleston, charleston ouverte, 808.
+État : **PAS FINI**. Le moteur 1 a été écouté et jugé « pas bon » ; le moteur 2 (2026-12-26) attend l'écoute. Code :
+`hoodtrap-2-graine-tempo-énergie-tonalité`, tempo 140 à 180 (171 par défaut) ; un code `hoodtrap-1-…` rejoue
+toujours sa boucle. Le style vit dans `crates/tresi-rhythm/src/styles/hoodtrap/` ; il appartient à la famille trap.
+Pistes : kick, clap (moteur 2 seulement), snare, charleston, charleston ouverte, 808.
 
 ## La source
 
@@ -85,12 +86,42 @@ garder pour un hood trap 2, si un kit avec des grooves complets de Flint ou de D
 - **Le clap sur le 3.** Les claps de JayStacks (3 fichiers, non mesurés jusque-là) et le « JERK CLAP » du Money Pack
   frappent le 3 de chaque mesure (pas 8 et 24). Le hood trap 1 n'a pas de clap.
 
-À faire : un **hood trap 2** qui pose le rebond (kick, 808 et snare ensemble), varie ses mesures paires comme
-JSewell, et ajoute le clap sur le 3 à la part des sources. Puis l'écoute.
+## Le moteur hood trap 2 (2026-12-26)
+
+Mesuré sur les 15 MIDI de 8 mesures de JSewell (`styles/hoodtrap/bounce.rs`) :
+
+- **Les mesures impaires** jouent le rebond 0, 6, 12 (51 mesures sur 60), parfois avec un coup au pas 2 (8) ou 10 (1).
+  La figure est tirée une fois et revient dans les quatre mesures impaires, comme dans le kit.
+- **Les mesures paires** lui répondent par une des 15 figures du kit (4-10 : 19 fois sur 60, 2-4-10 : 12,
+  4-10-14 : 7, mesure vide : 4…), dans un des 6 ordres mesurés : B B B B (4 fichiers sur 15), B C D E (4),
+  B C B C (3), B B C B (2), B C B D (1), B C B B (1). L'Énergie favorise les figures denses.
+- **La 808** part avec chaque kick, tient jusqu'au suivant (12 pas au plus) et joue la fondamentale ou son octave
+  (26 % des notes du kit à l'octave) ; un pas de la mesure garde sa hauteur d'une mesure à l'autre, le 1 reste sur la
+  fondamentale. Un glissé vers le bas dans trois boucles sur dix (le kit de JayStacks). Le kit de JSewell joue aussi
+  18 % de ses notes un demi-ton au-dessus : laissé, car la basse partagée suit l'accord et les ramènerait de toute
+  façon sur une note de l'accord.
+- **La snare** est celle du moteur 1, avec des accents toujours joués sur les pas 0, 6, 12 et 28 de la cellule (les
+  snares de JayStacks : 0 et 6 dans 10 cellules sur 10, 12 dans 9, 28 dans 10). Elle se tire sur la première cellule
+  et se répète, la dernière finissant parfois sur un roulement.
+- **La charleston** est celle du moteur 1 (le kit de JSewell n'en a pas).
+- **Le clap** frappe le 3 de chaque mesure dans quatre boucles sur dix : les claps de JayStacks et du Money Pack le
+  jouent tous, ses grooves complets jamais. Le chiffre est un choix.
+
+Mesures du moteur 2 (24 boucles d'écoute, `tresi-ecoute`) :
+
+| | JSewell | Hood trap 1 | Hood trap 2 |
+| --- | --- | --- | --- |
+| Rebond entier, kick et 808 | 57 % (808), 100 % (percussions) | 8 % | 65 % |
+| Mesures de kick copiées d'une plus tôt | 58 % (calculé sur ses ordres) | 75 % | 58 % |
+| Mesures de snare copiées | 52 % (percussions) | 67 % | 69 % |
+| Mesures de charleston copiées | pas de charleston | 75 % | 75 % |
+
+La snare et la charleston restent des cellules répétées : c'est ce que font les fichiers du kit de JayStacks, mais
+la snare répète plus que les percussions de JSewell. À revoir après l'écoute si la boucle sonne encore « type beat ».
 
 ## Ce qui n'est pas vérifié
 
-- **L'écoute** : pas faite. Le genre n'est fini qu'après elle.
+- **L'écoute du moteur 2** : pas faite. Le genre n'est fini qu'après elle.
 - Un seul kit, un seul producteur, 10 cellules : le tempo (140 à 180) et l'effet de l'Énergie sont des conventions.
 - Le lien entre la charleston et le reste n'est pas mesuré (numéros de fichiers différents).
-- Pas de clap ni de perc : les grooves complets du kit n'en ont pas.
+- Pas de perc ; le clap du moteur 2 joue dans quatre boucles sur dix, un choix et non une mesure.

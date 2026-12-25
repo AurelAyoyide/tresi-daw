@@ -66,7 +66,7 @@ fn hold_until_next(bass: &mut [Draft]) {
 }
 
 /// Une note qui glisse depuis la fondamentale, deux pas après une note qui a la place de la tenir.
-fn add_glide(rb: &mut Rng, bass: &mut Vec<Draft>, root: i32) {
+pub(super) fn add_glide(rb: &mut Rng, bass: &mut Vec<Draft>, root: i32) {
     let free: Vec<usize> = (0..bass.len())
         .filter(|&i| bass[i].len.unwrap_or_default() >= 3.0)
         .collect();

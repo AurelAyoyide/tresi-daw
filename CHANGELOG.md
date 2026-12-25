@@ -18,6 +18,10 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ### Ajouté
 
+- **Hood trap 2** (`hoodtrap-2-…`, PAS FINI) : le rebond mesuré chez JSewell Beats (pas 0, 6, 12 dans chaque mesure
+  impaire, joué en entier dans 65 % des cellules contre 8 % au moteur 1), des mesures paires qui varient dans les
+  ordres du kit, la 808 à l'octave par endroits, et un clap sur le 3 dans quatre boucles sur dix. Les codes
+  `hoodtrap-1-…` rejouent leur boucle (`docs/rythmes/HOOD-TRAP.md`).
 - **La mélodie entend la batterie** : elle s'appuie un peu sur les kicks (× 1,1, mesuré sur 18 morceaux du kit
   Billboard, `docs/mesures/BILLBOARD.md`) ; la snare ne change rien (`tresi_session::drums`, `Rhythm::drums`). Pas
   finie : l'écart est faible.

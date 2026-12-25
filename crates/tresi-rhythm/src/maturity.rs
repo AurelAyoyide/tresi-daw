@@ -54,7 +54,7 @@ pub(crate) const fn of(style: Style) -> Maturity {
             ],
         },
         Style::HoodTrap => Maturity::Unfinished {
-            missing: "pas encore écouté ; un seul kit (10 grooves complets à 171 BPM, sans morceau titré)",
+            missing: "moteur 1 jugé « pas bon » à l'écoute, moteur 2 pas encore écouté ; deux kits (JayStacksBeats, JSewell Beats), sans morceau titré",
             doc: "docs/rythmes/HOOD-TRAP.md",
         },
         Style::SuperTrap => Maturity::Unfinished {

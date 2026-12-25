@@ -39,7 +39,7 @@ fn every_loop_has_the_same_grid() {
     for (code, r) in all_loops() {
         assert_eq!((r.bars, r.ppq, r.loop_ticks), (8, 480, 8 * BAR), "{code}");
         let keys: Vec<TrackKey> = r.tracks.iter().map(|(k, _)| *k).collect();
-        assert_eq!(keys, r.style.tracks(), "{code}");
+        assert_eq!(keys, r.style.tracks(r.engine_version), "{code}");
     }
 }
 

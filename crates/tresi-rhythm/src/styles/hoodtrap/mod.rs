@@ -1,8 +1,11 @@
-//! Hood trap (moteur 1, genre PAS FINI : pas encore écouté, voir `docs/rythmes/HOOD-TRAP.md`).
-//! Mesuré sur les 10 grooves complets à 171 BPM du kit `JayStacksBeats` : le kick et la 808 jouent ensemble, la snare
+//! Hood trap (moteurs 1 et 2, genre PAS FINI, voir `docs/rythmes/HOOD-TRAP.md`). Un code `hoodtrap-1-…` rejoue
+//! la boucle du moteur 1 ; le moteur 2 pose le rebond mesuré chez `JSewell` Beats (`bounce.rs`) et un clap sur le 3.
+//!
+//! Le moteur 1 est mesuré sur les 10 grooves complets à 171 BPM du kit `JayStacksBeats` : le kick et la 808 jouent ensemble, la snare
 //! n'a pas de contretemps fixe mais des accents, des notes fantômes et des roulements, la charleston roule en
 //! quadruples croches. Le kit répète sa cellule de deux mesures : la boucle joue A, A, A, puis A avec un remplissage.
 
+mod bounce;
 mod hat;
 mod low;
 mod roll;
@@ -16,7 +19,7 @@ use crate::draft::Draft;
 use crate::note::{Extras, Rhythm, TrackKey};
 use crate::settings::Settings;
 use crate::style::Style;
-use crate::styles::common::{CELL, CELLS, chance, groove, rhythm, stream, vel};
+use crate::styles::common::{BARS, CELL, CELLS, CLAP, chance, groove, rhythm, stream, vel};
 use crate::ticks::straight;
 
 /// Une cellule jouée quatre fois : ses notes, cellule après cellule.
@@ -47,8 +50,67 @@ fn snare_loop(rng: &mut Rng, e: f64, cell: &[Draft]) -> Vec<Draft> {
     notes
 }
 
-/// Une boucle de hood trap de 8 mesures, cinq pistes.
+/// Une boucle de hood trap de 8 mesures : cinq pistes au moteur 1, six au moteur 2.
 pub fn generate(settings: &Settings) -> Rhythm {
+    let tracks = match settings.version {
+        1 => v1(settings),
+        _ => v2(settings),
+    }
+    .into_iter()
+    .map(|(key, notes)| (key, straight(notes)))
+    .collect();
+    let groove = groove(Style::HoodTrap, settings, Swing::STRAIGHT);
+    rhythm(Style::HoodTrap, settings, groove, Extras::HoodTrap, tracks)
+}
+
+/// Les kicks d'une boucle, avec leur force.
+fn kick_hits(rk: &mut Rng, steps: &[i32]) -> Vec<Draft> {
+    steps
+        .iter()
+        .map(|&s| {
+            let v = if s % 16 == 0 {
+                vel(rk, 114, 127)
+            } else {
+                vel(rk, 104, 120)
+            };
+            Draft::hit(f64::from(s), v)
+        })
+        .collect()
+}
+
+/// Le clap sur le 3 de chaque mesure : les claps du kit de `JayStacks` (3 fichiers) et du Money Pack le jouent tous,
+/// ses 10 grooves complets jamais. Joué dans quatre boucles sur dix.
+fn claps(rc: &mut Rng) -> Vec<Draft> {
+    if !chance(rc, 0.4) {
+        return Vec::new();
+    }
+    (0..BARS)
+        .map(|bar| Draft::hit(f64::from(bar * 16 + CLAP), vel(rc, 100, 116)))
+        .collect()
+}
+
+/// Le moteur 2 : le rebond sur les huit mesures, la snare et la charleston du moteur 1 sur la première cellule.
+fn v2(settings: &Settings) -> Vec<(TrackKey, Vec<Draft>)> {
+    let e = settings.e();
+    let rng = |salt: u32| stream(settings, salt ^ 0x4832);
+    let (mut rk, mut rb, mut rs, mut rh, mut rc) = (rng(0x4b48), rng(0x4248), rng(0x5348), rng(0x4848), rng(0x4348));
+    let low = bounce::generate(&mut rk, &mut rb, e, settings.root());
+    let first: Vec<i32> = low.kicks.iter().copied().filter(|&s| s < CELL).collect();
+    // Les snares de JayStacks accentuent le 1 et le pas 6 dans 10 cellules sur 10, le pas 12 dans 9.
+    let snare = snare::cell_with(&mut rs, e, &first, &[0, 6, 12, 28]);
+    let (hats, opens) = hat::cell(&mut rh, e);
+    vec![
+        (TrackKey::Kick, kick_hits(&mut rk, &low.kicks)),
+        (TrackKey::Clap, claps(&mut rc)),
+        (TrackKey::Snare, snare_loop(&mut rs, e, &snare)),
+        (TrackKey::Hat, repeat(&hats)),
+        (TrackKey::OpenHat, repeat(&opens)),
+        (TrackKey::Bass808, low.bass),
+    ]
+}
+
+/// Le moteur 1 : une cellule de deux mesures jouée quatre fois.
+fn v1(settings: &Settings) -> Vec<(TrackKey, Vec<Draft>)> {
     let e = settings.e();
     let rng = |salt: u32| stream(settings, salt ^ 0x4854);
     let (mut rk, mut rb, mut rs, mut rh) = (rng(0x4b48), rng(0x4248), rng(0x5348), rng(0x4848));
@@ -69,13 +131,11 @@ pub fn generate(settings: &Settings) -> Rhythm {
         .collect();
     let snare = snare::cell(&mut rs, e, &low.kicks);
     let (hats, opens) = hat::cell(&mut rh, e);
-    let tracks = vec![
-        (TrackKey::Kick, straight(repeat(&kicks))),
-        (TrackKey::Snare, straight(snare_loop(&mut rs, e, &snare))),
-        (TrackKey::Hat, straight(repeat(&hats))),
-        (TrackKey::OpenHat, straight(repeat(&opens))),
-        (TrackKey::Bass808, straight(repeat(&low.bass))),
-    ];
-    let groove = groove(Style::HoodTrap, settings, Swing::STRAIGHT);
-    rhythm(Style::HoodTrap, settings, groove, Extras::HoodTrap, tracks)
+    vec![
+        (TrackKey::Kick, repeat(&kicks)),
+        (TrackKey::Snare, snare_loop(&mut rs, e, &snare)),
+        (TrackKey::Hat, repeat(&hats)),
+        (TrackKey::OpenHat, repeat(&opens)),
+        (TrackKey::Bass808, repeat(&low.bass)),
+    ]
 }
