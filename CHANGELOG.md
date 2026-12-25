@@ -18,6 +18,9 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ### Ajouté
 
+- **Hood trap 5** (`hoodtrap-5-…`, PAS FINI) : les variations de trois vidéos de recette : grosse caisse parfois
+  allégée, coup fort sur chaque 3, charleston ouverte une boucle sur deux, charlestons en accents, vox repérée sur
+  la piste d'effets. Les codes `hoodtrap-1-…` à `hoodtrap-4-…` rejouent leur boucle.
 - **Hood trap 4** (`hoodtrap-4-…`, PAS FINI) : le hood trap 3 avec une couche de coups doux tirée parmi les modèles
   des vraies boucles, des charlestons dans une boucle sur trois, de rares roulements de snare en fin de phrase et un
   impact sur le 1. Les codes `hoodtrap-1-…` à `hoodtrap-3-…` rejouent leur boucle.
