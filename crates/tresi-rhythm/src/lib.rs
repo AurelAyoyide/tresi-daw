@@ -23,6 +23,7 @@ mod settings;
 mod style;
 mod styles;
 mod ticks;
+mod tracks;
 
 pub use code::{RhythmCode, format_code, parse_code};
 pub use error::RhythmError;

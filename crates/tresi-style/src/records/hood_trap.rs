@@ -1,6 +1,6 @@
-//! Hood trap : la base de la trap d'Atlanta sur la batterie du hood trap 3 (165 BPM, 82,5 ressentis). Seule la
-//! rythmique est mesurée (`docs/rythmes/HOOD-TRAP.md`) ; tout ce qui touche à la mélodie reprend la fiche de la trap,
-//! et devient donc une convention pour ce style, à régler à l'écoute.
+//! Hood trap : la batterie du hood trap 4 (165 BPM, 82,5 ressentis). Les gammes, les suites d'accords, la nappe et
+//! la boucle de la mélodie sont mesurées sur les 9 boucles de mélodie « Hoodtrapper » d'ELYSIUM (`JSewell` Beats,
+//! audio, 140 à 161 BPM, `docs/rythmes/HOOD-TRAP.md`) ; le reste reprend la fiche de la trap, à régler à l'écoute.
 
 use tresi_session::groove::Feel;
 use tresi_session::layer::Role;
@@ -8,13 +8,13 @@ use tresi_theory::chord::ChordKind::{Dominant7, Major, Minor};
 use tresi_theory::scale::ScaleId;
 
 use super::steps::{borrowed, on, role};
-use crate::record::PhraseForm::{AaabClose, AabaClose, Aabc, AbAbClose, Abac};
+use crate::record::PhraseForm::{AaabClose, AabaClose, AbAbClose, Abac};
 use crate::record::{
     ChordPace, Family, GrooveSpec, Maturity, MelodyFeel, Phrasing, Progression, Provenance, Pulse, Span, Style, Touch,
     VoicingSpec,
 };
 
-use Provenance::Convention;
+use Provenance::{Convention, Measured};
 
 /// La fiche du hood trap.
 pub static HOOD_TRAP: Style = Style {
@@ -29,15 +29,23 @@ pub static HOOD_TRAP: Style = Style {
         feel: Feel::HalfTime,
         swing: Span { min: 50, max: 50 },
     },
-    // Les gammes, les suites et la disposition des accords de la trap.
-    scales: &[
-        (ScaleId::Minor, 2),
-        (ScaleId::Phrygian, 1),
-        (ScaleId::Harmonic, 1),
-        (ScaleId::MinPenta, 1),
-        (ScaleId::Major, 1),
-    ],
+    // Mesuré : les 9 boucles jouent la seconde mineure (le bII du phrygien), 7 sur 9 le triton aussi ; aucune
+    // n'est en majeur.
+    scales: &[(ScaleId::Phrygian, 3), (ScaleId::Harmonic, 1), (ScaleId::Minor, 1)],
     progressions: &[
+        // Le i et le bII qui alternent : les 9 boucles reviennent toutes sur un motif d'une ou deux mesures.
+        Progression {
+            name: "phrygian_sway",
+            scale: ScaleId::Phrygian,
+            chords: &[on(0, Minor), on(1, Major), on(0, Minor), on(1, Major)],
+            weight: 2,
+        },
+        Progression {
+            name: "phrygian_fall",
+            scale: ScaleId::Phrygian,
+            chords: &[on(0, Minor), on(1, Major), on(6, Minor), on(1, Major)],
+            weight: 1,
+        },
         Progression {
             name: "dark_turnaround",
             scale: ScaleId::Minor,
@@ -48,13 +56,6 @@ pub static HOOD_TRAP: Style = Style {
             name: "minor_cadence",
             scale: ScaleId::Minor,
             chords: &[on(0, Minor), on(6, Major), on(5, Major), borrowed(4, Dominant7)],
-            weight: 1,
-        },
-        // Le II majeur emprunté au lydien.
-        Progression {
-            name: "lydian_lift",
-            scale: ScaleId::Major,
-            chords: &[on(0, Major), borrowed(1, Major), on(3, Major), on(0, Major)],
             weight: 1,
         },
     ],
@@ -92,7 +93,10 @@ pub static HOOD_TRAP: Style = Style {
     },
     // Moteur 47, famille « double croche » : formes de boucle et pulsation de la mélodie (convention, à l'écoute).
     phrasing: Phrasing {
-        forms: &[(AaabClose, 3), (AabaClose, 2), (AbAbClose, 2), (Aabc, 1), (Abac, 1)],
+        // Mesuré : 7 boucles sur 9 répètent un motif d'une ou deux mesures (ressemblance d'une mesure à l'autre de
+        // 0,94 à 1) : la boucle sur deux mesures (A B A B') d'abord. Pas d'ostinato : celui du moteur est
+        // l'arpège rapide de la UK drill, alors que ces boucles sont des sons tenus.
+        forms: &[(AbAbClose, 3), (AaabClose, 2), (AabaClose, 1), (Abac, 1)],
         pulse: Pulse::Sixteenth,
         ostinato_percent: 0,
         provenance: Convention,
@@ -102,8 +106,9 @@ pub static HOOD_TRAP: Style = Style {
         role(Role::Lead, 1.0, (67, 91), (1.5, 3.0), Convention),
         role(Role::Chords, 1.0, (43, 71), (0.5, 1.0), Convention),
         role(Role::Counter, 0.5, (60, 84), (0.5, 2.0), Convention),
-        role(Role::Pad, 0.4, (48, 79), (0.25, 1.0), Convention),
-        role(Role::Arp, 0.3, (64, 88), (4.0, 8.0), Convention),
+        // Mesuré : 7 boucles sur 9 sont un son tenu (nappe, cordes, chœur) plus qu'une suite de notes piquées.
+        role(Role::Pad, 0.8, (48, 79), (0.25, 1.0), Measured),
+        role(Role::Arp, 0.15, (64, 88), (4.0, 8.0), Convention),
         role(Role::Double, 0.5, (79, 103), (1.5, 3.0), Convention),
         role(Role::Bass, 1.0, (24, 52), (1.0, 6.0), Convention),
     ],

@@ -1,6 +1,7 @@
-//! Hood trap (moteurs 1 à 3, genre PAS FINI, voir `docs/rythmes/HOOD-TRAP.md`). Un code `hoodtrap-1-…` ou
+//! Hood trap (moteurs 1 à 4, genre PAS FINI, voir `docs/rythmes/HOOD-TRAP.md`). Un code `hoodtrap-1-…` ou
 //! `hoodtrap-2-…` rejoue la boucle de son moteur. Le moteur 2 pose le rebond mesuré chez `JSewell` Beats (`bounce.rs`)
-//! sur la snare et la charleston du moteur 1 ; le moteur 3 (`v3.rs`) ne garde que le rebond, comme ses boucles audio.
+//! sur la snare et la charleston du moteur 1 ; le moteur 3 (`v3.rs`) ne garde que le rebond, comme ses boucles audio ;
+//! le moteur 4 (`v4.rs`) y ajoute de rares roulements et une piste d'effets.
 //!
 //! Le moteur 1 est mesuré sur les 10 grooves complets à 171 BPM du kit `JayStacksBeats` : le kick et la 808 jouent ensemble, la snare
 //! n'a pas de contretemps fixe mais des accents, des notes fantômes et des roulements, la charleston roule en
@@ -12,6 +13,7 @@ mod low;
 mod roll;
 mod snare;
 mod v3;
+mod v4;
 mod weights;
 
 use tresi_core::rng::Rng;
@@ -25,7 +27,7 @@ use crate::styles::common::{BARS, CELL, CELLS, CLAP, chance, groove, rhythm, str
 use crate::ticks::straight;
 
 /// Une cellule jouée quatre fois : ses notes, cellule après cellule.
-fn repeat(cell: &[Draft]) -> Vec<Draft> {
+pub(super) fn repeat(cell: &[Draft]) -> Vec<Draft> {
     (0..CELLS)
         .flat_map(|c| {
             cell.iter().map(move |n| Draft {
@@ -52,12 +54,14 @@ fn snare_loop(rng: &mut Rng, e: f64, cell: &[Draft]) -> Vec<Draft> {
     notes
 }
 
-/// Une boucle de hood trap de 8 mesures : cinq pistes au moteur 1, six au moteur 2, quatre au moteur 3.
+/// Une boucle de hood trap de 8 mesures : cinq pistes au moteur 1, six au moteur 2, quatre au moteur 3, cinq au
+/// moteur 4.
 pub fn generate(settings: &Settings) -> Rhythm {
     let tracks = match settings.version {
         1 => v1(settings),
         2 => v2(settings),
-        _ => v3::tracks(settings),
+        3 => v3::tracks(settings),
+        _ => v4::tracks(settings),
     }
     .into_iter()
     .map(|(key, notes)| (key, straight(notes)))

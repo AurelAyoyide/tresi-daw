@@ -2,6 +2,7 @@
 
 use crate::maturity::Maturity;
 use crate::note::TrackKey;
+use crate::tracks::{FIVE_TRACKS, HOOD_TRACKS, HOOD2_TRACKS, HOOD3_TRACKS, HOOD4_TRACKS, SEVEN_TRACKS};
 use tresi_session::groove::Feel;
 
 /// Un style de rythme.
@@ -31,41 +32,6 @@ pub struct TempoRange {
     /// Tempo par défaut.
     pub default: u32,
 }
-
-const FIVE_TRACKS: &[TrackKey] = &[
-    TrackKey::Kick,
-    TrackKey::Snare,
-    TrackKey::Hat,
-    TrackKey::Perc,
-    TrackKey::Bass808,
-];
-const HOOD_TRACKS: &[TrackKey] = &[
-    TrackKey::Kick,
-    TrackKey::Snare,
-    TrackKey::Hat,
-    TrackKey::OpenHat,
-    TrackKey::Bass808,
-];
-/// Le hood trap 2 ajoute un clap.
-const HOOD2_TRACKS: &[TrackKey] = &[
-    TrackKey::Kick,
-    TrackKey::Clap,
-    TrackKey::Snare,
-    TrackKey::Hat,
-    TrackKey::OpenHat,
-    TrackKey::Bass808,
-];
-/// Le hood trap 3 : le rebond seul, kick, snare et 808 ensemble, et un coup doux sur le 3.
-const HOOD3_TRACKS: &[TrackKey] = &[TrackKey::Kick, TrackKey::Snare, TrackKey::Clap, TrackKey::Bass808];
-const SEVEN_TRACKS: &[TrackKey] = &[
-    TrackKey::Kick,
-    TrackKey::Clap,
-    TrackKey::Snare,
-    TrackKey::Hat,
-    TrackKey::OpenHat,
-    TrackKey::Perc,
-    TrackKey::Bass808,
-];
 
 impl Style {
     /// Tous les styles, dans l'ordre de la page.
@@ -129,7 +95,8 @@ impl Style {
         match self {
             Self::Trap => 5,
             Self::BoomBap => 2,
-            Self::UkDrill | Self::HoodTrap => 3,
+            Self::UkDrill => 3,
+            Self::HoodTrap => 4,
             Self::Rage | Self::SuperTrap => 1,
         }
     }
@@ -140,7 +107,8 @@ impl Style {
         match self {
             Self::Trap => &[1, 2, 3, 4, 5],
             Self::BoomBap => &[1, 2],
-            Self::UkDrill | Self::HoodTrap => &[1, 2, 3],
+            Self::UkDrill => &[1, 2, 3],
+            Self::HoodTrap => &[1, 2, 3, 4],
             Self::Rage | Self::SuperTrap => &[1],
         }
     }
@@ -200,16 +168,18 @@ impl Style {
             Self::UkDrill | Self::BoomBap => FIVE_TRACKS,
             Self::HoodTrap if version == 1 => HOOD_TRACKS,
             Self::HoodTrap if version == 2 => HOOD2_TRACKS,
-            Self::HoodTrap => HOOD3_TRACKS,
+            Self::HoodTrap if version == 3 => HOOD3_TRACKS,
+            Self::HoodTrap => HOOD4_TRACKS,
             Self::Trap | Self::Rage | Self::SuperTrap => SEVEN_TRACKS,
         }
     }
 
-    /// Nom affiché de la piste `perc` (un shaker pour le boom bap).
+    /// Nom affiché de la piste `perc` (un shaker pour le boom bap, des effets pour le hood trap 4).
     #[must_use]
     pub const fn perc_name(self) -> &'static str {
         match self {
             Self::BoomBap => "Shaker",
+            Self::HoodTrap => "FX",
             _ => "Perc",
         }
     }

@@ -8,9 +8,10 @@ use tresi_session::groove::Groove;
 use tresi_session::layer::{Layer, Role};
 use tresi_style::play::{Expression, Play};
 
-/// Le nom de chaque instrument de batterie.
-const fn drum(key: TrackKey) -> Option<&'static str> {
+/// Le nom de chaque instrument de batterie ; la piste perc du hood trap porte ses effets.
+const fn drum(key: TrackKey, style: RhythmStyle) -> Option<&'static str> {
     match key {
+        TrackKey::Perc if matches!(style, RhythmStyle::HoodTrap) => Some("fx"),
         TrackKey::Kick => Some("kick"),
         TrackKey::Snare => Some("snare"),
         TrackKey::Clap => Some("clap"),
@@ -31,7 +32,7 @@ fn drums(rhythm: &Rhythm) -> Vec<Track> {
     let tracks = rhythm
         .tracks
         .iter()
-        .filter_map(|(key, notes)| drum(*key).map(|name| (name, notes)));
+        .filter_map(|(key, notes)| drum(*key, rhythm.style).map(|name| (name, notes)));
     tracks
         .filter(|(_, notes)| !notes.is_empty())
         .map(|(name, notes)| {

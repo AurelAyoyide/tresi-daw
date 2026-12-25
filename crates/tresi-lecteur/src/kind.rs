@@ -23,6 +23,8 @@ pub enum Kind {
     Hat,
     OpenHat,
     Perc,
+    /// Les effets du hood trap (impacts).
+    Fx,
     Bass808,
     Tone(Timbre),
 }
@@ -37,6 +39,7 @@ impl Kind {
             "hihat" => Self::Hat,
             "openhat" => Self::OpenHat,
             "perc" => Self::Perc,
+            "fx" => Self::Fx,
             "808" => Self::Bass808,
             "basse" => Self::Tone(Timbre::Bass),
             "nappe" => Self::Tone(Timbre::Pad),
@@ -66,6 +69,7 @@ impl Kind {
             (Self::Hat, _) => &["Aurel kits/HI HATS"],
             (Self::OpenHat, _) => &["Aurel kits/OPEN HATS"],
             (Self::Perc, _) => &["Aurel kits/PERCS"],
+            (Self::Fx, _) => &["Aurel kits/RISER_FX", "Aurel kits/PERCS"],
             (Self::Bass808, _) => &["Aurel kits/808s"],
             (Self::Tone(_), _) => &[],
         }
