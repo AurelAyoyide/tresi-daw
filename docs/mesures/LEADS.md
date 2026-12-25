@@ -9,8 +9,8 @@ du dessus des vraies mélodies des kits du 2026-12-25 (`KITS-2026-12-25.md`) à 
 | --- | --- | --- | --- |
 | Billboard, morceaux de trap titrés (21 Savage, Drake, Lil Baby, Travis Scott…) | 34 leads à une note | trap | oui : titres et artistes |
 | JRHITMAKER (déjà mesuré, `JRHITMAKER.md`) | 99 | trap | oui |
-| pxnk0r collection vol. 2 | 429 | inconnu (140 BPM en médiane) | non : à confirmer à l'oreille |
-| Misraith | 25 | inconnu | non |
+| pxnk0r collection vol. 2 | 429 | trap probable (même famille que Misraith) | non |
+| Misraith | 25 | trap, d'une scène plus jeune (page du kit) | oui, mais gardé à part |
 | Smash29k (leads) | 7 | inconnu | non |
 
 Règle du projet : on ne règle un style que sur une source sûre. Seule la trap est réglée ici (Billboard). Les sources
