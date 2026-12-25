@@ -163,22 +163,48 @@ puis rien », et proposait quelques roulements. Recherche faite (guides de produ
 - Le guide de Soundtrap décrit une snare sur le 2 et le 4 et des charlestons qui roulent : c'est la trap en
   général, contredit par les boucles du pack, donc écarté.
 
+**À l'écoute** (2026-12-26), l'utilisateur doutait de la place des effets et entendait, dans les vraies boucles,
+plus de variations et parfois des charlestons. Les 6 boucles audio ont été réanalysées plus finement (attaques
+détectées jusqu'à 40 dB sous le coup le plus fort) :
+
+- **Pas de charleston à part** dans ces 6 boucles : chaque attaque aiguë tombe avec un coup grave. Le kit de
+  JayStacks, l'autre producteur de hood trap, en a 19 fichiers : les deux manières existent.
+- **Une couche de coups doux** varie d'une boucle à l'autre : rien (boucles 2, 3, 5), le 3 de certaines mesures,
+  assez fort (boucle 1 : 6 mesures sur 16), le 3 de chaque mesure, doux (boucle 4), le 3 des mesures impaires et les
+  pas 6 et 12 des paires (boucle 6).
+
 Le moteur 4 (`styles/hoodtrap/v4.rs`) garde le moteur 3 et ajoute :
 
+- **la couche douce**, sur la piste clap, tirée parmi ces quatre modèles aux poids des 6 boucles (3, 1, 1, 1) ;
+- **des charlestons dans une boucle sur trois**, avec les figures du kit de JayStacks (`hat.rs`) ;
 - **un roulement de snare rare et court** en triples croches sur les deux derniers pas d'une mesure (sur les quatre
   une fois sur trois) : à la fin de la 8e mesure dans une boucle sur quatre, de la 4e dans une sur dix ;
-- **une piste d'effets** (la piste perc, nommée « FX », fichier `fx` dans `tresi-ecoute`) : un impact sur le 1 de
-  la boucle, et sur le 1 de la 5e mesure dans une boucle sur deux. On y pose un impact ou une vox du pack.
+- **un impact sur le 1 de la boucle** (la piste perc, nommée « FX », fichier `fx` dans `tresi-ecoute`), seul repère
+  où poser un effet ou une vox du pack. Le second impact, au milieu, est retiré : sa place n'était pas mesurée.
 
-Ces fréquences sont des choix, à régler à l'écoute.
+La part des charlestons, les roulements et l'impact sont des choix, à régler à l'écoute.
+
+## La mélodie, mesurée sur les 9 boucles « Hoodtrapper » (2026-12-26)
+
+Les 9 boucles de mélodie d'ELYSIUM (audio, 140 à 161 BPM, la tonalité dans le nom) ont été mesurées : notes
+jouées (chroma), son tenu ou piqué (énergie), ressemblance d'une mesure à l'autre.
+
+| Ce qui est mesuré | Les 9 boucles | La fiche du hood trap |
+| --- | --- | --- |
+| La seconde mineure (bII) | dans les 9 ; le triton dans 7 | phrygien 3, mineur harmonique 1, mineur 1 (plus de majeur) |
+| Les accords | un motif d'une ou deux mesures | i et bII qui alternent (`phrygian_sway`, 2), i bII bvii bII (1), deux suites mineures de la trap (1 chacune) |
+| Le son | tenu (nappe, cordes, chœur) dans 7 sur 9 | la nappe joue dans 8 boucles sur 10 (0,4 avant), l'arpège dans 15 sur 100 (0,3) |
+| La forme | 7 sur 9 répètent leur mesure (ressemblance de 0,94 à 1) | A B A B' d'abord (3), puis A A A B, A A B A, A B A C |
+
+Les attaques par mesure ne se mesurent pas bien sur un son tenu et polyphonique : le rythme de la mélodie reste celui
+de la trap. La 808 de JSewell joue aussi le bII (18 % de ses notes), ce qui recoupe les gammes.
 
 ## Ce qui n'est pas vérifié
 
 - **L'écoute du moteur 4** : pas faite. Le genre n'est fini qu'après elle.
 - **Les variations** : un seul producteur (15 MIDI, 6 boucles audio). D'autres boucles ou MIDI de hood trap
   élargiraient les figures.
-- **La mélodie** reprend encore la fiche de la trap : les 9 boucles de mélodie « Hoodtrapper » d'ELYSIUM (audio) ne
-  sont pas mesurées.
+- **Le rythme de la mélodie** reprend encore la fiche de la trap (les boucles sont des sons tenus, mal mesurables).
 - Un seul kit, un seul producteur, 10 cellules : le tempo (140 à 180) et l'effet de l'Énergie sont des conventions.
 - Le lien entre la charleston et le reste n'est pas mesuré (numéros de fichiers différents).
 - Pas de perc ; le clap du moteur 2 joue dans quatre boucles sur dix, un choix et non une mesure.
