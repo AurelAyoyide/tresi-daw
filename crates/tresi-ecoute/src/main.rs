@@ -45,23 +45,15 @@ fn main() -> ExitCode {
     let tempos: Vec<u32> = args.next().map_or_else(Vec::new, |t| {
         t.split(',').filter_map(|x| x.trim().parse().ok()).collect()
     });
-    if let Err(error) = std::fs::create_dir_all(&folder) {
-        eprintln!("impossible de créer {} : {error}", folder.display());
-        return ExitCode::FAILURE;
-    }
-    if let Err(error) = clear(&folder) {
-        eprintln!(
-            "impossible d'effacer les anciennes boucles de {} : {error}",
-            folder.display()
-        );
-        return ExitCode::FAILURE;
-    }
-    if let Err(error) = std::fs::write(folder.join("LISEZMOI.txt"), GUIDE) {
-        eprintln!("impossible d'écrire le guide : {error}");
+    if let Err(error) = prepare(&folder) {
+        eprintln!("{error}");
         return ExitCode::FAILURE;
     }
     for id in styles {
-        for index in 0..loops {
+        let tempo_of = |index: u64| {
+            (!tempos.is_empty()).then(|| tempos[usize::try_from(index).unwrap_or_default() % tempos.len()])
+        };
+        for index in riskiest(id, loops, &tempo_of) {
             let tempo = (!tempos.is_empty()).then(|| tempos[usize::try_from(index).unwrap_or_default() % tempos.len()]);
             match session::write(id, index, &folder, tempo) {
                 Ok(path) => println!("{}", path.display()),
@@ -73,6 +65,45 @@ fn main() -> ExitCode {
         }
     }
     ExitCode::SUCCESS
+}
+
+/// Crée le dossier d'écoute, efface les anciennes boucles et écrit le guide.
+fn prepare(folder: &Path) -> Result<(), String> {
+    std::fs::create_dir_all(folder).map_err(|e| format!("impossible de créer {} : {e}", folder.display()))?;
+    clear(folder).map_err(|e| {
+        format!(
+            "impossible d'effacer les anciennes boucles de {} : {e}",
+            folder.display()
+        )
+    })?;
+    std::fs::write(folder.join("LISEZMOI.txt"), GUIDE).map_err(|e| format!("impossible d'écrire le guide : {e}"))
+}
+
+/// Les `loops` boucles à écouter : parmi cinq fois plus de candidates, celles dont la batterie risque le plus à
+/// l'oreille (roulements, coups hors de la grille, ouvertes). Une candidate avec une erreur connue est signalée.
+fn riskiest(id: StyleId, loops: u64, tempo_of: &dyn Fn(u64) -> Option<u32>) -> Vec<u64> {
+    let mut scored: Vec<(u32, u64)> = (0..5 * loops)
+        .filter_map(|index| match session::risk(id, index, tempo_of(index)) {
+            Ok((risk, issues)) => {
+                for issue in issues {
+                    eprintln!("{} {index} : erreur connue : {issue}", id.style().name);
+                }
+                Some((risk, index))
+            }
+            Err(error) => {
+                eprintln!("{} {index} : {error}", id.style().name);
+                None
+            }
+        })
+        .collect();
+    scored.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(&b.1)));
+    let mut picked: Vec<u64> = scored
+        .into_iter()
+        .take(usize::try_from(loops).unwrap_or(usize::MAX))
+        .map(|(_, i)| i)
+        .collect();
+    picked.sort_unstable();
+    picked
 }
 
 /// Les styles à écrire : tous, ou le seul nommé (`hoodtrap`…) ; rien si le nom est inconnu.

@@ -52,12 +52,40 @@ fn drums_play_one_note_and_only_the_bass_glides() {
                     if let Some(from) = n.glide_from {
                         assert!(from != n.midi && (from - n.midi).abs() <= 12, "{code} : glissé {n:?}");
                     }
+                } else if *key == TrackKey::Hat && r.style == Style::SuperTrap && r.engine_version >= 2 {
+                    // Les charlestons de la super trap 2 changent de hauteur, d'une octave au plus.
+                    assert!(
+                        (n.midi - DRUM_NOTE).abs() <= 12 && n.glide_from.is_none(),
+                        "{code} : {n:?}"
+                    );
                 } else {
                     assert_eq!((n.midi, n.glide_from), (DRUM_NOTE, None), "{code} {} : {n:?}", key.id());
                 }
                 // La marque « ouverte » n'existe que sur les pistes de charleston (la piste ouverte de la rage s'en passe).
                 let may_open = matches!(key, TrackKey::Hat | TrackKey::OpenHat);
                 assert!(may_open || !n.open, "{code} {} : ouverte hors du charleston", key.id());
+            }
+        }
+    }
+}
+
+/// Tout tombe dans les temps : chaque note part sur une subdivision du temps (double, triple ou quadruple croche,
+/// triolet, sextolet) : un multiple de 15 ticks (jusqu'à la 128e) ou de 20 (triolets et sextolets) à 480 par noire. Seul le boom bap s'en écarte, exprès : son swing
+/// retarde régulièrement les contretemps, le décalage voulu qui reste dans les temps. Vérifié sur les moteurs
+/// actuels : les anciens codes rejouent leur boucle telle quelle.
+#[test]
+fn every_note_falls_on_a_subdivision_of_the_beat() {
+    for (code, r) in all_loops()
+        .into_iter()
+        .filter(|(_, r)| r.style != Style::BoomBap && r.engine_version == r.style.version())
+    {
+        for (key, track) in &r.tracks {
+            for n in track {
+                assert!(
+                    n.start_tick.is_multiple_of(15) || n.start_tick.is_multiple_of(20),
+                    "{code} {} : {n:?}",
+                    key.id()
+                );
             }
         }
     }

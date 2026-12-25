@@ -1,7 +1,7 @@
 # Rythmique : super trap (moteur super trap 1)
 
-**PAS FINIE** : pas encore écoutée ; un seul kit, sans morceau titré ni kick. Code :
-`supertrap-1-graine-tempo-énergie-tonalité`, tempo 130 à 170 (144 par défaut). Moteur :
+**PAS FINIE** : moteur 1 écouté le 2026-12-26 (« ça y ressemble assez »), moteur 2 pas encore écouté. Code :
+`supertrap-2-graine-tempo-énergie-tonalité`, tempo 130 à 170 (144 par défaut). Moteur :
 `crates/tresi-rhythm/src/styles/supertrap/`. Test : `crates/tresi-rhythm/tests/supertrap.rs`.
 
 ## La source
@@ -67,13 +67,82 @@ Places de la 808 (en % des départs) : le 1 (17), 20 (14), 12 (12), 6 (10), 26 (
 | Snare par mesure | 3,2 | 2,2 | 3,4 | 4,4 |
 | Ouvertes par mesure | 5,75 | 2,7 | 4,5 | 6,2 |
 
+## L'écoute et deux vidéos de recette : le moteur 2 (2026-12-26)
+
+L'utilisateur a écouté 12 boucles du moteur 1 et les a comparées à des super traps sur YouTube : « ça y ressemble
+assez » ; les mélodies de super trap sont « grésillantes », et les charlestons sont nombreuses. Les sites écrits ne
+définissent toujours pas le genre ; deux vidéos « how to make supertrap » (94 000 et 52 000 vues, 153 et 154 BPM) ont
+été relevées image par image :
+
+| | Vidéo 1 | Vidéo 2 | Moteur 1 |
+| --- | --- | --- | --- |
+| Charlestons | denses, roulements, **chaque coup à une hauteur différente**, roulements qui glissent | croches régulières | denses, roulements, hauteur fixe |
+| Ouvertes | une toutes les 2 à 4 mesures | aucune | 4,5 par mesure |
+| Snare, clap | un coup sur le 3, une seconde snare de temps en temps | clap régulier | clap sur le 3, snare de remplissage |
+| 808 | une longue et grave, une rapide qui bégaie et glisse | courtes, sauts d'octave | courtes, bégaiements |
+| Mélodie | synthé, nappe, pluck en croches, lead | nappe, arpège, lead en accords (Serum), cloches | celle de la trap |
+
+Le moteur 2 (`styles/supertrap/v2.rs`) garde le moteur 1 et change :
+
+- **la hauteur des charlestons** : chaque cellule tire la sienne autour de do 5, un coup sur quatre s'en écarte, les
+  roulements glissent d'un demi-ton par coup ;
+- **des coups graves** (la couche « LOW CUT HI HAT » du kit) : quatre cellules sur dix, les roulements descendent
+  d'une quinte ou d'une octave à partir de leur troisième coup ;
+- **des croches simples** dans une cellule sur quatre, sans roulement (vidéo 2) ;
+- **de 0 à 3 ouvertes par cellule** au lieu de 2 à 16 ;
+- **une seconde snare** sur le 2 ou le 4 de la seconde mesure, une cellule sur deux (vidéo 1).
+
+Le lecteur (`tresi-lecteur`) joue maintenant la hauteur des coups, comme un sampler de FL Studio. Les parts et les
+hauteurs sont des choix. La mélodie (synthés saturés en couches) reste à faire avec la phase mélodie.
+
+### Première écoute du moteur 2 (2026-12-26) et ses corrections
+
+Trois boucles sur douze notées « pas bon » : « les roulements de charleston pas tout le temps dans les temps et trop
+répétitifs » (05), « le 2e roulement de snare pas dans les temps pour les 808 » (07), « les ouvertes pas très
+conventionnelles » (08). Les fichiers MIDI montrent que chaque coup tombait sur une vraie subdivision (triolet,
+sextolet) ; ce qui sonnait faux, c'est **où** les roulements partaient : n'importe quel pas, souvent un contretemps,
+pour retomber sur un pas impair, et la même cellule rejouée quatre fois. Corrigé dans le moteur 2 :
+
+- chaque roulement de charleston part d'une croche et dure une croche (parfois une noire) : il retombe sur une
+  croche ; les roulements de 12es de pas, presque un bourdonnement, ne sont plus tirés ;
+- la snare et la 808 ne roulent que vers une croche (`land_on_eighths`) ;
+- la seconde moitié de la boucle retire la seconde mesure de ses cellules de charleston six fois sur dix ;
+- les ouvertes suivent une figure fixe pour la boucle : aucune, une sur le contretemps du 2 ou du 4, ou une par mesure.
+
+Une règle vaut maintenant pour tous les genres (`tests/rules.rs`) : chaque note des moteurs actuels part sur une
+subdivision du temps (multiple de 15 ou de 20 ticks à 480 par noire). Seul le swing du boom bap s'en écarte, exprès.
+La mélodie de la trap et de la UK drill joue certaines notes légèrement en retard (au plus 0,115 temps, mesuré sur
+de vraies mélodies) : c'est le petit décalage voulu, qui reste dans les temps.
+
+### Deuxième écoute du moteur 2 (2026-12-26) : 1 bonne sur 10, et le contrôleur
+
+La règle des subdivisions ne suffisait pas : une note peut tomber sur une subdivision et sonner à côté. Les avis
+disaient « trop de roulements de charleston », « trop longs », « de la pagaille », « le 2ᵉ roulement de snare pas
+dans les temps », « la première snare pas dans les temps ». La lecture des MIDI l'a confirmé : des roulements de
+charleston de 2 à 4 pas au 1/6 de pas, jusqu'à deux par mesure ; des roulements de snare en triolets de noire
+(2/3 de pas) qui partaient d'un contretemps ; des snares fortes seules sur un contretemps de double croche (le pas 13) ;
+deux coups de snare au même tick.
+
+Corrections, toujours dans la version 2 (la PR n'est pas fusionnée) :
+
+- au plus **un roulement de charleston par mesure**, plus souvent avec l'Énergie (de 20 % à 60 %), qui part d'une
+  croche et dure une croche, en triples croches, en triolets de triples croches ou en triolets de doubles croches ;
+- les roulements de snare et de 808 sont **refaits** sur la croche qui précède la note où ils retombent (en triples
+  croches ou en triolets de doubles croches pour la snare, en triolets pour la 808) ; au plus 3 pour la snare et un
+  par cellule de deux mesures pour la 808 ; une snare forte seule sur un contretemps recule d'une double croche.
+
+**Le contrôleur** (`crates/tresi-rhythm/src/critic.rs`) cherche ces erreurs dans une boucle avant toute écoute : note
+hors des temps, deux coups au même tick, coup fort isolé sur un contretemps, roulement parti hors d'une croche ou
+plus long qu'une noire, trop de roulements, quatre cellules identiques. `tests/critic.rs` le passe sur 100 boucles
+de chaque genre. Ce que l'oreille a déjà validé dans un genre y est écrit à part, avec sa raison (les triolets de
+la drill, les roulements de la rage et de la trap 4). Un vrai défaut ancien y est aussi, figé : deux snares au même
+tick dans 4 boucles sur 100 de la trap 4. `tresi-ecoute` ne donne plus que les boucles les plus risquées, choisies
+parmi cinq fois plus de candidates.
+
 ## Ce qui n'est pas vérifié
 
-- **L'écoute** : pas faite. Le genre n'est fini qu'après elle.
+- **L'écoute du moteur 2** : pas faite.
 - **Le kick** : supposé, comme en rage.
 - Un seul kit, un seul producteur, aucun morceau titré ; le tempo (130 à 170, 144 par défaut) suit les tempos du
   kit (charlestons à 144, claps à 156).
 - Le lien entre les pistes n'est pas mesuré (fichiers séparés).
-- La seconde couche de charleston du kit (les 8 « LOW CUT HI HAT », plus graves et qui roulent davantage) n'est
-  pas jouée.
-- La hauteur des charlestons : le kit en change dans presque tous ses fichiers, Tresi les garde sur do 5.

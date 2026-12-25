@@ -13,7 +13,7 @@ use crate::styles::common::{chance, index, sorted, vel};
 
 /// Les coups d'un roulement de `span` pas à partir de `start`, un tous les `every` pas : la force monte, ou reste
 /// plate (une convention, le kit ne la mesure pas).
-fn roll(rng: &mut Rng, start: f64, span: f64, every: f64) -> Vec<Draft> {
+pub(super) fn roll(rng: &mut Rng, start: f64, span: f64, every: f64) -> Vec<Draft> {
     let n = int(round(span / every));
     let rising = chance(rng, 0.5);
     let flat = vel(rng, 84, 104);

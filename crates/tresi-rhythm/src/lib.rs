@@ -12,6 +12,7 @@
 //! ```
 
 mod code;
+pub mod critic;
 mod draft;
 mod error;
 mod json;
