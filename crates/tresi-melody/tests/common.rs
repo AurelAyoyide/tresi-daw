@@ -199,6 +199,16 @@ pub fn top_line(c: &Case) -> (u32, Vec<Vec<(u32, u8)>>) {
     (span, (0..g.phrases()).map(phrase).collect())
 }
 
+/// Vrai si la phrase `b` reprend la phrase `a` : même rythme et au plus deux notes changées (une par mesure de
+/// batterie, le tiers des notes au plus). Depuis le 2026-12-26, une reprise n'est jamais une copie : elle change une
+/// note par mesure (A devient A'), car les mesures rejouées note pour note « font type beat » à l'oreille de
+/// l'utilisateur.
+pub fn replays(a: &[(u32, u8)], b: &[(u32, u8)]) -> bool {
+    let same_rhythm = a.len() == b.len() && a.iter().zip(b).all(|(x, y)| x.0 == y.0);
+    let changed = a.iter().zip(b).filter(|(x, y)| x.1 != y.1).count();
+    same_rhythm && changed <= 2 && changed * 3 <= a.len()
+}
+
 /// Les sessions de [`cases`] dont la mélodie est en phrases : la mélodie rapide (l'ostinato de UK drill) a ses
 /// propres mesures (`tests/ostinato.rs`).
 pub fn phrased(energy: u32, seeds: u64) -> Vec<Case> {
