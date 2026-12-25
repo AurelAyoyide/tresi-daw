@@ -199,6 +199,40 @@ jouées (chroma), son tenu ou piqué (énergie), ressemblance d'une mesure à l'
 Les attaques par mesure ne se mesurent pas bien sur un son tenu et polyphonique : le rythme de la mélodie reste celui
 de la trap. La 808 de JSewell joue aussi le bII (18 % de ses notes), ce qui recoupe les gammes.
 
+## Le moteur hood trap 5 (2026-12-26) : trois vidéos de recette
+
+L'utilisateur a trouvé trois courtes vidéos d'un même producteur (YouTube, « Making a EsDeeKid x HoodTrap Type Beat »,
+132 et 142 BPM) qui montrent le step sequencer de FL Studio page par page (8 mesures, 2 par page). Chaque case a été
+relevée sur des images extraites de la vidéo (pas de son : seulement ce qui est écrit à l'écran).
+
+| Piste | Vidéo 1 (142 BPM) | Vidéo 2, « sad » (132 BPM) | Vidéo 3 (132 BPM) |
+| --- | --- | --- | --- |
+| Snare du rebond | 0 6 12 20, et 26 une page sur deux | 0 6 12 20 (snare #2) | 0 6 12 20, parfois 4 et 26 |
+| Coup sur le 3 | clap 8 et 24 | snare 8 et 24, parfois 30 | snare #2 8 et 24, parfois 30 |
+| Grosse caisse | 0 20 26 | 0 20, ou 0 6 20 26 | 0 14 20, ou 0 12 14 20 26 |
+| Charleston ouverte | 8 de la première mesure | 4, et 24 26 29 en fin de page | 0 et 12, parfois 30 |
+| Charlestons | 4 doubles croches à la fin des mesures 4 et 8 | figure clairsemée avec doublés | doublé sur 4 et 5 |
+| 808 | notes longues sur 0 et 20 (et 26) | notes longues, change de note par page | suit la grosse caisse |
+| Autre | vox sur 4, roulement de clap à la fin | rim sur 18, ouverte #2 sur 0 | perc 14 et 18, vox tous les 8 pas depuis 4 |
+
+Ce que les trois vidéos ont en commun, et qui recoupe les 6 boucles de JSewell : **le rebond est porté par la
+snare**, et **un second coup (clap ou snare) tombe sur le 3 de chaque mesure**. Ce qui change : la grosse caisse ne
+joue souvent qu'une partie du rebond, et les charlestons (ouvertes ou fermées) sont des accents, pas un tapis.
+Réserve : un seul producteur, des « type beats ».
+
+Le moteur 5 (`styles/hoodtrap/v5.rs`) garde le moteur 4 et ajoute :
+
+- **une grosse caisse allégée** quatre fois sur dix (le 1 des mesures impaires et les coups des paires), avec une
+  fois sur trois une levée sur le pas 14 ;
+- **le coup fort sur chaque 3** quatre fois sur dix (sinon la couche douce de JSewell), parfois avec une levée au pas
+  14 des mesures paires ;
+- **une charleston ouverte** dans une boucle sur deux, sur un des trois placements des vidéos ;
+- **quatre manières de jouer les charlestons** : aucune (3), celles du kit de JayStacks (1), la fin de phrase seule
+  (1, avec parfois un roulement de clap à la fin de la 8e mesure), le doublé des pas 4 et 5 (1) ;
+- **la piste d'effets** marque une boucle sur deux le 2 de chaque mesure impaire, où les vidéos posent leur vox.
+
+Les parts sont des choix (trois vidéos ne font pas une statistique), à régler à l'écoute.
+
 ## Ce qui n'est pas vérifié
 
 - **L'écoute du moteur 4** : pas faite. Le genre n'est fini qu'après elle.

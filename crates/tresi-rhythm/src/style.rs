@@ -2,7 +2,7 @@
 
 use crate::maturity::Maturity;
 use crate::note::TrackKey;
-use crate::tracks::{FIVE_TRACKS, HOOD_TRACKS, HOOD2_TRACKS, HOOD3_TRACKS, HOOD4_TRACKS, SEVEN_TRACKS};
+use crate::tracks::{FIVE_TRACKS, HOOD_TRACKS, HOOD2_TRACKS, HOOD3_TRACKS, HOOD4_TRACKS, HOOD5_TRACKS, SEVEN_TRACKS};
 use tresi_session::groove::Feel;
 
 /// Un style de rythme.
@@ -93,10 +93,9 @@ impl Style {
     #[must_use]
     pub const fn version(self) -> u32 {
         match self {
-            Self::Trap => 5,
             Self::BoomBap => 2,
             Self::UkDrill => 3,
-            Self::HoodTrap => 4,
+            Self::Trap | Self::HoodTrap => 5,
             Self::Rage | Self::SuperTrap => 1,
         }
     }
@@ -105,10 +104,9 @@ impl Style {
     #[must_use]
     pub const fn accepted_versions(self) -> &'static [u32] {
         match self {
-            Self::Trap => &[1, 2, 3, 4, 5],
             Self::BoomBap => &[1, 2],
             Self::UkDrill => &[1, 2, 3],
-            Self::HoodTrap => &[1, 2, 3, 4],
+            Self::Trap | Self::HoodTrap => &[1, 2, 3, 4, 5],
             Self::Rage | Self::SuperTrap => &[1],
         }
     }
@@ -169,7 +167,8 @@ impl Style {
             Self::HoodTrap if version == 1 => HOOD_TRACKS,
             Self::HoodTrap if version == 2 => HOOD2_TRACKS,
             Self::HoodTrap if version == 3 => HOOD3_TRACKS,
-            Self::HoodTrap => HOOD4_TRACKS,
+            Self::HoodTrap if version == 4 => HOOD4_TRACKS,
+            Self::HoodTrap => HOOD5_TRACKS,
             Self::Trap | Self::Rage | Self::SuperTrap => SEVEN_TRACKS,
         }
     }

@@ -27,7 +27,7 @@ const BAR: i32 = 16;
 const LAYERS: [f64; 4] = [3.0, 1.0, 1.0, 1.0];
 
 /// La couche douce d'une boucle.
-fn soft_layer(rng: &mut Rng) -> Vec<Draft> {
+pub(super) fn soft_layer(rng: &mut Rng) -> Vec<Draft> {
     let model = pick_index(rng, &LAYERS).unwrap_or_default();
     let mut out = Vec::new();
     for bar in 0..BARS {
@@ -60,7 +60,7 @@ fn roll_at(rng: &mut Rng, snare: &mut Vec<Draft>, bar: i32) {
 }
 
 /// Les roulements : à la fin de la 8e mesure dans une boucle sur quatre, de la 4e dans une sur dix.
-fn rolls(rng: &mut Rng, snare: &mut Vec<Draft>) {
+pub(super) fn rolls(rng: &mut Rng, snare: &mut Vec<Draft>) {
     if chance(rng, 0.25) {
         roll_at(rng, snare, 7);
     }
@@ -70,7 +70,7 @@ fn rolls(rng: &mut Rng, snare: &mut Vec<Draft>) {
 }
 
 /// Les charlestons du kit de `JayStacks`, dans une boucle sur trois : sa cellule de deux mesures, quatre fois.
-fn hats(rng: &mut Rng, e: f64) -> Vec<Draft> {
+pub(super) fn hats(rng: &mut Rng, e: f64) -> Vec<Draft> {
     if chance(rng, 1.0 / 3.0) {
         repeat(&hat::cell(rng, e).0)
     } else {

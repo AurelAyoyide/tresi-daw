@@ -39,6 +39,16 @@ pub const HOOD4_TRACKS: &[TrackKey] = &[
     TrackKey::Perc,
     TrackKey::Bass808,
 ];
+/// Le hood trap 5 ajoute une charleston ouverte.
+pub const HOOD5_TRACKS: &[TrackKey] = &[
+    TrackKey::Kick,
+    TrackKey::Snare,
+    TrackKey::Clap,
+    TrackKey::Hat,
+    TrackKey::OpenHat,
+    TrackKey::Perc,
+    TrackKey::Bass808,
+];
 /// Sept pistes : trap, rage et super trap.
 pub const SEVEN_TRACKS: &[TrackKey] = &[
     TrackKey::Kick,
