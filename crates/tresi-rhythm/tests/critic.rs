@@ -7,7 +7,7 @@ use tresi_rhythm::{Style, generate, parse_code};
 
 /// Ce que le contrôleur signale mais que l'oreille de l'utilisateur a validé dans un genre : le style, le début du
 /// message, et pourquoi.
-const ACCEPTED: [(&str, &str, &str); 6] = [
+const ACCEPTED: [(&str, &str, &str); 5] = [
     // La drill place ses snares et ses kicks en triolets, hors des croches : c'est son rebond (validée à l'écoute).
     (
         "drill",
@@ -29,10 +29,11 @@ const ACCEPTED: [(&str, &str, &str); 6] = [
         "snare : roulement parti hors d'une croche",
         "snares d'appel de la trap",
     ),
-    // Un vrai défaut, rare (4 boucles sur 100) : deux coups de snare au même tick dans la trap 4. Ses codes sont figés ;
-    // la prochaine version de la trap le corrigera.
-    ("trap", "snare : deux coups au tick", "défaut figé de la trap 4"),
 ];
+
+/// Un vrai défaut de la trap 4 (6,6 % des boucles) : deux coups de snare au même tick. Ses codes sont figés ; la
+/// trap 6 le corrige.
+const FROZEN_TRAP_4: &str = "snare : deux coups au tick";
 
 /// Les codes à contrôler : 100 graines par style, aux trois Énergies ; la trap aussi dans sa version 4, la validée.
 fn codes() -> Vec<String> {
@@ -63,14 +64,12 @@ fn current_engines_make_no_known_mistake() {
     let mut found: BTreeMap<String, (usize, String)> = BTreeMap::new();
     for code in codes() {
         let r = generate(&parse_code(&code).unwrap_or_else(|e| panic!("{code} : {e}")));
-        // La trap 5 n'est pas encore écoutée : ses roulements de charleston restent à corriger (voir `docs/rythmes/TRAP.md`).
-        if r.style == Style::Trap && r.engine_version == 5 {
-            continue;
-        }
         for issue in issues(&r) {
-            if ACCEPTED
-                .iter()
-                .any(|(s, m, _)| *s == r.style.id() && issue.starts_with(m))
+            let frozen = r.style == Style::Trap && r.engine_version == 4 && issue.starts_with(FROZEN_TRAP_4);
+            if frozen
+                || ACCEPTED
+                    .iter()
+                    .any(|(s, m, _)| *s == r.style.id() && issue.starts_with(m))
             {
                 continue;
             }
