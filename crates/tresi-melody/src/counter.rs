@@ -110,7 +110,8 @@ fn round_up(tick: u32) -> u32 {
 }
 
 /// Un degré de la gamme de la mélodie à l'inverse de la mélodie : vers le bas si elle remonte, sinon vers le haut ;
-/// une note de l'accord si elle tombe sur un appui, jamais une note qui frotte contre l'accord.
+/// une note de l'accord si elle tombe sur un appui, jamais une note qui frotte contre l'accord ; sans un tel pas, la
+/// note de l'accord la plus proche.
 fn step_away(cx: &Ctx<'_>, pool: &[Pitch], from: Pitch, rising: bool, at: u32) -> Pitch {
     let scale = cx.melody_scale.scale().classes(cx.harmony.tonic());
     let chord = cx.chord_at(at / STEP_TICKS);
@@ -132,7 +133,11 @@ fn step_away(cx: &Ctx<'_>, pool: &[Pitch], from: Pitch, rising: bool, at: u32) -
             .take(1)
             .collect()
     };
-    toward.first().copied().unwrap_or(from)
+    // sans pas possible, la note de l'accord la plus proche : `from` peut frotter contre un accord qui vient de changer
+    toward.first().copied().unwrap_or_else(|| {
+        let tones = pool.iter().copied().filter(|p| chord.contains(p.class()));
+        tones.min_by_key(|p| (p.distance(from), *p)).unwrap_or(from)
+    })
 }
 
 #[cfg(test)]

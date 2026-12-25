@@ -34,7 +34,8 @@ même boucle de 8 mesures et le même fichier MIDI, octet par octet.
   (ressenti, mouvement, variété, arc, ambitus, rythme), pour les tests et le tri de candidats.
 - `tresi-ecoute` : écrit des boucles complètes en MIDI pour juger la mélodie à l'écoute :
   `cargo run --release -p tresi-ecoute -- ecoute 6` (dossier `ecoute/`, ignoré par git) : un dossier par boucle,
-  avec `complet.mid` et un fichier par instrument à glisser sur un canal d'échantillon (FL Studio…).
+  avec `complet.mid` et un fichier par instrument à glisser sur un canal d'échantillon (FL Studio…). Les boucles
+  d'avant sont effacées d'abord : il ne reste que les nouvelles (les autres fichiers, comme `AVIS.md`, restent).
 - `tresi-lecteur` : la fenêtre d'écoute, `cargo run -p tresi-lecteur`. Elle liste les boucles de `ecoute/`
   (celles qui ont un `complet.mid`) et les joue en boucle : batterie et 808 avec de vrais sons du dossier `Packs` de
   FL Studio (ou du dossier donné dans `TRESI_PACKS`) : `Aurel kits` (KICKS, SNARES, CLAPS, HI HATS, OPEN HATS, PERCS,

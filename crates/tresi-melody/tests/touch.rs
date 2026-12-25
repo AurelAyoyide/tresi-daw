@@ -112,9 +112,11 @@ fn a_replayed_phrase_keeps_its_velocities() {
         let all: Vec<_> = (0..4).map(phrase).collect();
         for (k, p) in all.iter().enumerate().skip(1) {
             let notes = |q: &Vec<(u32, u8, u8)>| q.iter().map(|n| (n.0, n.1)).collect::<Vec<_>>();
-            if let Some(before) = all[..k].iter().find(|q| notes(q) == notes(p)) {
+            if let Some(before) = all[..k].iter().find(|q| common::replays(&notes(q), &notes(p))) {
                 replays += 1;
-                same += u32::from(before == p);
+                // une reprise change une note par mesure (`common::replays`) : les autres gardent leur force
+                let mut kept = before.iter().zip(p).filter(|(a, b)| a.1 == b.1);
+                same += u32::from(kept.all(|(a, b)| a.2 == b.2));
             }
         }
     }

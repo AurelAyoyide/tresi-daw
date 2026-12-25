@@ -1,11 +1,12 @@
 //! La mélodie reprend sa figure comme les boucles mesurées (`docs/mesures/MELODIES-REPRISES.md`), sur la ligne du
 //! dessus (attaques et notes) : la quatrième phrase rejoue une phrase d'avant dans 70 % des 100 mélodies de trap et
-//! des 27 de UK drill ; elle ne garde même pas la première moitié d'une phrase d'avant dans 12 % et 19 %. Avant les
+//! des 27 de UK drill ; elle ne garde même pas la première moitié d'une phrase d'avant dans 12 % et 19 %. Une reprise
+//! change une note par mesure depuis le 2026-12-26 (`common::replays`) : elle compte quand même comme une reprise. Avant les
 //! formes mesurées, le moteur la réécrivait toujours (0 % de reprise, 82 % de phrases neuves).
 
 mod common;
 
-use common::{case, top_line};
+use common::{case, replays, top_line};
 use tresi_style::StyleId;
 
 const SEEDS: u64 = 300;
@@ -18,9 +19,10 @@ fn shares(id: StyleId) -> (f64, f64) {
         let (span, all) = top_line(&case(id.style(), seed, 50, 140));
         let (last, before) = all.split_last().expect("des phrases");
         let rhyme = |p: &Vec<(u32, u8)>| p.iter().copied().filter(|n| n.0 < span / 2).collect::<Vec<_>>();
-        if before.contains(last) {
+        let rhymes = |p: &Vec<(u32, u8)>| replays(&rhyme(p), &rhyme(last));
+        if before.iter().any(|p| replays(p, last)) {
             replayed += 1.0;
-        } else if !before.iter().any(|p| rhyme(p) == rhyme(last)) {
+        } else if !before.iter().any(rhymes) {
             new += 1.0;
         }
     }

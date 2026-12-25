@@ -1,5 +1,6 @@
 //! La mélodie rapide de UK drill (moteur 43) : une cellule de quatre hauteurs, en croches, dans le haut du registre,
-//! sur un rythme d'une mesure qui revient à chaque mesure ; la première note suit l'accord, les autres restent.
+//! sur un rythme d'une mesure qui revient à chaque mesure ; la première note suit l'accord, les autres changent
+//! d'ordre d'une mesure à l'autre (`ORDERS`).
 //!
 //! Remesuré le 2026-12-24 sur les 27 mélodies du kit PRODBYLJS (`docs/mesures/MELODIES-REPRISES.md`) : 8 sont
 //! rapides ; toutes sur la grille des croches, de 4 à 8 attaques par mesure (médiane 5), un seul rythme de mesure dans
@@ -21,6 +22,10 @@ const SALT: u32 = 0x4f53_5449;
 const ENERGY_SHARE: f64 = 0.2;
 /// La part de sa croche que sonne une note : toute (les notes du kit tiennent la croche).
 const GATE: f64 = 1.0;
+/// L'ordre des hauteurs de la cellule dans chaque mesure d'un bloc de quatre : la cellule revient, jamais deux fois
+/// pareille ; dans le second bloc, la dernière note de la mesure monte d'un degré. Une cellule rejouée à l'identique
+/// à chaque mesure « fait type beat » à l'oreille de l'utilisateur (2026-12-26).
+const ORDERS: [[usize; 4]; 4] = [[0, 1, 2, 3], [0, 2, 1, 3], [0, 1, 3, 2], [0, 3, 2, 1]];
 /// L'étendue de la cellule sous le haut du registre, en demi-tons (moteur 43 : du haut moins 2 au haut moins 16).
 const CELL_SPAN: (u8, u8) = (2, 16);
 
@@ -46,8 +51,14 @@ pub(super) fn notes(cx: &Context<'_>) -> Vec<LayerNote> {
         let first = cx.palette.chord_tone_near(&chord, cell[0], None, 12).unwrap_or(cell[0]);
         let last = bar + 1 == bars && breathe && slots.len() > 4;
         let used = if last { &slots[..slots.len() - 2] } else { &slots[..] };
+        let order = ORDERS[narrow::<usize, u32>(bar % 4)];
         for (i, &slot) in used.iter().enumerate() {
-            let pitch = if i % 4 == 0 { first } else { cell[i % 4] };
+            let pitch = if i % 4 == 0 { first } else { cell[order[i % 4]] };
+            let pitch = if bar >= 4 && i + 1 == used.len() {
+                super::replay::shifted(cx, pitch, 1)
+            } else {
+                pitch
+            };
             out.push(note(
                 cx,
                 &mut r,

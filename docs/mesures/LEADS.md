@@ -68,8 +68,37 @@ Toutes les vraies sources sont d'accord sur quatre points, et Tresi était à c�
   arriver, il faut que le rythme du lead écrive des traits de doubles croches, pas qu'on allonge ses notes. C'est le
   prochain gros chantier, à juger à l'oreille.
 - **Le silence de la trap reste à 49 %** contre 9 % chez Billboard, pour la même raison.
-- **Les mesures rejouées note pour note** restent sous les vraies sources (12 à 50 % contre 50 à 75 %).
+- **Les mesures rejouées note pour note** : les vraies sources en ont 50 à 75 %, parce qu'un lead de kit est fait
+  pour tourner en boucle. À l'écoute, l'utilisateur ne veut pas de ces copies (« ça fait type beat », 2026-12-26) :
+  c'est son oreille qui décide, pas les kits. Voir plus bas.
 - **Hood trap et super trap** ont la fiche de mélodie de l'ancienne trap. Aucune source sûre pour les régler.
+
+## Plus de mesures copiées (2026-12-26)
+
+Une phrase reprise (A) devient A' : même rythme, mêmes notes, sauf une note brève par mesure de batterie, d'un ou
+deux degrés, jamais à plus d'une quinte de ses voisines, sur l'accord si elle tombe sur un appui
+(`lead::replay::ornament`). La réponse et la phrase variée, qui recopient le début de l'accroche, font de même. Une
+reprise transposée n'est déjà plus une copie, elle ne change pas. Le motif rapide de UK drill change l'ordre de ses
+notes d'une mesure à l'autre.
+
+Médianes sur 24 boucles par style, mesures de mélodie identiques à une mesure plus tôt :
+
+| Style | Avant | Après |
+| --- | --- | --- |
+| Trap | 37,5 % | 0 % |
+| UK drill | 62,5 % | 12,5 % |
+| Rage | 18,8 % | 12,5 % |
+| Boom bap | 25 % | 12,5 % |
+| Hood trap | 12,5 % | 12,5 % |
+| Super trap | 12,5 % | 12,5 % |
+
+Les 12,5 % qui restent sont une mesure sur huit, en général une mesure presque vide. Les tests de reprise comptent
+maintenant une phrase A' comme une reprise (`tests/common.rs`, `replays`). La trap reprend une phrase transposée à
+10 % (5 % avant) pour rester près du kit (6 mélodies sur 100).
+
+**La batterie, pas encore touchée.** Ses cellules de deux mesures suivent l'ordre A B A B' : les mesures 5 et 6
+rejouent les mesures 1 et 2. Un quart des mesures de batterie est donc une copie (hood trap : 69 %, super trap :
+37,5 %). La changer demande une nouvelle version de chaque moteur de rythme.
 
 Scripts de mesure : hors du dépôt (`leads.py`, `bbfeel.py` dans le dossier de travail), sur les kits extraits dans
 `tresi-sources/`.

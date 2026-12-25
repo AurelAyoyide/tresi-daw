@@ -1,12 +1,12 @@
 //! `tresi-ecoute [dossier] [boucles]` : écrit, pour la drill, le boom bap, la trap et la rage, des boucles complètes en
 //! fichiers MIDI (batterie, basse partagée, mélodie principale, accords et couches du style), pour les juger à
-//! l'écoute.
+//! l'écoute. Les boucles d'avant du dossier sont effacées d'abord : il ne reste que les nouvelles.
 
 mod midi;
 mod session;
 mod tracks;
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use tresi_style::StyleId;
@@ -40,6 +40,13 @@ fn main() -> ExitCode {
         eprintln!("impossible de créer {} : {error}", folder.display());
         return ExitCode::FAILURE;
     }
+    if let Err(error) = clear(&folder) {
+        eprintln!(
+            "impossible d'effacer les anciennes boucles de {} : {error}",
+            folder.display()
+        );
+        return ExitCode::FAILURE;
+    }
     if let Err(error) = std::fs::write(folder.join("LISEZMOI.txt"), GUIDE) {
         eprintln!("impossible d'écrire le guide : {error}");
         return ExitCode::FAILURE;
@@ -56,4 +63,37 @@ fn main() -> ExitCode {
         }
     }
     ExitCode::SUCCESS
+}
+
+/// Efface les boucles d'une écoute précédente : chaque sous-dossier de `folder` qui contient un `complet.mid`. Le reste
+/// du dossier ne bouge pas. Rend le nombre de boucles effacées.
+fn clear(folder: &Path) -> std::io::Result<usize> {
+    let mut gone = 0;
+    for entry in std::fs::read_dir(folder)? {
+        let path = entry?.path();
+        if path.is_dir() && path.join("complet.mid").is_file() {
+            std::fs::remove_dir_all(&path)?;
+            gone += 1;
+        }
+    }
+    Ok(gone)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::clear;
+
+    #[test]
+    fn only_old_loops_are_cleared() {
+        let root = std::env::temp_dir().join(format!("tresi-ecoute-clear-{}", std::process::id()));
+        let (old, other) = (root.join("trap-01"), root.join("mes-notes"));
+        std::fs::create_dir_all(&old).expect("dossier");
+        std::fs::create_dir_all(&other).expect("dossier");
+        std::fs::write(old.join("complet.mid"), b"x").expect("fichier");
+        std::fs::write(other.join("idee.txt"), b"x").expect("fichier");
+        std::fs::write(root.join("LISEZMOI.txt"), b"x").expect("fichier");
+        assert_eq!(clear(&root).expect("effacé"), 1);
+        assert!(!old.exists() && other.join("idee.txt").exists() && root.join("LISEZMOI.txt").exists());
+        std::fs::remove_dir_all(&root).expect("nettoyage");
+    }
 }

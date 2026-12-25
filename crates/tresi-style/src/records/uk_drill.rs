@@ -92,8 +92,8 @@ pub static UK_DRILL: Style = Style {
         // boucles à deux rythmes au plus (kit 82 %), 32 % de boucles entières (kit 35 %), le 2026-12-24
         rhythm_loop_percent: 25,
         kept_rhythm_percent: 10,
-        // les formes sont mesurées sur la reprise note pour note de la ligne du dessus : une reprise reste telle
-        // quelle, même sur d'autres accords
+        // les formes sont mesurées sur la reprise note pour note de la ligne du dessus : une reprise garde ses notes,
+        // même sur d'autres accords, sauf une par mesure (`lead::replay::ornament`, l'oreille de l'utilisateur)
         literal_repeat_percent: 100,
         // mesuré le 2026-12-24 : 27 % des notes tenues du kit sont une 9e, 11e ou 13e, aucune ne frotte ; le moteur
         // en écrivait 7 %. Les reprises et les fins de phrase ne tirent pas : 80 % des appuis tenus en donnent 28 %.

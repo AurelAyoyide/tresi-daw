@@ -7,7 +7,7 @@
 
 mod common;
 
-use common::{case, top_line};
+use common::{case, replays, top_line};
 use tresi_style::StyleId;
 
 const SEEDS: u64 = 300;
@@ -27,7 +27,7 @@ fn shares(id: StyleId) -> (f64, f64, f64) {
     for seed in 0..SEEDS {
         let all = phrases(id, seed);
         let fresh: Vec<bool> = (1..all.len())
-            .filter(|&k| !all[..k].contains(&all[k]))
+            .filter(|&k| !all[..k].iter().any(|p| replays(p, &all[k])))
             .map(|k| rhythm(&all[k]) == rhythm(&all[0]))
             .collect();
         new += real(fresh.len());

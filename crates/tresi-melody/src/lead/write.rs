@@ -185,7 +185,7 @@ fn answer(cx: &Context<'_>, r: &mut Rng, hook: &Written, at: At, kind: Kind) -> 
     let rhyme = cells_at(cx, offset) / 2;
     let shift = [-1, 1, -2, 2, 0][narrow::<usize, i32>(int((r.next_f64() * 5.0).floor()))];
     let kept = hook.hits.iter().zip(&hook.pitches).take_while(|(h, _)| h.cell < rhyme);
-    let prefix: Vec<Pitch> = kept.map(|(_, &p)| shifted(cx, p, shift)).collect();
+    let prefix: Vec<Pitch> = kept.map(|(_, &p)| replay::shifted(cx, p, shift)).collect();
     let contour = if hook.shape.contour == Contour::Ascending {
         Contour::Arch
     } else {
@@ -205,14 +205,6 @@ fn answer(cx: &Context<'_>, r: &mut Rng, hook: &Written, at: At, kind: Kind) -> 
         shape,
         offset: at.offset,
     }
-}
-
-/// `pitch` déplacée de `degrees` degrés dans la gamme de la mélodie.
-pub(super) fn shifted(cx: &Context<'_>, pitch: Pitch, degrees: i32) -> Pitch {
-    let pool = &cx.palette.pool;
-    let index = pool.iter().position(|&p| p == pitch).unwrap_or(pool.len() / 2);
-    let moved = narrow::<i32, usize>(index) + degrees;
-    pool[narrow::<usize, i32>(moved.clamp(0, narrow::<i32, usize>(pool.len()) - 1))]
 }
 
 pub(super) fn compose(
@@ -240,7 +232,13 @@ pub(super) fn compose(
             from_cells: (4 / cx.grid.cell).max(1),
         },
     };
-    pitch::pitches(r, &cx.palette, &phrase, shape, prefix)
+    let pitches = pitch::pitches(r, &cx.palette, &phrase, shape, prefix);
+    // une phrase qui recopie le début d'une autre en change une note par mesure
+    if prefix.is_empty() {
+        pitches
+    } else {
+        replay::ornament(cx, at.offset, hits, pitches)
+    }
 }
 
 /// L'accord qui sonne sur la case `cell` de la boucle.

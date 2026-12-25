@@ -95,14 +95,15 @@ pub static TRAP: Style = Style {
         // phrases neuves gardent le rythme dans 29 % des boucles, certaines dans 16 %
         rhythm_loop_percent: 29,
         kept_rhythm_percent: 10,
-        // les formes sont mesurées sur la reprise note pour note de la ligne du dessus : une reprise reste telle
-        // quelle, même sur d'autres accords
+        // les formes sont mesurées sur la reprise note pour note de la ligne du dessus : une reprise garde ses notes,
+        // même sur d'autres accords, sauf une par mesure (`lead::replay::ornament`, l'oreille de l'utilisateur)
         literal_repeat_percent: 100,
         // mesuré le 2026-12-24 sur les 100 mélodies de JRHITMAKER : écart type des forces 8,7, les temps pas plus
         // forts (78 contre 79) ; 31 mélodies jouées en arrière, 35 % de leurs notes en retard, de 10 à 115 millièmes
         // mesuré le 2026-12-24 : 6 des 100 mélodies du kit rejouent une phrase transposée (le moteur : 1 %) ; 5 % des
-        // reprises sur d'autres accords en donnent 7 %
-        transposed_repeat_percent: 5,
+        // reprises sur d'autres accords en donnaient 7 % ; depuis que les autres reprises changent une note par mesure
+        // (2026-12-26), il en faut 10 % pour rester près du kit
+        transposed_repeat_percent: 10,
         held_tension_percent: 0,
         touch: Touch {
             velocity_spread: 8.7,
