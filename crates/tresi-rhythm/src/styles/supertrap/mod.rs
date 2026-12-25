@@ -49,6 +49,22 @@ fn place(cells: &[Vec<Draft>; 2]) -> Vec<Draft> {
         .collect()
 }
 
+/// Les charlestons de la boucle. Au moteur 2, la seconde moitié rejoue les deux cellules avec, souvent, une autre
+/// seconde mesure.
+fn hat_track(rh: &mut Rng, e: f64, two: bool) -> Vec<Draft> {
+    if !two {
+        return place(&pair(rh, VARIANT_HAT, &mut |r| hat::cell(r, e)));
+    }
+    let cells = pair(rh, VARIANT_HAT, &mut |r| v2::hats(r, e));
+    let answers = [v2::answer(rh, e, &cells[0]), v2::answer(rh, e, &cells[1])];
+    let mut first = place(&cells);
+    first.retain(|n| n.step < f64::from(2 * CELL));
+    let mut second = place(&answers);
+    second.retain(|n| n.step >= f64::from(2 * CELL));
+    first.extend(second);
+    first
+}
+
 /// La snare de la phrase de 4 mesures ; au moteur 2, la seconde snare de chaque cellule par-dessus.
 fn snares(rs: &mut Rng, e: f64, two: bool) -> Vec<Draft> {
     let mut out = snare::snare(rs, e);
@@ -56,6 +72,7 @@ fn snares(rs: &mut Rng, e: f64, two: bool) -> Vec<Draft> {
         let seconds = [v2::second(rs), v2::second(rs)];
         out.extend(place(&seconds));
         sort_by_step(&mut out);
+        v2::land_on_eighths(&mut out);
     }
     out
 }
@@ -70,14 +87,13 @@ pub fn generate(settings: &Settings) -> Rhythm {
     let mut bass = pair(&mut rb, VARIANT_808, &mut |r| low::cell(r, e, root));
     for cell in &mut bass {
         low::hold(&mut rb, cell);
+        if settings.version >= 2 {
+            v2::land_on_eighths(cell);
+        }
     }
     let kicks = [low::kicks(&mut rk, &bass[0]), low::kicks(&mut rk, &bass[1])];
     let two = settings.version >= 2;
-    let hats = if two {
-        pair(&mut rh, VARIANT_HAT, &mut |r| v2::hats(r, e))
-    } else {
-        pair(&mut rh, VARIANT_HAT, &mut |r| hat::cell(r, e))
-    };
+    let hats = hat_track(&mut rh, e, two);
     let opens = if two {
         v2::opens(&mut ro)
     } else {
@@ -89,7 +105,7 @@ pub fn generate(settings: &Settings) -> Rhythm {
         (TrackKey::Kick, straight(place(&kicks))),
         (TrackKey::Clap, straight(place(&[clap.clone(), clap]))),
         (TrackKey::Snare, straight(snares)),
-        (TrackKey::Hat, straight(place(&hats))),
+        (TrackKey::Hat, straight(hats)),
         (TrackKey::OpenHat, straight(place(&[opens.clone(), opens]))),
         (TrackKey::Perc, straight(snare::perc(&mut rp, e))),
         (TrackKey::Bass808, straight(place(&bass))),

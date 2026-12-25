@@ -40,16 +40,37 @@ fn hats_change_pitch_and_sometimes_go_low() {
         );
     }
     assert!(moved >= 270, "boucles où la hauteur change : {moved}");
-    assert!((60..=200).contains(&low), "boucles avec des coups graves : {low}");
+    assert!((100..=280).contains(&low), "boucles avec des coups graves : {low}");
     assert!((40..=120).contains(&plain), "boucles en croches simples : {plain}");
+}
+
+/// La snare et la 808 ne roulent que vers une croche : la note qui suit un coup hors de la grille tombe sur un pas pair.
+#[test]
+fn rolls_land_on_an_eighth() {
+    for r in loops(80) {
+        for key in [TrackKey::Snare, TrackKey::Bass808] {
+            let t: Vec<u32> = r.track(key).unwrap_or_default().iter().map(|n| n.start_tick).collect();
+            for (i, &tick) in t.iter().enumerate() {
+                if !tick.is_multiple_of(STEP) {
+                    let next = t[i + 1..].iter().find(|x| x.is_multiple_of(STEP));
+                    assert!(
+                        next.is_some_and(|x| x.is_multiple_of(2 * STEP)),
+                        "{} {} : {tick}",
+                        r.seed,
+                        key.id()
+                    );
+                }
+            }
+        }
+    }
 }
 
 #[test]
 fn open_hats_stay_rare() {
     for r in loops(50) {
         let opens = r.track(TrackKey::OpenHat).unwrap_or_default().len();
-        // De 0 à 3 par cellule, la même cellule jouée quatre fois.
-        assert!(opens <= 12, "{} : {opens} ouvertes", r.seed);
+        // Une figure fixe de 0 à 2 ouvertes par cellule, la même cellule jouée quatre fois.
+        assert!(opens <= 8, "{} : {opens} ouvertes", r.seed);
     }
 }
 
@@ -58,15 +79,15 @@ fn super_trap_2_codes_replay_their_loop() {
     for (code, expected) in [
         (
             "supertrap-2-1-144-50-0",
-            "c87ce918fb04e98d74057f62ca93a4096950c7c908eebb5579a63128b3ac9ec9",
+            "107c5974254e5fb72fedaf3a2a518c6ed98705171e24ab250cdc90d6d6d432eb",
         ),
         (
             "supertrap-2-118743-130-20-7",
-            "2c8da92d83a0800f04e12dee04ae0d1b09d7f76ed89441bb9ad015fd43b86a76",
+            "709b5bc7f1567de35138af26b46371308a77bf9777ddeb9a148d469263e6a4b6",
         ),
         (
             "supertrap-2-99-170-90-11",
-            "a30c2ba4b9ba2de0709a69dd34190e09742db9da554ea43f9099eb1f4cc4aa66",
+            "1c239dfd39b48f68ecebad7c70c43f53b14489e76cf12e195f93692c68908c77",
         ),
     ] {
         let r = generate(&parse_code(code).expect("code"));

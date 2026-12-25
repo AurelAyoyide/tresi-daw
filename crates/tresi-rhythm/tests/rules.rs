@@ -69,6 +69,28 @@ fn drums_play_one_note_and_only_the_bass_glides() {
     }
 }
 
+/// Tout tombe dans les temps : chaque note part sur une subdivision du temps (double, triple ou quadruple croche,
+/// triolet, sextolet) : un multiple de 15 ticks (jusqu'à la 128e) ou de 20 (triolets et sextolets) à 480 par noire. Seul le boom bap s'en écarte, exprès : son swing
+/// retarde régulièrement les contretemps, le décalage voulu qui reste dans les temps. Vérifié sur les moteurs
+/// actuels : les anciens codes rejouent leur boucle telle quelle.
+#[test]
+fn every_note_falls_on_a_subdivision_of_the_beat() {
+    for (code, r) in all_loops()
+        .into_iter()
+        .filter(|(_, r)| r.style != Style::BoomBap && r.engine_version == r.style.version())
+    {
+        for (key, track) in &r.tracks {
+            for n in track {
+                assert!(
+                    n.start_tick.is_multiple_of(15) || n.start_tick.is_multiple_of(20),
+                    "{code} {} : {n:?}",
+                    key.id()
+                );
+            }
+        }
+    }
+}
+
 #[test]
 fn notes_are_sorted_and_inside_the_loop() {
     for (code, r) in all_loops() {

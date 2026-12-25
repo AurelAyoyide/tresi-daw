@@ -95,6 +95,25 @@ Le moteur 2 (`styles/supertrap/v2.rs`) garde le moteur 1 et change :
 Le lecteur (`tresi-lecteur`) joue maintenant la hauteur des coups, comme un sampler de FL Studio. Les parts et les
 hauteurs sont des choix. La mélodie (synthés saturés en couches) reste à faire avec la phase mélodie.
 
+### Première écoute du moteur 2 (2026-12-26) et ses corrections
+
+Trois boucles sur douze notées « pas bon » : « les roulements de charleston pas tout le temps dans les temps et trop
+répétitifs » (05), « le 2e roulement de snare pas dans les temps pour les 808 » (07), « les ouvertes pas très
+conventionnelles » (08). Les fichiers MIDI montrent que chaque coup tombait sur une vraie subdivision (triolet,
+sextolet) ; ce qui sonnait faux, c'est **où** les roulements partaient : n'importe quel pas, souvent un contretemps,
+pour retomber sur un pas impair, et la même cellule rejouée quatre fois. Corrigé dans le moteur 2 :
+
+- chaque roulement de charleston part d'une croche et dure une croche (parfois une noire) : il retombe sur une
+  croche ; les roulements de 12es de pas, presque un bourdonnement, ne sont plus tirés ;
+- la snare et la 808 ne roulent que vers une croche (`land_on_eighths`) ;
+- la seconde moitié de la boucle retire la seconde mesure de ses cellules de charleston six fois sur dix ;
+- les ouvertes suivent une figure fixe pour la boucle : aucune, une sur le contretemps du 2 ou du 4, ou une par mesure.
+
+Une règle vaut maintenant pour tous les genres (`tests/rules.rs`) : chaque note des moteurs actuels part sur une
+subdivision du temps (multiple de 15 ou de 20 ticks à 480 par noire). Seul le swing du boom bap s'en écarte, exprès.
+La mélodie de la trap et de la UK drill joue certaines notes légèrement en retard (au plus 0,115 temps, mesuré sur
+de vraies mélodies) : c'est le petit décalage voulu, qui reste dans les temps.
+
 ## Ce qui n'est pas vérifié
 
 - **L'écoute du moteur 2** : pas faite.
