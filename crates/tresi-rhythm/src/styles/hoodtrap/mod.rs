@@ -1,5 +1,6 @@
-//! Hood trap (moteurs 1 et 2, genre PAS FINI, voir `docs/rythmes/HOOD-TRAP.md`). Un code `hoodtrap-1-…` rejoue
-//! la boucle du moteur 1 ; le moteur 2 pose le rebond mesuré chez `JSewell` Beats (`bounce.rs`) et un clap sur le 3.
+//! Hood trap (moteurs 1 à 3, genre PAS FINI, voir `docs/rythmes/HOOD-TRAP.md`). Un code `hoodtrap-1-…` ou
+//! `hoodtrap-2-…` rejoue la boucle de son moteur. Le moteur 2 pose le rebond mesuré chez `JSewell` Beats (`bounce.rs`)
+//! sur la snare et la charleston du moteur 1 ; le moteur 3 (`v3.rs`) ne garde que le rebond, comme ses boucles audio.
 //!
 //! Le moteur 1 est mesuré sur les 10 grooves complets à 171 BPM du kit `JayStacksBeats` : le kick et la 808 jouent ensemble, la snare
 //! n'a pas de contretemps fixe mais des accents, des notes fantômes et des roulements, la charleston roule en
@@ -10,6 +11,7 @@ mod hat;
 mod low;
 mod roll;
 mod snare;
+mod v3;
 mod weights;
 
 use tresi_core::rng::Rng;
@@ -50,11 +52,12 @@ fn snare_loop(rng: &mut Rng, e: f64, cell: &[Draft]) -> Vec<Draft> {
     notes
 }
 
-/// Une boucle de hood trap de 8 mesures : cinq pistes au moteur 1, six au moteur 2.
+/// Une boucle de hood trap de 8 mesures : cinq pistes au moteur 1, six au moteur 2, quatre au moteur 3.
 pub fn generate(settings: &Settings) -> Rhythm {
     let tracks = match settings.version {
         1 => v1(settings),
-        _ => v2(settings),
+        2 => v2(settings),
+        _ => v3::tracks(settings),
     }
     .into_iter()
     .map(|(key, notes)| (key, straight(notes)))
