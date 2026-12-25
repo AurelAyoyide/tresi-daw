@@ -13,6 +13,7 @@ use tresi_melody::ensemble::ensemble;
 use tresi_melody::lead::lead;
 use tresi_melody::support::Ctx;
 use tresi_rhythm::{generate, parse_code};
+use tresi_session::drums::Drums;
 use tresi_session::groove::{Groove, Meter, Swing, Tempo};
 use tresi_session::layer::{Layer, Role};
 use tresi_session::request::{Amount, ChordSource, Request, StartFrom, StyleName};
@@ -65,7 +66,15 @@ pub fn case(style: &'static Style, seed: u64, energy: u32, tempo: u32) -> Case {
         chords: ChordSource::Automatic,
     };
     let plan = plan(style, &request, groove).expect("harmonie");
-    let lead = lead(style, &request, groove, &plan.harmony, plan.melody_scale).expect("mélodie");
+    let lead = lead(
+        style,
+        &request,
+        groove,
+        &Drums::none(),
+        &plan.harmony,
+        plan.melody_scale,
+    )
+    .expect("mélodie");
     Case {
         style,
         seed,

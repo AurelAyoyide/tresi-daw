@@ -128,7 +128,7 @@ fn spec<'a>(cx: &'a Context<'_>, r: &mut Rng, offset: u32, kind: Kind) -> Spec<'
     let breath = if kind.closes() { 3 } else { 2 };
     Spec {
         cells,
-        bar_cells: cx.grid.bar_cells,
+        offset,
         weights: &cx.weights,
         attacks,
         breath,

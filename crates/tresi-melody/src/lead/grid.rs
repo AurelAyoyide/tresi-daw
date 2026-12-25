@@ -6,6 +6,7 @@
 
 use tresi_core::convert::narrow;
 use tresi_core::time::STEP_TICKS;
+use tresi_session::drums::Drums;
 use tresi_session::groove::{Feel, Groove};
 use tresi_style::record::{MelodyFeel, Pulse};
 
@@ -95,6 +96,28 @@ pub fn weights(pulse: Pulse, bar_cells: u32) -> Vec<f64> {
                 _ => 1.0,
             };
             base * (1.0 + (factor - 1.0) * PULSE_STRENGTH)
+        })
+        .collect()
+}
+
+/// Combien la mélodie préfère attaquer avec un kick, au-delà de l'habitude de sa place dans la mesure : × 1,10, mesuré
+/// sur les 18 morceaux du kit Billboard qui ont la mélodie et la batterie d'un même titre (`docs/mesures/BILLBOARD.md`).
+/// L'écart est faible (une chance sur onze qu'il vienne du hasard) : **pas fini**, à confirmer sur d'autres titres.
+/// La snare, elle, ne change rien : les mélodies de ces titres ne l'évitent pas et ne la cherchent pas (× 1,01).
+pub const WITH_KICK: f64 = 1.1;
+
+/// Le poids de chaque case de la boucle : celui de sa place dans la mesure (`bar`), appuyé là où la batterie frappe un
+/// kick. Sans batterie, chaque mesure garde les poids de `bar`.
+#[must_use]
+pub fn loop_weights(bar: &[f64], grid: Grid, drums: &Drums) -> Vec<f64> {
+    (0..grid.loop_cells)
+        .map(|cell| {
+            let base = bar
+                .get(narrow::<usize, u32>(cell % grid.bar_cells))
+                .copied()
+                .unwrap_or(1.0);
+            let kick = drums.kicks_in(cell * grid.cell, (cell + 1) * grid.cell) > 0;
+            if kick { base * WITH_KICK } else { base }
         })
         .collect()
 }

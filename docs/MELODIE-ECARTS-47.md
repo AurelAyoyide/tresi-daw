@@ -46,6 +46,17 @@ pas tant qu'un kit d'un autre genre ne les montre pas.
 - Les mesures des vrais kits : les 100 mélodies de trap de JRHITMAKER (`docs/mesures/JRHITMAKER.md`) n'ont servi
   qu'aux gammes ; elles serviront de référence pour la densité, les sauts, l'étendue et la manière de varier.
 - La fenêtre d'écoute (`tresi-lecteur`) pour juger chaque essai.
+- **La mélodie entend la batterie** (2026-12-25, **pas finie**). Le moteur 47 écrivait la mélodie sur le groove seul,
+  sans savoir où tombaient le kick et la snare. Maintenant la batterie lui donne ses coups (`tresi_session::drums`) :
+  chaque case de la boucle pèse un peu plus là où frappe un kick (× 1,1), mesuré sur les 18 morceaux du kit
+  Billboard qui ont mélodie et batterie d'un même titre (`docs/mesures/BILLBOARD.md`) ; la snare ne change rien,
+  ces morceaux ne l'évitent pas. Sur 12 boucles de chaque style, la mélodie attaque 7 % plus souvent avec un kick
+  (`crates/tresi-melody/tests/with_drums.rs`). L'écart mesuré est faible : à confirmer sur d'autres titres.
+- **Dans les deux sens** (`tresi_melody::duo`, réglage `Request::start`). La batterie d'abord : la boucle du code,
+  puis la mélodie qui l'entend. La mélodie d'abord : la mélodie s'écrit seule, puis la batterie est choisie parmi 8
+  boucles du même style, tempo et groove, celle dont les kicks tombent le plus avec ses attaques et les snares le
+  moins (`duo::fit`). Le moteur de rythme ne change pas : la batterie choisie est celle d'un vrai code
+  (`tests/duo.rs`). Les boucles d'écoute alternent les deux sens (`batterie-d-abord`, `melodie-d-abord`).
 
 Chaque point repris sera vérifié par un test et jugé à l'écoute ; le tableau est mis à jour à chaque reprise.
 

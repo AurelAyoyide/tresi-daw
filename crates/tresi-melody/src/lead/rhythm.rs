@@ -21,9 +21,9 @@ pub struct Hit {
 pub struct Spec<'a> {
     /// Les cases de la phrase.
     pub cells: u32,
-    /// Les cases d'une mesure de mélodie.
-    pub bar_cells: u32,
-    /// Le poids de chaque case d'une mesure.
+    /// La première case de la phrase dans la boucle.
+    pub offset: u32,
+    /// Le poids de chaque case de la boucle (sa place dans la mesure et la batterie qui y frappe).
     pub weights: &'a [f64],
     /// Le nombre d'attaques visé.
     pub attacks: usize,
@@ -125,7 +125,7 @@ fn sample(rng: &mut Rng, spec: &Spec<'_>, candidates: &[u32], wanted: usize) -> 
 
 fn weight(spec: &Spec<'_>, cell: u32) -> f64 {
     spec.weights
-        .get(narrow::<usize, u32>(cell % spec.bar_cells))
+        .get(narrow::<usize, u32>(spec.offset + cell))
         .copied()
         .unwrap_or(1.0)
 }

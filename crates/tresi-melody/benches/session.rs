@@ -87,6 +87,7 @@ fn melody(bencher: Bencher, name: &str) {
             id.style(),
             black_box(&request),
             rhythm.groove,
+            &rhythm.drums(),
             &harmony.harmony,
             harmony.melody_scale,
         )
@@ -101,6 +102,7 @@ fn layers(bencher: Bencher, name: &str) {
         id.style(),
         &request,
         rhythm.groove,
+        &rhythm.drums(),
         &harmony.harmony,
         harmony.melody_scale,
     )
