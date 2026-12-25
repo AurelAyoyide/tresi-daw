@@ -34,7 +34,7 @@ pub(super) fn hits(rng: &mut Rng, steps: &[i32], loud: (i32, i32), soft: (i32, i
 }
 
 /// Le coup doux sur le 3 des mesures impaires, dans une boucle sur trois (2 boucles du kit sur 6).
-pub(super) fn soft_three(rng: &mut Rng) -> Vec<Draft> {
+fn soft_three(rng: &mut Rng) -> Vec<Draft> {
     if !chance(rng, 1.0 / 3.0) {
         return Vec::new();
     }

@@ -1,5 +1,5 @@
-//! Le hood trap 4 : le rebond du hood trap 3, de rares roulements de snare et une piste d'effets
-//! (`docs/rythmes/HOOD-TRAP.md`). Les fréquences des roulements et des impacts sont des choix.
+//! Le hood trap 4 : le rebond du hood trap 3, une couche douce et des charlestons mesurées, de rares roulements de
+//! snare et un impact sur le 1 (`docs/rythmes/HOOD-TRAP.md`).
 
 mod common;
 
@@ -46,15 +46,33 @@ fn the_snare_follows_the_kick_outside_its_rare_rolls() {
 }
 
 #[test]
-fn an_impact_opens_the_loop_and_sometimes_its_middle() {
-    let mut middle = 0;
-    for r in loops(50) {
-        let fx = starts(&r, TrackKey::Perc);
-        assert_eq!(fx.first(), Some(&0), "{}", r.seed);
-        assert!(fx == [0] || fx == [0, 4 * BAR], "{} : {fx:?}", r.seed);
-        middle += usize::from(fx.len() == 2);
+fn an_impact_opens_the_loop() {
+    for r in loops(50).take(100) {
+        assert_eq!(starts(&r, TrackKey::Perc), [0], "{}", r.seed);
     }
-    assert!((120..=180).contains(&middle), "impacts au milieu : {middle}");
+}
+
+#[test]
+fn the_soft_layer_follows_the_six_loops() {
+    let (mut none, mut hats) = (0, 0);
+    for r in loops(50) {
+        let soft = starts(&r, TrackKey::Clap);
+        // Les pas permis : le 3 de chaque mesure, les pas 6 et 12 des mesures paires.
+        for t in &soft {
+            let (bar, step) = (t / BAR, t % BAR / STEP);
+            assert!(
+                step == 8 || (bar % 2 == 1 && [6, 12].contains(&step)),
+                "{} : {t}",
+                r.seed
+            );
+        }
+        none += usize::from(soft.is_empty());
+        hats += usize::from(!starts(&r, TrackKey::Hat).is_empty());
+    }
+    // Kit : 3 boucles sur 6 sans couche douce (un peu plus ici : le modèle « certaines mesures » peut n'en tirer
+    // aucune) ; les charlestons dans une boucle sur trois (choisi).
+    assert!((130..=190).contains(&none), "sans couche douce : {none}");
+    assert!((70..=130).contains(&hats), "avec charlestons : {hats}");
 }
 
 #[test]
@@ -63,15 +81,15 @@ fn hood_trap_4_codes_keep_their_loop() {
     for (code, expected) in [
         (
             "hoodtrap-4-1-165-50-0",
-            "d727069d6bd750f2b9b06da935847f5bd428ee146f7f6b901375d3c6788afc38",
+            "8b83b446b7f5d2e3c49042102181fef18d3a6070c3cf3ca0451fb4a33b10be62",
         ),
         (
             "hoodtrap-4-118743-150-20-7",
-            "43523e4361f2f9feb4dcb7307a19c34ff5e0eb5ecd3c7f1bdbb12642c5c79233",
+            "fd532fac868ad8ad90131bc80bafe968aeac24b16b18c681e6c030be8c00966b",
         ),
         (
             "hoodtrap-4-99-180-90-11",
-            "951cb7612eae33a7551381e4c4d32f901729f936e5f2ded8f848512ff7f8ffd8",
+            "1489df0936fc12a1407f6ecda1cf2c105c5d21fcc8e67eb5fe09b84d27f6035c",
         ),
     ] {
         let r = generate(&parse_code(code).unwrap_or_else(|e| panic!("{code} : {e}")));

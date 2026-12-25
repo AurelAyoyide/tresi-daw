@@ -2,6 +2,7 @@
 
 use crate::maturity::Maturity;
 use crate::note::TrackKey;
+use crate::tracks::{FIVE_TRACKS, HOOD_TRACKS, HOOD2_TRACKS, HOOD3_TRACKS, HOOD4_TRACKS, SEVEN_TRACKS};
 use tresi_session::groove::Feel;
 
 /// Un style de rythme.
@@ -31,47 +32,6 @@ pub struct TempoRange {
     /// Tempo par défaut.
     pub default: u32,
 }
-
-const FIVE_TRACKS: &[TrackKey] = &[
-    TrackKey::Kick,
-    TrackKey::Snare,
-    TrackKey::Hat,
-    TrackKey::Perc,
-    TrackKey::Bass808,
-];
-/// Les pistes du hood trap 1 à 4 : le 2 ajoute un clap, le 3 ne garde que le rebond, le 4 ajoute des effets (perc).
-const HOOD_TRACKS: &[TrackKey] = &[
-    TrackKey::Kick,
-    TrackKey::Snare,
-    TrackKey::Hat,
-    TrackKey::OpenHat,
-    TrackKey::Bass808,
-];
-const HOOD2_TRACKS: &[TrackKey] = &[
-    TrackKey::Kick,
-    TrackKey::Clap,
-    TrackKey::Snare,
-    TrackKey::Hat,
-    TrackKey::OpenHat,
-    TrackKey::Bass808,
-];
-const HOOD3_TRACKS: &[TrackKey] = &[TrackKey::Kick, TrackKey::Snare, TrackKey::Clap, TrackKey::Bass808];
-const HOOD4_TRACKS: &[TrackKey] = &[
-    TrackKey::Kick,
-    TrackKey::Snare,
-    TrackKey::Clap,
-    TrackKey::Perc,
-    TrackKey::Bass808,
-];
-const SEVEN_TRACKS: &[TrackKey] = &[
-    TrackKey::Kick,
-    TrackKey::Clap,
-    TrackKey::Snare,
-    TrackKey::Hat,
-    TrackKey::OpenHat,
-    TrackKey::Perc,
-    TrackKey::Bass808,
-];
 
 impl Style {
     /// Tous les styles, dans l'ordre de la page.

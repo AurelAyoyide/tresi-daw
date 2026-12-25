@@ -27,7 +27,7 @@ use crate::styles::common::{BARS, CELL, CELLS, CLAP, chance, groove, rhythm, str
 use crate::ticks::straight;
 
 /// Une cellule jouée quatre fois : ses notes, cellule après cellule.
-fn repeat(cell: &[Draft]) -> Vec<Draft> {
+pub(super) fn repeat(cell: &[Draft]) -> Vec<Draft> {
     (0..CELLS)
         .flat_map(|c| {
             cell.iter().map(move |n| Draft {
