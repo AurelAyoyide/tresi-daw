@@ -1,14 +1,14 @@
 //! La mélodie et la batterie, dans un sens ou dans l'autre (`Request::start`).
 //!
 //! - **La batterie d'abord** : la boucle du code de rythme est jouée telle quelle, puis la mélodie l'entend
-//!   (elle s'appuie sur les kicks et laisse la place aux snares, [`crate::lead::grid::loop_weights`]).
+//!   (elle s'appuie un peu sur les kicks, [`crate::lead::grid::loop_weights`]).
 //! - **La mélodie d'abord** : la mélodie s'écrit seule, puis la batterie qui va le mieux avec elle est choisie parmi
 //!   [`DRUM_CANDIDATES`] boucles du même style, du même tempo et du même groove : celle dont les kicks tombent le plus
-//!   avec ses attaques et les snares le moins. Le moteur de rythme ne change pas : chaque boucle candidate est celle
+//!   avec ses attaques. Le moteur de rythme ne change pas : chaque boucle candidate est celle
 //!   d'un vrai code, que [`Rhythm::seed`] donne.
 //!
-//! Les deux sens jugent l'accord avec la même règle ([`fit`]) ; ses poids sont une convention d'arrangement, pas
-//! encore mesurée : **pas finie**.
+//! Les deux sens jugent l'accord avec la même règle ([`fit`]), mesurée sur 18 vrais morceaux mais encore faible :
+//! **pas finie**.
 
 use tresi_core::convert::narrow;
 use tresi_core::rng::mix_seed;
@@ -30,8 +30,8 @@ pub const DRUM_CANDIDATES: u32 = 8;
 /// Le sel des graines des batteries candidates.
 const DRUM_SALT: u32 = 0x4452_554d;
 
-/// Combien `drums` va avec `lead` : par attaque de la mélodie, un point si un kick frappe au même pas, un point de
-/// moins si c'est une snare ou un clap ; divisé par le nombre d'attaques (0 sans attaque).
+/// Combien `drums` va avec `lead` : la part des attaques de la mélodie qui tombent avec un kick (0 sans attaque). La
+/// snare n'y compte pas : les vrais morceaux ne montrent ni écart ni rapprochement (`docs/mesures/BILLBOARD.md`).
 #[must_use]
 pub fn fit(drums: &Drums, lead: &Layer) -> f64 {
     let notes = lead.notes();
@@ -42,9 +42,7 @@ pub fn fit(drums: &Drums, lead: &Layer) -> f64 {
         .iter()
         .map(|n| {
             let step = (n.start + STEP_TICKS / 2) / STEP_TICKS;
-            let kick = i32::from(drums.kicks_in(step, step + 1) > 0);
-            let snare = i32::from(drums.snares_in(step, step + 1) > 0);
-            kick - snare
+            i32::from(drums.kicks_in(step, step + 1) > 0)
         })
         .sum();
     f64::from(total) / f64::from(narrow::<u32, usize>(notes.len()))

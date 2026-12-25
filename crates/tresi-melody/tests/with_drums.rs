@@ -1,5 +1,5 @@
-//! La mélodie entend la batterie : sur les vraies boucles de chaque style, elle attaque plus souvent avec un kick et
-//! moins souvent sur une snare que la même mélodie écrite sans batterie.
+//! La mélodie entend la batterie : sur les vraies boucles de chaque style, elle attaque plus souvent avec un kick que
+//! la même mélodie écrite sans batterie ; la snare ne change rien (`docs/mesures/BILLBOARD.md`).
 
 use tresi_core::rng::Seed;
 use tresi_core::time::STEP_TICKS;
@@ -89,7 +89,7 @@ fn tally() -> [usize; 4] {
 }
 
 #[test]
-fn the_melody_leans_on_the_kick_and_leaves_the_snare_room() {
+fn the_melody_leans_a_little_on_the_kick_and_ignores_the_snare() {
     let [kick_heard, kick_alone, snare_heard, snare_alone] = tally();
     eprintln!("kicks {kick_heard} / {kick_alone}, snares {snare_heard} / {snare_alone}");
     assert!(
@@ -97,7 +97,7 @@ fn the_melody_leans_on_the_kick_and_leaves_the_snare_room() {
         "kicks : {kick_heard} avec la batterie, {kick_alone} sans"
     );
     assert!(
-        snare_heard * 10 < snare_alone * 9,
-        "snares : {snare_heard} avec la batterie, {snare_alone} sans"
+        snare_heard * 10 > snare_alone * 8 && snare_heard * 10 < snare_alone * 12,
+        "snares : {snare_heard} avec la batterie, {snare_alone} sans (la snare ne doit rien changer)"
     );
 }

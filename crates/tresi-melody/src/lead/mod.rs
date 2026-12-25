@@ -54,7 +54,7 @@ pub const CANDIDATES: u32 = 8;
 const CANDIDATE_SALT: u32 = 0x4341_4e44;
 
 /// La mélodie principale de `request` dans `style`, sur `harmony`, dans la gamme `melody_scale`, avec la batterie
-/// `drums` (elle s'appuie sur ses kicks et laisse la place à ses snares ; [`Drums::none`] l'écrit seule) : la mieux notée de
+/// `drums` (elle s'appuie un peu sur ses kicks ; [`Drums::none`] l'écrit seule) : la mieux notée de
 /// [`CANDIDATES`] versions (à égalité, la première), notées par [`tresi_checks::score`] face au ressenti du style.
 /// Une mélodie rapide (l'ostinato de UK drill, à la part de la fiche) s'écrit seule, sans tri : le tri juge le
 /// ressenti d'une mélodie lente. Toutes les versions ont la forme que tire la graine de la demande : les formes sont mesurées sur les vrais kits,

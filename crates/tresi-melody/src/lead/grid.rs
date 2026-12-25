@@ -100,16 +100,14 @@ pub fn weights(pulse: Pulse, bar_cells: u32) -> Vec<f64> {
         .collect()
 }
 
-/// Combien la mélodie préfère attaquer avec un kick : elle s'appuie dessus. Une convention d'arrangement, pas encore
-/// mesurée (aucun kit n'a la mélodie et la batterie d'un même morceau) : **pas finie**.
-pub const WITH_KICK: f64 = 1.3;
-
-/// Combien la mélodie évite d'attaquer sur un coup de snare ou de clap : elle lui laisse la place, et répond plutôt
-/// dans les trous de la batterie. Même convention, **pas finie**.
-pub const UNDER_SNARE: f64 = 0.6;
+/// Combien la mélodie préfère attaquer avec un kick, au-delà de l'habitude de sa place dans la mesure : × 1,10, mesuré
+/// sur les 18 morceaux du kit Billboard qui ont la mélodie et la batterie d'un même titre (`docs/mesures/BILLBOARD.md`).
+/// L'écart est faible (une chance sur onze qu'il vienne du hasard) : **pas fini**, à confirmer sur d'autres titres.
+/// La snare, elle, ne change rien : les mélodies de ces titres ne l'évitent pas et ne la cherchent pas (× 1,01).
+pub const WITH_KICK: f64 = 1.1;
 
 /// Le poids de chaque case de la boucle : celui de sa place dans la mesure (`bar`), appuyé là où la batterie frappe un
-/// kick, retenu là où elle frappe une snare. Sans batterie, chaque mesure garde les poids de `bar`.
+/// kick. Sans batterie, chaque mesure garde les poids de `bar`.
 #[must_use]
 pub fn loop_weights(bar: &[f64], grid: Grid, drums: &Drums) -> Vec<f64> {
     (0..grid.loop_cells)
@@ -118,15 +116,8 @@ pub fn loop_weights(bar: &[f64], grid: Grid, drums: &Drums) -> Vec<f64> {
                 .get(narrow::<usize, u32>(cell % grid.bar_cells))
                 .copied()
                 .unwrap_or(1.0);
-            let (from, to) = (cell * grid.cell, (cell + 1) * grid.cell);
-            let factor = if drums.snares_in(from, to) > 0 {
-                UNDER_SNARE
-            } else if drums.kicks_in(from, to) > 0 {
-                WITH_KICK
-            } else {
-                1.0
-            };
-            base * factor
+            let kick = drums.kicks_in(cell * grid.cell, (cell + 1) * grid.cell) > 0;
+            if kick { base * WITH_KICK } else { base }
         })
         .collect()
 }
