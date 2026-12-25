@@ -46,6 +46,15 @@ const HOOD_TRACKS: &[TrackKey] = &[
     TrackKey::OpenHat,
     TrackKey::Bass808,
 ];
+/// Le hood trap 2 ajoute un clap.
+const HOOD2_TRACKS: &[TrackKey] = &[
+    TrackKey::Kick,
+    TrackKey::Clap,
+    TrackKey::Snare,
+    TrackKey::Hat,
+    TrackKey::OpenHat,
+    TrackKey::Bass808,
+];
 const SEVEN_TRACKS: &[TrackKey] = &[
     TrackKey::Kick,
     TrackKey::Clap,
@@ -116,10 +125,10 @@ impl Style {
     #[must_use]
     pub const fn version(self) -> u32 {
         match self {
-            Self::BoomBap => 2,
             Self::UkDrill => 3,
             Self::Trap => 5,
-            Self::HoodTrap | Self::Rage | Self::SuperTrap => 1,
+            Self::BoomBap | Self::HoodTrap => 2,
+            Self::Rage | Self::SuperTrap => 1,
         }
     }
 
@@ -127,10 +136,10 @@ impl Style {
     #[must_use]
     pub const fn accepted_versions(self) -> &'static [u32] {
         match self {
-            Self::BoomBap => &[1, 2],
             Self::UkDrill => &[1, 2, 3],
             Self::Trap => &[1, 2, 3, 4, 5],
-            Self::HoodTrap | Self::Rage | Self::SuperTrap => &[1],
+            Self::BoomBap | Self::HoodTrap => &[1, 2],
+            Self::Rage | Self::SuperTrap => &[1],
         }
     }
 
@@ -184,10 +193,11 @@ impl Style {
 
     /// Pistes du style, dans l'ordre de l'export (chacune son canal MIDI).
     #[must_use]
-    pub const fn tracks(self) -> &'static [TrackKey] {
+    pub const fn tracks(self, version: u32) -> &'static [TrackKey] {
         match self {
             Self::UkDrill | Self::BoomBap => FIVE_TRACKS,
-            Self::HoodTrap => HOOD_TRACKS,
+            Self::HoodTrap if version == 1 => HOOD_TRACKS,
+            Self::HoodTrap => HOOD2_TRACKS,
             Self::Trap | Self::Rage | Self::SuperTrap => SEVEN_TRACKS,
         }
     }

@@ -15,15 +15,15 @@ use crate::styles::common::{chance, index, sorted, vel};
 /// Pas toujours accentués : le 1 de la cellule et le 4 de sa 2e mesure (10 cellules sur 10 dans le kit).
 const FIXED: [i32; 2] = [0, 28];
 
-/// Les accents : les deux fixes, puis de 1 à 7 autres ; un pas où joue un kick compte trois fois plus (le kit met
-/// un accent sur un kick une fois sur deux).
-fn accents(rng: &mut Rng, e: f64, kicks: &[i32]) -> Vec<i32> {
+/// Les accents : les fixes, puis assez d'autres pour en avoir de 3 à 9 en tout (au moins les fixes) ; un pas où joue
+/// un kick compte trois fois plus (le kit met un accent sur un kick une fois sur deux).
+fn accents(rng: &mut Rng, e: f64, kicks: &[i32], fixed: &[i32]) -> Vec<i32> {
     let n = count(clamp(round(1.0 + 4.0 * e + 2.0 * rng.next_f64()), 1.0, 7.0));
     let table: Vec<(i32, f64)> = ACCENT
         .iter()
         .map(|&(s, w)| (s, if kicks.contains(&s) { 3.0 * w } else { w }))
         .collect();
-    let mut out: OrderedSet<i32> = FIXED.into_iter().collect();
+    let mut out: OrderedSet<i32> = fixed.iter().copied().collect();
     for _ in 0..80 {
         if out.len() >= n + FIXED.len() {
             break;
@@ -62,7 +62,12 @@ pub fn roll_into(rng: &mut Rng, notes: &mut Vec<Draft>, at: i32) {
 
 /// La snare d'une cellule, en pas de la cellule.
 pub fn cell(rng: &mut Rng, e: f64, kicks: &[i32]) -> Vec<Draft> {
-    let accents = accents(rng, e, kicks);
+    cell_with(rng, e, kicks, &FIXED)
+}
+
+/// La snare d'une cellule, avec ces accents toujours joués.
+pub fn cell_with(rng: &mut Rng, e: f64, kicks: &[i32], fixed: &[i32]) -> Vec<Draft> {
+    let accents = accents(rng, e, kicks, fixed);
     let mut notes: Vec<Draft> = accents
         .iter()
         .map(|&s| Draft::hit(f64::from(s), vel(rng, 116, 127)))
