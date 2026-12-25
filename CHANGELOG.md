@@ -35,6 +35,13 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 - À mi-vitesse, l'entrée et le souffle d'une phrase se comptent au vrai tempo : moins de silence (rage : 32 % au lieu
   de 42 %).
 - La mélodie de trap suit les leads de trap du kit Billboard : 1,76 attaque par seconde au lieu de 1,24. Pas finie.
+- **Plus de mesures copiées dans la mélodie** (« ça fait type beat », l'oreille de l'utilisateur, 2026-12-26). Une
+  phrase reprise, ou qui recopie le début d'une autre, change une note brève dans chaque mesure : A devient A'. Le
+  motif rapide de UK drill change l'ordre de ses notes d'une mesure à l'autre. Les mesures de mélodie rejouées note
+  pour note passent de 37,5 à 0 % en trap, et de 62,5 à 12,5 % en UK drill. Les notes tenues ne bougent pas. Une
+  même graine donne donc encore une autre mélodie.
+- **La contre-mélodie ne frotte plus** quand sa seconde note n'a pas de pas possible : elle prenait la note d'avant,
+  même si l'accord venait de changer. Elle prend maintenant la note de l'accord la plus proche.
 - Une mélodie jouée en arrière du temps se tire une fois par boucle, pas pour chacune des 8 versions comparées.
 - Une même graine donne donc une autre mélodie qu'en 0.1.0 (la batterie, elle, ne change pas).
 - `lead` et `draft` prennent la batterie (`&Drums`) ; `Drums::none()` écrit la mélodie seule, comme avant.
