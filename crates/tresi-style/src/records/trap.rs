@@ -81,12 +81,15 @@ pub static TRAP: Style = Style {
         held: true,
         provenance: Measured,
     },
-    // Moteur 41, mesuré à 145 BPM : 1,24 attaque par seconde, 0,3 s de durée médiane, 40 % de croches, 6 % de notes longues.
+    // PAS FINI. Mesuré le 2026-12-26 sur les 34 leads à une note des morceaux de trap titrés du kit Billboard
+    // (`docs/mesures/LEADS.md`) : 1,76 attaque par seconde, 0,24 s de durée médiane, 50 % de croches ou moins, aucune
+    // note de deux temps. Le moteur 41 suivait les 100 mélodies de JRHITMAKER (1,24 attaque, 0,3 s, 40 %, 6 %), qui
+    // sonnaient « basique » à l'écoute : trop lentes et trop trouées.
     melody: MelodyFeel {
-        attacks_per_second: 1.24,
-        median_seconds: 0.3,
-        short_percent: 40,
-        long_percent: 6,
+        attacks_per_second: 1.76,
+        median_seconds: 0.24,
+        short_percent: 50,
+        long_percent: 2,
         half_time_from_bpm: Some(115),
         // mesuré sur les 100 mélodies de JRHITMAKER (`docs/mesures/MELODIES-REPRISES.md`) : toutes les
         // phrases neuves gardent le rythme dans 29 % des boucles, certaines dans 16 %

@@ -43,3 +43,21 @@ d'une mesure à l'autre.
   « laisser la place à la snare » (× 0,6) est retirée : rien ne la soutient.
 - Le choix de la batterie sous une mélodie écrite d'abord (`duo::fit`) ne compte plus que les kicks.
 - **Pas fini** : 18 titres, c'est peu. À confirmer quand d'autres morceaux complets arriveront.
+
+## Les accords (2026-12-26)
+
+Sur les 29 pistes à accords du kit, contre les 24 boucles d'écoute de chaque style (médianes par boucle ; un accord
+est au moins trois notes attaquées ensemble, à une double croche près).
+
+| Source | Changements d'accord par mesure | Notes par accord | Accords différents par boucle |
+| --- | --- | --- | --- |
+| Billboard | 0,71 | 3,0 | 3 |
+| Tresi trap | 0,88 | 3,5 | 4 |
+| Tresi rage | 0,57 | 3,1 | 4 |
+| Tresi UK drill | 0,75 | 3,0 | 3 |
+| Tresi boom bap | 1,00 | 4,0 | 2 |
+| Tresi hood trap, super trap | 0,57 | 3,5 | 4 |
+
+L'harmonie de Tresi est proche des vrais morceaux : rien à changer. Le boom bap change d'accord à chaque mesure
+entre deux accords de quatre notes (des septièmes), ce qui est l'usage du genre. Ce n'est pas mesuré ici : le kit
+n'a pas de boom bap.

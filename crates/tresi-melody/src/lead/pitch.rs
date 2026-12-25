@@ -12,6 +12,7 @@ use tresi_theory::pc_set::PitchClassSet;
 use tresi_theory::pitch::{Pitch, PitchClass};
 
 use super::rhythm::Hit;
+pub use super::shape::{Cadence, Contour, Shape};
 use super::tension::{self, Tension};
 
 /// Le plus grand saut entre deux notes d'appui, en demi-tons (une quinte).
@@ -24,61 +25,6 @@ pub struct Palette {
     pub pool: Vec<Pitch>,
     /// La tonique.
     pub tonic: PitchClass,
-}
-
-/// Le dessin d'une phrase.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Contour {
-    /// Monte puis redescend.
-    Arch,
-    /// Monte.
-    Ascending,
-    /// Descend.
-    Descending,
-    /// Descend puis remonte.
-    Valley,
-    /// Ondule.
-    Wave,
-}
-
-impl Contour {
-    /// Tous les dessins.
-    pub const ALL: [Self; 5] = [Self::Arch, Self::Ascending, Self::Descending, Self::Valley, Self::Wave];
-
-    /// La hauteur visée à la position `t` (de 0 à 1) de la phrase, de −1 à 1.
-    #[must_use]
-    pub fn at(self, t: f64) -> f64 {
-        use std::f64::consts::PI;
-        match self {
-            Self::Ascending => -0.8 + 1.6 * t,
-            Self::Descending => 0.8 - 1.6 * t,
-            Self::Valley => 0.6 - 1.4 * (PI * t).sin(),
-            Self::Wave => 0.75 * (2.0 * PI * t).sin(),
-            Self::Arch => -0.6 + 1.4 * (PI * t).sin(),
-        }
-    }
-}
-
-/// Comment une phrase se termine.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Cadence {
-    /// Sur une note de l'accord autre que la tonique et la fondamentale : la phrase appelle une suite.
-    Open,
-    /// Sur la tonique, ou la fondamentale si l'accord n'a pas la tonique : la phrase se pose.
-    Close,
-}
-
-/// Ce qui guide les hauteurs d'une phrase.
-#[derive(Clone, Copy, Debug)]
-pub struct Shape {
-    /// Le dessin.
-    pub contour: Contour,
-    /// L'étendue du dessin, en degrés de la gamme.
-    pub span: i32,
-    /// Le décalage du centre, en degrés.
-    pub register: i32,
-    /// La fin.
-    pub cadence: Cadence,
 }
 
 impl Palette {
@@ -94,6 +40,24 @@ impl Palette {
     /// La note de l'accord la plus proche de `target`, à un saut `cap` au plus de `previous` si possible.
     #[must_use]
     pub fn chord_tone_near(&self, chord: &Chord, target: Pitch, previous: Option<Pitch>, cap: u8) -> Option<Pitch> {
+        self.chord_tone_costed(chord, target, previous, cap, 0)
+    }
+
+    /// Comme [`Self::chord_tone_near`], mais rejouer la note d'avant coûte `REPEAT_COST` : une mélodie change de note
+    /// à presque chaque attaque (0 à 4 % de notes répétées dans les vraies mélodies, `docs/mesures/LEADS.md`).
+    #[must_use]
+    pub fn chord_tone_moving(&self, chord: &Chord, target: Pitch, previous: Option<Pitch>, cap: u8) -> Option<Pitch> {
+        self.chord_tone_costed(chord, target, previous, cap, REPEAT_COST)
+    }
+
+    fn chord_tone_costed(
+        &self,
+        chord: &Chord,
+        target: Pitch,
+        previous: Option<Pitch>,
+        cap: u8,
+        repeat: u32,
+    ) -> Option<Pitch> {
         let tones: Vec<Pitch> = self
             .pool
             .iter()
@@ -106,8 +70,12 @@ impl Palette {
             .filter(|p| previous.is_none_or(|q| q.distance(*p) <= cap))
             .collect();
         let list = if near.is_empty() { tones } else { near };
-        let cost =
-            |p: &Pitch| 5 * u32::from(p.distance(target)) + previous.map_or(0, |q| 3 * u32::from(q.distance(*p)));
+        let cost = |p: &Pitch| {
+            let again = previous.is_some_and(|q| q == *p);
+            5 * u32::from(p.distance(target))
+                + previous.map_or(0, |q| 3 * u32::from(q.distance(*p)))
+                + if again { repeat } else { 0 }
+        };
         list.into_iter().min_by_key(cost)
     }
 
@@ -129,7 +97,9 @@ impl Palette {
         let preferred: Vec<Pitch> = reachable.iter().filter(wanted).copied().collect();
         let list = if preferred.is_empty() { reachable } else { preferred };
         let goal = previous.unwrap_or(target);
-        list.into_iter().min_by_key(|p| p.distance(goal))
+        // la note la plus proche de la précédente, sans la rejouer s'il y a une autre note de conclusion
+        list.into_iter()
+            .min_by_key(|p| (previous == Some(*p), p.distance(goal)))
     }
 
     /// `pitch`, ou, sur un accord emprunté, la note altérée de l'accord qu'elle contredirait d'un demi-ton.
@@ -183,12 +153,8 @@ pub fn pitches(rng: &mut Rng, palette: &Palette, phrase: &Phrase<'_>, shape: Sha
     let mut out: Vec<Pitch> = Vec::with_capacity(phrase.hits.len());
     for (i, hit) in phrase.hits.iter().enumerate() {
         let (chord, previous) = (&phrase.chords[i], out.last().copied().or(phrase.before));
-        let t = if last > first {
-            f64::from(hit.cell - first) / f64::from(last - first)
-        } else {
-            0.0
-        };
-        let target = palette.at(center + int(round_half_up(shape.contour.at(t) * f64::from(shape.span) / 2.0)));
+        let target = aim(palette, shape, center, (first, last), hit.cell);
+        let mut stayed = false;
         let pitch = if let Some(&kept) = prefix.get(i) {
             refit(palette, chord, kept, phrase.anchors[i], previous)
         } else if i + 1 == phrase.hits.len() {
@@ -199,14 +165,34 @@ pub fn pitches(rng: &mut Rng, palette: &Palette, phrase: &Phrase<'_>, shape: Sha
             tension::held(palette, chord, target, previous, MAX_LEAP)
         } else if phrase.anchors[i] || out.is_empty() {
             palette
-                .chord_tone_near(chord, target, previous, MAX_LEAP)
+                .chord_tone_moving(chord, target, previous, MAX_LEAP)
                 .unwrap_or(target)
         } else {
-            step(rng, palette, &out, target)
+            let next = step(rng, palette, &out, target);
+            stayed = Some(next) == previous;
+            next
         };
-        out.push(palette.borrow(chord, palette.settle(chord, pitch, hit.length, previous)));
+        let pitch = palette.borrow(chord, palette.settle(chord, pitch, hit.length, previous));
+        let free = !stayed && prefix.get(i).is_none() && i + 1 < phrase.hits.len();
+        out.push(if free && Some(pitch) == previous {
+            palette
+                .chord_tone_costed(chord, target, previous, MAX_LEAP, NEVER_AGAIN)
+                .unwrap_or(pitch)
+        } else {
+            pitch
+        });
     }
     out
+}
+
+/// La note que le contour de `shape` vise à la case `cell`, entre la première et la dernière attaque (`span`).
+fn aim(palette: &Palette, shape: Shape, center: i32, (first, last): (u32, u32), cell: u32) -> Pitch {
+    let t = if last > first {
+        f64::from(cell - first) / f64::from(last - first)
+    } else {
+        0.0
+    };
+    palette.at(center + int(round_half_up(shape.contour.at(t) * f64::from(shape.span) / 2.0)))
 }
 
 /// Une note reprise : gardée telle quelle, sauf sur un appui où elle prend la note de l'accord la plus proche.
@@ -224,6 +210,17 @@ fn refit(palette: &Palette, chord: &Chord, kept: Pitch, anchor: bool, previous: 
     }
 }
 
+/// Le coût de rejouer la note d'avant sur un appui : autant que s'éloigner de quatre demi-tons de la note d'avant.
+const REPEAT_COST: u32 = 12;
+
+/// Le coût qui écarte la note d'avant quand une note la rejoue sans l'avoir tirée (une retouche d'accord, de
+/// frottement ou d'emprunt qui retombe dessus) : la mélodie prend alors la note de l'accord la plus proche.
+const NEVER_AGAIN: u32 = 10_000;
+
+/// La chance qu'un pas rejoue la même note : 3 %, comme les vraies mélodies (0 à 4 %, `docs/mesures/LEADS.md`) ;
+/// le moteur 47 en tirait 12 %.
+const STAY: f64 = 0.03;
+
 /// Un pas dans la gamme vers `target` : la même note (rarement, jamais trois fois), un degré, deux degrés, ou un degré
 /// à rebours.
 fn step(rng: &mut Rng, palette: &Palette, before: &[Pitch], target: Pitch) -> Pitch {
@@ -237,7 +234,7 @@ fn step(rng: &mut Rng, palette: &Palette, before: &[Pitch], target: Pitch) -> Pi
     };
     let repeated = before.len() >= 2 && before[before.len() - 2] == previous;
     let roll = rng.next_f64();
-    let moved = if roll < 0.12 && !repeated {
+    let moved = if roll < STAY && !repeated {
         0
     } else if roll < 0.82 {
         direction

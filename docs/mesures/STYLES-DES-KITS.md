@@ -33,5 +33,8 @@ et le hood trap.
 
 - La 808 de la trap 5 : du kit de ProofOnTheTrack seul, au style sûr.
 - Les gammes de la fiche trap : du kit de JRHITMAKER seul, au style sûr.
+- Le ressenti de la mélodie de trap (attaques par seconde, durées) : des 34 leads à une note des morceaux de trap
+  titrés du kit Billboard (2026-12-26, `LEADS.md`). Les leads de pxnk0r, Misraith et Smash29k, au genre inconnu, ne
+  règlent rien : ils montrent seulement ce que toutes les vraies mélodies font.
 - Rien du kit DEMON DRUMS (vérifié dans le code le 2026-12-24) ; le kit de KC Supreme ne règle plus rien, il est
   devenu un contrôle (le nombre de kicks de la trap 5 suit les stems de la trap 4).
