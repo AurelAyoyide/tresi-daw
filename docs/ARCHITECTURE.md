@@ -14,7 +14,7 @@ Statut : **plan validé par l'utilisateur le 2026-12-23 ; rythme porté** (voir 
   Les conversions entre nombres ne vivent que dans `tresi_core::convert` (fonctions nommées et vérifiées) ;
   clippy refuse toute conversion `as` ailleurs. 11 tests de règles musicales disent quelle règle est cassée.
 
-- Fait : `tresi-core`, `tresi-rhythm` (UK drill 1 à 3, la 3 avec une 808 mesurée, boom bap 1 et 2, trap 1 à 5 et ses 7 pistes, la 5 avec une 808 mesurée, hood trap 1 et 2, mesurés sur les kits JayStacksBeats et JSewell Beats, rage 1, super trap 1 mesurée sur le kit DEMON DRUMS) ; la liaison
+- Fait : `tresi-core`, `tresi-rhythm` (UK drill 1 à 3, la 3 avec une 808 mesurée, boom bap 1 et 2, trap 1 à 5 et ses 7 pistes, la 5 avec une 808 mesurée, hood trap 1 à 3, mesurés sur les kits JayStacksBeats et JSewell Beats, rage 1, super trap 1 mesurée sur le kit DEMON DRUMS) ; la liaison
   navigateur `tresi-wasm` a existé puis a été retirée le 2026-12-23 (voir « Plateformes »).
 - Parité : **2 318 codes** comparés au JavaScript gelé, aucun écart (2 262 codes acceptés : la boucle, le MIDI complet
   et chaque piste seule, octet par octet, les noms de fichiers ; 56 codes refusés avec le même message). Le test a été

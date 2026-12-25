@@ -55,6 +55,8 @@ const HOOD2_TRACKS: &[TrackKey] = &[
     TrackKey::OpenHat,
     TrackKey::Bass808,
 ];
+/// Le hood trap 3 : le rebond seul, kick, snare et 808 ensemble, et un coup doux sur le 3.
+const HOOD3_TRACKS: &[TrackKey] = &[TrackKey::Kick, TrackKey::Snare, TrackKey::Clap, TrackKey::Bass808];
 const SEVEN_TRACKS: &[TrackKey] = &[
     TrackKey::Kick,
     TrackKey::Clap,
@@ -125,9 +127,9 @@ impl Style {
     #[must_use]
     pub const fn version(self) -> u32 {
         match self {
-            Self::UkDrill => 3,
             Self::Trap => 5,
-            Self::BoomBap | Self::HoodTrap => 2,
+            Self::BoomBap => 2,
+            Self::UkDrill | Self::HoodTrap => 3,
             Self::Rage | Self::SuperTrap => 1,
         }
     }
@@ -136,9 +138,9 @@ impl Style {
     #[must_use]
     pub const fn accepted_versions(self) -> &'static [u32] {
         match self {
-            Self::UkDrill => &[1, 2, 3],
             Self::Trap => &[1, 2, 3, 4, 5],
-            Self::BoomBap | Self::HoodTrap => &[1, 2],
+            Self::BoomBap => &[1, 2],
+            Self::UkDrill | Self::HoodTrap => &[1, 2, 3],
             Self::Rage | Self::SuperTrap => &[1],
         }
     }
@@ -162,11 +164,11 @@ impl Style {
                 max: 160,
                 default: 140,
             },
-            // Les 10 grooves complets du kit sont à 171 BPM (85,5 ressentis), ses fichiers seuls de 127 à 155.
+            // Les 10 grooves complets de JayStacks sont à 171 BPM, les 6 boucles audio de JSewell de 158 à 167.
             Self::HoodTrap => TempoRange {
                 min: 140,
                 max: 180,
-                default: 171,
+                default: 165,
             },
             Self::Rage => TempoRange {
                 min: 130,
@@ -197,7 +199,8 @@ impl Style {
         match self {
             Self::UkDrill | Self::BoomBap => FIVE_TRACKS,
             Self::HoodTrap if version == 1 => HOOD_TRACKS,
-            Self::HoodTrap => HOOD2_TRACKS,
+            Self::HoodTrap if version == 2 => HOOD2_TRACKS,
+            Self::HoodTrap => HOOD3_TRACKS,
             Self::Trap | Self::Rage | Self::SuperTrap => SEVEN_TRACKS,
         }
     }

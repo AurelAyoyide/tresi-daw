@@ -1,9 +1,10 @@
-# Rythmique : hood trap (moteurs hood trap 1 et 2)
+# Rythmique : hood trap (moteurs hood trap 1 à 3)
 
-État : **PAS FINI**. Le moteur 1 a été écouté et jugé « pas bon » ; le moteur 2 (2026-12-26) attend l'écoute. Code :
-`hoodtrap-2-graine-tempo-énergie-tonalité`, tempo 140 à 180 (171 par défaut) ; un code `hoodtrap-1-…` rejoue
-toujours sa boucle. Le style vit dans `crates/tresi-rhythm/src/styles/hoodtrap/` ; il appartient à la famille trap.
-Pistes : kick, clap (moteur 2 seulement), snare, charleston, charleston ouverte, 808.
+État : **PAS FINI**. Les moteurs 1 et 2 ont été écoutés et jugés faux (« ce n'est pas le genre ») ; le moteur 3
+(2026-12-26) attend l'écoute. Code : `hoodtrap-3-graine-tempo-énergie-tonalité`, tempo 140 à 180 (165 par défaut) ;
+un code `hoodtrap-1-…` ou `hoodtrap-2-…` rejoue toujours sa boucle. Le style vit dans
+`crates/tresi-rhythm/src/styles/hoodtrap/` ; il appartient à la famille trap. Pistes du moteur 3 : kick, snare,
+clap (un coup doux), 808.
 
 ## La source
 
@@ -119,9 +120,39 @@ Mesures du moteur 2 (24 boucles d'écoute, `tresi-ecoute`) :
 La snare et la charleston restent des cellules répétées : c'est ce que font les fichiers du kit de JayStacks, mais
 la snare répète plus que les percussions de JSewell. À revoir après l'écoute si la boucle sonne encore « type beat ».
 
+## Le moteur hood trap 3 (2026-12-26) : ce que les boucles audio ont montré
+
+**À l'écoute, le moteur 2 n'était « pas le genre »** (l'utilisateur, avec les sons du pack de JSewell chargés dans
+FL Studio). Les 6 boucles audio « Hoodtrapper Drum Loop » du pack HELLSCAPE (158 à 167 BPM, 8 ou 16 mesures) ont
+été découpées en doubles croches et en trois bandes (graves sous 120 Hz, médiums de 180 à 3 000 Hz, aigus au-dessus
+de 7 000 Hz), la montée d'énergie notée à chaque pas. Elles disent toutes la même chose :
+
+- **Toute la batterie frappe ensemble, seulement sur le rebond.** Les trois bandes frappent aux mêmes pas : 0, 6,
+  12 dans les mesures impaires, 4 et 10 dans les paires, avec un coup de plus ici ou là (2, 6, 8, 12, 14), souvent
+  plus doux. Le kick, la 808 et la snare (ou la percussion) sont un seul coup superposé.
+- **Pas de charleston.** Les aigus sont muets entre les coups : pas de charleston continue, pas de roulement, pas
+  d'ouverte.
+- **Pas de snare sur le 3, pas de note fantôme.** Seul un coup doux tombe sur le 3 des mesures impaires, dans deux
+  boucles sur six.
+- **De 5 à 7 coups par paire de mesures.**
+
+Le moteur 1 avait été construit sur les charlestons, les roulements et les notes fantômes du kit de JayStacks ; le
+moteur 2 n'avait changé que le kick et la 808. Le moteur 3 (`styles/hoodtrap/v3.rs`) ne garde que le rebond :
+
+- le kick et la 808 sont ceux du moteur 2 (`bounce.rs`, les figures et les ordres mesurés sur les MIDI de JSewell) ;
+- la snare frappe exactement avec le kick, forte sur le rebond (0, 6, 12, puis 4, 10), plus douce sur les ajouts ;
+- un coup doux (vélocité 48 à 72) sur le 3 des mesures impaires dans une boucle sur trois, sur la piste clap ;
+- aucune charleston ;
+- le tempo par défaut passe de 171 à 165 BPM (les boucles audio de 158 à 167, les MIDI de JSewell de 161 à 172).
+
+Un seul producteur, mais trois sources qui s'accordent : ses MIDI de percussion (le rebond seul, jamais de
+roulement), ses boucles audio, et l'oreille de l'utilisateur, qui y reconnaît ce qu'il entend dans les « type beats ».
+
 ## Ce qui n'est pas vérifié
 
-- **L'écoute du moteur 2** : pas faite. Le genre n'est fini qu'après elle.
+- **L'écoute du moteur 3** : pas faite. Le genre n'est fini qu'après elle.
+- **La mélodie** reprend encore la fiche de la trap : les 9 boucles de mélodie « Hoodtrapper » d'ELYSIUM (audio) ne
+  sont pas mesurées.
 - Un seul kit, un seul producteur, 10 cellules : le tempo (140 à 180) et l'effet de l'Énergie sont des conventions.
 - Le lien entre la charleston et le reste n'est pas mesuré (numéros de fichiers différents).
 - Pas de perc ; le clap du moteur 2 joue dans quatre boucles sur dix, un choix et non une mesure.

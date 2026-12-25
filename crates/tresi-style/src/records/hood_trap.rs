@@ -1,4 +1,4 @@
-//! Hood trap : la base de la trap d'Atlanta sur la batterie du hood trap 1 (171 BPM, 85,5 ressentis). Seule la
+//! Hood trap : la base de la trap d'Atlanta sur la batterie du hood trap 3 (165 BPM, 82,5 ressentis). Seule la
 //! rythmique est mesurée (`docs/rythmes/HOOD-TRAP.md`) ; tout ce qui touche à la mélodie reprend la fiche de la trap,
 //! et devient donc une convention pour ce style, à régler à l'écoute.
 
@@ -22,10 +22,10 @@ pub static HOOD_TRAP: Style = Style {
     label: "Hood trap",
     family: Family::Trap,
     maturity: Maturity::Unfinished,
-    // Tempos de la rythmique hood trap 1 (pas encore écoutée) ; pas de swing.
+    // Tempos de la rythmique hood trap (les boucles audio de JSewell de 158 à 167 BPM) ; pas de swing.
     groove: GrooveSpec {
         tempo: Span { min: 140, max: 180 },
-        default_tempo: 171,
+        default_tempo: 165,
         feel: Feel::HalfTime,
         swing: Span { min: 50, max: 50 },
     },

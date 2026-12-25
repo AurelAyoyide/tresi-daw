@@ -18,6 +18,10 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ### Ajouté
 
+- **Hood trap 3** (`hoodtrap-3-…`, PAS FINI) : mesuré sur les 6 boucles audio « Hoodtrapper » de JSewell Beats, la
+  batterie ne joue plus que le rebond, le kick, la snare et la 808 ensemble, sans charleston ni roulement, avec un
+  coup doux sur le 3 dans une boucle sur trois. Tempo par défaut 165 BPM (171 avant). Les codes `hoodtrap-1-…` et
+  `hoodtrap-2-…` rejouent leur boucle.
 - **Hood trap 2** (`hoodtrap-2-…`, PAS FINI) : le rebond mesuré chez JSewell Beats (pas 0, 6, 12 dans chaque mesure
   impaire, joué en entier dans 65 % des cellules contre 8 % au moteur 1), des mesures paires qui varient dans les
   ordres du kit, la 808 à l'octave par endroits, et un clap sur le 3 dans quatre boucles sur dix. Les codes
