@@ -23,6 +23,9 @@ contrôle ; un kit qui ressemble à un autre sous-genre est gardé à part pour 
 | Reflect (KC Supreme) | **incertain**, plusieurs styles | aucun nom de style ; fichiers de 56 à 179 BPM | contrôle seulement, et seulement les fichiers de 125 à 170 BPM |
 | MIDI DRUM KIT (sans auteur) | **incertain**, styles mélangés | une 808 « DRILL », une charleston « 2 STEP », des « COUNTER » ; pas d'auteur | contrôle seulement, sans le fichier « DRILL » |
 
+| Billboard Drum Kit | **par morceau** : trap surtout, drill de Brooklyn (Pop Smoke), rage (« Miss The Rage », « Vamp Anthem ») | 32 morceaux titrés et connus | le lien mélodie ↔ batterie, mesuré tous styles confondus (`BILLBOARD.md`) ; chaque titre peut servir au style de son artiste, après l'oreille de l'utilisateur |
+| Les 30 autres kits du 2026-12-25 | **à confirmer** | noms de fichiers seulement (`KITS-2026-12-25.md`) | rien avant l'oreille de l'utilisateur |
+
 Les kits d'avant (`docs/mesures/FALCONE.md`, `docs/mesures/JAYSTACKS.md`) ont leur style dans leur page : la drill
 et le hood trap.
 
