@@ -14,6 +14,7 @@ mod ostinato;
 pub mod pitch;
 mod replay;
 pub mod rhythm;
+pub mod shape;
 pub mod tension;
 mod write;
 
