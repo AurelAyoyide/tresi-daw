@@ -7,6 +7,8 @@ use tresi_core::convert::narrow;
 use tresi_core::rng::Rng;
 use tresi_core::weights::pick_index;
 
+use super::run;
+
 /// Une note du rythme : sa case dans la phrase et sa durée, en cases.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Hit {
@@ -41,6 +43,8 @@ pub struct Spec<'a> {
     pub long: f64,
     /// Vrai pour la dernière phrase de la boucle.
     pub last: bool,
+    /// Vrai si la phrase enchaîne un trait (`run`).
+    pub run: bool,
 }
 
 /// `exact` arrondi au hasard selon sa partie décimale, puis une de plus ou de moins une fois sur quatre chacune.
@@ -72,9 +76,12 @@ pub fn phrase(rng: &mut Rng, spec: &Spec<'_>) -> Vec<Hit> {
     let start = in_cells(spec, entry(rng)).min(spec.cells / 2);
     let end = spec.cells - spec.breath;
     let span: Vec<u32> = (start + 1..end.saturating_sub(1)).collect();
+    let run = run::cells(rng, spec, &span);
     let mut onsets = vec![start];
-    onsets.extend(sample(rng, spec, &span, spec.attacks.saturating_sub(1)));
-    durations(rng, spec, &tidy(spec, onsets))
+    onsets.extend(&run);
+    let rest = spec.attacks.saturating_sub(1 + run.len());
+    onsets.extend(sample(rng, spec, &run::around(&span, &run), rest));
+    durations(rng, spec, &tidy(spec, onsets), &run)
 }
 
 /// Le rythme de `hook` repris tel quel par une phrase aux notes neuves, jusqu'au souffle de fin de `spec` : les
@@ -103,9 +110,12 @@ pub fn answer(rng: &mut Rng, spec: &Spec<'_>, hook: &[Hit]) -> Vec<Hit> {
         .filter(|&c| c < rhyme && c + 1 < end)
         .collect();
     let later: Vec<u32> = (rhyme..end.saturating_sub(1)).collect();
-    let wanted = spec.attacks.saturating_sub(onsets.len()).max(1);
-    onsets.extend(sample(rng, spec, &later, wanted));
-    durations(rng, spec, &tidy(spec, onsets))
+    let run = run::cells(rng, spec, &later);
+    let wanted = spec.attacks.saturating_sub(onsets.len() + run.len());
+    let wanted = if run.is_empty() { wanted.max(1) } else { wanted };
+    onsets.extend(&run);
+    onsets.extend(sample(rng, spec, &run::around(&later, &run), wanted));
+    durations(rng, spec, &tidy(spec, onsets), &run)
 }
 
 /// L'entrée, en doubles croches : sur le temps (3 fois sur 10), juste après (une croche ou trois doubles croches), ou
@@ -134,21 +144,22 @@ fn sample(rng: &mut Rng, spec: &Spec<'_>, candidates: &[u32], wanted: usize) -> 
     chosen
 }
 
-fn weight(spec: &Spec<'_>, cell: u32) -> f64 {
+pub(super) fn weight(spec: &Spec<'_>, cell: u32) -> f64 {
     spec.weights
         .get(narrow::<usize, u32>(spec.offset + cell))
         .copied()
         .unwrap_or(1.0)
 }
 
-/// Rangées, sans doublon, jamais plus de trois doubles croches de suite, sans trou de plus de deux temps, et la
+/// Rangées, sans doublon, jamais plus de trois doubles croches de suite (une croche d'écart, en mi-vitesse, n'est
+/// pas une double croche : un trait y garde ses notes), sans trou de plus de deux temps, et la
 /// dernière attaque près de la fin de la phrase.
 fn tidy(spec: &Spec<'_>, mut onsets: Vec<u32>) -> Vec<u32> {
     onsets.sort_unstable();
     onsets.dedup();
     let mut i = 3;
     while i < onsets.len() {
-        if onsets[i] - onsets[i - 3] == 3 {
+        if (onsets[i] - onsets[i - 3]) * spec.cell == 3 {
             onsets.remove(i - 1);
         } else {
             i += 1;
@@ -179,9 +190,9 @@ fn best(spec: &Spec<'_>, from: u32, to: u32) -> u32 {
 }
 
 /// Chaque note tient jusqu'à la suivante, sans dépasser `hold` (sauf une note longue, au hasard de `long`), sauf si
-/// elle est piquée ; la dernière tient jusqu'au
-/// souffle, de deux cases à `hold`.
-fn durations(rng: &mut Rng, spec: &Spec<'_>, onsets: &[u32]) -> Vec<Hit> {
+/// elle est piquée (jamais une note du trait `run`, qui reste liée) ; la dernière tient jusqu'au souffle, de deux
+/// cases à `hold`.
+fn durations(rng: &mut Rng, spec: &Spec<'_>, onsets: &[u32], run: &[u32]) -> Vec<Hit> {
     let end = spec.cells - spec.breath;
     let last = onsets.len().saturating_sub(1);
     onsets
@@ -193,7 +204,7 @@ fn durations(rng: &mut Rng, spec: &Spec<'_>, onsets: &[u32]) -> Vec<Hit> {
             let length = if i == last {
                 let hold = spec.hold + u32::from(spec.last);
                 end.saturating_sub(cell).clamp(2, hold.max(2)).min(spec.cells - cell)
-            } else if room >= 2 && rng.next_f64() < spec.staccato {
+            } else if room >= 2 && !run.contains(&cell) && rng.next_f64() < spec.staccato {
                 1
             } else if room > spec.hold && rng.next_f64() < spec.long {
                 room

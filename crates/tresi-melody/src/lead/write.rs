@@ -138,6 +138,8 @@ fn spec<'a>(cx: &'a Context<'_>, r: &mut Rng, offset: u32, kind: Kind) -> Spec<'
         hold: cx.grid.hold(),
         long: (LONG_REACH * f64::from(feel.long_percent) / 100.0).min(0.9),
         last: offset + cells >= cx.grid.loop_cells,
+        // sans traits dans la fiche, rien n'est tiré : la mélodie reste celle d'avant
+        run: feel.run_percent > 0 && r.next_f64() < f64::from(feel.run_percent) / 100.0,
     }
 }
 

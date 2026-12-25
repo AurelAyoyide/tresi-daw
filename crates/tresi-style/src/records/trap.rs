@@ -90,10 +90,14 @@ pub static TRAP: Style = Style {
         median_seconds: 0.24,
         short_percent: 50,
         long_percent: 2,
+        // mesuré le 2026-12-26 sur les leads de trap titrés du kit Billboard (`docs/mesures/LEADS.md`) : la moitié de
+        // leurs notes sont dans un trait, environ un trait par phrase de deux mesures
+        run_percent: 80,
         half_time_from_bpm: Some(115),
         // mesuré sur les 100 mélodies de JRHITMAKER (`docs/mesures/MELODIES-REPRISES.md`) : toutes les
-        // phrases neuves gardent le rythme dans 29 % des boucles, certaines dans 16 %
-        rhythm_loop_percent: 29,
+        // phrases neuves gardent le rythme dans 29 % des boucles, certaines dans 16 % ; depuis les traits (2026-12-26),
+        // deux phrases tombent plus souvent sur le même rythme d'elles-mêmes : 18 % suffisent pour en donner autant
+        rhythm_loop_percent: 18,
         kept_rhythm_percent: 10,
         // les formes sont mesurées sur la reprise note pour note de la ligne du dessus : une reprise garde ses notes,
         // même sur d'autres accords, sauf une par mesure (`lead::replay::ornament`, l'oreille de l'utilisateur)
