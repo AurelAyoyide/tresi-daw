@@ -54,7 +54,7 @@ pub(crate) const fn of(style: Style) -> Maturity {
             ],
         },
         Style::HoodTrap => Maturity::Unfinished {
-            missing: "moteurs 1 et 2 jugés faux à l'écoute, moteur 3 pas encore écouté ; deux kits (JayStacksBeats, JSewell Beats), sans morceau titré",
+            missing: "moteurs 1 et 2 jugés faux à l'écoute, moteur 3 proche, moteur 4 pas encore écouté ; deux kits (JayStacksBeats, JSewell Beats), sans morceau titré",
             doc: "docs/rythmes/HOOD-TRAP.md",
         },
         Style::SuperTrap => Maturity::Unfinished {

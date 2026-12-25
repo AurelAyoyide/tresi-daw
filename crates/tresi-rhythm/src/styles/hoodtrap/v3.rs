@@ -23,7 +23,7 @@ fn on_bounce(step: i32) -> bool {
 }
 
 /// Les coups d'une piste qui suit le rebond : forts sur le rebond, plus doux sur les ajouts.
-fn hits(rng: &mut Rng, steps: &[i32], loud: (i32, i32), soft: (i32, i32)) -> Vec<Draft> {
+pub(super) fn hits(rng: &mut Rng, steps: &[i32], loud: (i32, i32), soft: (i32, i32)) -> Vec<Draft> {
     steps
         .iter()
         .map(|&s| {
@@ -34,7 +34,7 @@ fn hits(rng: &mut Rng, steps: &[i32], loud: (i32, i32), soft: (i32, i32)) -> Vec
 }
 
 /// Le coup doux sur le 3 des mesures impaires, dans une boucle sur trois (2 boucles du kit sur 6).
-fn soft_three(rng: &mut Rng) -> Vec<Draft> {
+pub(super) fn soft_three(rng: &mut Rng) -> Vec<Draft> {
     if !chance(rng, 1.0 / 3.0) {
         return Vec::new();
     }
