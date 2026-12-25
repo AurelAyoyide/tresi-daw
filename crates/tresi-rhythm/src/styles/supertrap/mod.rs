@@ -1,4 +1,4 @@
-//! Super trap (moteur 1, genre PAS FINI : pas encore écouté, voir `docs/rythmes/SUPER-TRAP.md`).
+//! Super trap (moteurs 1 et 2, voir `docs/rythmes/SUPER-TRAP.md` ; le moteur 2 est dans `v2.rs`).
 //! Mesuré sur le kit DEMON DRUMS de `YUNGVLONESMOK`, que l'utilisateur reconnaît comme de la super trap : une 808
 //! courte qui monte en fin de cellule, une charleston très dense qui roule en sextolets et en triolets de doubles
 //! croches, le clap sur le 3, une snare de remplissage sur une phrase de 4 mesures. Le kit n'a pas de kick.
@@ -6,6 +6,7 @@
 mod hat;
 mod low;
 mod snare;
+mod v2;
 mod weights;
 
 use tresi_core::rng::Rng;
@@ -48,6 +49,17 @@ fn place(cells: &[Vec<Draft>; 2]) -> Vec<Draft> {
         .collect()
 }
 
+/// La snare de la phrase de 4 mesures ; au moteur 2, la seconde snare de chaque cellule par-dessus.
+fn snares(rs: &mut Rng, e: f64, two: bool) -> Vec<Draft> {
+    let mut out = snare::snare(rs, e);
+    if two {
+        let seconds = [v2::second(rs), v2::second(rs)];
+        out.extend(place(&seconds));
+        sort_by_step(&mut out);
+    }
+    out
+}
+
 /// Une boucle de super trap de 8 mesures, sept pistes.
 pub fn generate(settings: &Settings) -> Rhythm {
     let e = settings.e();
@@ -60,13 +72,23 @@ pub fn generate(settings: &Settings) -> Rhythm {
         low::hold(&mut rb, cell);
     }
     let kicks = [low::kicks(&mut rk, &bass[0]), low::kicks(&mut rk, &bass[1])];
-    let hats = pair(&mut rh, VARIANT_HAT, &mut |r| hat::cell(r, e));
-    let opens = hat::opens(&mut ro, e);
+    let two = settings.version >= 2;
+    let hats = if two {
+        pair(&mut rh, VARIANT_HAT, &mut |r| v2::hats(r, e))
+    } else {
+        pair(&mut rh, VARIANT_HAT, &mut |r| hat::cell(r, e))
+    };
+    let opens = if two {
+        v2::opens(&mut ro)
+    } else {
+        hat::opens(&mut ro, e)
+    };
     let clap = snare::clap(&mut rc);
+    let snares = snares(&mut rs, e, two);
     let tracks = vec![
         (TrackKey::Kick, straight(place(&kicks))),
         (TrackKey::Clap, straight(place(&[clap.clone(), clap]))),
-        (TrackKey::Snare, straight(snare::snare(&mut rs, e))),
+        (TrackKey::Snare, straight(snares)),
         (TrackKey::Hat, straight(place(&hats))),
         (TrackKey::OpenHat, straight(place(&[opens.clone(), opens]))),
         (TrackKey::Perc, straight(snare::perc(&mut rp, e))),

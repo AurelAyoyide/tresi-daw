@@ -120,11 +120,12 @@ fn read(data: &[f64], pos: f64) -> f64 {
     }
 }
 
-/// Les coups de batterie : l'échantillon entier (deux secondes au plus) ; une ouverte s'arrête au coup suivant.
+/// Les coups de batterie : l'échantillon entier (deux secondes au plus), joué plus aigu ou plus grave quand la note
+/// s'écarte de do 5 (comme un sampler de FL Studio) ; une ouverte s'arrête au coup suivant.
 fn drums(out: &mut [f64], clock: &Clock, part: &Part, s: &Sample, gain: f64, choke: bool) {
-    let step = f64::from(s.rate) / clock.rate;
-    let full = count((real(s.data.len()) / step).min(2.0 * clock.rate).floor());
     for (i, n) in part.notes.iter().enumerate() {
+        let step = f64::from(s.rate) / clock.rate * 2f64.powf((f64::from(n.key) - 60.0) / 12.0);
+        let full = count((real(s.data.len()) / step).min(2.0 * clock.rate).floor());
         let start = clock.at(n.start);
         let span = match part.notes.get(i + 1) {
             Some(next) if choke => clock.at(next.start).saturating_sub(start).min(full),

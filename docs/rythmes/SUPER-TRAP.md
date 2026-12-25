@@ -1,7 +1,7 @@
 # Rythmique : super trap (moteur super trap 1)
 
-**PAS FINIE** : pas encore écoutée ; un seul kit, sans morceau titré ni kick. Code :
-`supertrap-1-graine-tempo-énergie-tonalité`, tempo 130 à 170 (144 par défaut). Moteur :
+**PAS FINIE** : moteur 1 écouté le 2026-12-26 (« ça y ressemble assez »), moteur 2 pas encore écouté. Code :
+`supertrap-2-graine-tempo-énergie-tonalité`, tempo 130 à 170 (144 par défaut). Moteur :
 `crates/tresi-rhythm/src/styles/supertrap/`. Test : `crates/tresi-rhythm/tests/supertrap.rs`.
 
 ## La source
@@ -67,13 +67,38 @@ Places de la 808 (en % des départs) : le 1 (17), 20 (14), 12 (12), 6 (10), 26 (
 | Snare par mesure | 3,2 | 2,2 | 3,4 | 4,4 |
 | Ouvertes par mesure | 5,75 | 2,7 | 4,5 | 6,2 |
 
+## L'écoute et deux vidéos de recette : le moteur 2 (2026-12-26)
+
+L'utilisateur a écouté 12 boucles du moteur 1 et les a comparées à des super traps sur YouTube : « ça y ressemble
+assez » ; les mélodies de super trap sont « grésillantes », et les charlestons sont nombreuses. Les sites écrits ne
+définissent toujours pas le genre ; deux vidéos « how to make supertrap » (94 000 et 52 000 vues, 153 et 154 BPM) ont
+été relevées image par image :
+
+| | Vidéo 1 | Vidéo 2 | Moteur 1 |
+| --- | --- | --- | --- |
+| Charlestons | denses, roulements, **chaque coup à une hauteur différente**, roulements qui glissent | croches régulières | denses, roulements, hauteur fixe |
+| Ouvertes | une toutes les 2 à 4 mesures | aucune | 4,5 par mesure |
+| Snare, clap | un coup sur le 3, une seconde snare de temps en temps | clap régulier | clap sur le 3, snare de remplissage |
+| 808 | une longue et grave, une rapide qui bégaie et glisse | courtes, sauts d'octave | courtes, bégaiements |
+| Mélodie | synthé, nappe, pluck en croches, lead | nappe, arpège, lead en accords (Serum), cloches | celle de la trap |
+
+Le moteur 2 (`styles/supertrap/v2.rs`) garde le moteur 1 et change :
+
+- **la hauteur des charlestons** : chaque cellule tire la sienne autour de do 5, un coup sur quatre s'en écarte, les
+  roulements glissent d'un demi-ton par coup ;
+- **des coups graves** (la couche « LOW CUT HI HAT » du kit) : quatre cellules sur dix, les roulements descendent
+  d'une quinte ou d'une octave à partir de leur troisième coup ;
+- **des croches simples** dans une cellule sur quatre, sans roulement (vidéo 2) ;
+- **de 0 à 3 ouvertes par cellule** au lieu de 2 à 16 ;
+- **une seconde snare** sur le 2 ou le 4 de la seconde mesure, une cellule sur deux (vidéo 1).
+
+Le lecteur (`tresi-lecteur`) joue maintenant la hauteur des coups, comme un sampler de FL Studio. Les parts et les
+hauteurs sont des choix. La mélodie (synthés saturés en couches) reste à faire avec la phase mélodie.
+
 ## Ce qui n'est pas vérifié
 
-- **L'écoute** : pas faite. Le genre n'est fini qu'après elle.
+- **L'écoute du moteur 2** : pas faite.
 - **Le kick** : supposé, comme en rage.
 - Un seul kit, un seul producteur, aucun morceau titré ; le tempo (130 à 170, 144 par défaut) suit les tempos du
   kit (charlestons à 144, claps à 156).
 - Le lien entre les pistes n'est pas mesuré (fichiers séparés).
-- La seconde couche de charleston du kit (les 8 « LOW CUT HI HAT », plus graves et qui roulent davantage) n'est
-  pas jouée.
-- La hauteur des charlestons : le kit en change dans presque tous ses fichiers, Tresi les garde sur do 5.

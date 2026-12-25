@@ -52,6 +52,12 @@ fn drums_play_one_note_and_only_the_bass_glides() {
                     if let Some(from) = n.glide_from {
                         assert!(from != n.midi && (from - n.midi).abs() <= 12, "{code} : glissé {n:?}");
                     }
+                } else if *key == TrackKey::Hat && r.style == Style::SuperTrap && r.engine_version >= 2 {
+                    // Les charlestons de la super trap 2 changent de hauteur, d'une octave au plus.
+                    assert!(
+                        (n.midi - DRUM_NOTE).abs() <= 12 && n.glide_from.is_none(),
+                        "{code} : {n:?}"
+                    );
                 } else {
                     assert_eq!((n.midi, n.glide_from), (DRUM_NOTE, None), "{code} {} : {n:?}", key.id());
                 }

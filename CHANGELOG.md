@@ -18,6 +18,9 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ### Ajouté
 
+- **Super trap 2** (`supertrap-2-…`, PAS FINIE) : des charlestons qui changent de hauteur, des coups graves dans les
+  roulements, des croches simples une cellule sur quatre, peu d'ouvertes, une seconde snare. Le lecteur joue la
+  hauteur des coups. Les codes `supertrap-1-…` rejouent leur boucle.
 - **Hood trap 6** (`hoodtrap-6-…`) : les retouches de l'écoute du hood trap 5 (27 boucles bonnes sur 30) : toujours
   un peu de clap, moins de coups forts, des pages de deux mesures qui diffèrent, des charlestons sans roulement et
   moins d'ouvertes. Les codes `hoodtrap-1-…` à `hoodtrap-5-…` rejouent leur boucle.
