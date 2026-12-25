@@ -54,9 +54,15 @@ pas tant qu'un kit d'un autre genre ne les montre pas.
   (`crates/tresi-melody/tests/with_drums.rs`). L'écart mesuré est faible : à confirmer sur d'autres titres.
 - **Dans les deux sens** (`tresi_melody::duo`, réglage `Request::start`). La batterie d'abord : la boucle du code,
   puis la mélodie qui l'entend. La mélodie d'abord : la mélodie s'écrit seule, puis la batterie est choisie parmi 8
-  boucles du même style, tempo et groove, celle dont les kicks tombent le plus avec ses attaques et les snares le
-  moins (`duo::fit`). Le moteur de rythme ne change pas : la batterie choisie est celle d'un vrai code
+  boucles du même style, tempo et groove, celle dont les kicks tombent le plus avec ses attaques (`duo::fit` ; la
+  snare ne compte pas, comme dans le kit Billboard). Le moteur de rythme ne change pas : la batterie choisie est celle d'un vrai code
   (`tests/duo.rs`). Les boucles d'écoute alternent les deux sens (`batterie-d-abord`, `melodie-d-abord`).
+- **Une mélodie moins « basique »** (2026-12-26, **pas finie**), mesurée contre 5 sources de vraies mélodies
+  (`docs/mesures/LEADS.md`). Le moteur 47 rejouait la même note dans 17 à 25 % des attaques (les vraies : 0 à 4 %) ;
+  il n'en rejoue plus que 9 à 14 %. À mi-vitesse, ses silences d'entrée et de fin de phrase doublaient ; ils se
+  comptent au vrai tempo. La trap suit les 34 leads de trap du kit Billboard (1,76 attaque par seconde au lieu de
+  1,24). Reste le plus gros écart : les vraies mélodies jouent lié, en traits rapides ; Tresi laisse un silence
+  derrière deux notes sur trois.
 
 Chaque point repris sera vérifié par un test et jugé à l'écoute ; le tableau est mis à jour à chaque reprise.
 
