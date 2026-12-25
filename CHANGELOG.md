@@ -18,6 +18,9 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ### Ajouté
 
+- **Hood trap 4** (`hoodtrap-4-…`, PAS FINI) : le hood trap 3 avec de rares roulements de snare en fin de phrase et
+  une piste d'effets (un impact sur le 1, parfois au milieu), où poser les impacts et les vox du pack. Les codes
+  `hoodtrap-1-…` à `hoodtrap-3-…` rejouent leur boucle.
 - **Hood trap 3** (`hoodtrap-3-…`, PAS FINI) : mesuré sur les 6 boucles audio « Hoodtrapper » de JSewell Beats, la
   batterie ne joue plus que le rebond, le kick, la snare et la 808 ensemble, sans charleston ni roulement, avec un
   coup doux sur le 3 dans une boucle sur trois. Tempo par défaut 165 BPM (171 avant). Les codes `hoodtrap-1-…` et

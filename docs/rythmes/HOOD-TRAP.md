@@ -1,10 +1,10 @@
-# Rythmique : hood trap (moteurs hood trap 1 à 3)
+# Rythmique : hood trap (moteurs hood trap 1 à 4)
 
-État : **PAS FINI**. Les moteurs 1 et 2 ont été écoutés et jugés faux (« ce n'est pas le genre ») ; le moteur 3
-(2026-12-26) attend l'écoute. Code : `hoodtrap-3-graine-tempo-énergie-tonalité`, tempo 140 à 180 (165 par défaut) ;
-un code `hoodtrap-1-…` ou `hoodtrap-2-…` rejoue toujours sa boucle. Le style vit dans
-`crates/tresi-rhythm/src/styles/hoodtrap/` ; il appartient à la famille trap. Pistes du moteur 3 : kick, snare,
-clap (un coup doux), 808.
+État : **PAS FINI**. Les moteurs 1 et 2 ont été écoutés et jugés faux (« ce n'est pas le genre ») ; le moteur 3 « y
+ressemble fortement » à l'écoute (2026-12-26), avec trop peu de variations ; le moteur 4 attend l'écoute. Code :
+`hoodtrap-4-graine-tempo-énergie-tonalité`, tempo 140 à 180 (165 par défaut) ; un code `hoodtrap-1-…` à
+`hoodtrap-3-…` rejoue toujours sa boucle. Le style vit dans `crates/tresi-rhythm/src/styles/hoodtrap/` ; il
+appartient à la famille trap. Pistes du moteur 4 : kick, snare, clap (un coup doux), FX (sur la piste perc), 808.
 
 ## La source
 
@@ -148,9 +148,35 @@ moteur 2 n'avait changé que le kick et la 808. Le moteur 3 (`styles/hoodtrap/v3
 Un seul producteur, mais trois sources qui s'accordent : ses MIDI de percussion (le rebond seul, jamais de
 roulement), ses boucles audio, et l'oreille de l'utilisateur, qui y reconnaît ce qu'il entend dans les « type beats ».
 
+## Le moteur hood trap 4 (2026-12-26) : ce qu'il y a autour de la batterie
+
+L'utilisateur a jugé le moteur 3 très proche du genre, mais s'étonnait qu'il n'y ait « qu'un kick, une snare, et
+puis rien », et proposait quelques roulements. Recherche faite (guides de production, contenus des kits) :
+
+- **La batterie seule est bien aussi nue** dans les 6 boucles du pack : ce qui remplit l'espace est ailleurs.
+- **Les voix découpées** (« vox ») sont le gros manque : le pack HELLSCAPE en a 28, un kit hood trap gratuit en
+  annonce 36, et les guides les placent dans les trous de la batterie. Tresi n'écrit pas d'audio.
+- **Les effets** : le pack a 24 FX (impacts, montées, coups de feu, « Use for Bounce », « Snare Roll FX »,
+  « Open Hat FX »), et les guides conseillent montées et roulements de snare pour les transitions.
+- **La mélodie** vient souvent d'un sample sombre ou « cinématique » ; la 808 est saturée (un réglage du son, pas
+  des notes).
+- Le guide de Soundtrap décrit une snare sur le 2 et le 4 et des charlestons qui roulent : c'est la trap en
+  général, contredit par les boucles du pack, donc écarté.
+
+Le moteur 4 (`styles/hoodtrap/v4.rs`) garde le moteur 3 et ajoute :
+
+- **un roulement de snare rare et court** en triples croches sur les deux derniers pas d'une mesure (sur les quatre
+  une fois sur trois) : à la fin de la 8e mesure dans une boucle sur quatre, de la 4e dans une sur dix ;
+- **une piste d'effets** (la piste perc, nommée « FX », fichier `fx` dans `tresi-ecoute`) : un impact sur le 1 de
+  la boucle, et sur le 1 de la 5e mesure dans une boucle sur deux. On y pose un impact ou une vox du pack.
+
+Ces fréquences sont des choix, à régler à l'écoute.
+
 ## Ce qui n'est pas vérifié
 
-- **L'écoute du moteur 3** : pas faite. Le genre n'est fini qu'après elle.
+- **L'écoute du moteur 4** : pas faite. Le genre n'est fini qu'après elle.
+- **Les variations** : un seul producteur (15 MIDI, 6 boucles audio). D'autres boucles ou MIDI de hood trap
+  élargiraient les figures.
 - **La mélodie** reprend encore la fiche de la trap : les 9 boucles de mélodie « Hoodtrapper » d'ELYSIUM (audio) ne
   sont pas mesurées.
 - Un seul kit, un seul producteur, 10 cellules : le tempo (140 à 180) et l'effet de l'Énergie sont des conventions.
