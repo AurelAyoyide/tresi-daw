@@ -71,6 +71,23 @@ Deux fichiers ne font pas une règle : le hood trap 1 ne change pas. Ils disent 
 être bien plus clairsemée que dans le kit JayStacksBeats, et que le tempo monte au-delà des 180 du moteur. C'est à
 garder pour un hood trap 2, si un kit avec des grooves complets de Flint ou de Detroit arrive.
 
+## L'écoute et deux nouveaux kits (2026-12-26)
+
+**À l'écoute, le hood trap 1 n'est « pas bon »** (l'utilisateur, 2026-12-25). Deux nouveaux kits le recoupent
+(`docs/mesures/KITS-2026-12-26.md`) : le dossier HOODTRAP de JSewell Beats (10 808 et 5 percussions de 8 mesures,
+161 à 172 BPM) et le Money Pack de JayStacksBeats.
+
+- **Le rebond.** Le style joue un coup toutes les six doubles croches sur deux mesures : les pas 0, 6, 12, 20 et 26.
+  Les percussions de JSewell le jouent en entier dans 100 % de leurs cellules, sa 808 dans 57 %, avec la 808 et la
+  percussion ensemble. Le hood trap 1, qui tire ses kicks un par un, ne le joue entier que dans 8 % de ses cellules.
+- **La forme.** Chez JSewell, la boucle de 8 mesures suit A B A C A B A D mesure par mesure. Le hood trap 1 rejoue sa
+  cellule quatre fois (A A A A'), et 69 % de ses mesures de batterie sont des copies.
+- **Le clap sur le 3.** Les claps de JayStacks (3 fichiers, non mesurés jusque-là) et le « JERK CLAP » du Money Pack
+  frappent le 3 de chaque mesure (pas 8 et 24). Le hood trap 1 n'a pas de clap.
+
+À faire : un **hood trap 2** qui pose le rebond (kick, 808 et snare ensemble), varie ses mesures paires comme
+JSewell, et ajoute le clap sur le 3 à la part des sources. Puis l'écoute.
+
 ## Ce qui n'est pas vérifié
 
 - **L'écoute** : pas faite. Le genre n'est fini qu'après elle.

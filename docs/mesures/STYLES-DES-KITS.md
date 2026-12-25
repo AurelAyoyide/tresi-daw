@@ -30,6 +30,12 @@ contrôle ; un kit qui ressemble à un autre sous-genre est gardé à part pour 
 | West Coast (Fxel) | **West Coast G-funk** | nom du kit ; l'utilisateur (2026-12-26) : dans le style de Larry June, Payso, Fenix Flexin ; un fichier « Shoreline Máfia 2k26 » (le groupe de Fenix Flexin) ; 87 à 122 BPM | un nouveau genre, plus tard |
 | 2000s (Fxel) | **rap des années 2000**, à la Pharrell (l'utilisateur, 2026-12-26) | nom du kit ; 88 à 105 BPM | un nouveau genre, plus tard |
 | 90s Pluggnb (Fxel) | **pluggnb** | nom du kit et d'un fichier (« Asian Pluggnb ») ; 129 à 145 BPM | la pluggnb, plus tard |
+| HELLSCAPE (JSewell Beats) | **hood trap** (dossier HOODTRAP), drill de New York, Jersey | noms de dossier ; 161 à 172 BPM ; le rebond 0-6-12 / 4-10 dans 100 % des percussions | le **hood trap 2**, avec le kit de JayStacks (`KITS-2026-12-26.md`) ; le reste plus tard |
+| IMPERIUM II (JSewell Beats) | trap (CENTURION), **West Coast années 2000** (COMPTON 2000s), jerk, drill de New York | noms de dossier ; « Kay Flock », « Kyle Richh » dans les noms de mélodies | plus tard : la West Coast, le jerk, la drill de New York |
+| Rebel (EsDeeKid, produit par Wraith9) | **rap UK** entre cloud rap, trap et jerk | album titré de 2025, 11 morceaux nommés | une source sûre pour un futur style UK underground |
+| 2HiUp! (décomposé) | **inconnu** | 5 titres et leurs producteurs, rien trouvé en ligne | rien avant l'oreille de l'utilisateur |
+| untitled+ (mayze) | new jazz, pluggnb (accords) | noms de fichiers | les accords de la pluggnb et du new jazz, plus tard |
+| Money Pack (JayStacksBeats) | hood trap, jerk | noms de fichiers | contrôle du hood trap |
 | Les autres kits du 2026-12-25 | **à confirmer** | noms de fichiers seulement (`KITS-2026-12-25.md`) | rien avant l'oreille de l'utilisateur |
 
 Les kits d'avant (`docs/mesures/FALCONE.md`, `docs/mesures/JAYSTACKS.md`) ont leur style dans leur page : la drill
