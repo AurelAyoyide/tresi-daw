@@ -1,4 +1,4 @@
-//! Super trap (moteurs 1 et 2, voir `docs/rythmes/SUPER-TRAP.md` ; le moteur 2 est dans `v2.rs`).
+//! Super trap (moteurs 1 à 3, voir `docs/rythmes/SUPER-TRAP.md` ; le moteur 2 est dans `v2.rs`, le 3 dans `v3.rs`).
 //! Mesuré sur le kit DEMON DRUMS de `YUNGVLONESMOK`, que l'utilisateur reconnaît comme de la super trap : une 808
 //! courte qui monte en fin de cellule, une charleston très dense qui roule en sextolets et en triolets de doubles
 //! croches, le clap sur le 3, une snare de remplissage sur une phrase de 4 mesures. Le kit n'a pas de kick.
@@ -7,6 +7,7 @@ mod hat;
 mod low;
 mod snare;
 mod v2;
+mod v3;
 mod weights;
 
 use tresi_core::rng::Rng;
@@ -93,7 +94,10 @@ pub fn generate(settings: &Settings) -> Rhythm {
     }
     let kicks = [low::kicks(&mut rk, &bass[0]), low::kicks(&mut rk, &bass[1])];
     let two = settings.version >= 2;
-    let hats = hat_track(&mut rh, e, two);
+    let mut hats = hat_track(&mut rh, e, two);
+    if settings.version >= 3 {
+        v3::spread_rolls(&mut rng(0x5233), e, &mut hats);
+    }
     let opens = if two {
         v2::opens(&mut ro)
     } else {

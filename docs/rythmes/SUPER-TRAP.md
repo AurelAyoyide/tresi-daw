@@ -139,6 +139,20 @@ la drill, les roulements de la rage et de la trap 4). Un vrai défaut ancien y e
 tick dans 4 boucles sur 100 de la trap 4. `tresi-ecoute` ne donne plus que les boucles les plus risquées, choisies
 parmi cinq fois plus de candidates.
 
+## Moteur 3 : deux ou trois roulements de charleston, répartis (2026-12-26)
+
+Troisième écoute du moteur 2 : « hihat trop, au pire on aura 2,5 roll bien spread sur les 8 mesures », et « pareil »
+sur deux autres boucles. Le moteur 2 pouvait rouler une fois par mesure, et ses cellules répétées multipliaient
+les roulements (jusqu'à 8 par boucle).
+
+Le moteur 3 (`styles/supertrap/v3.rs`) retire les roulements de charleston du moteur 2 et en pose **deux ou trois
+par boucle**, un par cellule de deux mesures choisie : deux cellules à deux mesures d'écart, ou trois sur quatre
+(plus souvent avec l'Énergie, environ une boucle sur deux). Le roulement tombe le plus souvent dans la seconde
+mesure de sa cellule. Il part d'une croche, le plus souvent celle qui précède le clap du 3 ou la fin de la mesure,
+et dure une croche, en triples croches, en triolets de triples croches ou en triolets de doubles croches. Il
+retombe toujours sur une croche jouée. Les autres pistes sont celles du moteur 2, octet par octet
+(`tests/supertrap3.rs`), et les codes `supertrap-1-…` et `supertrap-2-…` rejouent leur boucle.
+
 ## Ce qui n'est pas vérifié
 
 - **L'écoute du moteur 2** : pas faite.

@@ -80,15 +80,17 @@ fn prepare(folder: &Path) -> Result<(), String> {
 }
 
 /// Les `loops` boucles à écouter : parmi cinq fois plus de candidates, celles dont la batterie risque le plus à
-/// l'oreille (roulements, coups hors de la grille, ouvertes). Une candidate avec une erreur connue est signalée.
+/// l'oreille (roulements, coups hors de la grille, ouvertes). Une candidate avec une erreur connue est signalée et
+/// passe devant les autres.
 fn riskiest(id: StyleId, loops: u64, tempo_of: &dyn Fn(u64) -> Option<u32>) -> Vec<u64> {
     let mut scored: Vec<(u32, u64)> = (0..5 * loops)
         .filter_map(|index| match session::risk(id, index, tempo_of(index)) {
             Ok((risk, issues)) => {
+                let flagged = u32::try_from(issues.len()).unwrap_or(u32::MAX);
                 for issue in issues {
                     eprintln!("{} {index} : erreur connue : {issue}", id.style().name);
                 }
-                Some((risk, index))
+                Some((risk.saturating_add(flagged.saturating_mul(1_000)), index))
             }
             Err(error) => {
                 eprintln!("{} {index} : {error}", id.style().name);
