@@ -43,3 +43,12 @@ cinquillo, deux fois par mesure) ; snare « Nou Mele » sur 0, 6, 11, 14 puis 3,
 
 Le cinquillo recoupe la notation de mycongaplace (fermée sur 0, 2, 3, 5, 8, 10, 11, 13 ; ouverte sur 6 et 14). Le
 kompa prend ce kick à chaque temps, cette snare et ce tom ; la cloche reste celle de mycongaplace.
+
+## Le zouk relevé dans un tuto YouTube (2026-12-26)
+
+**Guto Keys, « [TUTO] Comment faire une bonne base instru zouk kompa sur FL STUDIO »** (31 k vues), projet à **85
+BPM**, grille lue image par image : cross-stick sur 0, 3, 6, 8, 11, 14 (la cellule 3 + 3 + 2, deux fois par mesure,
+comme la fiche) ; cloche « Kloch » sur 0, 3, 8, 11 et une autre sur le 14 ; tambours grave sur 1, 13, 14, 15 et aigu
+sur 5, 6 ; slap de conga sur 9 et 12 puis 8 et 11 ; kick à chaque temps. <https://www.youtube.com/watch?v=Ecp5skIIGQE>
+
+Le zouk prend le kick à chaque temps (le 4 un peu moins sûr) et cette cloche ; plage de tempo élargie à 82.
