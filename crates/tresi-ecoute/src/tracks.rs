@@ -18,6 +18,11 @@ const fn drum(key: TrackKey, style: RhythmStyle) -> Option<&'static str> {
         TrackKey::Hat => Some("hihat"),
         TrackKey::OpenHat => Some("openhat"),
         TrackKey::Perc => Some("perc"),
+        TrackKey::Rim => Some("rim"),
+        TrackKey::Shaker => Some("shaker"),
+        TrackKey::Conga => Some("conga"),
+        TrackKey::Tom => Some("tom"),
+        TrackKey::Cowbell => Some("cowbell"),
         TrackKey::Bass808 => None,
     }
 }

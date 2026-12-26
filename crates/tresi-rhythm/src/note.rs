@@ -19,11 +19,37 @@ pub enum TrackKey {
     OpenHat,
     /// Percussion (un shaker pour le boom bap).
     Perc,
-    /// 808 (une basse pour le boom bap).
+    /// 808 (une basse pour le boom bap, un log drum pour l'amapiano).
     Bass808,
+    /// Rim (cercle de la caisse claire).
+    Rim,
+    /// Shaker.
+    Shaker,
+    /// Congas, bongos ou tambours aigus.
+    Conga,
+    /// Toms ou tambours graves (tambora, dhol grave).
+    Tom,
+    /// Cloche (cowbell, güira, cloche du kompa).
+    Cowbell,
 }
 
 impl TrackKey {
+    /// Toutes les pistes.
+    pub const ALL: [Self; 12] = [
+        Self::Kick,
+        Self::Clap,
+        Self::Snare,
+        Self::Hat,
+        Self::OpenHat,
+        Self::Perc,
+        Self::Bass808,
+        Self::Rim,
+        Self::Shaker,
+        Self::Conga,
+        Self::Tom,
+        Self::Cowbell,
+    ];
+
     /// Clé de la piste dans les codes et les fichiers (`kick`, `openhat`, `bass808`…).
     #[must_use]
     pub const fn id(self) -> &'static str {
@@ -35,22 +61,18 @@ impl TrackKey {
             Self::OpenHat => "openhat",
             Self::Perc => "perc",
             Self::Bass808 => "bass808",
+            Self::Rim => "rim",
+            Self::Shaker => "shaker",
+            Self::Conga => "conga",
+            Self::Tom => "tom",
+            Self::Cowbell => "cowbell",
         }
     }
 
     /// La piste d'une clé.
     #[must_use]
     pub fn from_id(id: &str) -> Option<Self> {
-        [
-            Self::Kick,
-            Self::Clap,
-            Self::Snare,
-            Self::Hat,
-            Self::OpenHat,
-            Self::Perc,
-            Self::Bass808,
-        ]
-        .into_iter()
+        Self::ALL.into_iter()
         .find(|k| k.id() == id)
     }
 }

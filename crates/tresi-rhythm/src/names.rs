@@ -14,6 +14,11 @@ pub const fn track_name(style: Style, key: TrackKey) -> &'static str {
         TrackKey::OpenHat => "Open hat",
         TrackKey::Perc => style.perc_name(),
         TrackKey::Bass808 => style.bass_name(),
+        TrackKey::Rim => "Rim",
+        TrackKey::Shaker => "Shaker",
+        TrackKey::Conga => "Conga",
+        TrackKey::Tom => "Tom",
+        TrackKey::Cowbell => "Cowbell",
     }
 }
 
