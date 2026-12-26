@@ -14,11 +14,11 @@ pub enum Style {
     BoomBap,
     /// Trap d'Atlanta (`trap-…`).
     Trap,
-    /// Hood trap (`hoodtrap-…`), pas fini, de la famille trap.
+    /// Hood trap (`hoodtrap-…`), de la famille trap.
     HoodTrap,
-    /// Rage underground (`rage-…`), pas fini.
+    /// Rage underground (`rage-…`).
     Rage,
-    /// Super trap (`supertrap-…`), pas finie, de la famille trap.
+    /// Super trap (`supertrap-…`), de la famille trap.
     SuperTrap,
 }
 

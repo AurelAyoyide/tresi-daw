@@ -179,12 +179,12 @@ l'utilisateur à l'écoute, notée avec sa date.
 
 | Style | Boucle | Plus tard (hors de la boucle) | Doc |
 | --- | --- | --- | --- |
-| UK drill | **finie** : drill 2 validée à l'écoute sur beaucoup de boucles (confirmé le 2026-12-23), drill 3 (808 mesurée) validée le 2026-12-24 | arrangement (intro, refrain, crash, toms) ; sons intégrés pas encore validés à l'écoute (8 one-shots de référence seulement) | `docs/rythmes/DRILL.md` |
+| UK drill | **finie** : drill 2 validée à l'écoute sur beaucoup de boucles (confirmé le 2026-12-23), drill 3 (808 mesurée) validée le 2026-12-24, drill 4 (roulements de snare et de charleston) validée le 2026-12-26 | arrangement (intro, refrain, crash, toms) ; sons intégrés pas encore validés à l'écoute (8 one-shots de référence seulement) | `docs/rythmes/DRILL.md` |
 | Boom bap | **finie** : boom bap 2 validé à l'écoute sur beaucoup de boucles (confirmé le 2026-12-23) | arrangement ; sons intégrés réglés à l'oreille, pas mesurés | `docs/rythmes/BOOM-BAP.md` |
-| Trap d'Atlanta | **finie** : trap 4 validée à l'écoute sur beaucoup de boucles (confirmé le 2026-12-23) | arrangement ; sons intégrés ; trap 5 (808 mesurée sur les MIDI de ProofOnTheTrack, deux fois plus fournie) pas encore écoutée | `docs/rythmes/TRAP.md` |
-| Hood trap | **PAS FINIE** | pas encore écouté ; un seul kit (10 grooves complets à 171 BPM, sans morceau titré) | `docs/rythmes/HOOD-TRAP.md` |
-| Rage | **finie** : rage 1 validée à l'écoute le 2026-12-24, comparée à des type beats de rage (« la rythmique, je pense qu'on l'a ») ; deux kits mesurés (GoSipGreen, puis le morceau « POSE FOR THE PIC » de che) | arrangement ; kick supposé (aucun kit n'a de MIDI de kick), accepté à l'écoute ; le lead de synthé, seul écart avec les type beats, relève de la mélodie | `docs/rythmes/RAGE.md` |
-| Super trap | **PAS FINIE** | un seul kit (DEMON DRUMS de YUNGVLONESMOK, reconnu comme de la super trap par l'utilisateur), sans morceau titré ni kick ; le kick est une supposition ; pas encore écoutée | `docs/rythmes/SUPER-TRAP.md` |
+| Trap d'Atlanta | **finie** : trap 4 validée à l'écoute sur beaucoup de boucles (confirmé le 2026-12-23), trap 7 (808 mesurée, ouverte rare, perc en ornement) validée le 2026-12-26 | arrangement ; sons intégrés | `docs/rythmes/TRAP.md` |
+| Hood trap | **finie** : hood trap 6 validé à l'écoute le 2026-12-26 | arrangement ; deux kits (JayStacksBeats, JSewell Beats), sans morceau titré | `docs/rythmes/HOOD-TRAP.md` |
+| Rage | **finie** : rage 1 validée à l'écoute le 2026-12-24, rage 2 (l'ouverte à une seule place) le 2026-12-26, comparée à des type beats de rage (« la rythmique, je pense qu'on l'a ») ; deux kits mesurés (GoSipGreen, puis le morceau « POSE FOR THE PIC » de che) | arrangement ; kick supposé (aucun kit n'a de MIDI de kick), accepté à l'écoute ; le lead de synthé, seul écart avec les type beats, relève de la mélodie | `docs/rythmes/RAGE.md` |
+| Super trap | **finie** : super trap 4 validée à l'écoute le 2026-12-26 | arrangement ; un seul kit (DEMON DRUMS de YUNGVLONESMOK), sans morceau titré ni kick : le kick est supposé, accepté à l'écoute | `docs/rythmes/SUPER-TRAP.md` |
 
 Les sous-genres sont des styles à part, rangés dans une famille (`tresi_style::Family`), pas un manque de ceux-ci.
 La drill validée est la **UK drill** : elle a été mesurée sur un kit de UK drill. Son code de rythme garde le préfixe
