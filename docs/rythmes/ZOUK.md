@@ -33,3 +33,13 @@ la mesure (61 à 86 % des mesures) que sur la seconde (14 à 43 %). La cloche du
 - Zouk : Wikipedia, « Tresillo » : le rim joue un 3 + 3 + 2 presque constant (déjà dans la fiche), la charleston le
   cinquillo (0, 2, 3, 5, 6 par demi-mesure, conversion de la notation de l'article). La charleston du zouk le prend.
 - Kizomba, ghetto zouk : les sources se contredisent (snare sur le 3, ou sur le 2 et le 4) : rien ne change.
+
+## Le kompa relevé dans un tuto YouTube (2026-12-26)
+
+**Samy Beatz, « How to Make Smooth Konpa Beats from Scratch »** (46 k vues), grille du channel rack lue image par
+image : deux kicks à chaque temps (« fill each 4 steps ») ; « Kale » sur 0, 2, 3, 5, 6, 8, 10, 11, 13, 14 (le
+cinquillo, deux fois par mesure) ; snare « Nou Mele » sur 0, 6, 11, 14 puis 3, 6, 11, 14 ; « Zouk Tom » sur 6 et 14.
+<https://www.youtube.com/watch?v=WxkheWeeNmY>
+
+Le cinquillo recoupe la notation de mycongaplace (fermée sur 0, 2, 3, 5, 8, 10, 11, 13 ; ouverte sur 6 et 14). Le
+kompa prend ce kick à chaque temps, cette snare et ce tom ; la cloche reste celle de mycongaplace.
