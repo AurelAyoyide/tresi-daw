@@ -81,27 +81,35 @@ impl Kind {
             (Self::Perc, _) => &["Aurel kits/PERCS"],
             (Self::Fx, _) => &["Aurel kits/RISER_FX", "Aurel kits/PERCS"],
             (Self::Bass808, _) => &["Aurel kits/808s"],
-            (Self::Rim, _) => &[
+            (Self::Rim | Self::Shaker | Self::Conga | Self::Tom | Self::Cowbell, _) => self.percussion(),
+            (Self::Tone(_), _) => &[],
+        }
+    }
+
+    /// Les percussions du catalogue : le pack Caraïbes d'abord, puis les percussions de FL Studio.
+    const fn percussion(self) -> &'static [&'static str] {
+        match self {
+            Self::Rim => &[
                 "FREE_Caribbean_Drum_Starter_Pack_Mandragonbeat/03_Shatta#rim",
                 "Aurel kits/PERCS",
             ],
-            (Self::Shaker, _) => &[
+            Self::Shaker => &[
                 "FREE_Caribbean_Drum_Starter_Pack_Mandragonbeat/02_Kompa#shaker",
                 "Drums/Percussion#cabasa",
             ],
-            (Self::Conga, _) => &[
+            Self::Conga => &[
                 "FREE_Caribbean_Drum_Starter_Pack_Mandragonbeat/02_Kompa#conga",
                 "Drums/Percussion#conga",
             ],
-            (Self::Tom, _) => &[
+            Self::Tom => &[
                 "FREE_Caribbean_Drum_Starter_Pack_Mandragonbeat/02_Kompa#tom",
                 "Drums/Toms",
             ],
-            (Self::Cowbell, _) => &[
+            Self::Cowbell => &[
                 "FREE_Caribbean_Drum_Starter_Pack_Mandragonbeat/02_Kompa#cow",
                 "Drums/Percussion#cowbell",
             ],
-            (Self::Tone(_), _) => &[],
+            _ => &[],
         }
     }
 
