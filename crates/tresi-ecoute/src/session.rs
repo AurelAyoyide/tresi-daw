@@ -73,7 +73,12 @@ pub fn risk(id: StyleId, index: u64, tempo: Option<u32>) -> Result<(u32, Vec<Str
     let energy = ENERGIES[usize::try_from(index % 3).map_err(|e| e.to_string())?];
     let tempo = tempo.unwrap_or(style.groove.default_tempo);
     let (seed, key) = (1_000 + index * 7_919, (index * 5) % 12);
-    let rhythm = generate(&code(id, seed, tempo, energy, key)?);
+    let code = code(id, seed, tempo, energy, key)?;
+    let (start, _) = order(index);
+    let request = request(style.name, seed, key, energy, start)?;
+    // La batterie écrite : quand la mélodie part d'abord, la batterie est choisie pour elle, pas celle du code.
+    let harmony = plan(style, &request, generate(&code).groove).map_err(|e| e.to_string())?;
+    let (rhythm, _, _) = tunes(style, &request, &code, &harmony)?;
     Ok((
         tresi_rhythm::critic::risk(&rhythm),
         tresi_rhythm::critic::issues(&rhythm),
