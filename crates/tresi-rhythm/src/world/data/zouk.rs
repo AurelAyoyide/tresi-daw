@@ -8,9 +8,9 @@
 use tresi_session::groove::Feel;
 
 use crate::note::TrackKey::{Bass808, Conga, Cowbell, Hat, Kick, OpenHat, Rim, Shaker, Snare, Tom};
-use crate::world::data::grid::{BACKBEAT, EIGHTHS, GHOST, LOUD, MID, SHAKER, SOFT, TRESILLO, at, plus};
+use crate::world::data::grid::{BACKBEAT, EIGHTHS, FOUR, GHOST, LOUD, MID, SHAKER, SOFT, TRESILLO, at, plus};
 use crate::world::meta::{Meta, bpm};
-use crate::world::spec::{Bass, Part, Spec, part, two};
+use crate::world::spec::{Bass, Part, Spec, cell, part, two};
 
 /// Ce que partagent les fiches de la famille.
 const BASE: Meta = Meta {
@@ -32,18 +32,29 @@ const BASS: Bass = Bass::Own {
     glide: 10,
 };
 
+/// Le kompa : kick à chaque temps, snare sur 0 (ou 3), 6, 11, 14 et tom sur 6 et 14 (Samy Beatz, « How to Make Smooth
+/// Konpa Beats from Scratch ») ; la charleston en cinquillo (0, 2, 3, 5, 6 par demi-mesure) chez Samy Beatz et dans la
+/// notation de mycongaplace ; la cloche de mycongaplace.
 const KOMPA: Spec = Spec {
     tracks: &[Kick, Snare, Cowbell, Hat, OpenHat, Tom, Conga, Bass808],
     parts: &[
-        part(Kick, plus(at(&[0, 8], 100), &[6, 14], 40), MID, SOFT),
-        part(Snare, at(&[4, 7, 15], 25), MID, SOFT),
+        part(Kick, FOUR, LOUD, MID),
+        cell(
+            Snare,
+            two(
+                plus(at(&[6, 11, 14], 100), &[0], 85),
+                plus(at(&[6, 11, 14], 100), &[3], 85),
+            ),
+            MID,
+            SOFT,
+        ),
         part(Cowbell, plus(at(&[0, 4, 8, 12], 100), &[3, 10], 85), MID, SOFT),
         part(Hat, plus(at(&[0, 2, 8, 10], 99), &[3, 5, 11, 13], 70), SOFT, GHOST),
         Part {
             presence: 80,
             ..part(OpenHat, at(&[6, 14], 80), MID, SOFT)
         },
-        part(Tom, plus(at(&[12], 100), &[5, 13], 25), MID, SOFT),
+        part(Tom, plus(at(&[6, 14], 100), &[12], 35), MID, SOFT),
         Part {
             vary: 50,
             ..part(Conga, plus(at(&[4, 8], 90), &[0, 6, 10, 11, 14, 15], 50), MID, SOFT)
@@ -59,7 +70,7 @@ pub const KOMPA_META: Meta = Meta {
     id: "kompa",
     label: "kompa",
     specs: &[&KOMPA],
-    missing: "écoute de l'utilisateur ; tempo (113) et percussions en croches mesurés sur `kompa_Loop_Perc_01.wav` (45 mesures)",
+    missing: "écoute de l'utilisateur ; tempo (113) mesuré sur `kompa_Loop_Perc_01.wav`, positions d'un tuto (Samy Beatz) et de mycongaplace",
     ..BASE
 };
 
