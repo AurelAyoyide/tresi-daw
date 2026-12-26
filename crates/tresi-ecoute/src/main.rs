@@ -44,6 +44,10 @@ fn main() -> ExitCode {
     let folder = PathBuf::from(args.next().unwrap_or_else(|| "ecoute".to_owned()));
     let loops: u64 = args.next().and_then(|n| n.parse().ok()).unwrap_or(6);
     let name = args.next();
+    if name.as_deref() == Some("fiches") {
+        print!("{}", batterie::rows());
+        return ExitCode::SUCCESS;
+    }
     let Some(styles) = styles(name.as_deref()) else {
         return drums_only(&folder, loops, name.as_deref(), args.next(), args.next().as_deref());
     };

@@ -90,6 +90,21 @@ pub fn write(style: Style, index: u64, folder: &Path, tempo: Option<u32>) -> Res
     Ok(dir)
 }
 
+/// Le tableau des styles du catalogue pour `docs/ARCHITECTURE.md` : une ligne par style, avec son état.
+pub fn rows() -> String {
+    let mut out = String::new();
+    for style in Style::ALL {
+        let Style::World(w) = style else { continue };
+        let m = w.meta();
+        let t = m.tempo;
+        out.push_str(&format!(
+            "| {} | **PAS FINIE** : moteur commun, famille {}, `{}-{}-…`, {} à {} BPM ({} par défaut) ; {} | arrangement ; sons | `{}` |\n",
+            m.label, m.family, m.id, style.version(), t.min, t.max, t.default, m.missing, m.doc
+        ));
+    }
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::write;
