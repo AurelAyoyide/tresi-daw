@@ -33,7 +33,7 @@ pub const SAMPLE_ROOT: u8 = 60;
 
 /// Une piste par instrument de batterie, chaque coup à la hauteur que la rythmique lui donne (le do central, sauf
 /// variation voulue).
-fn drums(rhythm: &Rhythm) -> Vec<Track> {
+pub fn drums(rhythm: &Rhythm) -> Vec<Track> {
     let tracks = rhythm
         .tracks
         .iter()
