@@ -1,4 +1,4 @@
-# Famille dembow (old school 2 et moderne 2 à l'écoute)
+# Famille dembow (finie le 2026-12-26)
 
 Le motif 3 + 3 + 2 (tresillo) de la snare ou du rim, sur un kick à chaque temps. Joué par le moteur commun
 (`crates/tresi-rhythm/src/world/`), fiches dans `src/world/data/reggaeton.rs`, `dembow.rs` et `dembow2.rs`.
