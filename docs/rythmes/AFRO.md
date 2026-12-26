@@ -28,3 +28,17 @@ Audeobox, « How to make afrobeats in FL Studio » : kick sur le 1, le « et » 
 mesure sur deux (0, 6, 8, 14), clap sur le 2 et le 4, note fantôme vers la fin du 4, charleston en croches. Une seule
 source : l'afrobeats prend ce kick et ce clap, le reste ne change pas.
 <https://www.audeobox.com/learn/fl-studio/how-to-make-afrobeats-in-fl-studio/>
+
+## L'afrobeats relevé dans deux tutos YouTube (2026-12-26)
+
+- **« 6 Afrobeat drum patterns you must know »** (103 k vues), motif « classique » à 100 BPM, channel rack lu à 4 min
+  30 : rim sur 0, 3, 6, 8, 11, 14 (« deux pas d'écart », deux fois par mesure) ; kick sur 0, 4, 8, 12 (« the kick
+  typically goes four steps ») ; une percussion qui évite le kick. Plage donnée : 90 à 115, parfois 120 BPM.
+  <https://www.youtube.com/watch?v=QzuavrpQkz8>
+- **ePianoh, « 5 Ultimate Afrobeat Drum Patterns You Must Know »** (82 k vues), motif nigérian à 95 BPM : « kick is
+  always four on the floor », shakers en option. Son piano roll de percussion est trop fin à l'image pour être relevé
+  note à note. <https://www.youtube.com/watch?v=O81Efa5gpwY>
+
+Les deux vidéos s'accordent sur le kick à chaque temps, contre le kick syncopé d'Audeobox (0, 6, 8). La fiche passe
+au kick à chaque temps et garde 6, 10 et 14 en légères variantes ; le rim passe à 0, 3, 6, 8, 11, 14. Le clap, le
+shaker et les congas restent ceux d'Audeobox.
