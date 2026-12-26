@@ -46,7 +46,11 @@ Lu image par image dans FL Studio (grille du channel rack et piano roll), plus l
 - **Hitsound, « How To Make a Perfect BOUYON Rhythm in FL Studio »** : 145 BPM, kick « continu » à chaque temps,
   snare sur les pas 3 et 10 (lus dans le piano roll), charleston en petites rafales autour de 10, 11 et 14, un tom
   par mesure. <https://www.youtube.com/watch?v=UiBccwCUNIE>
+- **Djibril, « TUTO DRUMS BOUYON »** (20 k vues, consignes écrites à l'écran) : « mettre à 160 BPM », kick sur les 4
+  temps, snare sur les pas 3 et 10, toms sur 6 et 14, crash au début du motif, charleston en croches avec 5 et 15.
+  <https://www.youtube.com/watch?v=YvkWVgwEVTA>
 - Deux vidéos courtes regardées et écartées : l'une montre une mélodie, l'autre est filmée au téléphone, illisible.
 
-Les deux tutos s'accordent sur la snare 3 et 10 ; le guide de Mandragonbeat (snare sur le « et » du 2 et du 4, soit
+Les trois tutos s'accordent sur la snare 3 et 10 (et deux sur les toms 6 et 14) ; tempo par défaut 155, plage 140 à
+168 ; le guide de Mandragonbeat (snare sur le « et » du 2 et du 4, soit
 6 et 14) décrit plutôt les coups que portent ici le tom et la cloche. La fiche suit les deux tutos.
