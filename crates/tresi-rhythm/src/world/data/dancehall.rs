@@ -111,8 +111,8 @@ pub const TRAP_META: Meta = Meta {
     id: "dancehalltrap",
     label: "dancehall trap",
     tempo: bpm(88, 100, 110),
-    specs: &[&TRAP],
-    missing: "écoute de l'utilisateur ; kick et snare d'un tuto (Jay Cactus), le reste sans source",
+    specs: &[&TRAP, &crate::world::data::dancehalltrap::TRAP2],
+    missing: "écoute de l'utilisateur ; positions de trois projets `YouTube` (voir `dancehalltrap.rs`)",
     ..BASE
 };
 
