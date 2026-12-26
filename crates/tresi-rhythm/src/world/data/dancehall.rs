@@ -29,13 +29,21 @@ const BASE: Meta = Meta {
 /// Le kick du dancehall : le 1 et le 3 sûrs, la croche pointée (pas 6) et la fin de mesure souvent.
 const KICK: [u8; 16] = [100, 0, 0, 0, 25, 0, 55, 0, 100, 0, 0, 0, 25, 0, 40, 0];
 
+/// Le dancehall d'après `MusicRadar` : le kick sur les 1re et 4e doubles croches du 1 et du 3 (0, 3, 8, 11), la snare
+/// sur la dernière croche de chaque groupe (6, 14) ; l'autre forme (snare sur toute la cellule, kick à chaque temps)
+/// reste en coups possibles.
 const DANCEHALL: Spec = Spec {
     tracks: &[Kick, Snare, Rim, Hat, Perc, Bass808],
     parts: &[
-        part(Kick, KICK, LOUD, MID),
+        part(
+            Kick,
+            [100, 0, 0, 80, 20, 0, 0, 0, 100, 0, 0, 80, 20, 0, 0, 0],
+            LOUD,
+            MID,
+        ),
         Part {
             fill: Fill::PhraseEnd,
-            ..part(Snare, plus(DEMBOW, &[3, 11], 85), LOUD, SOFT)
+            ..part(Snare, plus(at(&[6, 14], 100), &[3, 11], 25), LOUD, SOFT)
         },
         Part {
             vary: 45,
