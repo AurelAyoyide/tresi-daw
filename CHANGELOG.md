@@ -16,6 +16,8 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- Afrobeats 3 : refait après le refus à l'écoute des versions 2, sur sept projets FL Studio et trois vidéos de basse ;
+  808 aérée (14 notes par boucle au lieu de 32), congas présentes à toutes les énergies, plus de caisse claire.
 - Shatta : le slap sur 6 et 14 joue au rim, la perc reste un ornement ; dix boucles à l'écoute.
 - Un roulement n'efface plus un accent qu'il ne rejoue pas (les triolets du shatta mangeaient le pas 11) ; shatta
   sans kick sur le 2e temps, basse plus courte.

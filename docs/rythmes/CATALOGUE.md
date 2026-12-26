@@ -90,7 +90,7 @@ mélodie. Pas un style de batterie à part.
 
 | # | Style | Où | Sources | État |
 | --- | --- | --- | --- | --- |
-| 45 | Afrobeats | Nigeria | cinq projets FL Studio sur YouTube (ZUZLAND, Vesh Beats…) | 🟡 afrobeats 2, PAS FINI |
+| 45 | Afrobeats | Nigeria | sept projets FL Studio sur YouTube (« Calm Down » refait, SC Tuts, ZUZLAND, Vesh Beats…) et trois vidéos de basse | 🟡 afrobeats 3, PAS FINI (versions 1 et 2 refusées à l'écoute) |
 | 46 | Afro-pop ghanéenne, azonto | Ghana | — | ⬜ |
 | 47 | Afroswing | Royaume-Uni | Jay Cactus (J Hus), Seventh' Beats, Vesh Beats | 🟡 afroswing 2, PAS FINI |
 | 48 | Afro trap (MHD) | France | deux remakes de MHD (Edson Business), Seventh' Beats | 🟡 afro trap 2, PAS FINI |

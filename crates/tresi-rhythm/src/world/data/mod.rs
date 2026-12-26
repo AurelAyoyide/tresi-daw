@@ -2,6 +2,7 @@
 
 pub mod afro;
 pub mod afro2;
+pub mod afro3;
 pub mod asie;
 pub mod band;
 pub mod brasil;
