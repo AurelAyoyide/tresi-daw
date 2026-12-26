@@ -1,4 +1,4 @@
-//! Rage underground (moteur 1, genre PAS FINI : un seul kit mesuré, voir `docs/rythmes/RAGE.md`).
+//! Rage underground (moteurs 1 et 2, voir `docs/rythmes/RAGE.md` ; le moteur 2 fixe la place de l'ouverte, `v2.rs`).
 //! Une batterie de trap jouée plus fort et plus sec, la 808 qui tient la mesure puis relance en croches, le kick collé
 //! à la 808. Voir `docs/rythmes/RAGE.md`.
 
@@ -8,6 +8,7 @@ mod hat;
 mod open;
 mod perc;
 mod snare;
+mod v2;
 mod weights;
 
 use tresi_session::groove::Swing;
@@ -35,8 +36,14 @@ pub fn generate(settings: &Settings) -> Rhythm {
     let clap_notes = clap::notes(&mut rc, e);
     let snare_notes = snare::notes(&mut rs, e);
     let (mode, bars) = hat::bars(&mut rh, e);
-    let opens = open::cells(&mut ro, e);
-    let (hat_notes, open_notes) = hat::notes(&mut rh, &mut ro, &bars, &opens);
+    let (hat_notes, open_notes) = if settings.version >= 2 {
+        let (mut hats, _) = hat::notes(&mut rh, &mut ro, &bars, &[Vec::new(), Vec::new(), Vec::new()]);
+        let opens = v2::opens(&mut rng(0x4f32), &mut hats);
+        (hats, opens)
+    } else {
+        let opens = open::cells(&mut ro, e);
+        hat::notes(&mut rh, &mut ro, &bars, &opens)
+    };
     let perc_notes = perc::notes(&mut rp, e);
     let tracks = vec![
         (TrackKey::Kick, straight(kick_notes)),

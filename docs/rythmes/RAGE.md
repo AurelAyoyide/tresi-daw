@@ -73,6 +73,23 @@ kick : le grave tient sur la 808 seule (ou son échantillon porte l'attaque).
 - Kit intégré `rage` dans `src/rhythm/rhythm-kits.js`, réglé sur les médianes des sons isolés.
 - Test : `tests/rhythm/rage-rhythm.test.mjs`.
 
+## Moteur rage 2 : l'ouverte à une seule place (2026-12-26)
+
+Réécoute de quatre boucles de rage 1, les plus risquées selon le contrôleur. La batterie est jugée bonne (« on est
+quand même bien dans la trap »), sauf les ouvertes : « l'emplacement… comme si pas dans les temps » sur trois
+boucles. Sur la quatrième, la seule ouverte, sur le 1, a plu : « là où il y a le seul open hat, je kiffe ». Une
+autre donnait la sensation d'être « dans le temps et en même temps pas dans le temps ».
+
+La lecture des MIDI l'explique : la rage 1 tirait la place de l'ouverte à chaque cellule de deux mesures, parmi six
+pas (0, 4, 6, 8, 10, 12). D'une cellule à l'autre, l'ouverte sautait du 1 au contretemps du 2, puis au clap du 3. Le
+kit, lui, la joue surtout sur le 1.
+
+La rage 2 (`styles/rage/v2.rs`) tire **une seule place pour toute la boucle** : le 1 (6 fois sur 10), le 2 (3 sur
+10) ou le contretemps du 2 (1 sur 10), jamais sur le clap. Elle la répète à intervalle fixe : une seule fois sur la
+mesure 3 (le cas aimé), toutes les quatre mesures, ou toutes les deux mesures. La charleston fermée ne joue jamais
+sous une ouverte. Le kick, le clap, la snare, la perc et la 808 sont ceux de la rage 1 (`tests/rage2.rs`), et les
+codes `rage-1-…` rejouent leur boucle.
+
 ## Ce qui manque (à faire avec le prochain kit de rage)
 
 1. **Le kick** : le moteur le colle aux départs de la 808, parce que le kit 1 n'a pas de MIDI de kick. C'est une

@@ -18,6 +18,9 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ### Ajouté
 
+- **Rage 2** (`rage-2-…`) : la charleston ouverte garde une seule place pour toute la boucle (le 1, le 2 ou le
+  contretemps du 2, jamais sur le clap), répétée à intervalle fixe. À l'écoute, ses places changeantes sonnaient
+  « pas dans les temps ». Les codes `rage-1-…` rejouent leur boucle.
 - **Super trap 3** (`supertrap-3-…`, PAS FINIE) : deux ou trois roulements de charleston par boucle, répartis
   sur les 8 mesures, au lieu d'un possible par mesure. Les autres pistes sont celles de la super trap 2.
 - `tresi-ecoute` met d'abord les boucles que le contrôleur signale.
