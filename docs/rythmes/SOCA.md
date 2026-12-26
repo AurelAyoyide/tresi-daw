@@ -66,4 +66,4 @@ Compté sur 300 boucles (145, 155 et 165 BPM, énergies 30, 50 et 80) avant l'é
 - l'ordre des cellules est tiré par boucle (A B A C, A A B C, A B C D…) au lieu d'être toujours A B A C : les
   mesures répétées note pour note passent de 29 % à 22 %.
 
-**Reste à faire** : l'écoute des 12 boucles les plus risquées (`ecoute/bouyon/A-ECOUTER.txt`).
+**Reste à faire** : l'écoute des 12 boucles les plus risquées (`ecoute/A-ECOUTER.txt`).
