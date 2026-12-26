@@ -13,6 +13,7 @@ même boucle de 8 mesures et le même fichier MIDI, octet par octet.
 | Partie | État |
 | --- | --- |
 | Rythme : UK drill, boom bap, trap, rage, hood trap | fini (boucles validées à l'écoute ; la rage le 2026-12-24 puis sa version 2 le 2026-12-26, le hood trap le 2026-12-26) |
+| Rythme : UK drill 4 (roulements de snare sur une croche) | pas encore écoutée ; la drill 3 reste la version validée, voir `docs/rythmes/DRILL.md` |
 | Rythme : super trap | pas finie (moteur 1 « y ressemble assez » à l'écoute ; moteur 2 « trop de roulements de charleston » ; moteur 3 avec deux ou trois roulements, pas encore écouté), voir `docs/rythmes/SUPER-TRAP.md` |
 | Rythme : trap 6 (808 mesurée sur des MIDI de 808, jamais deux snares au même instant) | pas encore écoutée ; la trap 4 reste la version validée, voir `docs/rythmes/TRAP.md` |
 | Mélodie | étapes 2 à 9 sur 10 écrites (théorie, session et groove, fiches de style, harmonie, basse partagée, mélodie principale, couches, tri de candidats et jeu de l'instrument)  ; étape 10 commencée par la rage (fiche écrite, pas écoutée) ; écoutée deux fois (« bien mais basique », puis « mid, lambda »), pas encore validée ; elle entend la batterie, ou la batterie est choisie pour elle (les deux sens, pas fini, 2026-12-25) ; moins de notes répétées et une trap plus dense, mesurées sur de vraies mélodies (pas fini, 2026-12-26) ; architecture validée dans `docs/MELODIE-DECISION.md` |

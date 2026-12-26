@@ -40,8 +40,10 @@ impl Snare {
         self.cells[cell].iter().filter(|h| !h.ghost).map(|h| h.step).collect()
     }
 
-    /// Les notes de snare de la boucle, roulements compris.
-    pub fn notes(&self, rng: &mut Rng, e: f64) -> Vec<Draft> {
+    /// Les notes de snare de la boucle, roulements compris. Drill 4 (`on_eighth`) : le roulement part toujours d'une
+    /// croche et aucun petit coup doux ne reste dans son passage (à l'écoute de la drill 3, le roulement parti du
+    /// pas 9 ou du pas 5, et le coup doux qui en prenait la place, sonnaient « un peu en retard ou en avance »).
+    pub fn notes(&self, rng: &mut Rng, e: f64, on_eighth: bool) -> Vec<Draft> {
         let mut notes = Vec::new();
         for c in 0..CELLS {
             for h in &self.cells[CELL_ORDER[position(c)]] {
@@ -51,7 +53,12 @@ impl Snare {
         // Roulements : fin de chaque phrase de 4 mesures, selon l'énergie.
         for c in [1, 3] {
             if chance(rng, 0.12 + 0.5 * e) {
-                for (step, v) in roll(rng, self.second) {
+                let hits = roll(rng, self.second, on_eighth);
+                if on_eighth {
+                    let (from, to) = (f64::from(c * CELL) + hits[0].0, f64::from(c * CELL + self.second));
+                    notes.retain(|n| n.step < from || n.step >= to);
+                }
+                for (step, v) in hits {
                     let step = f64::from(c * CELL) + step;
                     if !notes.iter().any(|n| (n.step - step).abs() < 0.01) {
                         notes.push(Draft::hit(step, v));
@@ -101,9 +108,12 @@ fn cell(rng: &mut Rng, e: f64, second: i32) -> Vec<Hit> {
 }
 
 /// Roulement qui mène à la snare de la 2e mesure, en triples croches ou en triolets : (pas dans la cellule, force).
-fn roll(rng: &mut Rng, second: i32) -> Vec<(f64, i32)> {
+/// Sur trois pas, il partait d'un contretemps de double croche ; `on_eighth` le fait partir de la croche d'avant
+/// (quatre pas).
+fn roll(rng: &mut Rng, second: i32, on_eighth: bool) -> Vec<(f64, i32)> {
     let k = if chance(rng, 0.55) { 2 } else { 3 };
-    let span = if chance(rng, 0.6) { 2 } else { 3 };
+    let long = if on_eighth { 4 } else { 3 };
+    let span = if chance(rng, 0.6) { 2 } else { long };
     let start = f64::from(second - span);
     let total = span * k;
     (0..total)

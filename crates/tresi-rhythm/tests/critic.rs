@@ -7,13 +7,9 @@ use tresi_rhythm::{Style, generate, parse_code};
 
 /// Ce que le contrôleur signale mais que l'oreille de l'utilisateur a validé dans un genre : le style, le début du
 /// message, et pourquoi.
-const ACCEPTED: [(&str, &str, &str); 5] = [
-    // La drill place ses snares et ses kicks en triolets, hors des croches : c'est son rebond (validée à l'écoute).
-    (
-        "drill",
-        "snare : roulement parti hors d'une croche",
-        "triolets de la drill",
-    ),
+const ACCEPTED: [(&str, &str, &str); 4] = [
+    // La drill place ses kicks en triolets, hors des croches : c'est son rebond (validée à l'écoute). Ses roulements
+    // de snare, eux, partent d'une croche depuis la drill 4 (« un peu en retard ou en avance » à l'écoute).
     (
         "drill",
         "kick : roulement parti hors d'une croche",
