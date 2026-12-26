@@ -1,10 +1,13 @@
 //! Trap, versions 3 à 5 : les stems mesurés élément par élément (2026-12-22). La 808 et le kick écrits ensemble par
 //! cellule de deux mesures, la charleston en trois manières avec ses roulements. La version 4 garde la perc sur les
 //! croches ; la version 5 donne à la 808 les départs, les hauteurs et la densité des MIDI de `ProofOnTheTrack` ; la
-//! version 6 ne joue plus deux coups de snare au même instant.
+//! version 6 ne joue plus deux coups de snare au même instant ; la version 7 rend l'ouverte rare et fixe (`open7.rs`) et
+//! fait de la perc un ornement de fin de phrase (`perc7.rs`).
 
 mod cell;
 mod hat;
+mod open7;
+mod perc7;
 mod play;
 mod profile;
 
@@ -35,11 +38,17 @@ pub fn generate(settings: &Settings) -> Rhythm {
     if settings.version >= 6 {
         one_hit_per_step(&mut snare);
     }
-    let hats = hat::notes(&mut rh, e);
+    let mut hats = hat::notes(&mut rh, e);
+    if settings.version >= 7 {
+        open7::opens(&mut rng(0x4f37), &mut hats);
+    }
     let perc_weights = if settings.version >= 4 { PERC_V4 } else { PERC_V3 };
     let mut motif = || perc_motif(&mut rp, e, perc_weights);
     let perc_cells = [motif(), motif(), motif()];
-    let percs = cell_notes(&mut rp, &perc_cells, 80, 98);
+    let mut percs = cell_notes(&mut rp, &perc_cells, 80, 98);
+    if settings.version >= 7 {
+        percs = perc7::ear_candy(&mut rng(0x5037));
+    }
     let tracks = vec![
         (TrackKey::Kick, straight(kicks)),
         (TrackKey::Snare, straight(snare)),

@@ -1,4 +1,4 @@
-# Rythmique : trap d'Atlanta (moteur trap 6)
+# Rythmique : trap d'Atlanta (moteur trap 7)
 
 > Document de conception repris du projet web Tresi le 2026-12-23. Les chemins `src/…` et `tests/…` y désignent
 > l'ancien moteur JavaScript de ce projet, qui sert de référence ; ici, le style vit dans
@@ -10,6 +10,40 @@ comme variantes de la trap d'Atlanta (voir `docs/RYTHMIQUE-FEUILLE-DE-ROUTE.md`)
 Date : 22 décembre 2026. Moteur : `src/rhythm/trap-rhythm.js`. Test : `tests/rhythm/trap-rhythm.test.mjs`.
 Code : `trap-3-graine-tempo-énergie-tonalité`, tempo 130 à 160 (140 par défaut). Les codes `trap-1-…` et `trap-2-…`
 restent lus et rejouent exactement la boucle de leur version (huit empreintes SHA-256 figées dans le test).
+
+## Version 7 : l'ouverte rare, à une seule place (2026-12-26)
+
+Écoute de quatre boucles de trap 6, les plus risquées selon le contrôleur. La batterie est jugée bonne, sauf
+l'ouverte : « très très récurrent… je ne pense pas qu'on utilise des open hats comme ça, peu importe le genre ». La
+charleston « sonne un peu des fois comme la drill », mais elle peut rester.
+
+La lecture des MIDI le confirme : deux ouvertes par mesure (sur 4 et 12, ou sur 0 et 12), dans chacune des
+8 mesures. C'est ce que mesuraient les stems `AngelicVibes` (1,2 à 1,9 par mesure), et c'est le seul kit à en jouer
+autant. Les vidéos de super trap en jouent une toutes les deux à quatre mesures, le kit de rage 0,6 à 1,2 par
+mesure, et l'écoute a déjà fait baisser les ouvertes du hood trap et de la rage. **Ici, l'oreille et les autres
+sources l'emportent sur ce kit.**
+
+La trap 7 (`styles/trap/v3/open7.rs`) garde les places mesurées (12, puis 4, puis 0) et en tire **une pour la
+boucle**. Elle la joue selon une figure fixe : aucune ouverte, une par phrase de quatre mesures (mesures 4 et 8, ou
+2 et 6), ou une mesure sur deux. Elle n'en met jamais dans un roulement. Cela fait de 0,2 à 0,4 ouverte par mesure,
+au lieu de 1,2 à 1,9. Le kick, le clap, la snare et la 808 sont ceux de la trap 6 (`tests/trap7.rs`), et les codes
+`trap-1-…` à `trap-6-…` rejouent leur boucle.
+
+**La perc.** L'utilisateur a demandé : « est-ce qu'on a besoin d'autant de percussions ? ». Mesure de chaque piste sur
+300 boucles par genre : la perc de la trap 6 jouait 1,3 coup par mesure, **dans toutes les boucles**. La rage en joue
+0,6, la drill 0,9, le hood trap 0,4 et la super trap 0,8, et la super trap n'en a pas dans une boucle sur trois. Les
+kits de trap mesurés en jouent 0,88 en tout et 1,5 dans les boucles qui en ont : environ 4 boucles sur 10 n'en ont
+pas. Un premier correctif retirait la perc de 4 boucles sur 10 et gardait celle de la trap 6 dans les autres. À
+l'écoute, ce n'était pas assez : « 1,3 par mesure, c'est insensé… les percs sont là comme des ear candies ». Les guides
+de production placent ces ornements dans les silences et les transitions, sans charger la batterie
+([Audient](https://audient.com/tutorial/ear-candy-production-tips/),
+[Soundtrap](https://blog.soundtrap.com/what-is-ear-candy/),
+[eMastered](https://emastered.com/blog/trap-drum-patterns)). **Ici aussi, l'oreille et ces guides l'emportent sur
+les stems mesurés.**
+
+Dans la trap 7, la perc (`styles/trap/v3/perc7.rs`) manque dans 4 boucles sur 10. Dans les autres, elle joue un seul
+coup en fin de mesure de transition (pas 14, 12 ou 10, le même pour toute la boucle) : à la 8e mesure seule, aux 4e
+et 8e, ou à la 2e mesure de chaque cellule. Cela fait de 1 à 4 coups par boucle, au lieu d'environ 10.
 
 ## Version 6 : jamais deux snares au même instant (2026-12-26)
 
