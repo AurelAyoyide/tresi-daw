@@ -16,6 +16,9 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- Afrobeats 4 : shaker dense dont la croche du milieu part en avance, comme dans cinq projets ; droit (le swing
+  retardait cette croche). Une piste du moteur commun peut avancer ou retarder une double croche du temps ; un coup
+  seul hors de la grille n'est plus un roulement pour le contrôleur.
 - Afrobeats 3 : refait après le refus à l'écoute des versions 2, sur sept projets FL Studio et trois vidéos de basse ;
   808 aérée (14 notes par boucle au lieu de 32), congas présentes à toutes les énergies, plus de caisse claire.
 - Shatta : le slap sur 6 et 14 joue au rim, la perc reste un ornement ; dix boucles à l'écoute.

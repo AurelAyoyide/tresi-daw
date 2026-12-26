@@ -62,6 +62,7 @@ pub fn line(rng: &mut Rng, spec: &Spec, kicks: &[Draft], root: i32, e: f64, orde
                 vary: 25,
                 fill: Fill::None,
                 presence: 100,
+                push: [0; 4],
             };
             let mut starts: Vec<f64> = play::track(rng, &own, e, order).iter().map(|n| n.step).collect();
             starts.sort_by(f64::total_cmp);

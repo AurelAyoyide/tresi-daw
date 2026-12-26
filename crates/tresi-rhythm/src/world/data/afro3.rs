@@ -65,3 +65,32 @@ pub const AFROBEATS3: Spec = Spec {
     swing: 54,
     degrees: &[0, 0, 8, 3, 10],
 };
+
+/// Le shaker afro, version 4 : trois doubles croches par temps, appuyé sur la croche du milieu et la
+/// double croche qui suit, doux sur le temps, qu'il saute parfois (ZUZLAND ne le joue pas) ; la croche du milieu en avance d'un quart de pas. Relevé dans deux
+/// shakers écrits note à note (`hrlt4G5vaN8`, `RCtqb3O1Ccw`) ; trois autres projets posent une boucle de shaker
+/// continue (`O81Efa5gpwY`, `s44HVZkGVuc`, Chopstix).
+const SHAKER4: [u8; 16] = plus(at(&[2, 3, 6, 7, 10, 11, 14, 15], 100), &[0, 4, 8, 12], 60);
+
+/// L'afrobeats, version 4 : la version 3, droite (le swing du moteur retardait la croche du milieu, que les projets
+/// avancent), avec le shaker dense des projets ; rim et congas sans les coups ajoutés pour varier (12 au rim, 7 aux
+/// congas), qu'aucun projet ne montre.
+pub const AFROBEATS4: Spec = Spec {
+    tracks: &[Kick, Rim, Conga, Perc, Shaker, Bass808],
+    parts: &[
+        AFROBEATS3.parts[0],
+        Part {
+            vary: 25,
+            ..part(Rim, plus(at(&[0, 3, 6, 11, 14], 100), &[8], 85), MID, SOFT)
+        },
+        part(Conga, plus(at(&[6, 14], 99), &[13], 15), MID, SOFT),
+        AFROBEATS3.parts[3],
+        Part {
+            push: [0, 0, -25, 0],
+            ..part(Shaker, SHAKER4, MID, SOFT)
+        },
+    ],
+    bass: BASS,
+    swing: 50,
+    degrees: &[0, 0, 8, 3, 10],
+};

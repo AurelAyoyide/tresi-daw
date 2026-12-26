@@ -19,8 +19,9 @@ const fn on_grid(t: u32) -> bool {
     t.is_multiple_of(STEP)
 }
 
-/// Les roulements d'une piste : les suites de coups à moins d'une double croche l'un de l'autre qui en comptent au
-/// moins un hors de la grille ; pour chacun, le tick où il part et celui de son dernier coup.
+/// Les roulements d'une piste : les suites d'au moins deux coups à moins d'une double croche l'un de l'autre qui en
+/// comptent au moins un hors de la grille (un coup seul, joué un peu en avance ou en retard, n'en est pas un) ; pour
+/// chacun, le tick où il part et celui de son dernier coup.
 fn rolls(notes: &[Note]) -> Vec<(u32, u32)> {
     let mut out = Vec::new();
     let mut i = 0;
@@ -29,7 +30,7 @@ fn rolls(notes: &[Note]) -> Vec<(u32, u32)> {
         while j + 1 < notes.len() && notes[j + 1].start_tick - notes[j].start_tick < STEP {
             j += 1;
         }
-        if notes[i..=j].iter().any(|n| !on_grid(n.start_tick)) {
+        if j > i && notes[i..=j].iter().any(|n| !on_grid(n.start_tick)) {
             out.push((notes[i].start_tick, notes[j].start_tick));
         }
         i = j + 1;
