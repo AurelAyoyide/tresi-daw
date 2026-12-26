@@ -31,6 +31,14 @@ const DEMBOW_BASS: Bass = Bass::Own {
     glide: 15,
 };
 
+/// La basse du dembow dominicain, mesurée sur 6 boucles de basse (28 mesures, 120 BPM) : 0, 4, 6, 8, 12, 14 dans 50
+/// à 64 % des mesures, presque jamais le 3 ni le 11.
+const DOMINICANO_BASS: Bass = Bass::Own {
+    steps: twice([100, 0, 0, 0, 55, 0, 60, 0, 90, 0, 0, 10, 60, 0, 55, 0]),
+    len: 2,
+    glide: 10,
+};
+
 const REGGAETON: Spec = Spec {
     tracks: &[Kick, Snare, Clap, Hat, Perc, Bass808],
     parts: &[
@@ -111,7 +119,7 @@ const DOMINICANO: Spec = Spec {
             ..part(Conga, plus(at(&[2, 3, 6, 10, 14], 60), &[8, 11, 12], 40), MID, SOFT)
         },
     ],
-    bass: DEMBOW_BASS,
+    bass: DOMINICANO_BASS,
     swing: 50,
     degrees: &[0, 0, 7, 5],
 };
