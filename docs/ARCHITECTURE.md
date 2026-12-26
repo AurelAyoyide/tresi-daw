@@ -185,7 +185,10 @@ l'utilisateur à l'écoute, notée avec sa date.
 | Hood trap | **finie** : hood trap 6 validé à l'écoute le 2026-12-26 | arrangement ; deux kits (JayStacksBeats, JSewell Beats), sans morceau titré | `docs/rythmes/HOOD-TRAP.md` |
 | Rage | **finie** : rage 1 validée à l'écoute le 2026-12-24, rage 2 (l'ouverte à une seule place) le 2026-12-26, comparée à des type beats de rage (« la rythmique, je pense qu'on l'a ») ; deux kits mesurés (GoSipGreen, puis le morceau « POSE FOR THE PIC » de che) | arrangement ; kick supposé (aucun kit n'a de MIDI de kick), accepté à l'écoute ; le lead de synthé, seul écart avec les type beats, relève de la mélodie | `docs/rythmes/RAGE.md` |
 | Super trap | **finie** : super trap 4 validée à l'écoute le 2026-12-26 | arrangement ; un seul kit (DEMON DRUMS de YUNGVLONESMOK), sans morceau titré ni kick : le kick est supposé, accepté à l'écoute | `docs/rythmes/SUPER-TRAP.md` |
-| reggaeton | **PAS FINIE** : moteur commun, fiche tirée de guides croisés (dembow 3 + 3 + 2 sur un kick à chaque temps), pas encore écoutée | arrangement ; sons | `docs/rythmes/DEMBOW.md` |
+| reggaeton | **PAS FINIE** : moteur commun, famille dembow, `reggaeton-1-…`, 85 à 105 BPM (95 par défaut) ; écoute de l'utilisateur ; aucune source MIDI, les poids viennent de guides croisés | arrangement ; sons | `docs/rythmes/DEMBOW.md` |
+| neoperreo | **PAS FINIE** : moteur commun, famille dembow, `neoperreo-1-…`, 88 à 110 BPM (98 par défaut) ; écoute de l'utilisateur ; aucune source MIDI, les poids viennent de guides croisés | arrangement ; sons | `docs/rythmes/DEMBOW.md` |
+| dembow dominicain | **PAS FINIE** : moteur commun, famille dembow, `dembow-1-…`, 110 à 135 BPM (122 par défaut) ; écoute de l'utilisateur ; aucune source MIDI, les poids viennent de guides croisés | arrangement ; sons | `docs/rythmes/DEMBOW.md` |
+| moombahton | **PAS FINIE** : moteur commun, famille dembow, `moombahton-1-…`, 100 à 118 BPM (110 par défaut) ; écoute de l'utilisateur ; aucune source MIDI, les poids viennent de guides croisés | arrangement ; sons | `docs/rythmes/DEMBOW.md` |
 
 Les sous-genres sont des styles à part, rangés dans une famille (`tresi_style::Family`), pas un manque de ceux-ci.
 La drill validée est la **UK drill** : elle a été mesurée sur un kit de UK drill. Son code de rythme garde le préfixe
