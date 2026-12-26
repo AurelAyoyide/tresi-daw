@@ -70,5 +70,13 @@ pas joue, par bande :
 | aigu | 91 | 15 | 88 | 97 | 88 | 21 | 88 | 18 | 85 | 30 | 94 | 91 | 85 | 18 | 100 | 3 |
 
 Le grave tient les quatre temps (91 à 100 %), le médium la snare du dembow (3, 6, 11, 14, de 70 à 94 %). C'est le
-motif du reggaeton à son tempo (fiche : défaut 95). Pas mesurés : « Parte 1 » (des mp3, que le script ne lit pas) et
-« Librerias dembow » (surtout des sons isolés, 1 618 WAV).
+motif du reggaeton à son tempo (fiche : défaut 95).
+
+## MegaDembowPack, « Parte 1 » (« Dembow 2012 », mesuré le 2026-12-26)
+
+30 boucles (les mp3 décodés en WAV dans le bloc-notes, 44 mesures), tempo médian **124,2 BPM** : c'est le dembow
+dominicain. Grave sur 0 (98 %) et 8 (91 %), puis 3, 4, 6, 11, 12, 14 (55 à 86 %) ; médium sur 0, 3, 6, 8, 11, 14
+(84 à 98 %). Le motif et la plage de la fiche (110 à 135, défaut 120) tiennent. Le décodage du mp3 ajoute quelques
+millisecondes de silence : le tempo est à ±1 BPM près.
+
+Pas mesuré : « Librerias dembow » (surtout des sons isolés, 1 618 WAV).
