@@ -30,6 +30,7 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
   glisse (Jay Cactus, Skillibeng, `TrackStar`).
 - Dancehall trap 3 : la charleston en rafales de trois ou quatre doubles croches (`Fill::Bursts`), d'après le projet
   FL de l'utilisateur.
+- Dancehall classique, génération McGregor et génération rimshot validés à l'écoute (2026-12-26).
 - Dancehall : la perc reste un ornement (3 ou 4 coups par boucle) ; dix boucles à l'écoute.
 - Dancehall 2 : le dancehall moderne (kick 0 et 10, rim 3 et 12), d'après quatre projets FL Studio ; afro-dancehall 2 :
   la batterie de « BADMAN GANGSTA » (97 BPM). Le test du swing suit la version du code.
