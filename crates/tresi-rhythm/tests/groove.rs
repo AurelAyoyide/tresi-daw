@@ -55,7 +55,12 @@ fn the_groove_describes_the_loop() {
             );
             assert_eq!(g.feel(), style.feel(), "{code}");
             if let Style::World(w) = style {
-                let swing = w.meta().spec(style.version()).swing;
+                let version = code
+                    .split('-')
+                    .nth(1)
+                    .and_then(|v| v.parse().ok())
+                    .unwrap_or(style.version());
+                let swing = w.meta().spec(version).swing;
                 assert_eq!(g.swing().percent(), swing, "{code} : le swing de la fiche");
                 continue;
             }
