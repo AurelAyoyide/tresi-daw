@@ -75,15 +75,15 @@ mélodie. Pas un style de batterie à part.
 
 | # | Style | Où | Sources | État |
 | --- | --- | --- | --- | --- |
-| 35 | Reggaeton | Porto Rico, monde latin | — | ⬜ YouTube |
-| 36 | Perreo, neoperreo | Porto Rico | — | ⬜ |
+| 35 | Reggaeton (classique des années 2000, « rich », old school, moderne) | Porto Rico, monde latin | projets FL sur `YouTube` (Crivas, CarlitosWayz12, Tainy, Servida) | 🟡 4 styles, à l'écoute |
+| 36 | Neoperreo (le perreo est la danse, pas un rythme à part) | Chili, Mexique, Espagne | Pr0d.4DF (boucles, aucune position) | 🟡 neoperreo 1, moins sûr |
 | 37 | Dancehall (moderne, classique, McGregor, rimshot) | Jamaïque | projets FL sur `YouTube` | ✅ 4 styles |
 | 38 | **Dancehall trap** (trapdancehall, 85-105 en half-time) | Jamaïque | Jay Cactus, projet FL de l'utilisateur | ✅ dancehall trap 3 |
 | 39 | **Shatta** | Martinique | `YouTube` | ✅ shatta |
 | 40 | Afro-dancehall | Nigeria, Ghana | « BADMAN GANGSTA » (DJ Toka) | ✅ afro-dancehall 2 |
-| 41 | Moombahton (110) | États-Unis, Pays-Bas | — | ⬜ |
+| 41 | Moombahton (96-118) | États-Unis, Pays-Bas | Veguzzi, Retrohandz | 🟡 moombahton 2, à l'écoute |
 | 42 | Gengetone | Kenya | — | ⬜ |
-| 43 | Dembow dominicain (plus rapide, 120-130) | Rép. dominicaine | — | ⬜ peut-être un moteur à part |
+| 43 | Dembow dominicain (plus rapide, 120-130) | Rép. dominicaine | Veguzzi (El Alfa), Las2k, boucles WAV | 🟡 dembow 2, à l'écoute |
 | 44 | Reggae one drop (70-80) | Jamaïque | — | ⬜ variante lointaine |
 
 ### B2. Afro (shaker à swing, kick hors des temps), 95 à 118 BPM
@@ -252,7 +252,8 @@ güira, tambora, accordéon) et non programmée. Il faudra d'autres sons et un a
 - **drill** : drill de New York (`nydrill`), sexy drill (`sexydrill`), drill de Chicago (`chicagodrill`), afro-drill (Asakaa) (`afrodrill`).
 - **trap** : jerk (`jerk`), pluggnb (`pluggnb`), plugg (`plugg`), phonk de Memphis (`phonk`), drift phonk (`driftphonk`), phonk brésilien (`brphonk`), rap UK underground (`ukunder`).
 - **rap 2000** : rap des années 2000 (Neptunes) (`neptunes`), swag (snap, 2007-2011) (`swag`), West Coast des années 2000 (`compton`), West Coast d'aujourd'hui (`westcoast`), G-funk (`gfunk`).
-- **dembow** : reggaeton (`reggaeton`), neoperreo (`neoperreo`), dembow dominicain (`dembow`), moombahton (`moombahton`).
+- **dembow** : reggaeton classique (`reggaeton`), rich (`reggaetonrich`), old school (`reggaetonoldschool`), moderne
+  (`reggaetonmoderne`), neoperreo (`neoperreo`), dembow dominicain (`dembow`), moombahton (`moombahton`).
 - **dancehall** : dancehall (`dancehall`), dancehall trap (`dancehalltrap`), shatta (`shatta`), afro-dancehall (`afrodancehall`), gengetone (`gengetone`), reggae one drop (`reggae`).
 - **afro** : afrobeats (`afrobeats`), afroswing (`afroswing`), azonto (`azonto`), afro trap (`afrotrap`), bongo flava (`bongoflava`), champeta (`champeta`).
 - **afrique du sud** : amapiano (`amapiano`), private school (`privateschool`), bacardi (`bacardi`), 3-step (`threestep`), gqom (`gqom`), kwaito (`kwaito`).

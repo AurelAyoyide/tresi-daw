@@ -12,7 +12,7 @@ use crate::world::meta::{Meta, bpm};
 use crate::world::spec::{Bass, Fill, Part, Spec, part, twice};
 
 /// Ce que partagent les fiches de la famille.
-const BASE: Meta = Meta {
+pub const BASE: Meta = Meta {
     id: "",
     label: "",
     family: "dembow",
@@ -26,7 +26,7 @@ const BASE: Meta = Meta {
 };
 
 /// La basse du dembow : 0 et 8 toujours, le tresillo souvent.
-const DEMBOW_BASS: Bass = Bass::Own {
+pub const DEMBOW_BASS: Bass = Bass::Own {
     steps: twice([100, 0, 0, 40, 0, 0, 60, 0, 100, 0, 0, 40, 0, 0, 50, 0]),
     len: 3,
     glide: 15,
@@ -34,13 +34,14 @@ const DEMBOW_BASS: Bass = Bass::Own {
 
 /// La basse du dembow dominicain, mesurée sur 6 boucles de basse (28 mesures, 120 BPM) : 0, 4, 6, 8, 12, 14 dans 50
 /// à 64 % des mesures, presque jamais le 3 ni le 11.
-const DOMINICANO_BASS: Bass = Bass::Own {
+pub const DOMINICANO_BASS: Bass = Bass::Own {
     steps: twice([100, 0, 0, 0, 55, 0, 60, 0, 90, 0, 0, 10, 60, 0, 55, 0]),
     len: 2,
     glide: 10,
 };
 
-const REGGAETON: Spec = Spec {
+/// Le reggaeton, version 1 (guides croisés, sans projet relevé).
+pub const REGGAETON: Spec = Spec {
     tracks: &[Kick, Snare, Clap, Hat, Perc, Bass808],
     parts: &[
         part(Kick, plus(FOUR, &[14], 8), (112, 124), (80, 95)),
@@ -62,15 +63,6 @@ const REGGAETON: Spec = Spec {
     bass: DEMBOW_BASS,
     swing: 50,
     degrees: &[0, 0, 7, 5, 3, -2],
-};
-
-/// Le reggaeton (Porto Rico, monde latin).
-pub const REGGAETON_META: Meta = Meta {
-    id: "reggaeton",
-    label: "reggaeton",
-    specs: &[&REGGAETON],
-    missing: "écoute de l'utilisateur ; motif confirmé sur 26 boucles WAV du « MegaDembowPack 2017 » (97 BPM)",
-    ..BASE
 };
 
 /// Le neoperreo : un dembow dépouillé, la snare réduite à son 3 + 3, une 808 lourde.
@@ -98,6 +90,7 @@ pub const NEOPERREO_META: Meta = Meta {
     label: "neoperreo",
     tempo: bpm(88, 98, 110),
     specs: &[&NEOPERREO],
+    missing: "écoute de l'utilisateur ; aucune position relevée : les tutos (Pr0d.4DF) jouent des boucles ; dembow, charlestons de la trap, 90 BPM",
     ..BASE
 };
 
@@ -130,8 +123,8 @@ pub const DOMINICANO_META: Meta = Meta {
     id: "dembow",
     label: "dembow dominicain",
     tempo: bpm(110, 120, 135),
-    specs: &[&DOMINICANO],
-    missing: "écoute de l'utilisateur ; motif et tempo confirmés sur 20 boucles WAV du pack « Dembow Nuevos Colores 2 » (120 BPM), percussions sur 16 boucles",
+    specs: &[&DOMINICANO, &crate::world::data::dembow2::DOMINICANO2],
+    missing: "écoute de l'utilisateur ; deux projets `YouTube` (Veguzzi, Las2k) et les boucles WAV de deux packs, voir `dembow2.rs`",
     ..BASE
 };
 
@@ -157,7 +150,8 @@ const MOOMBAHTON: Spec = Spec {
 pub const MOOMBAHTON_META: Meta = Meta {
     id: "moombahton",
     label: "moombahton",
-    tempo: bpm(100, 110, 118),
-    specs: &[&MOOMBAHTON],
+    tempo: bpm(96, 105, 118),
+    specs: &[&MOOMBAHTON, &crate::world::data::dembow2::MOOMBAHTON2],
+    missing: "écoute de l'utilisateur ; deux projets `YouTube` (Veguzzi, Retrohandz), voir `dembow2.rs`",
     ..BASE
 };
