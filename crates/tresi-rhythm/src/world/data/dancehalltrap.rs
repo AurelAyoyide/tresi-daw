@@ -89,6 +89,7 @@ pub const TRAP_META: Meta = Meta {
     label: "dancehall trap",
     tempo: bpm(88, 100, 110),
     specs: &[&crate::world::data::dancehall::TRAP, &TRAP2, &TRAP3],
-    missing: "écoute de l'utilisateur ; trois projets `YouTube` et le projet FL de l'utilisateur (voir `dancehalltrap.rs`)",
+    missing: "trois projets `YouTube` et le projet FL de l'utilisateur (voir `dancehalltrap.rs`)",
+    validated_on: Some("2026-12-26"),
     ..BASE
 };

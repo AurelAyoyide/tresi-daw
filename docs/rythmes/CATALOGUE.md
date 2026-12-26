@@ -77,10 +77,10 @@ mélodie. Pas un style de batterie à part.
 | --- | --- | --- | --- | --- |
 | 35 | Reggaeton | Porto Rico, monde latin | — | ⬜ YouTube |
 | 36 | Perreo, neoperreo | Porto Rico | — | ⬜ |
-| 37 | Dancehall (moderne) | Jamaïque | — | ⬜ |
-| 38 | **Dancehall trap** (trapdancehall, 85-105 en half-time) | Jamaïque | — | ⬜ |
-| 39 | **Shatta** | Martinique | — | ⬜ YouTube |
-| 40 | Afro-dancehall | Nigeria, Ghana | — | ⬜ |
+| 37 | Dancehall (moderne, classique, McGregor, rimshot) | Jamaïque | projets FL sur `YouTube` | ✅ 4 styles |
+| 38 | **Dancehall trap** (trapdancehall, 85-105 en half-time) | Jamaïque | Jay Cactus, projet FL de l'utilisateur | ✅ dancehall trap 3 |
+| 39 | **Shatta** | Martinique | `YouTube` | ✅ shatta |
+| 40 | Afro-dancehall | Nigeria, Ghana | « BADMAN GANGSTA » (DJ Toka) | ✅ afro-dancehall 2 |
 | 41 | Moombahton (110) | États-Unis, Pays-Bas | — | ⬜ |
 | 42 | Gengetone | Kenya | — | ⬜ |
 | 43 | Dembow dominicain (plus rapide, 120-130) | Rép. dominicaine | — | ⬜ peut-être un moteur à part |
@@ -171,7 +171,7 @@ mélodie. Pas un style de batterie à part.
 
 | # | Style | Où | Sources | État |
 | --- | --- | --- | --- | --- |
-| 91 | **Bouyon** (jump-up) | Dominique, Guadeloupe, Martinique | — | ⬜ YouTube |
+| 91 | **Bouyon** (jump-up) | Dominique, Guadeloupe, Martinique | MIDI de l'utilisateur, `YouTube` | ✅ bouyon |
 | 92 | Soca, power soca | Trinité-et-Tobago | — | ⬜ |
 | 93 | Groovy soca, afro soca (110-135) | Trinité-et-Tobago | — | ⬜ |
 | 94 | Kuduro (128-140) | Angola | — | ⬜ peut-être un moteur à part |
