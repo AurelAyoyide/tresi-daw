@@ -44,3 +44,16 @@ durée des boucles (`kits/onsets.py` dans le bloc-notes de la session, rien de r
 - Le même pack, 6 boucles de basse (28 mesures, 120 BPM) : la basse attaque 0, 4, 6, 8, 12, 14 dans 50 à 64 % des
   mesures, presque jamais le 3 ni le 11 (moins de 15 %). Le dembow dominicain a sa propre basse ; celle du
   reggaeton ne change pas (rien de mesuré à 95).
+
+## MegaDembowPack, « Parte 2 » (2026-12-26)
+
+16 boucles marquées « BPM 104.500 » (21 mesures). Pourcentage des mesures où chaque pas sonne :
+
+| Bande | Pas forts |
+| --- | --- |
+| grave (kick) | 0, 8 (100), 12 (95), 4 (90) ; 3, 6, 11, 14 (52-57) |
+| médium (caisse) | 6 (86), 14 (90), 3 (71), 11 (62) ; 8 (86) déborde du kick |
+| aigu (charleston) | croches 0, 2, 6, 8, 10, 14 (90-95) ; 3, 11 (71) |
+
+Même motif que le reggaeton de la fiche (kick à chaque temps, caisse sur 3, 6, 11, 14, charleston en croches), joué
+plus vite. La fiche ne change pas ; sa plage de tempo (jusqu'à 105) couvre ces boucles.
