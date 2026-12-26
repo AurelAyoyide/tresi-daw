@@ -40,7 +40,7 @@ const NY: Spec = Spec {
             LOUD,
             MID,
         ),
-        part(Snare, THREE, LOUD, MID),
+        cell(Snare, two(THREE, at(&[12], 100)), LOUD, MID),
         Part {
             vary: 40,
             ..cell(
@@ -146,7 +146,7 @@ const AFRODRILL: Spec = Spec {
     tracks: &[Kick, Snare, Perc, Hat, Shaker, Conga, Bass808],
     parts: &[
         part(Kick, [100, 0, 0, 0, 0, 0, 30, 0, 0, 0, 40, 0, 0, 0, 30, 0], LOUD, MID),
-        part(Snare, THREE, LOUD, MID),
+        cell(Snare, two(THREE, at(&[12], 100)), LOUD, MID),
         Part {
             vary: 40,
             ..part(Perc, at(&[3, 6, 11, 14], 60), MID, SOFT)
