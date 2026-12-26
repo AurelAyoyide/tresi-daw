@@ -78,8 +78,11 @@ pub const AFROBEATS_META: Meta = Meta {
         &AFROBEATS,
         &crate::world::data::afro2::AFROBEATS2,
         &crate::world::data::afro3::AFROBEATS3,
+        &crate::world::data::afro3::AFROBEATS4,
     ],
-    missing: "écoute de l'utilisateur (version 3 : sept projets YouTube et trois vidéos de basse ; versions 1 et 2 refusées à l'écoute)",
+    tempo: bpm(95, 100, 118),
+    missing: "écoute de l'utilisateur (version 4 : shaker dense et croche avancée relevés dans cinq projets ; versions 1 à 3 \
+              refusées ou mises de côté à l'écoute)",
     ..BASE
 };
 
