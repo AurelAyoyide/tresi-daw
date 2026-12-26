@@ -1,16 +1,20 @@
 //! Les fiches du moteur commun, une famille par fichier.
 
 pub mod afro;
+pub mod asie;
 pub mod brasil;
+pub mod breaks;
 pub mod club;
 pub mod dancehall;
 pub mod dembow;
+pub mod divers;
 pub mod drillvar;
 pub mod edm;
 pub mod grid;
 pub mod hiphop;
 pub mod house;
 pub mod mzansi;
+pub mod orient;
 pub mod soca;
 pub mod trapvar;
 pub mod uk;
