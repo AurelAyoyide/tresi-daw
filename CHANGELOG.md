@@ -16,6 +16,8 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- Shatta : le slap sur 6 et 14 joue au rim, la perc reste un ornement ; dix boucles à l'écoute.
+
 ### Ajouté
 
 - Bouyon validé à l'écoute (2026-12-26) : premier style du catalogue fini.
