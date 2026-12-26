@@ -69,19 +69,24 @@ pub const DANCEHALL_META: Meta = Meta {
 };
 
 /// Le dancehall trap : la snare du dancehall, les charlestons et la 808 de la trap (roulements, glissés).
+/// La dancehall trap : kick sur 0, 6, 10 et snare sur 3 et 12, vers 100 BPM (Jay Cactus, « Trap Dancehall Beats Are
+/// Going Crazy »).
 const TRAP: Spec = Spec {
     tracks: &[Kick, Snare, Clap, Hat, OpenHat, Bass808],
     parts: &[
         cell(
             Kick,
-            two(KICK, [100, 0, 0, 30, 0, 0, 60, 0, 40, 0, 50, 0, 0, 0, 30, 0]),
+            two(
+                [100, 0, 0, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0, 25, 0],
+                [100, 0, 0, 30, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0, 40, 0],
+            ),
             LOUD,
             MID,
         ),
-        part(Snare, DEMBOW, LOUD, SOFT),
+        part(Snare, plus(at(&[3, 12], 100), &[6, 14], 25), LOUD, SOFT),
         Part {
             presence: 50,
-            ..part(Clap, at(&[4, 12], 60), LOUD, MID)
+            ..part(Clap, at(&[12], 60), LOUD, MID)
         },
         Part {
             fill: Fill::Rolls { most: 3, triplet: true },
@@ -101,8 +106,9 @@ const TRAP: Spec = Spec {
 pub const TRAP_META: Meta = Meta {
     id: "dancehalltrap",
     label: "dancehall trap",
-    tempo: bpm(85, 96, 108),
+    tempo: bpm(88, 100, 110),
     specs: &[&TRAP],
+    missing: "écoute de l'utilisateur ; kick et snare d'un tuto (Jay Cactus), le reste sans source",
     ..BASE
 };
 
