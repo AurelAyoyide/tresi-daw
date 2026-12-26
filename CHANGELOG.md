@@ -19,7 +19,8 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 ### Ajouté
 
 - **Drill 4** (`drill-4-…`) : le roulement de snare de fin de phrase part toujours d'une croche, sans coup doux
-  dans son passage. À l'écoute, il sonnait « un peu en retard ou en avance ». Les codes `drill-1-…` à `drill-3-…`
+  dans son passage. À l'écoute, il sonnait « un peu en retard ou en avance ». Deux roulements de charleston qui se
+  suivent durent une croche chacun, avec une croche entre eux, au lieu de s'enchaîner sur huit pas. Les codes `drill-1-…` à `drill-3-…`
   rejouent leur boucle.
 - **Rage 2** (`rage-2-…`) : la charleston ouverte garde une seule place pour toute la boucle (le 1, le 2 ou le
   contretemps du 2, jamais sur le clap), répétée à intervalle fixe. À l'écoute, ses places changeantes sonnaient

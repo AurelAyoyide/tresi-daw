@@ -1,4 +1,5 @@
-//! La drill 4 : les roulements de snare partent d'une croche, sans coup doux dans leur passage (`docs/rythmes/DRILL.md`).
+//! La drill 4 : les roulements de snare partent d'une croche, sans coup doux dans leur passage ; deux roulements de
+//! charleston qui se suivent sont courts et séparés (`docs/rythmes/DRILL.md`).
 
 mod common;
 
@@ -15,7 +16,8 @@ fn snare_issues(r: &Rhythm) -> Vec<String> {
     issues(r).into_iter().filter(|i| i.starts_with("snare")).collect()
 }
 
-/// La drill 3 avait des roulements de snare partis d'un contretemps ; la drill 4 aucun, et la charleston ne change pas.
+/// La drill 3 avait des roulements de snare partis d'un contretemps ; la drill 4 aucun, ni de roulement de charleston
+/// de plus d'une noire.
 #[test]
 fn snare_rolls_start_on_an_eighth() {
     let mut before = 0;
@@ -24,9 +26,8 @@ fn snare_rolls_start_on_an_eighth() {
             before += usize::from(!snare_issues(&loop_of(3, seed, energy)).is_empty());
             let r = loop_of(4, seed, energy);
             assert_eq!(snare_issues(&r), Vec::<String>::new(), "{seed} {energy}");
-            assert_eq!(
-                r.track(TrackKey::Hat),
-                loop_of(3, seed, energy).track(TrackKey::Hat),
+            assert!(
+                !issues(&r).iter().any(|i| i.contains("plus d'une noire")),
                 "{seed} {energy}"
             );
         }
@@ -51,6 +52,30 @@ fn snare_rolls_rise_without_a_dip() {
                 w[0].start_tick,
                 w[1].start_tick
             );
+        }
+    }
+}
+
+/// Une suite de coups de charleston serrés (moins d'une double croche d'écart) ne dure jamais plus d'une noire, et
+/// deux roulements qui se suivent laissent au moins une double croche entre eux.
+#[test]
+fn hat_rolls_stay_short() {
+    for energy in [15, 50, 85] {
+        for seed in 0..300 {
+            let r = loop_of(4, seed, energy);
+            let hats: Vec<u32> = r
+                .track(TrackKey::Hat)
+                .unwrap_or_default()
+                .iter()
+                .map(|n| n.start_tick)
+                .collect();
+            let mut from = hats[0];
+            for w in hats.windows(2) {
+                if w[1] - w[0] >= 120 {
+                    from = w[1];
+                }
+                assert!(w[1] - from <= 4 * 120, "{seed} {energy} : {from}");
+            }
         }
     }
 }

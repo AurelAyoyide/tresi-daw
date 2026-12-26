@@ -10,8 +10,11 @@ use super::weights::{HAT_BASE, HAT_EXTRA, HAT_ROLL_AT, HAT_ROLL_K};
 use crate::draft::Draft;
 use crate::styles::common::{BARS, chance, sorted, vel};
 
-/// Deux mesures types répétées, une variante en 8e mesure, des roulements.
-pub fn notes(rng: &mut Rng, e: f64) -> Vec<Draft> {
+/// Deux mesures types répétées, une variante en 8e mesure, des roulements. Drill 4 (`spaced`) : quand une phrase
+/// roule en fin de mesure 3 puis au début de la mesure 4, les deux roulements durent une croche chacun, séparés par
+/// une croche de charleston, au lieu de pouvoir s'enchaîner sur huit pas (« quand c'est trop long, ça devient
+/// n'importe quoi » à l'écoute de la drill 3).
+pub fn notes(rng: &mut Rng, e: f64, spaced: bool) -> Vec<Draft> {
     let bars = [bar(rng, e), bar(rng, e)];
     let variant = bar(rng, e);
     let mut notes = Vec::new();
@@ -27,8 +30,10 @@ pub fn notes(rng: &mut Rng, e: f64) -> Vec<Draft> {
         }
     }
     for phrase in [0, 1] {
-        for at in roll_places(rng, e) {
-            add_roll(rng, e, &mut notes, f64::from(phrase * 64 + at));
+        let places = roll_places(rng, e);
+        let pair = spaced && places.contains(&44) && places.contains(&48);
+        for at in places {
+            add_roll(rng, e, &mut notes, f64::from(phrase * 64 + at), pair);
         }
     }
     notes
@@ -57,9 +62,11 @@ fn roll_places(rng: &mut Rng, e: f64) -> Vec<i32> {
     places
 }
 
-fn add_roll(rng: &mut Rng, e: f64, notes: &mut Vec<Draft>, start: f64) {
+/// Un roulement au pas `start`, d'une croche ou d'une noire ; d'une croche seulement s'il est `short`.
+fn add_roll(rng: &mut Rng, e: f64, notes: &mut Vec<Draft>, start: f64, short: bool) {
     let k = pick(rng, HAT_ROLL_K);
-    let span = if chance(rng, 0.25 + 0.4 * e) { 4 } else { 2 };
+    let long = chance(rng, 0.25 + 0.4 * e);
+    let span = if long && !short { 4 } else { 2 };
     let down = chance(rng, 0.3);
     let end = start + f64::from(span);
     notes.retain(|n| !(n.step >= start && n.step < end));

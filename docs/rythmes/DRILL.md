@@ -104,6 +104,17 @@ son passage. Elle ne change que la snare, et le kick qui l'évite : la charlesto
 octet (`tests/drill4.rs`). Les codes `drill-1-…` à `drill-3-…` rejouent leur boucle. Le contrôleur n'excuse plus les
 roulements de snare de la drill.
 
+Seconde écoute des mêmes boucles, en drill 4 : la snare est bonne. Une remarque sur la charleston (boucle 530) : « le
+roll de hat, il est quand même énorme… quand c'est trop long, ça devient n'importe quoi… on peut avoir deux rolls
+séparés par un petit espace, mais il faut que les deux combinés ne soient pas trop longs ». Le kit place ses
+roulements en fin de mesure 1, en fin de mesure 3 et au début de la mesure 4. Quand une phrase roulait aux deux
+dernières places, les deux roulements d'une noire s'enchaînaient sur huit pas. Dans la drill 4, ces deux-là durent
+une croche chacun, séparés par une croche de charleston. Aucune suite de coups serrés ne dépasse plus une noire
+(`tests/drill4.rs`).
+
+**Validée à l'écoute le 2026-12-26**, sous réserve de cette dernière retouche, que l'utilisateur a demandée en
+validant.
+
 ## Ce qui n'est pas vérifié
 
 - **L'écoute** : faite. La drill 2 est validée à l'écoute par l'utilisateur sur beaucoup de boucles (confirmé le 2026-12-23), la drill 3 le 2026-12-24.
