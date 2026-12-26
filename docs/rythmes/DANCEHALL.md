@@ -8,6 +8,9 @@ kick qui joue le 1 et le 3. Moteur commun, fiches dans `crates/tresi-rhythm/src/
 | Dancehall | `dancehall-1-…` | 88 à 112 (100) | kick 1 et 3, croche pointée (pas 6) ; snare en 3 + 3 + 2 ; rim ; un léger swing |
 | Dancehall trap | `dancehalltrap-1-…` | 85 à 108 (96) | la snare du dancehall, les charlestons de la trap (2 à 3 roulements en triolets), une 808 qui glisse |
 | Shatta (**fini** le 2026-12-26) | `shatta-1-…` | 92 à 110 (100) | le dancehall de Martinique : charleston sur la cellule 3 + 3 + 2, snare sur 3, 11 et 14, kick sur le 1, le 3 et le 4, rim sec sur 6 et 14, cloche, shaker, 808 courte |
+| Dancehall classique | `dancehallclassique-1-…` | 88 à 108 (96) | la figure 3 + 3 + 2 : kick 0, 3, 8, 11, snare 6 et 14, charleston en croches |
+| Dancehall génération McGregor | `dancehallmcgregor-1-…` | 90 à 110 (100) | kick 0, 3, 10 ; snare 6, 12 puis 6, 14 ; charleston en doubles croches |
+| Dancehall génération rimshot | `dancehallrim-1-…` | 90 à 110 (100) | kick 0 et 10 ; rim 3, 6, 12 ; charleston simple et premiers roulements |
 | Afro-dancehall | `afrodancehall-1-…` | 92 à 112 (102) | la snare du dancehall sur le shaker et les congas de l'afrobeats |
 | Gengetone | `gengetone-1-…` | 95 à 115 (104) | le dancehall de Nairobi, clap sur le 2 et le 4 |
 | Reggae one drop | `reggae-1-…` | 66 à 90 (76) | kick et rim ensemble sur le 3 seulement, charleston en croches swinguées |
@@ -120,6 +123,15 @@ rim 6 et 14 à chaque mesure (doublé une mesure sur deux), rim sur 3 dans la se
 
 Contrôle sur 300 boucles : aucune note hors grille, aucun doublon, aucun défaut du contrôleur ; dancehall 2 : 28 % de
 mesures répétées.
+
+## Le classement des dancehalls, validations (2026-12-26)
+
+Le dancehall 2 (moderne) et l'afro-dancehall 2 (« BADMAN GANGSTA ») sont validés à l'écoute : « c'est bon » sur
+toutes les boucles (« topissime », « chef kiss », « incroyable », « impressionnant »). L'utilisateur veut tous les
+types de dancehall, chacun bien nommé : les générations relevées chez `TrackStar` deviennent trois styles,
+`dancehallclassique` (la figure 3 + 3 + 2 de `MusicRadar`, Missy Melon et `DancehallMag`), `dancehallmcgregor` et
+`dancehallrim` (une seule source chacun). La forme la plus ancienne de `TrackStar` (tout sur 0, 3, 6, 10, 12) reste à
+part. Le dancehall trap viendra ensuite (selon l'utilisateur, le Skillibeng récent en relève).
 
 ## Un tuto vidéo de dancehall, en désaccord (2026-12-26)
 
