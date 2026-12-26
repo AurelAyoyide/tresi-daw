@@ -7,7 +7,7 @@ kick qui joue le 1 et le 3. Moteur commun, fiches dans `crates/tresi-rhythm/src/
 | --- | --- | --- | --- |
 | Dancehall | `dancehall-1-…` | 88 à 112 (100) | kick 1 et 3, croche pointée (pas 6) ; snare en 3 + 3 + 2 ; rim ; un léger swing |
 | Dancehall trap | `dancehalltrap-1-…` | 85 à 108 (96) | la snare du dancehall, les charlestons de la trap (2 à 3 roulements en triolets), une 808 qui glisse |
-| Shatta | `shatta-1-…` | 90 à 130 (100) | le dancehall de Martinique : kick lourd, snare et rim en 3 + 3 + 2, 808 qui glisse, percussions courtes |
+| Shatta | `shatta-1-…` | 88 à 110 (100) | le dancehall de Martinique, à mi-vitesse : kick cassé en 3 + 3 + 2 (0, 6, 12), snare sur le 3, rim sec qui répond au kick, roulements en triolets, 808 qui glisse |
 | Afro-dancehall | `afrodancehall-1-…` | 92 à 112 (102) | la snare du dancehall sur le shaker et les congas de l'afrobeats |
 | Gengetone | `gengetone-1-…` | 95 à 115 (104) | le dancehall de Nairobi, clap sur le 2 et le 4 |
 | Reggae one drop | `reggae-1-…` | 66 à 90 (76) | kick et rim ensemble sur le 3 seulement, charleston en croches swinguées |
@@ -23,5 +23,15 @@ kick qui joue le 1 et le 3. Moteur commun, fiches dans `crates/tresi-rhythm/src/
 - Tempos du shatta autour de 100 BPM (morceaux listés sur SongBPM et songdata.io) ; un guide de dancehall trap :
   85 à 105 BPM, souvent ressenti à mi-vitesse.
 
-**Reste à faire** : l'écoute. Aucune source MIDI de ces styles en local ; les sons de shatta du pack « FREE Caribbean
-Drum Starter Pack » (Mandragonbeat) servent au lecteur (rim).
+**Reste à faire** : l'écoute.
+
+## Le shatta d'après les producteurs (2026-12-26)
+
+- Mandragonbeat, « Shatta Production Checklist » : 95 à 105 BPM, kick en sous-divisions cassées (la cellule 3 + 3 + 2),
+  « le kick à chaque temps, c'est le bouyon », rim sec qui répond au kick, snare sur le 3, percussions métalliques
+  courtes entre les kicks. <https://drumkits.mandragonbeat.com/shatta-production-checklist/>
+- Mandragonbeat, « Shatta Drum Kit » : 90 à 110 BPM (88 à 95 aux Antilles françaises), charlestons souvent en
+  triolets. <https://drumkits.mandragonbeat.com/shatta-drum-kit/>
+
+Pages de vendeurs de kits : à confirmer à l'oreille. Aucune source MIDI de ces styles en local ; les sons de
+shatta du pack « FREE Caribbean Drum Starter Pack » (Mandragonbeat) servent au lecteur (rim).

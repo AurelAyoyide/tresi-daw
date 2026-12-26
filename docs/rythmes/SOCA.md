@@ -5,7 +5,7 @@ Le kick à chaque temps qui court, la snare et la cloche qui poussent les contre
 
 | Style | Code | Tempo | Ce qui le distingue |
 | --- | --- | --- | --- |
-| Bouyon | `bouyon-1-…` | 150 à 170 (160) | kick à chaque temps appuyé, cloche entre les temps, snare 2 et 4 qui pousse (« a » du 2 et du 4), basse entre les kicks |
+| Bouyon | `bouyon-1-…` | 125 à 165 (150) | kick à chaque temps appuyé, snare sur le « et » du 2 et du 4, rim qui répond, charleston fermée en croches, cloche entre les temps, congas, basse entre les kicks |
 | Soca | `soca-1-…` | 150 à 168 (158) | ouverte entre les temps, snare 2 et 4 et syncopes, cloche |
 | Groovy soca | `groovysoca-1-…` | 110 à 135 (120) | plus lente : snare en 3 + 3 + 2, basse en tresillo |
 | Kuduro | `kuduro-1-…` | 128 à 140 (134) | kick cassé (0, 3, 6, 8, 11, 14), toms, Angola |
@@ -18,4 +18,17 @@ Le kick à chaque temps qui court, la snare et la cloche qui poussent les contre
 - Red Bull Music Academy, « Kuduro ».
 - En local : les sons de bouyon du pack « FREE Caribbean Drum Starter Pack » (Mandragonbeat), sans MIDI.
 
-**Reste à faire** : l'écoute. Le tempo du bouyon varie selon les sources (120 à 170) ; 160 est le cœur du jump-up.
+**Reste à faire** : l'écoute.
+
+## Le bouyon d'après les producteurs (2026-12-26)
+
+- Mandragonbeat (l'auteur du pack local), « Common Bouyon Rhythm Patterns » : kick à chaque temps de 140 à 160 BPM,
+  snare ou rim qui répondent sur le « et » du 2 et du 4, charleston fermée en croches ; roulements de snare en
+  triolets avant les changements ; « Bouyon Drum Kit Breakdown » : 150 BPM, ouvertes en fin de phrase.
+  <https://drumkits.mandragonbeat.com/bouyon-rhythm-patterns/>
+- Nogar Beats, « How to make a bouyon beat » : 125 à 160 BPM (classique 130 à 145, moderne 150 à 160), kick à chaque
+  temps ou sur le « et » du 2, cloche en ostinato, congas entre les temps, basse qui suit le kick.
+  <https://nogarbeats.com/how-to-make-a-bouyon-beat/>
+
+Le tempo par défaut passe à 150 (la plage de 125 à 165 couvre le classique et le moderne). Ce sont des pages de
+vendeurs de kits : à confirmer à l'oreille.
