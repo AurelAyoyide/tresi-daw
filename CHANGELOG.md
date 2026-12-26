@@ -35,6 +35,8 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 - Dancehall trap 3 : la charleston en rafales de trois ou quatre doubles croches (`Fill::Bursts`), d'après le projet
   FL de l'utilisateur.
 - Dancehall classique, génération McGregor et génération rimshot validés à l'écoute (2026-12-26).
+- Reggaeton old school 2 (le tom de Crivas sur 0, 2, 6, 7, 8, 10) et reggaeton moderne 2 (sans la charleston
+  qu'aucune source n'avait) ; les anciens codes rejouent, les deux styles repassent à l'écoute.
 - Famille dembow validée à l'écoute (2026-12-26) : les quatre reggaetons, le neoperreo, le dembow dominicain et le
   moombahton.
 - Dancehall trap 3 validé à l'écoute (2026-12-26) : le dancehall est fini.

@@ -1,4 +1,4 @@
-# Famille dembow (finie le 2026-12-26)
+# Famille dembow (old school 2 et moderne 2 à l'écoute)
 
 Le motif 3 + 3 + 2 (tresillo) de la snare ou du rim, sur un kick à chaque temps. Joué par le moteur commun
 (`crates/tresi-rhythm/src/world/`), fiches dans `src/world/data/reggaeton.rs`, `dembow.rs` et `dembow2.rs`.
@@ -7,8 +7,8 @@ Le motif 3 + 3 + 2 (tresillo) de la snare ou du rim, sur un kick à chaque temps
 | --- | --- | --- | --- |
 | Reggaeton classique | `reggaeton-2-…` | 85 à 105 (95) | le dembow « pareo » des années 2000 : kick à chaque temps, palito sur 2 et 10, snare 3, 6, 11, 14 et son roulement de fin de phrase, charleston en croches |
 | Reggaeton rich | `reggaetonrich-1-…` | 88 à 102 (95) | le dembow de « Rakata » : un tic par paires (0, 1, 4, 5, 8, 9, 12, 13), shaker sur les kicks |
-| Reggaeton old school | `reggaetonoldschool-1-…` | 85 à 100 (92) | le plus ancien (« Tiburón ») : snare sur 0, 3, 6, 8, 11, 14, charleston en doubles croches, conga 2, 7, 10, 15 |
-| Reggaeton moderne | `reggaetonmoderne-1-…` | 80 à 100 (90) | un seul kick, plus de palito, shaker léger, kick qui avance parfois au pas 11 |
+| Reggaeton old school | `reggaetonoldschool-2-…` | 85 à 100 (92) | le plus ancien (« Tiburón ») : snare sur 0, 3, 6, 8, 11, 14, charleston en doubles croches, tom 0, 2, 6, 7, 8, 10, conga plus rare |
+| Reggaeton moderne | `reggaetonmoderne-2-…` | 80 à 100 (90) | un seul kick, plus de palito ni de charleston, shaker léger, kick qui avance parfois au pas 11 |
 | Neoperreo | `neoperreo-1-…` | 88 à 110 (98) | dembow dépouillé, charlestons de la trap, 808 lourde (moins sûr : aucune position relevée) |
 | Dembow dominicain | `dembow-2-…` | 110 à 135 (120) | plus rapide, snare sur 0, 3, 6, 8, 11, 14, charleston qui bouge, maraca, congas |
 | Moombahton | `moombahton-2-…` | 96 à 118 (105) | kick à chaque temps, snare du dembow, rim et shaker sur les six coups, cloche sur 0 et 8 |
@@ -63,6 +63,16 @@ Grille de FL : pas gris 0 à 3 et 8 à 11, rouges 4 à 7 et 12 à 15.
 - **Retrohandz, « How to make FAT and GROOVY Moombahton Drum »** (12 k vues, Studio One) : kick à chaque temps (trois
   coups de plus en fin de mesure), snare 3, 6, 11, 14, une perc sur 0 et 8, une autre sur 2, 5, 10, 13.
   <https://www.youtube.com/watch?v=d8vk4UzxNn8>
+
+## Après la première écoute : les instruments de chaque style (2026-12-26)
+
+L'utilisateur a validé les sept styles et demandé que chacun ait ses propres instruments. Relu source par source :
+- **old school 2** : Crivas pose un tom (« el tonsito ») sur 0, 2, 6, 7, 8, 10 (5:39 de la vidéo) ; il manquait. La
+  conga de CarlitosWayz12 devient plus rare pour lui laisser la place.
+- **moderne 2** : aucune source n'a de charleston (Tainy, Servida Music, Crivas) ; elle part.
+- **dembow dominicain** : Las2k parle de palitos, mais aucun canal de son projet n'en porte le nom (snares, charlestons,
+  snap, cabasa) et sa grille ne se lit pas sûrement. Rien d'ajouté plutôt qu'inventer.
+- 300 boucles par version : aucun défaut, aucun doublon, aucune note hors grille, 25 et 27 % de mesures répétées.
 
 ## Avant la première écoute (2026-12-26)
 
