@@ -37,7 +37,7 @@ const KOMPA: Spec = Spec {
     parts: &[
         part(Kick, plus(at(&[0, 8], 100), &[6, 14], 50), LOUD, MID),
         part(Snare, plus(at(&[12], 100), &[4, 7, 15], 30), MID, SOFT),
-        part(Cowbell, plus(at(&[0, 4, 8, 12], 100), &[2, 10], 40), MID, SOFT),
+        part(Cowbell, plus(at(&[0, 4, 8, 12], 100), &[2, 6, 10, 14], 60), MID, SOFT),
         part(Shaker, SHAKER, GHOST, GHOST),
         Part {
             vary: 50,
@@ -58,6 +58,7 @@ pub const KOMPA_META: Meta = Meta {
     id: "kompa",
     label: "kompa",
     specs: &[&KOMPA],
+    missing: "écoute de l'utilisateur ; tempo (113) et percussions en croches mesurés sur `kompa_Loop_Perc_01.wav` (45 mesures)",
     ..BASE
 };
 
