@@ -2,6 +2,7 @@
 //! et ces styles n'ont pas encore de fiche de mélodie. Une boucle donne `complet.mid` (batterie et basse) et un
 //! fichier par instrument, comme les boucles complètes.
 
+use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
 
 use tresi_rhythm::{Rhythm, Style, generate, parse_code};
@@ -97,10 +98,19 @@ pub fn rows() -> String {
         let Style::World(w) = style else { continue };
         let m = w.meta();
         let t = m.tempo;
-        out.push_str(&format!(
-            "| {} | **PAS FINIE** : moteur commun, famille {}, `{}-{}-…`, {} à {} BPM ({} par défaut) ; {} | arrangement ; sons | `{}` |\n",
-            m.label, m.family, m.id, style.version(), t.min, t.max, t.default, m.missing, m.doc
-        ));
+        let _ = writeln!(
+            out,
+            "| {} | **PAS FINIE** : moteur commun, famille {}, `{}-{}-…`, {} à {} BPM ({} par défaut) ; {} | arrangement ; sons | `{}` |",
+            m.label,
+            m.family,
+            m.id,
+            style.version(),
+            t.min,
+            t.max,
+            t.default,
+            m.missing,
+            m.doc
+        );
     }
     out
 }
