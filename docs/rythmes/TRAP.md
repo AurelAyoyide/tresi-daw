@@ -41,7 +41,7 @@ de production placent ces ornements dans les silences et les transitions, sans c
 [eMastered](https://emastered.com/blog/trap-drum-patterns)). **Ici aussi, l'oreille et ces guides l'emportent sur
 les stems mesurés.**
 
-Dans la trap 7, la perc (`styles/trap/v3/perc7.rs`) manque dans 4 boucles sur 10. Dans les autres, elle joue un seul
+Dans la trap 7, la perc (`styles/ornament.rs`) manque dans 4 boucles sur 10. Dans les autres, elle joue un seul
 coup en fin de mesure de transition (pas 14, 12 ou 10, le même pour toute la boucle) : à la 8e mesure seule, aux 4e
 et 8e, ou à la 2e mesure de chaque cellule. Cela fait de 1 à 4 coups par boucle, au lieu d'environ 10.
 
