@@ -10,7 +10,7 @@
 use tresi_session::groove::Feel;
 
 use crate::note::TrackKey::{Bass808, Clap, Cowbell, Hat, Kick, OpenHat, Perc, Rim, Snare, Tom};
-use crate::world::data::grid::{BACKBEAT, DEMBOW, EIGHTHS, FOUR, GHOST, LOUD, MID, OFFBEATS, SOFT, at, plus};
+use crate::world::data::grid::{BACKBEAT, DEMBOW, FOUR, GHOST, LOUD, MID, OFFBEATS, SOFT, at, plus};
 use crate::world::meta::{Meta, bpm};
 use crate::world::spec::{Bass, Fill, Part, Spec, cell, part, two};
 
@@ -34,58 +34,58 @@ const OFFBASS: Bass = Bass::Own {
     glide: 0,
 };
 
-/// Le bouyon d'après les guides de Mandragonbeat (l'auteur du pack local) et de Nogar Beats : le kick à chaque temps,
-/// la snare ou le rim qui répondent sur le « et » du 2 et du 4 (pas 6 et 14), la charleston fermée en croches, la
-/// cloche en ostinato, les congas entre les temps.
-/// Le bouyon relevé dans trois tutos `YouTube` (SKT KOSMO à 158 BPM, Hitsound à 145, Djibril à 160) : kick à chaque
-/// temps et snare sur les pas 3 et 10 chez les trois ; toms sur 6 et 14 (SKT KOSMO, Djibril) ; cloche sur le 2 et le
-/// 14 (SKT KOSMO) ; charleston en croches avec 5 et 15 (Djibril).
+/// La basse du bouyon : sur les kicks, tenue, avec une reprise avant la mesure suivante (DJ Sam).
+const BOUYON_BASS: Bass = Bass::Own {
+    steps: two(
+        plus(at(&[0, 4, 8, 12], 100), &[14], 35),
+        plus(at(&[0, 4, 8, 12], 100), &[14, 15], 30),
+    ),
+    len: 4,
+    glide: 0,
+};
+
+/// Le bouyon d'après dix fichiers MIDI de séquenceur en ligne fournis par l'utilisateur (158 à 165 BPM, le plus
+/// souvent 160), qui s'accordent avec les tutos `YouTube` (SKT KOSMO, Hitsound, Djibril) : kick à chaque temps,
+/// snare sur les pas 3 et 10, toms sur 6 et 14, et une ligne de percussion sur 0, 3, 8 et 11 (charleston chez DJ Sam,
+/// trois sons accordés ailleurs), reprise sur le 15. Aucune charleston en croches : c'est elle qui faisait sonner
+/// les premières boucles « pas bouyon ».
 const BOUYON: Spec = Spec {
-    tracks: &[Kick, Snare, Tom, Cowbell, Hat, OpenHat, Rim, Bass808],
+    tracks: &[Kick, Snare, Tom, Hat, Cowbell, OpenHat, Rim, Bass808],
     parts: &[
         part(Kick, FOUR, LOUD, LOUD),
         Part {
             fill: Fill::PhraseEnd,
-            ..part(Snare, plus(at(&[3, 10], 100), &[2, 14], 20), LOUD, MID)
+            ..part(Snare, plus(at(&[3, 10], 100), &[1, 14, 15], 25), LOUD, MID)
         },
+        part(Tom, at(&[6, 14], 100), LOUD, MID),
+        part(Hat, plus(at(&[0, 3, 8, 11], 99), &[15], 35), MID, SOFT),
         Part {
+            presence: 70,
             vary: 40,
-            ..cell(
-                Tom,
-                two(plus(at(&[6], 100), &[14], 85), plus(at(&[6, 14], 100), &[10, 11], 50)),
-                MID,
-                SOFT,
-            )
+            ..part(Cowbell, plus(at(&[0, 3, 8], 85), &[10, 15], 45), MID, SOFT)
         },
-        cell(
-            Cowbell,
-            two(plus(at(&[2], 85), &[14], 75), plus(at(&[6], 85), &[2, 14], 40)),
-            MID,
-            SOFT,
-        ),
-        part(Hat, plus(EIGHTHS, &[5, 15], 55), MID, GHOST),
         Part {
-            presence: 60,
-            ..part(OpenHat, at(&[6], 85), MID, SOFT)
+            presence: 50,
+            ..part(OpenHat, at(&[14], 60), MID, SOFT)
         },
         Part {
             presence: 60,
             vary: 60,
-            ..cell(Rim, two([0; 16], at(&[7, 15], 30)), SOFT, GHOST)
+            ..cell(Rim, two([0; 16], at(&[7, 13], 30)), SOFT, GHOST)
         },
     ],
-    bass: OFFBASS,
+    bass: BOUYON_BASS,
     swing: 50,
-    degrees: &[0, 0, 7, 5, 12],
+    degrees: &[0, 0, 0, 5, 7],
 };
 
 /// Le bouyon (Dominique, Guadeloupe, Martinique).
 pub const BOUYON_META: Meta = Meta {
     id: "bouyon",
     label: "bouyon",
-    tempo: bpm(140, 155, 168),
+    tempo: bpm(145, 160, 170),
     specs: &[&BOUYON],
-    missing: "écoute de l'utilisateur ; positions relevées dans trois tutos (SKT KOSMO, Hitsound, Djibril)",
+    missing: "écoute de l'utilisateur ; positions mesurées dans dix MIDI fournis et trois tutos",
     ..BASE
 };
 

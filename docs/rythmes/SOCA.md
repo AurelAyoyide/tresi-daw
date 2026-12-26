@@ -5,7 +5,7 @@ Le kick à chaque temps qui court, la snare et la cloche qui poussent les contre
 
 | Style | Code | Tempo | Ce qui le distingue |
 | --- | --- | --- | --- |
-| Bouyon | `bouyon-1-…` | 125 à 165 (150) | kick à chaque temps appuyé, snare sur le « et » du 2 et du 4, rim qui répond, charleston fermée en croches, cloche entre les temps, congas, basse entre les kicks |
+| Bouyon | `bouyon-1-…` | 145 à 170 (160) | kick à chaque temps, snare sur 3 et 10, toms sur 6 et 14, charleston et cloche sur 0, 3, 8 et 11, basse sur les kicks |
 | Soca | `soca-1-…` | 150 à 168 (158) | ouverte entre les temps, snare 2 et 4 et syncopes, cloche |
 | Groovy soca | `groovysoca-1-…` | 110 à 135 (120) | plus lente : snare en 3 + 3 + 2, basse en tresillo |
 | Kuduro | `kuduro-1-…` | 128 à 140 (134) | kick cassé (0, 3, 6, 8, 11, 14), toms, Angola |
@@ -67,3 +67,17 @@ Compté sur 300 boucles (145, 155 et 165 BPM, énergies 30, 50 et 80) avant l'é
   mesures répétées note pour note passent de 29 % à 22 %.
 
 **Reste à faire** : l'écoute des 12 boucles les plus risquées (`ecoute/A-ECOUTER.txt`).
+
+## Le bouyon d'après dix MIDI fournis par l'utilisateur (2026-12-26)
+
+À l'écoute, les douze premières boucles ne sonnaient « pas bouyon ». L'utilisateur a fourni dix fichiers MIDI faits
+dans un séquenceur en ligne (six motifs distincts, 158 à 165 BPM, le plus souvent 160). Mesuré, sans recopier :
+
+- kick à chaque temps partout ; snare sur les pas 3 et 10 partout (DJ Sam ajoute 14 et 15 une mesure sur deux) ;
+- toms sur 6 et 14 partout (souvent doublés d'une ouverte chez DJ Sam) ;
+- une ligne de percussion sur 0, 3, 8 et 11, avec une reprise sur le 15 : la charleston fermée chez DJ Sam (cloche
+  sur 0, 3, 8 et 10), trois sons accordés dans les autres ;
+- **aucune charleston en croches** : c'était la grosse erreur de la première fiche ;
+- basse (DJ Sam) sur les temps, tenue, reprise sur 14 ou 15.
+
+La fiche suit ces mesures ; le tempo passe à 145-170, 160 par défaut.
