@@ -163,7 +163,8 @@ pub const CLASSIC_META: Meta = Meta {
     label: "dancehall classique",
     tempo: bpm(88, 96, 108),
     specs: &[&CLASSIC],
-    missing: "écoute de l'utilisateur ; positions de `MusicRadar`, Missy Melon et `DancehallMag`",
+    missing: "positions de `MusicRadar`, Missy Melon et `DancehallMag`",
+    validated_on: Some("2026-12-26"),
     ..BASE
 };
 
@@ -173,7 +174,8 @@ pub const STEPHEN_META: Meta = Meta {
     label: "dancehall génération McGregor",
     tempo: bpm(90, 100, 110),
     specs: &[&STEPHEN],
-    missing: "écoute de l'utilisateur ; positions d'un seul projet (`TrackStar`)",
+    missing: "positions d'un seul projet (`TrackStar`)",
+    validated_on: Some("2026-12-26"),
     ..BASE
 };
 
@@ -183,7 +185,8 @@ pub const RIM_META: Meta = Meta {
     label: "dancehall génération rimshot",
     tempo: bpm(90, 100, 110),
     specs: &[&HAMPTON],
-    missing: "écoute de l'utilisateur ; positions d'un seul projet (`TrackStar`)",
+    missing: "positions d'un seul projet (`TrackStar`)",
+    validated_on: Some("2026-12-26"),
     ..BASE
 };
 

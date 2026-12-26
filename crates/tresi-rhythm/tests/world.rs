@@ -36,8 +36,17 @@ fn every_style_has_a_unique_code_prefix_and_an_unfinished_state() {
         assert!(style.id().chars().all(|c| c.is_ascii_lowercase()), "{}", style.id());
         assert_eq!(
             matches!(style.maturity(), Maturity::Finished { .. }),
-            matches!(style.id(), "bouyon" | "shatta" | "dancehall" | "afrodancehall"),
-            "{} : seuls le bouyon, le shatta, le dancehall et l'afro-dancehall sont validés",
+            matches!(
+                style.id(),
+                "bouyon"
+                    | "shatta"
+                    | "dancehall"
+                    | "afrodancehall"
+                    | "dancehallclassique"
+                    | "dancehallmcgregor"
+                    | "dancehallrim"
+            ),
+            "{} : seuls le bouyon, le shatta et les dancehalls écoutés sont validés",
             style.id()
         );
         let t = style.tempo();
