@@ -49,21 +49,50 @@ impl World {
     }
 }
 
+/// Les coups d'une piste.
+fn steps_of(tracks: &[(TrackKey, Vec<Draft>)], key: TrackKey) -> Vec<f64> {
+    tracks
+        .iter()
+        .filter(|(k, _)| *k == key)
+        .flat_map(|(_, notes)| notes.iter().map(|d| d.step))
+        .collect()
+}
+
+/// Une charleston ne joue pas fermée et ouverte à la fois : la fermée se tait là où l'ouverte joue, sauf si un
+/// roulement part de là (des coups hors de la grille dans la double croche qui suit) ; l'ouverte cède alors.
+fn choke(tracks: &mut [(TrackKey, Vec<Draft>)]) {
+    let hats = steps_of(tracks, TrackKey::Hat);
+    let rolls = |o: f64| hats.iter().any(|&h| h > o && h < o + 1.0 && h.fract() != 0.0);
+    let open: Vec<f64> = steps_of(tracks, TrackKey::OpenHat)
+        .into_iter()
+        .filter(|&o| !rolls(o))
+        .collect();
+    for (key, notes) in tracks.iter_mut() {
+        match key {
+            TrackKey::Hat => notes.retain(|d| !open.iter().any(|&o| (o - d.step).abs() < 0.5)),
+            TrackKey::OpenHat => notes.retain(|d| open.iter().any(|&o| (o - d.step).abs() < 0.5)),
+            _ => {}
+        }
+    }
+}
+
 /// Les pistes en pas : la batterie de la fiche, puis la basse posée sur ses kicks.
 fn drafts(spec: &spec::Spec, settings: &Settings) -> Vec<(TrackKey, Vec<Draft>)> {
     let e = settings.e();
+    let order = play::order(&mut stream(settings, 0x570f));
     let mut tracks: Vec<(TrackKey, Vec<Draft>)> = Vec::new();
     for (i, part) in spec.parts.iter().enumerate() {
         let mut rng = stream(settings, 0x5700 + u32::try_from(i).unwrap_or_default());
-        tracks.push((part.key, play::track(&mut rng, part, e)));
+        tracks.push((part.key, play::track(&mut rng, part, e, order)));
     }
+    choke(&mut tracks);
     if spec.bass != spec::Bass::None {
         let kicks = tracks
             .iter()
             .find(|(k, _)| *k == TrackKey::Kick)
             .map_or_default(|(_, n)| n.clone());
         let mut rng = stream(settings, 0x57ba);
-        let line = bass::line(&mut rng, spec, &kicks, settings.root(), e);
+        let line = bass::line(&mut rng, spec, &kicks, settings.root(), e, order);
         tracks.push((TrackKey::Bass808, line));
     }
     tracks
