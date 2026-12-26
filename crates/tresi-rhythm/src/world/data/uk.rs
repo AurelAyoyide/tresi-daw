@@ -7,8 +7,8 @@
 
 use tresi_session::groove::Feel;
 
-use crate::note::TrackKey::{Bass808, Clap, Hat, Kick, OpenHat, Rim, Shaker, Snare, Tom};
-use crate::world::data::grid::{BACKBEAT, EIGHTHS, FOUR, GHOST, LOUD, MID, SHAKER, SOFT, THREE, at, plus};
+use crate::note::TrackKey::{Bass808, Clap, Hat, Kick, OpenHat, Rim, Snare, Tom};
+use crate::world::data::grid::{BACKBEAT, EIGHTHS, FOUR, GHOST, LOUD, MID, SOFT, THREE, at, plus};
 use crate::world::meta::{Meta, bpm};
 use crate::world::spec::{Bass, Fill, Part, Spec, cell, part, two};
 
@@ -26,27 +26,28 @@ const BASE: Meta = Meta {
 };
 
 const GARAGE: Spec = Spec {
-    tracks: &[Kick, Snare, Hat, Shaker, Rim, Bass808],
+    tracks: &[Kick, Clap, Snare, OpenHat, Hat, Rim, Bass808],
     parts: &[
         cell(
             Kick,
             two(
                 [100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 100, 0, 0, 0, 0, 20],
-                [100, 0, 0, 0, 0, 0, 30, 0, 0, 0, 70, 40, 0, 0, 0, 0],
+                [100, 40, 0, 0, 0, 0, 20, 0, 0, 0, 80, 30, 0, 0, 0, 0],
             ),
             LOUD,
             MID,
         ),
-        part(Snare, plus(BACKBEAT, &[15], 15), LOUD, SOFT),
-        part(Hat, plus(at(&[2, 6, 10, 14], 100), &[3, 7, 11, 15], 35), MID, SOFT),
-        part(Shaker, SHAKER, GHOST, GHOST),
+        part(Clap, BACKBEAT, LOUD, MID),
+        part(Snare, at(&[7, 9], 45), SOFT, GHOST),
+        part(OpenHat, at(&[2, 6, 10, 14], 100), MID, SOFT),
+        part(Hat, plus(at(&[3, 7, 11, 15], 99), &[1, 5], 25), SOFT, GHOST),
         Part {
             vary: 50,
-            ..part(Rim, at(&[3, 7, 9, 13], 35), MID, GHOST)
+            ..part(Rim, at(&[1, 9, 13], 35), MID, GHOST)
         },
     ],
     bass: Bass::OnKicks { most: 6, glide: 10 },
-    swing: 60,
+    swing: 58,
     degrees: &[0, 0, 7, 5, 10],
 };
 
