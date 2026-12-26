@@ -133,6 +133,14 @@ types de dancehall, chacun bien nommé : les générations relevées chez `Track
 `dancehallrim` (une seule source chacun). La forme la plus ancienne de `TrackStar` (tout sur 0, 3, 6, 10, 12) reste à
 part. Le dancehall trap viendra ensuite (selon l'utilisateur, le Skillibeng récent en relève).
 
+## Dancehall trap 2 (2026-12-26)
+
+Relevé dans le projet FL de Jay Cactus (« Trap Dancehall Beats Are Going Crazy », vers 100 BPM) : snare sur 3 et 12,
+kick sur 0, 6, 10 avec des variantes ; la charleston « rebondit comme le kick » et laisse de l'espace (un coup sur 8,
+un roulement en triples croches en fin de mesure) ; une charleston plus rapide peut arriver après quatre ou huit
+mesures ; la 808 glisse. Recoupé avec le Skillibeng de `WolfHillLeaks` (kick 0, 6, 10 puis 0, 9, 10) et la quatrième
+génération de `TrackStar` (« surtout la trap »).
+
 ## Un tuto vidéo de dancehall, en désaccord (2026-12-26)
 
 **JobeatzLab, « How To Make Popular Dancehall Drum Pattern Easy »** (5,4 k vues), channel rack lu à 2 min 50 :

@@ -8,6 +8,7 @@ pub mod breaks;
 pub mod club;
 pub mod dancehall;
 pub mod dancehall2;
+pub mod dancehalltrap;
 pub mod dembow;
 pub mod divers;
 pub mod drillvar;
