@@ -11,12 +11,12 @@ use crate::world::spec::{Fill, Part};
 /// Pas d'une cellule de deux mesures.
 const CELL: usize = 32;
 
-/// La part de chance qu'un coup de poids `w` joue, à l'énergie `e` (de 0 à 1) : un poids de 100 joue toujours, un
-/// poids nul jamais ; les autres jouent plus quand l'énergie monte.
+/// La part de chance qu'un coup de poids `w` joue, à l'énergie `e` (de 0 à 1) : un poids de 100 joue toujours et
+/// appuyé, 99 toujours mais doux, 0 jamais ; les autres jouent plus quand l'énergie monte.
 fn odds(w: u8, e: f64) -> f64 {
     match w {
         0 => 0.0,
-        100.. => 1.0,
+        99.. => 1.0,
         _ => (f64::from(w) / 100.0 * (0.7 + 0.6 * e)).min(0.97),
     }
 }
@@ -35,12 +35,12 @@ fn draw(rng: &mut Rng, steps: &[u8; 32], e: f64) -> [bool; 32] {
 fn vary(rng: &mut Rng, part: &Part, base: [bool; 32], e: f64) -> [bool; 32] {
     let mut out = base;
     for (i, &w) in part.steps.iter().enumerate() {
-        if (1..100).contains(&w) && chance(rng, f64::from(part.vary) / 100.0) {
+        if (1..99).contains(&w) && chance(rng, f64::from(part.vary) / 100.0) {
             out[i] = chance(rng, odds(w, e));
         }
     }
     if out == base {
-        let optional = (0..CELL).filter(|&i| (1..100).contains(&part.steps[i]));
+        let optional = (0..CELL).filter(|&i| (1..99).contains(&part.steps[i]));
         if let Some(i) = optional.max_by_key(|&i| (part.steps[i], CELL - i)) {
             out[i] = !out[i];
         }

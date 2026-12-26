@@ -27,7 +27,8 @@ pub enum Fill {
 pub struct Part {
     /// La piste.
     pub key: TrackKey,
-    /// Le poids de chaque pas de la cellule de deux mesures, en % : 100 joue toujours, 0 jamais.
+    /// Le poids de chaque pas de la cellule de deux mesures, en % : 100 joue toujours et appuyé, 99 toujours mais
+    /// doux, 0 jamais.
     pub steps: [u8; 32],
     /// Force des coups sûrs (poids 100), de .. à.
     pub strong: (u8, u8),
