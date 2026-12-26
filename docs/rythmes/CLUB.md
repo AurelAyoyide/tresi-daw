@@ -19,3 +19,9 @@ Moteur commun, fiches dans `crates/tresi-rhythm/src/world/data/club.rs`.
 - Wikipedia, « Bounce music » (Triggerman, Show Boys « Drag Rap »).
 
 **Reste à faire** : l'écoute ; le jersey et le Baltimore vivent de chops vocaux que Tresi ne fait pas.
+
+## Les positions des producteurs (2026-12-26)
+
+Native Instruments, « Jersey club » : kick 0, 4, 8, 11, 14 (comme la mesure du kit local), snare sur 8 et 11, plus 10
+une mesure sur deux, charleston fermée sur le 2 et le 4, coups d'ornement sur 2 et 6. Le jersey club perd son clap du
+2 et du 4 au profit de cette snare. <https://www.native-instruments.com/blogs/blog/jersey-club>
