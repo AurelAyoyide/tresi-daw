@@ -35,3 +35,9 @@ kick qui joue le 1 et le 3. Moteur commun, fiches dans `crates/tresi-rhythm/src/
 
 Pages de vendeurs de kits : à confirmer à l'oreille. Aucune source MIDI de ces styles en local ; les sons de
 shatta du pack « FREE Caribbean Drum Starter Pack » (Mandragonbeat) servent au lecteur (rim).
+
+## Le dancehall d'après MusicRadar (2026-12-26)
+
+« How to program dancehall drum patterns » : kick sur les 1re et 4e doubles croches du 1 et du 3 (0, 3, 8, 11), snare
+sur la dernière croche de chaque groupe (6, 14), charleston en croches ; l'autre forme : snare sur toute la cellule
+sur un kick à chaque temps. Le dancehall prend la première forme (avant : snare sur 3, 6, 11, 14).
