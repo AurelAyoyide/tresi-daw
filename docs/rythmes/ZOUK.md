@@ -17,3 +17,10 @@ Lente et roulée : la cloche ou le rim tiennent le motif, le kick sur le 1 et le
 - En local : `kompa_Loop_Perc_01.wav` et les sons de kompa (cloche, conga, tom, shaker) du pack Mandragonbeat.
 
 **Reste à faire** : l'écoute.
+
+## Mesure de la boucle locale (2026-12-26)
+
+`kompa_Loop_Perc_01.wav` (pack Mandragonbeat, 3 min 15) : tempo trouvé par un peigne fin sur l'enveloppe des attaques,
+**113 BPM** ; les percussions jouent des croches, jamais de doubles croches, plus appuyées sur la première moitié de
+la mesure (61 à 86 % des mesures) que sur la seconde (14 à 43 %). La cloche du kompa passe des noires aux croches
+(entre-temps à 60 %).
