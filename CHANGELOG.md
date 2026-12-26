@@ -18,12 +18,18 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ### Ajouté
 
+- **Drill 4** (`drill-4-…`) : le roulement de snare de fin de phrase part toujours d'une croche, sans coup doux
+  dans son passage. À l'écoute, il sonnait « un peu en retard ou en avance ». Deux roulements de charleston qui se
+  suivent durent une croche chacun, avec une croche entre eux, au lieu de s'enchaîner sur huit pas. Les codes `drill-1-…` à `drill-3-…`
+  rejouent leur boucle.
 - **Rage 2** (`rage-2-…`) : la charleston ouverte garde une seule place pour toute la boucle (le 1, le 2 ou le
   contretemps du 2, jamais sur le clap), répétée à intervalle fixe. À l'écoute, ses places changeantes sonnaient
   « pas dans les temps ». Les codes `rage-1-…` rejouent leur boucle.
 - **Super trap 3** (`supertrap-3-…`, PAS FINIE) : deux ou trois roulements de charleston par boucle, répartis
   sur les 8 mesures, au lieu d'un possible par mesure. Les autres pistes sont celles de la super trap 2.
-- `tresi-ecoute` met d'abord les boucles que le contrôleur signale.
+- `tresi-ecoute` met d'abord les boucles que le contrôleur signale, juge la batterie vraiment écrite (celle choisie
+  pour la mélodie quand la mélodie part d'abord), et peut ne garder qu'un défaut précis (5ᵉ argument, par exemple
+  `"plus d'une noire"`).
 - **Trap 6** (`trap-6-…`) : la trap 5 sans deux coups de snare au même instant. C'était le cas d'environ une boucle
   sur quinze, trouvé par le contrôleur. Les codes `trap-1-…` à `trap-5-…` rejouent leur boucle.
 - **Super trap 2** (`supertrap-2-…`, PAS FINIE) : des charlestons qui changent de hauteur, des coups graves dans les

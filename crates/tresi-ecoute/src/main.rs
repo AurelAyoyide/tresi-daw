@@ -1,8 +1,9 @@
-//! `tresi-ecoute [dossier] [boucles] [style] [tempos]` : écrit, pour chaque style (ou le seul `style` donné, par
+//! `tresi-ecoute [dossier] [boucles] [style] [tempos] [défaut]` : écrit, pour chaque style (ou le seul `style` donné, par
 //! exemple `hoodtrap`), des boucles complètes en fichiers MIDI (batterie, basse partagée, mélodie principale, accords
 //! et couches du style), pour les juger à l'écoute. `tempos` (par exemple `145,155,165`) fait tourner les boucles
 //! sur ces tempos ; sans lui, chaque style joue à son tempo par défaut. Les boucles d'avant du dossier sont effacées
-//! d'abord : il ne reste que les nouvelles.
+//! d'abord : il ne reste que les nouvelles. `défaut` (un bout du message du contrôleur, par exemple `plus d'une noire`)
+//! ne garde que les boucles qui ont ce défaut ; `tempos` peut alors valoir `-`.
 
 mod midi;
 mod session;
@@ -45,6 +46,7 @@ fn main() -> ExitCode {
     let tempos: Vec<u32> = args.next().map_or_else(Vec::new, |t| {
         t.split(',').filter_map(|x| x.trim().parse().ok()).collect()
     });
+    let only = args.next();
     if let Err(error) = prepare(&folder) {
         eprintln!("{error}");
         return ExitCode::FAILURE;
@@ -53,9 +55,8 @@ fn main() -> ExitCode {
         let tempo_of = |index: u64| {
             (!tempos.is_empty()).then(|| tempos[usize::try_from(index).unwrap_or_default() % tempos.len()])
         };
-        for index in riskiest(id, loops, &tempo_of) {
-            let tempo = (!tempos.is_empty()).then(|| tempos[usize::try_from(index).unwrap_or_default() % tempos.len()]);
-            match session::write(id, index, &folder, tempo) {
+        for index in riskiest(id, loops, &tempo_of, only.as_deref()) {
+            match session::write(id, index, &folder, tempo_of(index)) {
                 Ok(path) => println!("{}", path.display()),
                 Err(error) => {
                     eprintln!("{} {index} : {error}", id.style().name);
@@ -81,11 +82,19 @@ fn prepare(folder: &Path) -> Result<(), String> {
 
 /// Les `loops` boucles à écouter : parmi cinq fois plus de candidates, celles dont la batterie risque le plus à
 /// l'oreille (roulements, coups hors de la grille, ouvertes). Une candidate avec une erreur connue est signalée et
-/// passe devant les autres.
-fn riskiest(id: StyleId, loops: u64, tempo_of: &dyn Fn(u64) -> Option<u32>) -> Vec<u64> {
-    let mut scored: Vec<(u32, u64)> = (0..5 * loops)
+/// passe devant les autres. Avec `only`, seules les boucles dont une erreur contient ce texte, parmi deux cents fois
+/// plus de candidates.
+fn riskiest(id: StyleId, loops: u64, tempo_of: &dyn Fn(u64) -> Option<u32>, only: Option<&str>) -> Vec<u64> {
+    let pool = if only.is_some() { 200 * loops } else { 5 * loops };
+    let mut scored: Vec<(u32, u64)> = (0..pool)
         .filter_map(|index| match session::risk(id, index, tempo_of(index)) {
-            Ok((risk, issues)) => {
+            Ok((risk, mut issues)) => {
+                if let Some(text) = only {
+                    issues.retain(|i| i.contains(text));
+                    if issues.is_empty() {
+                        return None;
+                    }
+                }
                 let flagged = u32::try_from(issues.len()).unwrap_or(u32::MAX);
                 for issue in issues {
                     eprintln!("{} {index} : erreur connue : {issue}", id.style().name);

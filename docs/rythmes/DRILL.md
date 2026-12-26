@@ -1,4 +1,4 @@
-# Rythmique : le moteur de UK drill (version 2)
+# Rythmique : le moteur de UK drill (version 4)
 
 > Document de conception repris du projet web Tresi le 2026-12-23. Les chemins `src/…` et `tests/…` y désignent
 > l'ancien moteur JavaScript de ce projet, qui sert de référence ; ici, le style vit dans
@@ -87,6 +87,33 @@ Dans le fichier pour FL Studio, un glissé dont la note de départ ne sonne plus
 hauteur, puis la note qui glisse part une quadruple croche plus tard, par-dessus (`tresi_melody::play::legato`).
 
 **Validée à l'écoute** par l'utilisateur le 2026-12-24, sur les boucles `ukdrill-01` à `06`.
+
+## Version 4 : les roulements de snare partent d'une croche (2026-12-26)
+
+Réécoute de quatre boucles de drill 3, celles dont la charleston roule plus d'une noire (20 sur 3 000). Les longs
+roulements de charleston sont jugés bons (« c'est pas trop long »), les percs aussi. Une seule remarque : la snare
+« sonne bien jusqu'à l'avant-dernière note… comme si c'est venu un peu en retard, ou un peu en avance ».
+
+La lecture des MIDI l'explique. Le roulement qui mène à la snare de fin de phrase durait deux ou trois pas. Sur trois
+pas, il partait d'un contretemps de double croche (le pas 9 avant le 4, le pas 5 avant le 3), alors que tout le
+reste de la batterie part d'une croche. Et un petit coup doux déjà posé dans son passage gardait sa place : le
+roulement montait, retombait à la force 15, puis remontait.
+
+La drill 4 fait durer ce roulement deux ou **quatre** pas, toujours depuis une croche. Elle retire les coups doux de
+son passage. Elle ne change que la snare, et le kick qui l'évite : la charleston est celle de la drill 3, octet par
+octet (`tests/drill4.rs`). Les codes `drill-1-…` à `drill-3-…` rejouent leur boucle. Le contrôleur n'excuse plus les
+roulements de snare de la drill.
+
+Seconde écoute des mêmes boucles, en drill 4 : la snare est bonne. Une remarque sur la charleston (boucle 530) : « le
+roll de hat, il est quand même énorme… quand c'est trop long, ça devient n'importe quoi… on peut avoir deux rolls
+séparés par un petit espace, mais il faut que les deux combinés ne soient pas trop longs ». Le kit place ses
+roulements en fin de mesure 1, en fin de mesure 3 et au début de la mesure 4. Quand une phrase roulait aux deux
+dernières places, les deux roulements d'une noire s'enchaînaient sur huit pas. Dans la drill 4, ces deux-là durent
+une croche chacun, séparés par une croche de charleston. Aucune suite de coups serrés ne dépasse plus une noire
+(`tests/drill4.rs`).
+
+**Validée à l'écoute le 2026-12-26**, sous réserve de cette dernière retouche, que l'utilisateur a demandée en
+validant.
 
 ## Ce qui n'est pas vérifié
 

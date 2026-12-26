@@ -93,7 +93,8 @@ impl Style {
     #[must_use]
     pub const fn version(self) -> u32 {
         match self {
-            Self::UkDrill | Self::SuperTrap => 3,
+            Self::SuperTrap => 3,
+            Self::UkDrill => 4,
             Self::Trap | Self::HoodTrap => 6,
             Self::BoomBap | Self::Rage => 2,
         }
@@ -103,7 +104,8 @@ impl Style {
     #[must_use]
     pub const fn accepted_versions(self) -> &'static [u32] {
         match self {
-            Self::UkDrill | Self::SuperTrap => &[1, 2, 3],
+            Self::SuperTrap => &[1, 2, 3],
+            Self::UkDrill => &[1, 2, 3, 4],
             Self::Trap | Self::HoodTrap => &[1, 2, 3, 4, 5, 6],
             Self::BoomBap | Self::Rage => &[1, 2],
         }

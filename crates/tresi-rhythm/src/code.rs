@@ -96,7 +96,7 @@ mod tests {
     fn refusals() {
         assert_eq!(parse_code("jazz-1-1-140-50-0"), Err(RhythmError::InvalidCode));
         assert_eq!(parse_code("drill-2-1-99-50-0"), Err(RhythmError::InvalidCode));
-        assert_eq!(parse_code("drill-4-1-140-50-0"), Err(RhythmError::UnknownVersion));
+        assert_eq!(parse_code("drill-5-1-140-50-0"), Err(RhythmError::UnknownVersion));
         assert_eq!(
             parse_code("drill-99999999999-1-140-50-0"),
             Err(RhythmError::UnknownVersion)
