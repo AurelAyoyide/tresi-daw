@@ -22,6 +22,10 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ### Ajouté
 
+- **Les reggaetons**, classés par les sources et relevés dans des projets sur `YouTube` : reggaeton classique
+  (`reggaeton-2`, le dembow « pareo »), `reggaetonrich` (« Rakata »), `reggaetonoldschool` (« Tiburón »),
+  `reggaetonmoderne` (Tainy, 82 à 90 BPM) ; dembow dominicain 2 (snare sur 0, 3, 6, 8, 11, 14, Veguzzi « El Alfa ») ;
+  moombahton 2 (Veguzzi, Retrohandz). Les anciens codes rejouent leur boucle.
 - Bouyon validé à l'écoute (2026-12-26) : premier style du catalogue fini.
 - Shatta validé à l'écoute (2026-12-26), au 2e essai.
 - Dancehall (moderne) et afro-dancehall (« BADMAN GANGSTA ») validés à l'écoute (2026-12-26) ; trois styles pour les
