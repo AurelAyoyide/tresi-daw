@@ -1,4 +1,4 @@
-//! La famille dembow : le motif 3 + 3 + 2 (tresillo) sur un kick à chaque temps.
+//! La famille dembow : le motif 3 + 3 + 2 (tresillo) de la snare sur un kick à chaque temps.
 //!
 //! Sources : Berklee, « Dembow Explained » ; `MusicRadar`, « How to produce a reggaeton beat » (kick à chaque temps,
 //! snare qui coupe chaque demi-mesure en 3 + 3 + 2, 90 à 100 BPM) ; Soundtrap, « The Art of Dancehall » (snare ou
@@ -6,56 +6,51 @@
 
 use tresi_session::groove::Feel;
 
-use crate::note::TrackKey::{Bass808, Clap, Hat, Kick, Perc, Snare};
+use crate::note::TrackKey::{Bass808, Clap, Conga, Hat, Kick, Perc, Rim, Shaker, Snare};
+use crate::world::data::grid::{DEMBOW, EIGHTHS, FOUR, GHOST, LOUD, MID, SHAKER, SOFT, at, plus};
 use crate::world::meta::{Meta, bpm};
 use crate::world::spec::{Bass, Fill, Part, Spec, part, twice};
 
-const DOC: &str = "docs/rythmes/DEMBOW.md";
-const MISSING: &str = "écoute de l'utilisateur ; aucune source MIDI, les poids viennent de guides croisés";
+/// Ce que partagent les fiches de la famille.
+const BASE: Meta = Meta {
+    id: "",
+    label: "",
+    family: "dembow",
+    tempo: bpm(85, 95, 105),
+    feel: Feel::Normal,
+    specs: &[],
+    missing: "écoute de l'utilisateur ; aucune source MIDI, les poids viennent de guides croisés",
+    doc: "docs/rythmes/DEMBOW.md",
+    bass_name: "808",
+};
 
-/// Le kick à chaque temps, et un rare coup sur le dernier contretemps.
-const FOUR: [u8; 16] = [100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 8, 0];
-/// Le dembow : 3 + 3 + 2 dans chaque demi-mesure (pas 3, 6, 11, 14).
-const DEMBOW: [u8; 16] = [0, 0, 0, 100, 0, 0, 100, 0, 0, 0, 0, 100, 0, 0, 100, 0];
-/// Les croches, quelques doubles croches.
-const EIGHTHS: [u8; 16] = [90, 10, 85, 20, 90, 10, 85, 20, 90, 10, 85, 20, 90, 10, 85, 30];
-
-const REGGAETON_PARTS: [Part; 5] = [
-    part(Kick, FOUR, (112, 124), (80, 95)),
-    Part {
-        fill: Fill::PhraseEnd,
-        ..part(Snare, DEMBOW, (98, 115), (60, 80))
-    },
-    Part {
-        presence: 60,
-        ..part(
-            Clap,
-            [0, 0, 0, 0, 0, 0, 40, 0, 0, 0, 0, 0, 0, 0, 40, 0],
-            (90, 105),
-            (80, 95),
-        )
-    },
-    part(Hat, EIGHTHS, (78, 95), (45, 65)),
-    Part {
-        presence: 60,
-        vary: 50,
-        ..part(
-            Perc,
-            [0, 0, 0, 0, 0, 0, 0, 20, 0, 0, 0, 0, 0, 0, 0, 25],
-            (80, 95),
-            (60, 80),
-        )
-    },
-];
+/// La basse du dembow : 0 et 8 toujours, le tresillo souvent.
+const DEMBOW_BASS: Bass = Bass::Own {
+    steps: twice([100, 0, 0, 40, 0, 0, 60, 0, 100, 0, 0, 40, 0, 0, 50, 0]),
+    len: 3,
+    glide: 15,
+};
 
 const REGGAETON: Spec = Spec {
     tracks: &[Kick, Snare, Clap, Hat, Perc, Bass808],
-    parts: &REGGAETON_PARTS,
-    bass: Bass::Own {
-        steps: twice([100, 0, 0, 40, 0, 0, 60, 0, 100, 0, 0, 40, 0, 0, 50, 0]),
-        len: 3,
-        glide: 15,
-    },
+    parts: &[
+        part(Kick, plus(FOUR, &[14], 8), (112, 124), (80, 95)),
+        Part {
+            fill: Fill::PhraseEnd,
+            ..part(Snare, DEMBOW, (98, 115), (60, 80))
+        },
+        Part {
+            presence: 60,
+            ..part(Clap, at(&[6, 14], 40), (90, 105), (80, 95))
+        },
+        part(Hat, plus(EIGHTHS, &[3, 7, 11, 15], 20), (70, 88), (45, 65)),
+        Part {
+            presence: 60,
+            vary: 50,
+            ..part(Perc, plus(at(&[7], 20), &[15], 25), (80, 95), (60, 80))
+        },
+    ],
+    bass: DEMBOW_BASS,
     swing: 50,
     degrees: &[0, 0, 7, 5, 3, -2],
 };
@@ -64,11 +59,94 @@ const REGGAETON: Spec = Spec {
 pub const REGGAETON_META: Meta = Meta {
     id: "reggaeton",
     label: "reggaeton",
-    family: "dembow",
-    tempo: bpm(85, 95, 105),
-    feel: Feel::Normal,
     specs: &[&REGGAETON],
-    missing: MISSING,
-    doc: DOC,
-    bass_name: "808",
+    ..BASE
+};
+
+/// Le neoperreo : un dembow dépouillé, la snare réduite à son 3 + 3, une 808 lourde.
+const NEOPERREO: Spec = Spec {
+    tracks: &[Kick, Snare, Hat, Bass808],
+    parts: &[
+        part(Kick, FOUR, LOUD, MID),
+        part(Snare, plus(at(&[3, 6], 100), &[11, 14], 60), LOUD, SOFT),
+        Part {
+            fill: Fill::Rolls {
+                most: 2,
+                triplet: false,
+            },
+            ..part(Hat, plus(at(&[0, 4, 8, 12], 99), &[2, 6, 10, 14], 50), MID, SOFT)
+        },
+    ],
+    bass: Bass::OnKicks { most: 4, glide: 30 },
+    swing: 50,
+    degrees: &[0, 0, -2, 3, 5],
+};
+
+/// Le neoperreo (Porto Rico, Espagne).
+pub const NEOPERREO_META: Meta = Meta {
+    id: "neoperreo",
+    label: "neoperreo",
+    tempo: bpm(88, 98, 110),
+    specs: &[&NEOPERREO],
+    ..BASE
+};
+
+/// Le dembow dominicain : plus rapide, la snare en 3 + 3 + 2 doublée de percussions en doubles croches.
+const DOMINICANO: Spec = Spec {
+    tracks: &[Kick, Snare, Rim, Hat, Conga, Bass808],
+    parts: &[
+        part(Kick, FOUR, LOUD, MID),
+        Part {
+            fill: Fill::PhraseEnd,
+            ..part(Snare, DEMBOW, LOUD, SOFT)
+        },
+        Part {
+            vary: 50,
+            ..part(Rim, at(&[2, 5, 7, 10, 13, 15], 45), MID, GHOST)
+        },
+        part(Hat, plus(EIGHTHS, &[1, 3, 5, 7, 9, 11, 13, 15], 60), MID, SOFT),
+        Part {
+            vary: 50,
+            ..part(Conga, at(&[3, 7, 9, 11, 15], 50), MID, SOFT)
+        },
+    ],
+    bass: DEMBOW_BASS,
+    swing: 50,
+    degrees: &[0, 0, 7, 5],
+};
+
+/// Le dembow dominicain (République dominicaine).
+pub const DOMINICANO_META: Meta = Meta {
+    id: "dembow",
+    label: "dembow dominicain",
+    tempo: bpm(110, 122, 135),
+    specs: &[&DOMINICANO],
+    ..BASE
+};
+
+/// Le moombahton : le dembow ralenti à 110, kick à chaque temps, clap sur le 2 et le 4, shaker.
+const MOOMBAHTON: Spec = Spec {
+    tracks: &[Kick, Snare, Clap, Hat, Shaker, Bass808],
+    parts: &[
+        part(Kick, FOUR, LOUD, MID),
+        part(Snare, plus(DEMBOW, &[3, 11], 70), LOUD, SOFT),
+        part(Clap, at(&[4, 12], 100), LOUD, MID),
+        part(Hat, at(&[2, 6, 10, 14], 100), MID, SOFT),
+        Part {
+            presence: 70,
+            ..part(Shaker, SHAKER, SOFT, GHOST)
+        },
+    ],
+    bass: DEMBOW_BASS,
+    swing: 50,
+    degrees: &[0, 0, 7, 3],
+};
+
+/// Le moombahton (États-Unis, Pays-Bas).
+pub const MOOMBAHTON_META: Meta = Meta {
+    id: "moombahton",
+    label: "moombahton",
+    tempo: bpm(100, 110, 118),
+    specs: &[&MOOMBAHTON],
+    ..BASE
 };
