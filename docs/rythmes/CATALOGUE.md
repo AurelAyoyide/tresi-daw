@@ -243,7 +243,44 @@ güira, tambora, accordéon) et non programmée. Il faudra d'autres sons et un a
   Mais les autres sont des cousins de ceux-ci (une langue ou une scène de plus, le même rythme).
 - **Environ 20 moteurs** de batterie électronique (3 qui existent, 14 nouveaux de B1 à B14, plus 3 qui pourraient
   devenir des moteurs à part : dembow dominicain, hardstyle, footwork), et **environ 10 moteurs de groupe** (partie C).
-- Fait : **4 styles sur 122, dans 3 moteurs**.
+- Fait : **4 styles sur 122, dans 3 moteurs** (validés à l'écoute), et **107 styles PAS FINIS** dans le moteur commun (ci-dessous).
+
+## Où en est chaque style (nuit du 26 décembre 2026)
+
+**107 styles écrits dans le moteur commun, tous PAS FINIS** (rien n'est encore écouté). Par famille :
+
+- **drill** : drill de New York (`nydrill`), sexy drill (`sexydrill`), drill de Chicago (`chicagodrill`), afro-drill (Asakaa) (`afrodrill`).
+- **trap** : jerk (`jerk`), pluggnb (`pluggnb`), plugg (`plugg`), phonk de Memphis (`phonk`), drift phonk (`driftphonk`), phonk brésilien (`brphonk`), rap UK underground (`ukunder`).
+- **rap 2000** : rap des années 2000 (Neptunes) (`neptunes`), swag (snap, 2007-2011) (`swag`), West Coast des années 2000 (`compton`), West Coast d'aujourd'hui (`westcoast`), G-funk (`gfunk`).
+- **dembow** : reggaeton (`reggaeton`), neoperreo (`neoperreo`), dembow dominicain (`dembow`), moombahton (`moombahton`).
+- **dancehall** : dancehall (`dancehall`), dancehall trap (`dancehalltrap`), shatta (`shatta`), afro-dancehall (`afrodancehall`), gengetone (`gengetone`), reggae one drop (`reggae`).
+- **afro** : afrobeats (`afrobeats`), afroswing (`afroswing`), azonto (`azonto`), afro trap (`afrotrap`), bongo flava (`bongoflava`), champeta (`champeta`).
+- **afrique du sud** : amapiano (`amapiano`), private school (`privateschool`), bacardi (`bacardi`), 3-step (`threestep`), gqom (`gqom`), kwaito (`kwaito`).
+- **house** : house (`house`), deep house (`deephouse`), afro house (`afrohouse`), tech house (`techhouse`), techno (`techno`), disco (`disco`).
+- **royaume-uni** : UK garage (2-step) (`ukgarage`), grime (`grime`), dubstep (`dubstep`), drum and bass (`dnb`), jungle (`jungle`), UK funky (`ukfunky`).
+- **club** : jersey club (`jerseyclub`), jersey drill (`jerseydrill`), Baltimore club (`baltimore`), footwork (`footwork`), bounce (Nouvelle-Orléans) (`bounce`).
+- **soca** : bouyon (`bouyon`), soca (`soca`), groovy soca (`groovysoca`), kuduro (`kuduro`).
+- **zouk** : kompa (`kompa`), zouk (`zouk`), kizomba, ghetto zouk (`kizomba`), kadans (`kadans`).
+- **funk brésilien** : funk carioca (tamborzão) (`funkcarioca`), funk 150 (`funkcent`), mandelão, automotivo (`mandelao`), brega funk (`bregafunk`).
+- **edm** : EDM, big room (`bigroom`), eurodance (`eurodance`), trance (`trance`), hardstyle (`hardstyle`), guaracha, aleteo (`guaracha`), funkot (`funkot`).
+- **orient** : raï (`rai`), chaabi (`chaabi`), mahraganat (`mahraganat`), khaleeji, pop arabe (`khaleeji`), pop turque (`popturque`).
+- **asie** : bhangra (`bhangra`), pop pendjabie (`punjabi`), Bollywood dansant (`bollywood`), dangdut, koplo (`dangdut`), budots (`budots`).
+- **divers** : cumbia (`cumbia`), cumbia villera, sonidera (`villera`), singeli (`singeli`), pop (`pop`), K-pop dansante (`kpop`), Miami bass (`miamibass`).
+- **breaks** : breakbeat, big beat (`breakbeat`), breakcore (`breakcore`), speed garage, bassline (`speedgarage`), Philly club (`phillyclub`).
+- **rap** : crunk (`crunk`), hyphy (`hyphy`), Detroit, Flint (`detroit`), lo-fi (`lofi`), R&B des années 2000 (`rnb`).
+- **latin** : salsa, son (`salsa`), bachata (`bachata`), merengue (`merengue`), corridos tumbados (`corridos`).
+- **groupe** : samba, pagode (`samba`), forró, piseiro (`forro`), sertanejo (`sertanejo`), mbalax (`mbalax`), gwoka, bèlè (`gwoka`).
+
+Restent hors du moteur commun, avec la raison :
+
+- **réglages d'un moteur qui existe** (pas un style à part) : trap mélodique, trap « jeune », trap expérimentale
+  (la trap), drill française, irlandaise, australienne, néerlandaise, canadienne (la UK drill), riddim (le dubstep),
+  techno mélodique (la techno), French touch (le disco et la house), jazz rap et new jazz (le lo-fi), lagu timur (la
+  kizomba), axé (la samba) ;
+- **mesures impaires** : turbo-folk et chalga (7/8, 9/8), que la cellule de deux mesures de 4/4 ne tient pas.
+
+Les boucles d'écoute : `cargo run -q --release -p tresi-ecoute -- ecoute/catalogue 4 catalogue` (quatre par style,
+énergies 30, 50 et 80, piste par piste).
 
 ## Ce qu'on peut faire avec les MIDI déjà en main
 
