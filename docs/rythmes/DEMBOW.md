@@ -57,3 +57,31 @@ durée des boucles (`kits/onsets.py` dans le bloc-notes de la session, rien de r
 
 Même motif que le reggaeton de la fiche (kick à chaque temps, caisse sur 3, 6, 11, 14, charleston en croches), joué
 plus vite. La fiche ne change pas ; sa plage de tempo (jusqu'à 105) couvre ces boucles.
+
+## MegaDembowPack, « parte 4 extras » (mesuré le 2026-12-26)
+
+19 boucles WAV lisibles sur 21 (33 mesures), tempo médian **95,9 BPM** (de 92,8 à 106,8). Part des mesures où chaque
+pas joue, par bande :
+
+| Pas | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+| --- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- |
+| grave | 97 | 3 | 15 | 58 | 91 | 30 | 88 | 33 | 94 | 3 | 18 | 58 | 100 | 18 | 82 | 30 |
+| médium | 79 | 6 | 52 | 85 | 45 | 21 | 73 | 6 | 76 | 18 | 36 | 70 | 36 | 6 | 94 | 0 |
+| aigu | 91 | 15 | 88 | 97 | 88 | 21 | 88 | 18 | 85 | 30 | 94 | 91 | 85 | 18 | 100 | 3 |
+
+Le grave tient les quatre temps (91 à 100 %), le médium la snare du dembow (3, 6, 11, 14, de 70 à 94 %). C'est le
+motif du reggaeton à son tempo (fiche : défaut 95).
+
+## MegaDembowPack, « Parte 1 » (« Dembow 2012 », mesuré le 2026-12-26)
+
+30 boucles (les mp3 décodés en WAV dans le bloc-notes, 44 mesures), tempo médian **124,2 BPM** : c'est le dembow
+dominicain. Grave sur 0 (98 %) et 8 (91 %), puis 3, 4, 6, 11, 12, 14 (55 à 86 %) ; médium sur 0, 3, 6, 8, 11, 14
+(84 à 98 %). Le motif et la plage de la fiche (110 à 135, défaut 120) tiennent. Le décodage du mp3 ajoute quelques
+millisecondes de silence : le tempo est à ±1 BPM près.
+
+## MegaDembowPack, « Librerias dembow » (mesuré le 2026-12-26)
+
+Ce dossier tient surtout des sons isolés (1 618 WAV). Ses 94 fichiers nommés « loop » donnent 65 boucles uniques, dont
+42 lisibles (119 mesures), tempo médian **94,8 BPM**. Les pas sont flous : grave de 49 à 87 % sur les temps et de 37
+à 52 % sur 2, 6, 10 et 14, parce que le dossier mêle boucles de batterie, de basse et de percussion. Cela confirme le
+tempo du reggaeton, sans rien trancher de plus.

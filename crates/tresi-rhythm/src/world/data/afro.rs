@@ -40,16 +40,18 @@ const BASS: Bass = Bass::Own {
 const CONGA: [u8; 16] = [0, 0, 0, 0, 0, 0, 0, 45, 0, 0, 0, 50, 0, 40, 0, 55];
 
 /// Le kick de l'afrobeats d'après Audeobox : le 1, le « et » du 2, le 3 plus doux, le « et » du 4 une mesure sur deux.
+/// Le kick de l'afrobeats : à chaque temps (« constant kick », dans deux tutos `YouTube`), avec les coups de plus
+/// d'Audeobox (6, 10, 14) en légères variantes.
 const AFROBEATS_KICK: [u8; 32] = two(
-    [100, 0, 0, 20, 0, 0, 85, 0, 75, 0, 25, 0, 0, 0, 30, 0],
-    [100, 0, 0, 20, 0, 0, 85, 0, 75, 0, 25, 0, 0, 0, 70, 0],
+    [100, 0, 0, 0, 100, 0, 25, 0, 100, 0, 20, 0, 100, 0, 15, 0],
+    [100, 0, 0, 0, 100, 0, 25, 0, 100, 0, 20, 0, 100, 0, 40, 0],
 );
 
 const AFROBEATS: Spec = Spec {
     tracks: &[Kick, Rim, Clap, Shaker, Conga, Hat, Bass808],
     parts: &[
         cell(Kick, AFROBEATS_KICK, LOUD, MID),
-        part(Rim, plus(CLAVE, &[0], 60), MID, SOFT),
+        part(Rim, plus(at(&[0, 3, 6, 8, 11, 14], 100), &[10, 12], 20), MID, SOFT),
         part(Clap, plus(BACKBEAT, &[13], 20), LOUD, MID),
         part(Shaker, SHAKER, SOFT, GHOST),
         Part {
@@ -72,6 +74,7 @@ pub const AFROBEATS_META: Meta = Meta {
     id: "afrobeats",
     label: "afrobeats",
     specs: &[&AFROBEATS],
+    missing: "écoute de l'utilisateur ; kick et rim de deux tutos YouTube (ePianoh, Afrobeat Drums), le reste d'Audeobox",
     ..BASE
 };
 

@@ -52,3 +52,30 @@ comme la fiche) ; cloche « Kloch » sur 0, 3, 8, 11 et une autre sur le 14 ; ta
 sur 5, 6 ; slap de conga sur 9 et 12 puis 8 et 11 ; kick à chaque temps. <https://www.youtube.com/watch?v=Ecp5skIIGQE>
 
 Le zouk prend le kick à chaque temps (le 4 un peu moins sûr) et cette cloche ; plage de tempo élargie à 82.
+
+## La kizomba relevée dans un tuto YouTube (2026-12-26)
+
+**Guto Keys, « Comment faire une bonne base instru kizomba sur FL Studio »** (4,9 k vues), projet à **92 BPM**,
+channel rack lu sur l'image à 7 min (32 pas, deux mesures) :
+
+| Piste | Mesure 1 | Mesure 2 |
+| --- | --- | --- |
+| kick | 0, 4, 8, 12, 14 | 0, 4, 8, 11, 14 |
+| rim | 3, 6, 11, 14 | 3, 6, 11, 14 |
+| tom | 6, 14 | 6, 14 |
+| charleston fermée | 0, 3, 6, 8, 11, 14 | 0, 3, 6, 8, 11, 14 |
+| charleston ouverte | 11 | — |
+| congas | 1, 8, 9, 11 | 1, 8, 9, 11, 15 |
+| percussion | 2, 10 | 2, 10 |
+
+<https://www.youtube.com/watch?v=nJjzC5R6UWw>
+
+La fiche suit ce tableau. L'ancienne (kick 0, 6, 8 sans source) rejoignait déjà le rim 3, 6, 11, 14. Il n'y a plus de
+snare sur 4 et 12 : le tuto n'en met pas. Tempo par défaut 90.
+
+**Second tuto, Malcom Beatz, « How to Create a Rhythm for Kizomba (Drums) »** (4,4 k vues), lu sur l'image à 4 min
+10 : kick à chaque temps ; charleston sur 0, 3, 6, 8, 11, 14 ; second kick sur 6 et 14 ; rimshot sur 0, 3, 8, 11 ;
+conga sur 3 et 11. <https://www.youtube.com/watch?v=HJKy9BuiGxc>
+
+Les deux tutos s'accordent sur le kick, la charleston et la frappe grave sur 6 et 14. Le rim diffère : 3, 6, 11, 14
+chez Guto Keys, 0, 3, 8, 11 chez Malcom Beatz. La fiche garde le premier.

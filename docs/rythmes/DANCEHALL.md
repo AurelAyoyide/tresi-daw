@@ -58,3 +58,29 @@ Lu image par image dans FL Studio, plus la transcription :
 
 Les deux s'accordent sur le tempo (98 à 101) et sur la cellule 3 + 3 + 2 en doubles croches. La fiche ne joue plus à
 mi-vitesse ni avec la snare sur le 3 (guide de Mandragonbeat) : elle suit les deux projets.
+
+## Un tuto vidéo de dancehall, en désaccord (2026-12-26)
+
+**JobeatzLab, « How To Make Popular Dancehall Drum Pattern Easy »** (5,4 k vues), channel rack lu à 2 min 50 :
+kick sur 0, 3, 10 ; rim sur 6 et 12, puis snare sur 12 à la seconde mesure ; plus tard dans la vidéo, le motif
+change (rolls, contre-rim). <https://www.youtube.com/watch?v=h_MlFa8kXNY>
+
+Cette source contredit MusicRadar (kick 0, 3, 8, 11 ; snare 6 et 14). Une seule petite vidéo dont le motif bouge ne
+suffit pas pour changer la fiche : elle reste sur MusicRadar, et le désaccord est à trancher à l'oreille.
+
+## L'afro-dancehall dans un tuto YouTube (2026-12-26), lecture partielle
+
+**ePianoh, « 5 Ultimate Afrobeat Drum Patterns »**, partie afro-dancehall à 100 BPM : « most dancehall always have
+constant kick » (kick à chaque temps) ; la snare est posée sur 3, 6 et 10 pendant qu'on la regarde, la fin n'est pas
+lisible ; congas sur le 9. <https://www.youtube.com/watch?v=O81Efa5gpwY> La fiche n'est pas changée : c'est trop
+partiel.
+
+## La dancehall trap relevée dans un tuto YouTube (2026-12-26)
+
+**Jay Cactus, « Trap Dancehall Beats Are Going Crazy, Here's How To Make Them »** (53 k vues), « un BPM autour de
+100 ». Channel rack lu à 8 min 23, avec les sous-titres : snare sur les pas **3 et 12** ; kick « first black one,
+third red one, third black one », soit **0, 6, 10**. Il conseille ensuite de varier pour ne pas répéter le même
+schéma, et d'ajouter des rolls de charleston « comme dans la drill ». <https://www.youtube.com/watch?v=_QXjuMVcdjM>
+
+La fiche suit : kick 0, 6, 10 (le 3 et le 14 en variante), snare 3 et 12 (6 et 14 en fantômes), clap sur le 12
+seulement ; tempo par défaut 100 (plage 88 à 110). L'ancienne fiche (snare du dembow) n'avait pas de source.

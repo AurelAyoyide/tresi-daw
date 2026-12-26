@@ -26,6 +26,10 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
   - lus image par image dans des tutos YouTube (grille de FL Studio) : le bouyon (3 tutos, 155 BPM, snare sur 3 et
     10, toms 6 et 14), le shatta (2 tutos, 100 BPM, charleston 0, 3, 6, 8, 11, 14), le kompa et le zouk (kick à
     chaque temps), le tamborzão du funk carioca (guide vidéo PMM) ;
+  - puis, toujours d'après des tutos vidéo : la kizomba (deux tutos, kick à chaque temps, rim et tom en 3 + 3 + 2),
+    l'afrobeats (deux tutos, kick à chaque temps, rim 0, 3, 6, 8, 11, 14), la dancehall trap (kick 0, 6, 10, snare 3
+    et 12, 100 BPM) ; le gqom monte à 134 BPM (DJ Lag à 130) ; l'amapiano et le funk 150 sont confirmés ;
+  - 68 boucles de plus du MegaDembowPack confirment le reggaeton (95,9 BPM) et le dembow dominicain (124,2 BPM) ;
   - le dancehall, l'amapiano, l'afrobeats, le UK garage et le jersey club suivent les positions données par
     MusicRadar, Roland, Audeobox, Reason et Native Instruments.
 
