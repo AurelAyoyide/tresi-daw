@@ -45,6 +45,8 @@ Dans la trap 7, la perc (`styles/trap/v3/perc7.rs`) manque dans 4 boucles sur 10
 coup en fin de mesure de transition (pas 14, 12 ou 10, le même pour toute la boucle) : à la 8e mesure seule, aux 4e
 et 8e, ou à la 2e mesure de chaque cellule. Cela fait de 1 à 4 coups par boucle, au lieu d'environ 10.
 
+**Validée à l'écoute le 2026-12-26** sur les quatre mêmes boucles, refaites en trap 7 : « c'est carré ».
+
 ## Version 6 : jamais deux snares au même instant (2026-12-26)
 
 Le contrôleur (`crates/tresi-rhythm/src/critic.rs`, voir `docs/rythmes/SUPER-TRAP.md`) a trouvé un vrai défaut dans
