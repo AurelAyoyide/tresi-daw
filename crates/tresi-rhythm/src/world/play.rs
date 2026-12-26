@@ -1,8 +1,10 @@
-//! Une piste de 8 mesures à partir de sa fiche : une cellule de deux mesures tirée aux poids, jouée A B A C (B et C
-//! en changent quelques coups, C porte le remplissage), pour qu'aucune mesure ne se répète note pour note.
+//! Une piste de 8 mesures à partir de sa fiche : une cellule de deux mesures tirée aux poids, puis ses variantes
+//! (quelques coups changés), jouées dans un ordre tiré pour la boucle (A B A C, A A B C, A B C D…) ; la dernière
+//! cellule porte le remplissage.
 
 use tresi_core::convert::small;
 use tresi_core::rng::Rng;
+use tresi_core::weights::pick_index;
 
 use crate::draft::Draft;
 use crate::styles::common::{chance, vel};
@@ -10,6 +12,26 @@ use crate::world::spec::{Fill, Part};
 
 /// Pas d'une cellule de deux mesures.
 const CELL: usize = 32;
+
+/// L'ordre des quatre cellules d'une boucle : 0 est la cellule tirée, 1, 2 et 3 des variantes. Il est tiré une fois
+/// par boucle pour toutes les pistes, pour que la batterie ne suive pas toujours la même forme ; la dernière
+/// cellule n'est jamais la première.
+pub type Order = [usize; 4];
+
+/// Les ordres possibles et leurs poids.
+const ORDERS: [(Order, f64); 5] = [
+    ([0, 1, 0, 2], 4.0),
+    ([0, 0, 1, 2], 2.0),
+    ([0, 1, 2, 3], 2.0),
+    ([0, 1, 1, 2], 1.0),
+    ([0, 1, 2, 1], 1.0),
+];
+
+/// L'ordre des cellules d'une boucle.
+pub fn order(rng: &mut Rng) -> Order {
+    let weights: Vec<f64> = ORDERS.iter().map(|(_, w)| *w).collect();
+    ORDERS[pick_index(rng, &weights).unwrap_or_default()].0
+}
 
 /// La part de chance qu'un coup de poids `w` joue, à l'énergie `e` (de 0 à 1) : un poids de 100 joue toujours et
 /// appuyé, 99 toujours mais doux, 0 jamais ; les autres jouent plus quand l'énergie monte.
@@ -64,23 +86,22 @@ fn hits(rng: &mut Rng, part: &Part, cell: &[bool; 32], from: usize) -> Vec<Draft
 }
 
 /// La piste sur 8 mesures, sans son remplissage.
-fn body(rng: &mut Rng, part: &Part, e: f64) -> Vec<Draft> {
+fn body(rng: &mut Rng, part: &Part, e: f64, order: Order) -> Vec<Draft> {
     let a = draw(rng, &part.steps, e);
-    let b = vary(rng, part, a, e);
-    let c = vary(rng, part, a, e);
-    [a, b, a, c]
+    let cells = [a, vary(rng, part, a, e), vary(rng, part, a, e), vary(rng, part, a, e)];
+    order
         .iter()
         .enumerate()
-        .flat_map(|(n, cell)| hits(rng, part, cell, n * CELL))
+        .flat_map(|(n, &c)| hits(rng, part, &cells[c], n * CELL))
         .collect()
 }
 
-/// La piste sur 8 mesures (vide dans les boucles où elle ne joue pas).
-pub fn track(rng: &mut Rng, part: &Part, e: f64) -> Vec<Draft> {
+/// La piste sur 8 mesures, ses cellules dans l'ordre `order` (vide dans les boucles où elle ne joue pas).
+pub fn track(rng: &mut Rng, part: &Part, e: f64, order: Order) -> Vec<Draft> {
     if !chance(rng, f64::from(part.presence) / 100.0) {
         return Vec::new();
     }
-    let mut notes = body(rng, part, e);
+    let mut notes = body(rng, part, e, order);
     match part.fill {
         Fill::None => {}
         Fill::Rolls { most, triplet } => crate::world::fill::rolls(rng, &mut notes, part, most, triplet),
@@ -91,7 +112,7 @@ pub fn track(rng: &mut Rng, part: &Part, e: f64) -> Vec<Draft> {
 
 #[cfg(test)]
 mod tests {
-    use super::{odds, track};
+    use super::{ORDERS, odds, track};
     use crate::note::TrackKey;
     use crate::world::spec::part;
     use tresi_core::rng::Rng;
@@ -101,6 +122,11 @@ mod tests {
         assert!((odds(100, 0.0) - 1.0).abs() < f64::EPSILON);
         assert!(odds(0, 1.0).abs() < f64::EPSILON);
         assert!(odds(50, 1.0) > odds(50, 0.0));
+    }
+
+    #[test]
+    fn the_last_cell_is_never_the_first() {
+        assert!(ORDERS.iter().all(|(o, w)| o[0] == 0 && o[3] != 0 && *w > 0.0));
     }
 
     #[test]
@@ -114,6 +140,7 @@ mod tests {
                 &mut Rng::new(tresi_core::rng::Seed::new(seed).expect("graine")),
                 &p,
                 0.5,
+                ORDERS[0].0,
             );
             let cell = |c: f64| -> Vec<f64> {
                 notes

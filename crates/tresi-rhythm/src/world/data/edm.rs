@@ -124,7 +124,7 @@ const HARDSTYLE: Spec = Spec {
         part(OpenHat, OFFBEATS, MID, SOFT),
         Part {
             fill: Fill::PhraseEnd,
-            ..part(Snare, at(&[15], 10), MID, SOFT)
+            ..part(Snare, at(&[13, 15], 20), MID, SOFT)
         },
     ],
     bass: Bass::Own {

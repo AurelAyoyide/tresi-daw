@@ -9,7 +9,7 @@ use crate::world::play;
 use crate::world::spec::{Bass, Fill, Part, Spec};
 
 /// Les notes d'une cellule de deux mesures : la fondamentale d'abord, puis tirées dans `degrees` (la première y
-/// revient une fois sur deux). Une note par cellule et par coup, la même suite pour les quatre cellules (A B A C).
+/// revient une fois sur deux). Une note par cellule et par coup, la même suite pour les quatre cellules.
 fn pitches(rng: &mut Rng, degrees: &[i32], count: usize) -> Vec<i32> {
     (0..count)
         .map(|i| {
@@ -44,7 +44,7 @@ fn held(rng: &mut Rng, starts: &[f64], spec: &Spec, root: i32, most: f64, glide:
 }
 
 /// La basse de la boucle, d'après les kicks déjà joués.
-pub fn line(rng: &mut Rng, spec: &Spec, kicks: &[Draft], root: i32, e: f64) -> Vec<Draft> {
+pub fn line(rng: &mut Rng, spec: &Spec, kicks: &[Draft], root: i32, e: f64, order: play::Order) -> Vec<Draft> {
     match spec.bass {
         Bass::None => Vec::new(),
         Bass::OnKicks { most, glide } => {
@@ -63,7 +63,7 @@ pub fn line(rng: &mut Rng, spec: &Spec, kicks: &[Draft], root: i32, e: f64) -> V
                 fill: Fill::None,
                 presence: 100,
             };
-            let mut starts: Vec<f64> = play::track(rng, &own, e).iter().map(|n| n.step).collect();
+            let mut starts: Vec<f64> = play::track(rng, &own, e, order).iter().map(|n| n.step).collect();
             starts.sort_by(f64::total_cmp);
             held(rng, &starts, spec, root, f64::from(len), glide)
         }

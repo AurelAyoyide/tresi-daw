@@ -69,8 +69,9 @@ const BOUYON: Spec = Spec {
             ..part(OpenHat, at(&[6], 85), MID, SOFT)
         },
         Part {
-            vary: 50,
-            ..part(Rim, at(&[7, 15], 35), SOFT, GHOST)
+            presence: 60,
+            vary: 60,
+            ..cell(Rim, two([0; 16], at(&[7, 15], 30)), SOFT, GHOST)
         },
     ],
     bass: OFFBASS,

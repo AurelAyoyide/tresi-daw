@@ -18,6 +18,8 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ### Ajouté
 
+- Moteur commun : l'ordre des cellules de deux mesures est tiré par boucle (A B A C, A A B C, A B C D…), et la
+  charleston fermée se tait sous l'ouverte. Bouyon : rim rare. Hardstyle : la snare de fin de mesure suit l'énergie.
 - **Les fiches du catalogue confrontées aux sources** (toujours PAS FINIES, codes en version 1, jamais écoutés) :
   - le dembow dominicain suit 42 boucles WAV locales (120 BPM ; congas et basse mesurées), le reggaeton est confirmé
     sur 26 boucles puis sur 16 du MegaDembowPack ;

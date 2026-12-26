@@ -54,3 +54,16 @@ Lu image par image dans FL Studio (grille du channel rack et piano roll), plus l
 Les trois tutos s'accordent sur la snare 3 et 10 (et deux sur les toms 6 et 14) ; tempo par défaut 155, plage 140 à
 168 ; le guide de Mandragonbeat (snare sur le « et » du 2 et du 4, soit
 6 et 14) décrit plutôt les coups que portent ici le tom et la cloche. La fiche suit les deux tutos.
+
+## Le bouyon contrôlé sur 300 boucles (2026-12-26)
+
+Compté sur 300 boucles (145, 155 et 165 BPM, énergies 30, 50 et 80) avant l'écoute :
+
+- aucune note hors de la grille, aucun doublon du même son au même tick, aucun défaut du contrôleur ;
+- la charleston fermée se tait sous l'ouverte (le moteur commun le fait maintenant pour tous les styles) ;
+- l'ouverte : une place fixe (pas 6), 0,4 par mesure, absente 40 % ;
+- le rim devient rare : seconde mesure de cellule seulement, absent 45 % (avant : dans toutes les boucles) ;
+- l'ordre des cellules est tiré par boucle (A B A C, A A B C, A B C D…) au lieu d'être toujours A B A C : les
+  mesures répétées note pour note passent de 29 % à 22 %.
+
+**Reste à faire** : l'écoute des 12 boucles les plus risquées (`ecoute/bouyon/A-ECOUTER.txt`).
