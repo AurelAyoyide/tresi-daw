@@ -83,6 +83,13 @@ Aucune source ne met de clap. Restent hors batterie : les accords de clavinet su
 la couche qui double la snare (un choix de son, pas de rythme). Il reste l'arrangement et les sons du kit shatta
 (kick, snare, charleston) dans le lecteur.
 
+## Le dancehall avant la première écoute (2026-12-26)
+
+Contrôlé sur 300 boucles (compté sans le swing, qui déplace les doubles croches paires) : aucune note hors grille,
+aucun doublon, aucun défaut du contrôleur, 22 % de mesures répétées note pour note. La perc faisait 6 coups par boucle
+quand elle jouait, contre la règle d'oreille (1 à 4) : poids de 35 à 14, elle en fait 3 ou 4 et reste absente 4 fois
+sur 10. Le rim doux (2, 7, 10, 15) n'a pas de source : à trancher à l'oreille.
+
 ## Un tuto vidéo de dancehall, en désaccord (2026-12-26)
 
 **JobeatzLab, « How To Make Popular Dancehall Drum Pattern Easy »** (5,4 k vues), channel rack lu à 2 min 50 :
