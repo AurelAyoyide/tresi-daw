@@ -237,13 +237,50 @@ güira, tambora, accordéon) et non programmée. Il faudra d'autres sons et un a
 | 121 | Turbo-folk, chalga (mesures 7/8, 9/8) | Balkans |
 | 122 | Gwoka, bèlè | Guadeloupe, Martinique |
 
+## D. Rap et pop des États-Unis (ajoutés le 2026-12-26)
+
+L'utilisateur veut couvrir les micro-genres américains du rap et de la pop. Le rap était déjà bien là (A1 à A3,
+Jersey, Baltimore, Miami bass, footwork) ; il manquait quatre scènes de rap et presque toute la pop. Numérotés à la
+suite pour ne pas changer les numéros déjà cités. Tempos approximatifs, à mesurer.
+
+| # | Style | Où | Sources | État |
+| --- | --- | --- | --- | --- |
+| 123 | Bounce (le « Triggerman », 95-105) | La Nouvelle-Orléans | — | ⬜ |
+| 124 | Chopped & screwed (ralenti, 60-75) | Houston | — | ⬜ |
+| 125 | Cloud rap (half-time, nappes) | États-Unis | — | ⬜ |
+| 126 | Emo rap (SoundCloud, half-time, guitare) | États-Unis | — | ⬜ |
+| 127 | Pop des années 2000 (Timbaland, Max Martin, 95-110) | États-Unis, Suède | — | ⬜ |
+| 128 | Dance-pop (115-128) | États-Unis, monde | — | ⬜ |
+| 129 | Synth-pop, synthwave (années 80, 100-120) | États-Unis, Royaume-Uni | — | ⬜ |
+| 130 | Électro-pop (115-130) | États-Unis, monde | — | ⬜ |
+| 131 | Hyperpop, digicore (140-170) | États-Unis, Royaume-Uni | — | ⬜ |
+| 132 | Bedroom pop, indie pop (80-110) | États-Unis | — | ⬜ |
+| 133 | Pop-punk (150-180, batterie jouée) | États-Unis | — | ⬜ |
+| 134 | R&B actuel, alt-R&B (The Weeknd, SZA, 60-100) | États-Unis | — | ⬜ |
+| 135 | Country moderne, country-trap (« Old Town Road ») | États-Unis | — | ⬜ |
+
+## E. Rock (batterie jouée, ajouté le 2026-12-26)
+
+Une batterie jouée par un batteur (backbeat sur 2 et 4, crash, toms, roulements) : comme la partie C, il faudra
+d'autres sons et sans doute un moteur à part. La pop-rock (112) et la pop-punk (133) en sont les cousines.
+
+| # | Style | Où | Sources | État |
+| --- | --- | --- | --- | --- |
+| 136 | Rock classique (années 60-70, 100-140) | États-Unis, Royaume-Uni | — | ⬜ |
+| 137 | Hard rock, heavy metal (double pédale, 100-200) | Royaume-Uni, États-Unis | — | ⬜ |
+| 138 | Punk (160-200) | Royaume-Uni, États-Unis | — | ⬜ |
+| 139 | Rock alternatif, grunge (années 90) | États-Unis | — | ⬜ |
+| 140 | Indie rock, garage rock (années 2000) | États-Unis, Royaume-Uni | — | ⬜ |
+| 141 | Funk, funk rock (ghost notes, 95-120) | États-Unis | — | ⬜ |
+
 ## Le compte
 
-- **122 styles** dans cette liste. Elle n'est pas exhaustive au sens strict : Spotify compte des milliers de genres.
+- **141 styles** dans cette liste (122, puis 13 du rap et de la pop des États-Unis et 6 du rock). Elle n'est pas
+  exhaustive au sens strict : Spotify compte des milliers de genres.
   Mais les autres sont des cousins de ceux-ci (une langue ou une scène de plus, le même rythme).
 - **Environ 20 moteurs** de batterie électronique (3 qui existent, 14 nouveaux de B1 à B14, plus 3 qui pourraient
   devenir des moteurs à part : dembow dominicain, hardstyle, footwork), et **environ 10 moteurs de groupe** (partie C).
-- Fait : **4 styles sur 122, dans 3 moteurs** (validés à l'écoute), et **107 styles PAS FINIS** dans le moteur commun (ci-dessous).
+- Fait : **15 lignes sur 141** validées à l'écoute, et **98 styles PAS FINIS** dans le moteur commun (ci-dessous).
 
 ## Où en est chaque style (nuit du 26 décembre 2026)
 
