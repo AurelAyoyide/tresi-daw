@@ -17,3 +17,15 @@ Moteur commun, fiches dans `crates/tresi-rhythm/src/world/data/drillvar.rs`. La 
 
 **Reste à faire** : l'écoute ; la drill française, irlandaise, australienne… restent des réglages de la UK drill
 (catalogue, ligne 23).
+
+## Contrôle : SYFER DRILL MIDI PACK (2026-12-26)
+
+926 MIDI de UK drill découpés par élément. Moyennes par pas (rien de recopié) :
+
+- « Main Kicks » (57 fichiers, 88 cellules) : le 1 dans 64 %, l'avant du 2 dans 30 % ; 2e mesure : le 3 dans 47 %,
+  le 4 dans 40 %. Même dessin que la drill de New York mesurée (kick rare, le 3 de la 2e mesure souvent).
+- « Main Snares » (50) : le 3 dans la 1re mesure (55 %), le 4 dans la 2e (54 %), comme la sexy drill mesurée.
+- « Rhythms/Snares » (85, les contre-snares) : 0, 3, 6, 8, 11, 14 dans 20 à 31 % des cellules, les mêmes pas que les
+  contre-snares de New York.
+
+Les fiches `nydrill` et `sexydrill` gardent leurs poids : SYFER les confirme.
