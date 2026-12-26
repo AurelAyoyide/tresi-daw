@@ -67,6 +67,14 @@ rim, le « rim sec qui répond au kick » de Mandragonbeat, joué avec le rim du
 « FREE Caribbean Drum Starter Pack » n'a que des sons, aucun rythme à mesurer ; le séquenceur en ligne d'où viennent
 les MIDI de bouyon demande une vérification anti-robot, il reste à l'utilisateur d'y chercher du shatta.
 
+## Le shatta, 2e essai (2026-12-26)
+
+À la première écoute : « ça sonne un peu shatta », mais les roulements semblaient hors du temps. La cause : un
+roulement de charleston en triolets parti du pas 10 effaçait l'accent du pas 11 de la cellule 3 + 3 + 2 et mettait des
+triolets à côté (l'accent manquait dans 11 % des mesures). Un roulement ne retire plus un coup sûr qu'il ne rejoue pas
+(`world/fill.rs`) ; aucun autre genre ne change. Aussi : plus de kick sur le 2e temps (le tuto le dit, l'utilisateur
+aussi), basse plus courte (trois doubles croches au plus) et moins glissée (15 % au lieu de 30).
+
 ## Un tuto vidéo de dancehall, en désaccord (2026-12-26)
 
 **JobeatzLab, « How To Make Popular Dancehall Drum Pattern Easy »** (5,4 k vues), channel rack lu à 2 min 50 :
