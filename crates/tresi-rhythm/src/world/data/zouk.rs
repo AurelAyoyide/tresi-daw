@@ -74,12 +74,18 @@ pub const KOMPA_META: Meta = Meta {
     ..BASE
 };
 
+/// Le zouk : cross-stick en 3 + 3 + 2 (0, 3, 6, 8, 11, 14), kick à chaque temps et cloche sur 0, 3, 8, 11 (Guto Keys,
+/// « Comment faire une bonne base instru zouk kompa », 85 BPM) ; la charleston en cinquillo (Wikipedia, « Tresillo »).
 const ZOUK: Spec = Spec {
-    tracks: &[Kick, Rim, Snare, Hat, Shaker, Bass808],
+    tracks: &[Kick, Rim, Snare, Cowbell, Hat, Shaker, Bass808],
     parts: &[
-        part(Kick, plus(at(&[0, 8], 100), &[6, 14], 40), LOUD, MID),
+        part(Kick, plus(at(&[0, 4, 8], 100), &[12], 80), LOUD, MID),
         part(Rim, TRESILLO, MID, SOFT),
         part(Snare, at(&[12], 90), MID, SOFT),
+        Part {
+            presence: 70,
+            ..part(Cowbell, plus(at(&[0, 3, 8, 11], 90), &[14], 40), MID, SOFT)
+        },
         part(Hat, at(&[0, 2, 3, 5, 6, 8, 10, 11, 13, 14], 85), SOFT, GHOST),
         Part {
             presence: 70,
@@ -95,8 +101,9 @@ const ZOUK: Spec = Spec {
 pub const ZOUK_META: Meta = Meta {
     id: "zouk",
     label: "zouk",
-    tempo: bpm(86, 96, 108),
+    tempo: bpm(82, 96, 108),
     specs: &[&ZOUK],
+    missing: "écoute de l'utilisateur ; positions d'un tuto (Guto Keys, zouk-kompa à 85 BPM) et de Wikipedia",
     ..BASE
 };
 
