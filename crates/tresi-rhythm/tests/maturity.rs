@@ -6,14 +6,15 @@ mod common;
 use common::rust_dir;
 use tresi_rhythm::{Maturity, Style};
 
-fn doc_row_label(style: Style) -> &'static str {
+fn doc_row_label(style: Style) -> String {
     match style {
-        Style::UkDrill => "| UK drill |",
-        Style::BoomBap => "| Boom bap |",
-        Style::Trap => "| Trap d'Atlanta |",
-        Style::HoodTrap => "| Hood trap |",
-        Style::Rage => "| Rage |",
-        Style::SuperTrap => "| Super trap |",
+        Style::UkDrill => "| UK drill |".to_owned(),
+        Style::BoomBap => "| Boom bap |".to_owned(),
+        Style::Trap => "| Trap d'Atlanta |".to_owned(),
+        Style::HoodTrap => "| Hood trap |".to_owned(),
+        Style::Rage => "| Rage |".to_owned(),
+        Style::SuperTrap => "| Super trap |".to_owned(),
+        Style::World(w) => format!("| {} |", w.meta().label),
     }
 }
 
@@ -21,7 +22,7 @@ fn doc_row_label(style: Style) -> &'static str {
 fn code_and_plan_agree() {
     let doc = std::fs::read_to_string(rust_dir().join("docs").join("ARCHITECTURE.md")).unwrap_or_default();
     for style in Style::ALL {
-        let row = doc.lines().find(|l| l.starts_with(doc_row_label(style)));
+        let row = doc.lines().find(|l| l.starts_with(&doc_row_label(style)));
         let row = row.unwrap_or_else(|| panic!("ligne absente du tableau : {}", doc_row_label(style)));
         let finished = style.maturity().is_finished();
         assert_eq!(row.contains("**finie**"), finished, "{row}");
@@ -29,11 +30,12 @@ fn code_and_plan_agree() {
     }
 }
 
+/// Les six premiers genres sont validés à l'écoute (2026-12-26) ; ceux du catalogue attendent la leur.
 #[test]
-fn every_genre_is_finished() {
+fn the_six_first_genres_are_finished() {
     let unfinished: Vec<&str> = Style::ALL
         .iter()
-        .filter(|s| !s.maturity().is_finished())
+        .filter(|s| !matches!(s, Style::World(_)) && !s.maturity().is_finished())
         .map(|s| s.id())
         .collect();
     assert_eq!(unfinished, Vec::<&str>::new());
