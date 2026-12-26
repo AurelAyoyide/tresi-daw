@@ -17,6 +17,8 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 ## [Non publié]
 
 - Shatta : le slap sur 6 et 14 joue au rim, la perc reste un ornement ; dix boucles à l'écoute.
+- Un roulement n'efface plus un accent qu'il ne rejoue pas (les triolets du shatta mangeaient le pas 11) ; shatta
+  sans kick sur le 2e temps, basse plus courte.
 
 ### Ajouté
 

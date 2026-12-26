@@ -25,20 +25,32 @@ fn cells(rng: &mut Rng, count: usize) -> Vec<usize> {
     out
 }
 
+/// Vrai si le roulement de `len` doubles croches parti du pas `from` rejoue chaque coup sûr qu'il efface (en triolets,
+/// il ne tombe sur la grille qu'une double croche sur deux) : il ne retire pas un accent du motif, le pas 11 de la
+/// cellule 3 + 3 + 2 du shatta, pour mettre des triolets à côté.
+fn keeps_sure_hits(part: &Part, from: usize, len: usize, triplet: bool) -> bool {
+    (1..len).all(|k| part.steps[16 + (from + k) % 16] < 99 || !triplet || k % 2 == 0)
+}
+
 /// Deux ou trois roulements répartis : un par cellule tirée, dans sa seconde mesure, partis d'une croche de la
-/// seconde moitié de la mesure, longs d'une croche (le plus souvent) ou d'une noire.
+/// seconde moitié de la mesure, longs d'une croche (le plus souvent) ou d'une noire, sans effacer un coup sûr qu'ils
+/// ne rejouent pas.
 pub fn rolls(rng: &mut Rng, notes: &mut Vec<Draft>, part: &Part, most: u8, triplet: bool) {
     let count = if most >= 3 && chance(rng, 0.5) { 3 } else { 2 };
     let (lo, hi) = (part.weak.1.max(70), part.strong.1);
     let gap = if triplet { 2.0 / 3.0 } else { 0.5 };
     for cell in cells(rng, count) {
         let bar = f64::from(small(cell * 2 + 1)) * 16.0;
-        let start = bar + [8.0, 10.0, 12.0][index(rng, 3)];
-        let len = if start - bar <= 8.0 && chance(rng, 0.3) {
-            4.0
-        } else {
-            2.0
+        let from = [8, 10, 12][index(rng, 3)];
+        let len = if from <= 8 && chance(rng, 0.3) { 4 } else { 2 };
+        let Some((from, len)) = [(from, len), (from, 2), (8, 2), (12, 2)]
+            .into_iter()
+            .find(|&(f, l)| keeps_sure_hits(part, f, l, triplet))
+        else {
+            continue;
         };
+        let (from, len) = (f64::from(small(from)), f64::from(small(len)));
+        let start = bar + from;
         clear(notes, start, start + len);
         let mut step = start;
         while step < start + len - 1e-9 {
@@ -91,6 +103,35 @@ mod tests {
             let off: Vec<f64> = notes.iter().map(|n| n.step).filter(|s| s.fract() != 0.0).collect();
             assert_ne!(off, [] as [f64; 0]);
             assert!(notes.iter().all(|n| n.v >= 70), "aucun coup doux");
+        }
+    }
+
+    #[test]
+    fn a_triplet_roll_never_erases_an_accent_off_the_eighths() {
+        let mut steps = [0; 16];
+        for s in [0, 3, 6, 8, 11, 14] {
+            steps[s] = 100;
+        }
+        let p = part(TrackKey::Hat, steps, (90, 110), (50, 70));
+        for seed in 1..200 {
+            let mut notes: Vec<Draft> = (0..128u32)
+                .filter(|s| steps[(s % 16) as usize] > 0)
+                .map(|s| Draft::hit(f64::from(s), 80))
+                .collect();
+            rolls(
+                &mut Rng::new(tresi_core::rng::Seed::new(seed).expect("graine")),
+                &mut notes,
+                &p,
+                3,
+                true,
+            );
+            for bar in 0..8 {
+                let at = f64::from(bar * 16 + 11);
+                assert!(
+                    notes.iter().any(|n| (n.step - at).abs() < 1e-9),
+                    "accent 11 gardé, graine {seed}"
+                );
+            }
         }
     }
 
