@@ -24,6 +24,7 @@ const BASE: Meta = Meta {
     missing: "écoute de l'utilisateur ; aucune source MIDI, les poids viennent de guides croisés",
     doc: "docs/rythmes/DANCEHALL.md",
     bass_name: "808",
+    validated_on: None,
 };
 
 /// Le kick du dancehall : le 1 et le 3 sûrs, la croche pointée (pas 6) et la fin de mesure souvent.
@@ -233,5 +234,6 @@ pub const REGGAE_META: Meta = Meta {
     tempo: bpm(66, 76, 90),
     specs: &[&REGGAE],
     bass_name: "Bass",
+    validated_on: None,
     ..BASE
 };

@@ -22,6 +22,7 @@ const BASE: Meta = Meta {
     missing: "écoute de l'utilisateur ; aucune source MIDI, les poids viennent de guides croisés",
     doc: "docs/rythmes/DEMBOW.md",
     bass_name: "808",
+    validated_on: None,
 };
 
 /// La basse du dembow : 0 et 8 toujours, le tresillo souvent.

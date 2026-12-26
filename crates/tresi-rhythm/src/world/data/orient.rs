@@ -24,6 +24,7 @@ const BASE: Meta = Meta {
     missing: "écoute de l'utilisateur ; aucune source MIDI, les poids viennent de guides croisés",
     doc: "docs/rythmes/ORIENT.md",
     bass_name: "Bass",
+    validated_on: None,
 };
 
 /// Le dum du maqsum : le 1 et le 3, l'avant du 3 parfois.
@@ -99,6 +100,7 @@ pub const MAHRAGANAT_META: Meta = Meta {
     tempo: bpm(120, 128, 140),
     specs: &[&MAHRAGANAT],
     bass_name: "808",
+    validated_on: None,
     ..BASE
 };
 

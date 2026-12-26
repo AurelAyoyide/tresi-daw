@@ -81,3 +81,10 @@ dans un séquenceur en ligne (six motifs distincts, 158 à 165 BPM, le plus souv
 - basse (DJ Sam) sur les temps, tenue, reprise sur 14 ou 15.
 
 La fiche suit ces mesures ; le tempo passe à 145-170, 160 par défaut.
+
+## Le bouyon validé à l'écoute (2026-12-26)
+
+L'utilisateur, sur les dix boucles du 2e essai : « Tout sonne bouyon […] J'ai des variations du genre, je kiffe. »
+Le bouyon est le premier style du catalogue validé. Plus tard, hors de la boucle : l'arrangement, les sons, la
+mélodie, et les formes plus longues que 8 mesures (roulements de transition placés dans le morceau). Le bouyon
+« classique », plus lent (130 à 145 BPM d'après Nogar Beats), n'a pas encore de source mesurée.

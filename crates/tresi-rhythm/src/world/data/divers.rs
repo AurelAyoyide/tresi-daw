@@ -23,6 +23,7 @@ const BASE: Meta = Meta {
     missing: "écoute de l'utilisateur ; aucune source MIDI, les poids viennent de guides croisés",
     doc: "docs/rythmes/DIVERS.md",
     bass_name: "Bass",
+    validated_on: None,
 };
 
 /// La güira de la cumbia : une croche, puis deux doubles croches.
@@ -177,6 +178,7 @@ pub const KPOP_META: Meta = Meta {
     tempo: bpm(100, 120, 135),
     specs: &[&KPOP],
     bass_name: "808",
+    validated_on: None,
     ..BASE
 };
 
@@ -200,5 +202,6 @@ pub const MIAMI_META: Meta = Meta {
     tempo: bpm(125, 132, 140),
     specs: &[&MIAMI],
     bass_name: "808",
+    validated_on: None,
     ..BASE
 };

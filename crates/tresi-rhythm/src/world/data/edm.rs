@@ -24,6 +24,7 @@ const BASE: Meta = Meta {
     missing: "écoute de l'utilisateur ; aucune source MIDI, les poids viennent de guides croisés",
     doc: "docs/rythmes/EDM.md",
     bass_name: "Bass",
+    validated_on: None,
 };
 
 /// La basse entre les kicks.

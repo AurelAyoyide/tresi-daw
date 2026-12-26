@@ -100,8 +100,10 @@ pub fn rows() -> String {
         let t = m.tempo;
         let _ = writeln!(
             out,
-            "| {} | **PAS FINIE** : moteur commun, famille {}, `{}-{}-…`, {} à {} BPM ({} par défaut) ; {} | arrangement ; sons | `{}` |",
+            "| {} | {} : moteur commun, famille {}, `{}-{}-…`, {} à {} BPM ({} par défaut) ; {} | arrangement ; sons | `{}` |",
             m.label,
+            m.validated_on
+                .map_or_else(|| "**PAS FINIE**".to_owned(), |d| format!("**finie** le {d}")),
             m.family,
             m.id,
             style.version(),

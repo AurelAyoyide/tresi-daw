@@ -23,6 +23,7 @@ const BASE: Meta = Meta {
     missing: "écoute de l'utilisateur ; le jersey vient d'un kit mesuré, les autres de guides croisés",
     doc: "docs/rythmes/CLUB.md",
     bass_name: "808",
+    validated_on: None,
 };
 
 /// Le kick du jersey, mesuré : 0, 4, 8 sûrs, 11 et 14 souvent ; la deuxième mesure plus libre.

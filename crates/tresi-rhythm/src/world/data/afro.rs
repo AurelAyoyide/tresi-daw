@@ -23,6 +23,7 @@ const BASE: Meta = Meta {
     missing: "écoute de l'utilisateur ; aucune source MIDI (le kit « Afrobeat Drumkit » n'a que des sons)",
     doc: "docs/rythmes/AFRO.md",
     bass_name: "808",
+    validated_on: None,
 };
 
 /// Le kick de l'afrobeats : le 1 sûr, puis des coups qui évitent les temps.

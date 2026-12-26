@@ -24,6 +24,7 @@ const BASE: Meta = Meta {
     missing: "écoute de l'utilisateur ; aucune source MIDI, les poids viennent de guides croisés",
     doc: "docs/rythmes/AFRIQUE-DU-SUD.md",
     bass_name: "Log drum",
+    validated_on: None,
 };
 
 /// Le log drum : des coups syncopés (0, 3, 7, 10, 13 selon audio.com), qui changent d'une mesure à l'autre.
@@ -183,6 +184,7 @@ pub const GQOM_META: Meta = Meta {
     tempo: bpm(118, 124, 134),
     specs: &[&GQOM],
     bass_name: "Bass",
+    validated_on: None,
     ..BASE
 };
 
@@ -214,5 +216,6 @@ pub const KWAITO_META: Meta = Meta {
     tempo: bpm(98, 108, 116),
     specs: &[&KWAITO],
     bass_name: "Bass",
+    validated_on: None,
     ..BASE
 };
