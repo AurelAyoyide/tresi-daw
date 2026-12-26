@@ -22,6 +22,10 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ### Ajouté
 
+- **L'afro**, classé par les sources et relevé dans des projets FL Studio sur `YouTube`, lus image par image :
+  `afrobeats-2` (kick à chaque temps, rim sur 0, 3, 6, 8, 11, 14, shaker, congas, sans clap ni charleston),
+  `afroswing-2` (kick 0 et 6, rim sur 3 et 12, J Hus), `afrotrap-2` (MHD, 122 BPM, clap sur la clave 3, 6, 10, 12)
+  et l'afro-pop française (`afropop`, Aya Nakamura, moins sûre). Les anciens codes rejouent leur boucle.
 - **Les reggaetons**, classés par les sources et relevés dans des projets sur `YouTube` : reggaeton classique
   (`reggaeton-2`, le dembow « pareo »), `reggaetonrich` (« Rakata »), `reggaetonoldschool` (« Tiburón »),
   `reggaetonmoderne` (Tainy, 82 à 90 BPM) ; dembow dominicain 2 (snare sur 0, 3, 6, 8, 11, 14, Veguzzi « El Alfa ») ;

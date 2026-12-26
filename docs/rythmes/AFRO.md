@@ -1,18 +1,76 @@
 # Famille afro (PAS FINIE)
 
-Un shaker en doubles croches qui balance, un kick qui évite les temps forts, une clave au rim, des congas dans les
-trous. Moteur commun, fiches dans `crates/tresi-rhythm/src/world/data/afro.rs`.
+Un shaker qui balance, un rim ou une charleston sur le tresillo, des congas dans les trous. Moteur commun, fiches
+dans `crates/tresi-rhythm/src/world/data/afro.rs` (versions 1) et `afro2.rs` (versions 2 et afro-pop française).
 
 | Style | Code | Tempo | Ce qui le distingue |
 | --- | --- | --- | --- |
-| Afrobeats | `afrobeats-1-…` | 95 à 118 (105) | kick inégal, clave 3-2 au rim, clap sur le 4, shaker, congas, basse qui répond au kick ; swing 54 % |
-| Afroswing | `afroswing-1-…` | 95 à 112 (103) | rim en 3 + 3 + 2 (dancehall), clap sur le 2 et le 4, roulements de charleston, 808 qui glisse |
-| Azonto | `azonto-1-…` | 110 à 128 (120) | afro-pop ghanéen : snare sur le 2 et le 4, toms qui répondent |
-| Afro trap | `afrotrap-1-…` | 95 à 115 (104) | la 808, le clap et les charlestons de la trap, les congas et la clave de l'afrobeats (MHD) |
-| Bongo flava | `bongoflava-1-…` | 90 à 108 (98) | plus lent et plus doux, rim syncopé |
-| Champeta | `champeta-1-…` | 105 à 125 (115) | soukous de Carthagène : kick 1 et 3, snare 2 et 4, toms en contretemps |
+| Afrobeats | `afrobeats-2-…` | 95 à 118 (105) | kick à chaque temps, rim sur 0, 3, 6, 8, 11, 14 (le 10 remplace parfois le 11), shaker appuyé sur 2, 3, 10, 11, congas sur 6 et 14, percs rares, snare légère sur le 4 ; ni clap ni charleston |
+| Afroswing | `afroswing-2-…` | 95 à 112 (103) | kick 0 et 6 (10 souvent), rim sur 3 et 12, clap sur le 4, charlestons rares et un ou deux roulements, charleston ouverte rare, 808 qui glisse |
+| Afro trap | `afrotrap-2-…` | 95 à 130 (122) | plus rapide (MHD), kick à chaque temps, clap sur la clave 3, 6, 10, 12, charleston en croches et roulements, wood block sur les contretemps |
+| Afro-pop française | `afropop-1-…` | 85 à 100 (92) | plus lente, kick à chaque temps, charleston sur le tresillo (3 et 6 sûrs), clap sur le 4, rimshot doux ; moins sûre |
+| Azonto | `azonto-1-…` | 110 à 128 (120) | afro-pop ghanéen : snare sur le 2 et le 4, toms qui répondent (pas encore relevé) |
+| Bongo flava | `bongoflava-1-…` | 90 à 108 (98) | plus lent et plus doux, rim syncopé (pas encore relevé) |
+| Champeta | `champeta-1-…` | 105 à 125 (115) | soukous de Carthagène : kick 1 et 3, snare 2 et 4, toms en contretemps (pas encore relevé) |
 
-## Sources
+## Le classement de l'afro (2026-12-26)
+
+- **Wikipedia** (« Afrobeats ») : sous-genres azonto, banku, pon pon, afro-adura ; formes dérivées afroswing, afro trap,
+  bakosó ; fusions afropiano, afrosoca, alté. « Afro-pop » et « afro-fusion » y sont d'autres noms de l'afrobeats.
+  Le motif typique est une clave 3-2 ou 2-3.
+- **Afroswing** (Wikipedia) : dérivé de l'afrobeats à Londres (avec le dancehall, le grime, le rap UK), défini « par sa
+  mélodie plutôt que par un tempo » ; Steel Banglez parle d'une snare « sur le troisième ».
+- **Afro trap** (Wikipedia en français) : trap et musiques africaines, France, milieu des années 2010, MHD.
+- **L'afro-pop française** (Aya Nakamura) mêle afrobeats, zouk, kompa et dancehall : les tutos « type Aya » prennent
+  l'un ou l'autre. La fiche garde le versant afrobeats.
+- D'où quatre styles relevés : l'afrobeats (la base), l'afroswing, l'afro trap et l'afro-pop française.
+
+## Les projets relevés sur `YouTube` (2026-12-26)
+
+Lus image par image dans le navigateur intégré, en mesurant la clarté de chaque case de la grille de FL (pas 0 = le 1,
+4 = le 2, 8 = le 3, 12 = le 4). Rien n'est téléchargé.
+
+**Afrobeats**
+- « How To Make AFROBEAT Drums in FL STUDIO » (short, 817 k vues, 110 BPM) : rimshot 0, 3 ; rims 10, 11 et 14 ; slap 6 ;
+  shaker ; kick sur 0, 4, 8, 12. <https://www.youtube.com/watch?v=s44HVZkGVuc>
+- ZUZLAND ON THE BEAT (short, 444 k vues, 97 BPM) : kick à chaque temps, rim 0, 3, 6, 8, 11, 14, shaker 2, 3, 10, 11,
+  conga 14, percs 6 et 13, snare 9, 12, 14. <https://www.youtube.com/watch?v=sOuoxAf5jDM>
+- Vesh Beats, « Top 3 drum patterns for AfroBeats » (143 k vues) : kick à chaque temps, rims 0, 3, 6, 8, 11, 14, conga
+  6 et 14, shakers ; un motif « bounce » (kick 0, 6, rim 3, 12, clap 12) et un motif aux congas.
+  <https://www.youtube.com/watch?v=ElV3AlcgYFw>
+- Avec les deux tutos déjà relevés plus bas : cinq projets d'accord sur le kick à chaque temps et ce rim.
+
+**Afroswing**
+- Jay Cactus, « How To Make Afro-Swing Beats For Artists Such as J Hus » (65 k vues, 100 BPM) : kick 0, 6, 10, deux
+  rims sur 3 et 12, charlestons « avec parcimonie » et roulements, shaker, percs rares, charleston ouverte, swing.
+  <https://www.youtube.com/watch?v=De3kOqSfQSc>
+- Seventh' Beats, « How to Make Simple Afro Swing Beats » (24 k vues, 103 BPM) : kick 0, 6 (11, 12, 14 une mesure sur
+  deux), charlestons rares. <https://www.youtube.com/watch?v=GRUGV0Q0zws>
+
+**Afro trap**
+- Edson Business, remake de « La Puissance » de MHD (56 k vues, 123 BPM) : clap 3, 6, 10, 12, kick tous les trois pas,
+  une « 808-conga ». <https://www.youtube.com/watch?v=SsNoc7pBuWo>
+- Edson Business, remake de « Ngatie Abedi » de MHD (34 k vues, 128 BPM) : kick à chaque temps, snare et clap 0, 3, 6,
+  10, 12 (14 en plus dans la seconde mesure), charleston en croches. <https://www.youtube.com/watch?v=6gI_4-AqSFg>
+- Seventh' Beats, « How to Make a Afro Trap Beat » (36 k vues, 122 BPM, « un tempo plus haut que d'habitude ») :
+  bambou et wood block sur les contretemps, shaker. <https://www.youtube.com/watch?v=7RutM7bhQRY>
+
+**Afro-pop française** (moins sûre : peu de vues, deux projets)
+- Seventh' Beats, « Aya Nakamura Type Beat » (9,9 k vues, 85 BPM, « normalement autour de 90 ») : kick à chaque temps,
+  charleston sur 0, 3, 6, 8, 11, 14, deux rimshots. <https://www.youtube.com/watch?v=IO91ZwHEJO0>
+- « Type beat Emma'a x Aya Nakamura » (4,3 k vues, 96 BPM) : charleston sur 3, 6, 9 (12) et un roulement, clap,
+  charleston ouverte, percs. <https://www.youtube.com/watch?v=6Dnq11W5Wt4>
+
+## Avant la première écoute des versions 2 (2026-12-26)
+
+300 boucles par style, au tempo par défaut : aucun défaut du contrôleur, aucun doublon, aucune note hors de la grille
+(sauf les roulements de charleston), de 15 à 27 % de mesures répétées note pour note, de 230 à 290 squelettes
+différents. Charleston ouverte dans 4 boucles sur 10 au plus, à une place fixe ; percs d'ornement absentes de 4
+boucles sur 10, 2 coups en moyenne.
+
+## Avant : les versions 1
+
+### Sources
 
 - Guides de production croisés : Audeobox (« How to make afrobeats in FL Studio »), Samplefocus, RouteNote,
   Violet Recording : 90 à 118 BPM selon le guide, shaker en doubles croches aux forces variées (60, 40, 70, 40 %),
@@ -22,14 +80,14 @@ trous. Moteur commun, fiches dans `crates/tresi-rhythm/src/world/data/afro.rs`.
 **Reste à faire** : l'écoute. Le kit « Afrobeat Drumkit.zip » n'a que des sons, aucun MIDI ; les « Drum Patterns MIDI
 Multitracks » des téléchargements sont illisibles.
 
-## Les positions trouvées (2026-12-26)
+### Les positions trouvées (2026-12-26)
 
 Audeobox, « How to make afrobeats in FL Studio » : kick sur le 1, le « et » du 2, le 3 plus doux et le « et » du 4 une
 mesure sur deux (0, 6, 8, 14), clap sur le 2 et le 4, note fantôme vers la fin du 4, charleston en croches. Une seule
 source : l'afrobeats prend ce kick et ce clap, le reste ne change pas.
 <https://www.audeobox.com/learn/fl-studio/how-to-make-afrobeats-in-fl-studio/>
 
-## L'afrobeats relevé dans deux tutos YouTube (2026-12-26)
+### L'afrobeats relevé dans deux tutos YouTube (2026-12-26)
 
 - **« 6 Afrobeat drum patterns you must know »** (103 k vues), motif « classique » à 100 BPM, channel rack lu à 4 min
   30 : rim sur 0, 3, 6, 8, 11, 14 (« deux pas d'écart », deux fois par mesure) ; kick sur 0, 4, 8, 12 (« the kick
