@@ -90,6 +90,8 @@ mesure 3 (le cas aimé), toutes les quatre mesures, ou toutes les deux mesures. 
 sous une ouverte. Le kick, le clap, la snare, la perc et la 808 sont ceux de la rage 1 (`tests/rage2.rs`), et les
 codes `rage-1-…` rejouent leur boucle.
 
+**Validée à l'écoute le 2026-12-26** sur les quatre mêmes boucles, refaites en rage 2 : « c'est carré ».
+
 ## Ce qui manque (à faire avec le prochain kit de rage)
 
 1. **Le kick** : le moteur le colle aux départs de la 808, parce que le kit 1 n'a pas de MIDI de kick. C'est une

@@ -23,7 +23,9 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
   « pas dans les temps ». Les codes `rage-1-…` rejouent leur boucle.
 - **Super trap 3** (`supertrap-3-…`, PAS FINIE) : deux ou trois roulements de charleston par boucle, répartis
   sur les 8 mesures, au lieu d'un possible par mesure. Les autres pistes sont celles de la super trap 2.
-- `tresi-ecoute` met d'abord les boucles que le contrôleur signale.
+- `tresi-ecoute` met d'abord les boucles que le contrôleur signale, juge la batterie vraiment écrite (celle choisie
+  pour la mélodie quand la mélodie part d'abord), et peut ne garder qu'un défaut précis (5ᵉ argument, par exemple
+  `"plus d'une noire"`).
 - **Trap 6** (`trap-6-…`) : la trap 5 sans deux coups de snare au même instant. C'était le cas d'environ une boucle
   sur quinze, trouvé par le contrôleur. Les codes `trap-1-…` à `trap-5-…` rejouent leur boucle.
 - **Super trap 2** (`supertrap-2-…`, PAS FINIE) : des charlestons qui changent de hauteur, des coups graves dans les
