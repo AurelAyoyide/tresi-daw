@@ -32,3 +32,21 @@ Le kick à chaque temps qui court, la snare et la cloche qui poussent les contre
 
 Le tempo par défaut passe à 150 (la plage de 125 à 165 couvre le classique et le moderne). Ce sont des pages de
 vendeurs de kits : à confirmer à l'oreille.
+
+## Le bouyon relevé dans des tutos YouTube (2026-12-26)
+
+Lu image par image dans FL Studio (grille du channel rack et piano roll), plus la transcription :
+
+- **SKT KOSMO, « FAIRE UNE INSTRU BOUYON »** (32 k vues) : « le BPM idéal […] dans les alentours de 160 », de 145 à
+  166 ; il prend 158. Kick à chaque temps. Snare (deux couches) sur les pas 3 et 10 de chaque mesure ; contre-snare
+  sur le pas 2 de la 2e mesure. Tom 1 sur le 6 ; tom 2 sur le 14, puis 10 et 11 en 2e mesure. Cloches sur le 2, le
+  14, et le 6 de la 2e mesure. Charleston fermée sur 0 et 8, mi-ouverte sur 6. Il dit que les toms et les cloches
+  sont « essentiels » et que toms et basses varient tout au long du morceau.
+  <https://www.youtube.com/watch?v=jx8BWrdaI88>
+- **Hitsound, « How To Make a Perfect BOUYON Rhythm in FL Studio »** : 145 BPM, kick « continu » à chaque temps,
+  snare sur les pas 3 et 10 (lus dans le piano roll), charleston en petites rafales autour de 10, 11 et 14, un tom
+  par mesure. <https://www.youtube.com/watch?v=UiBccwCUNIE>
+- Deux vidéos courtes regardées et écartées : l'une montre une mélodie, l'autre est filmée au téléphone, illisible.
+
+Les deux tutos s'accordent sur la snare 3 et 10 ; le guide de Mandragonbeat (snare sur le « et » du 2 et du 4, soit
+6 et 14) décrit plutôt les coups que portent ici le tom et la cloche. La fiche suit les deux tutos.
