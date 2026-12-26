@@ -1,8 +1,8 @@
 //! La table des styles du moteur commun, dans l'ordre de la page.
 
 use crate::world::data::{
-    afro, asie, brasil, breaks, club, dancehall, dembow, divers, drillvar, edm, hiphop, house, mzansi, orient, soca,
-    trapvar, uk, zouk,
+    afro, asie, band, brasil, breaks, club, dancehall, dembow, divers, drillvar, edm, hiphop, house, latin, mzansi,
+    orient, soca, south, trapvar, uk, zouk,
 };
 use crate::world::meta::Meta;
 
@@ -101,4 +101,18 @@ pub const TABLE: &[&Meta] = &[
     &breaks::BREAKCORE_META,
     &breaks::SPEED_META,
     &breaks::PHILLY_META,
+    &south::CRUNK_META,
+    &south::HYPHY_META,
+    &south::FLINT_META,
+    &south::LOFI_META,
+    &south::RNB_META,
+    &latin::SALSA_META,
+    &latin::BACHATA_META,
+    &latin::MERENGUE_META,
+    &latin::CORRIDOS_META,
+    &band::SAMBA_META,
+    &band::FORRO_META,
+    &band::SERTANEJO_META,
+    &band::MBALAX_META,
+    &band::GWOKA_META,
 ];

@@ -2,6 +2,7 @@
 
 pub mod afro;
 pub mod asie;
+pub mod band;
 pub mod brasil;
 pub mod breaks;
 pub mod club;
@@ -13,9 +14,11 @@ pub mod edm;
 pub mod grid;
 pub mod hiphop;
 pub mod house;
+pub mod latin;
 pub mod mzansi;
 pub mod orient;
 pub mod soca;
+pub mod south;
 pub mod trapvar;
 pub mod uk;
 pub mod zouk;
