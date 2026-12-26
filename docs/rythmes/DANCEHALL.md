@@ -74,3 +74,13 @@ suffit pas pour changer la fiche : elle reste sur MusicRadar, et le désaccord e
 constant kick » (kick à chaque temps) ; la snare est posée sur 3, 6 et 10 pendant qu'on la regarde, la fin n'est pas
 lisible ; congas sur le 9. <https://www.youtube.com/watch?v=O81Efa5gpwY> La fiche n'est pas changée : c'est trop
 partiel.
+
+## La dancehall trap relevée dans un tuto YouTube (2026-12-26)
+
+**Jay Cactus, « Trap Dancehall Beats Are Going Crazy, Here's How To Make Them »** (53 k vues), « un BPM autour de
+100 ». Channel rack lu à 8 min 23, avec les sous-titres : snare sur les pas **3 et 12** ; kick « first black one,
+third red one, third black one », soit **0, 6, 10**. Il conseille ensuite de varier pour ne pas répéter le même
+schéma, et d'ajouter des rolls de charleston « comme dans la drill ». <https://www.youtube.com/watch?v=_QXjuMVcdjM>
+
+La fiche suit : kick 0, 6, 10 (le 3 et le 14 en variante), snare 3 et 12 (6 et 14 en fantômes), clap sur le 12
+seulement ; tempo par défaut 100 (plage 88 à 110). L'ancienne fiche (snare du dembow) n'avait pas de source.
