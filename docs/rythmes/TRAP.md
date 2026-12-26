@@ -26,8 +26,14 @@ sources l'emportent sur ce kit.**
 La trap 7 (`styles/trap/v3/open7.rs`) garde les places mesurées (12, puis 4, puis 0) et en tire **une pour la
 boucle**. Elle la joue selon une figure fixe : aucune ouverte, une par phrase de quatre mesures (mesures 4 et 8, ou
 2 et 6), ou une mesure sur deux. Elle n'en met jamais dans un roulement. Cela fait de 0,2 à 0,4 ouverte par mesure,
-au lieu de 1,2 à 1,9. Le kick, le clap, la snare, la perc et la 808 sont ceux de la trap 6 (`tests/trap7.rs`), et
-les codes `trap-1-…` à `trap-6-…` rejouent leur boucle.
+au lieu de 1,2 à 1,9. Le kick, le clap, la snare et la 808 sont ceux de la trap 6 (`tests/trap7.rs`), et les codes
+`trap-1-…` à `trap-6-…` rejouent leur boucle.
+
+**La perc.** L'utilisateur a demandé : « est-ce qu'on a besoin d'autant de percussions ? ». Mesure de chaque piste sur
+300 boucles par genre : la perc de la trap 6 jouait 1,3 coup par mesure, **dans toutes les boucles**. La rage en joue
+0,6, la drill 0,9, le hood trap 0,4 et la super trap 0,8, et la super trap n'en a pas dans une boucle sur trois. Les
+kits de trap mesurés en jouent 0,88 en tout et 1,5 dans les boucles qui en ont : environ 4 boucles sur 10 n'en ont
+pas. La trap 7 retire donc la perc de 4 boucles sur 10 et garde, dans les autres, celle de la trap 6.
 
 ## Version 6 : jamais deux snares au même instant (2026-12-26)
 

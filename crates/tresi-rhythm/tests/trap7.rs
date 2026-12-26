@@ -38,21 +38,28 @@ fn open_hats_are_rare_and_keep_one_place() {
     assert!((1_440..=2_880).contains(&total), "ouvertes : {total}");
 }
 
-/// Seules les charlestons changent : le kick, le clap, la snare, la perc et la 808 sont ceux de la trap 6.
+/// Seules les charlestons et la perc changent : le kick, le clap, la snare et la 808 sont ceux de la trap 6 ; la perc
+/// est celle de la trap 6, ou absente dans 4 boucles sur 10.
 #[test]
 fn only_the_hats_change() {
     for seed in 0..300 {
         let (six, seven) = (loop_of(6, seed, 50), loop_of(7, seed, 50));
-        for key in [
-            TrackKey::Kick,
-            TrackKey::Clap,
-            TrackKey::Snare,
-            TrackKey::Perc,
-            TrackKey::Bass808,
-        ] {
+        for key in [TrackKey::Kick, TrackKey::Clap, TrackKey::Snare, TrackKey::Bass808] {
             assert_eq!(six.track(key), seven.track(key), "{seed} {key:?}");
         }
     }
+}
+
+#[test]
+fn perc_is_absent_from_four_loops_in_ten() {
+    let mut empty = 0;
+    for seed in 0..300 {
+        let (six, seven) = (loop_of(6, seed, 50), loop_of(7, seed, 50));
+        let perc = seven.track(TrackKey::Perc).unwrap_or_default();
+        assert!(perc.is_empty() || six.track(TrackKey::Perc) == Some(perc), "{seed}");
+        empty += usize::from(perc.is_empty());
+    }
+    assert!((90..=150).contains(&empty), "boucles sans perc : {empty} sur 300");
 }
 
 #[test]

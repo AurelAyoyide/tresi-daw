@@ -1,7 +1,8 @@
 //! Trap, versions 3 à 5 : les stems mesurés élément par élément (2026-12-22). La 808 et le kick écrits ensemble par
 //! cellule de deux mesures, la charleston en trois manières avec ses roulements. La version 4 garde la perc sur les
 //! croches ; la version 5 donne à la 808 les départs, les hauteurs et la densité des MIDI de `ProofOnTheTrack` ; la
-//! version 6 ne joue plus deux coups de snare au même instant ; la version 7 rend l'ouverte rare et fixe (`open7.rs`).
+//! version 6 ne joue plus deux coups de snare au même instant ; la version 7 rend l'ouverte rare et fixe (`open7.rs`) et
+//! retire la perc de 4 boucles sur 10.
 
 mod cell;
 mod hat;
@@ -43,7 +44,12 @@ pub fn generate(settings: &Settings) -> Rhythm {
     let perc_weights = if settings.version >= 4 { PERC_V4 } else { PERC_V3 };
     let mut motif = || perc_motif(&mut rp, e, perc_weights);
     let perc_cells = [motif(), motif(), motif()];
-    let percs = cell_notes(&mut rp, &perc_cells, 80, 98);
+    let mut percs = cell_notes(&mut rp, &perc_cells, 80, 98);
+    // Trap 7 : pas de perc dans 4 boucles sur 10, comme dans les kits mesurés (0,88 coup par mesure en tout, 1,5 dans
+    // les boucles qui en ont) ; avant, chaque boucle en avait (« est-ce qu'on a besoin d'autant de percussions ? »).
+    if settings.version >= 7 && chance(&mut rng(0x5037), 0.4) {
+        percs.clear();
+    }
     let tracks = vec![
         (TrackKey::Kick, straight(kicks)),
         (TrackKey::Snare, straight(snare)),
