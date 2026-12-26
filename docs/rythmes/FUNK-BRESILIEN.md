@@ -17,3 +17,6 @@ Moteur commun, fiches dans `crates/tresi-rhythm/src/world/data/brasil.rs`.
 - Le phonk brésilien local mesuré (cloche 0, 3, 6, 10, 12).
 
 **Reste à faire** : l'écoute ; aucune transcription exacte du tamborzão trouvée, à confirmer à l'oreille.
+
+Recherche du 2026-12-26 : aucune source ne donne le tamborzão pas par pas (musicproductionwiki le montre seulement
+en image) ; la fiche ne change pas.
