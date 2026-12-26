@@ -39,7 +39,7 @@ fn open_hats_are_rare_and_keep_one_place() {
 }
 
 /// Seules les charlestons et la perc changent : le kick, le clap, la snare et la 808 sont ceux de la trap 6 ; la perc
-/// est celle de la trap 6, ou absente dans 4 boucles sur 10.
+/// devient un ornement (voir plus bas).
 #[test]
 fn only_the_hats_change() {
     for seed in 0..300 {
@@ -50,16 +50,21 @@ fn only_the_hats_change() {
     }
 }
 
+/// La perc est un ornement : absente de 4 boucles sur 10, sinon de 1 à 4 coups dans la boucle, en fin de mesure.
 #[test]
-fn perc_is_absent_from_four_loops_in_ten() {
-    let mut empty = 0;
+fn perc_is_a_rare_ear_candy() {
+    let (mut empty, mut hits) = (0, 0);
     for seed in 0..300 {
-        let (six, seven) = (loop_of(6, seed, 50), loop_of(7, seed, 50));
-        let perc = seven.track(TrackKey::Perc).unwrap_or_default();
-        assert!(perc.is_empty() || six.track(TrackKey::Perc) == Some(perc), "{seed}");
+        let r = loop_of(7, seed, 50);
+        let perc = starts(&r, TrackKey::Perc);
+        assert!(perc.len() <= 4, "{seed} : {perc:?}");
+        assert!(perc.iter().all(|t| t / STEP % 16 >= 10), "{seed} : {perc:?}");
         empty += usize::from(perc.is_empty());
+        hits += perc.len();
     }
     assert!((90..=150).contains(&empty), "boucles sans perc : {empty} sur 300");
+    // Moins d'un coup toutes les deux mesures en moyenne.
+    assert!(hits < 300 * 4, "coups de perc : {hits}");
 }
 
 #[test]
@@ -67,15 +72,15 @@ fn trap_7_codes_replay_their_loop() {
     for (code, expected) in [
         (
             "trap-7-1-140-50-0",
-            "2c2e0e4499fa8d287dce4415f577fde895df7fadf8a494e16baaf465fa045365",
+            "64b3803f7fc2c7b354752d47ec9bfb982c95403acfe6355a9ecd0d4a11288196",
         ),
         (
             "trap-7-118743-130-20-7",
-            "77d6a61444319054b86240622a95018b7f7e5e4eabd48fcd0d6912d299b577b5",
+            "3619ed382df40f703348f86ed2621967137bfdbf15ab3c0989c2399e927856b0",
         ),
         (
             "trap-7-99-160-90-11",
-            "11dd75656f8829c40e727525306ab371f86ab9417b7a3343b8ff73867d6c6351",
+            "3c393a1154468d3559d2a2486edee0803fa80ccc4cc665772ab1ca5babe0375b",
         ),
     ] {
         let r = generate(&parse_code(code).expect("code"));

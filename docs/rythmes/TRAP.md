@@ -33,7 +33,17 @@ au lieu de 1,2 à 1,9. Le kick, le clap, la snare et la 808 sont ceux de la trap
 300 boucles par genre : la perc de la trap 6 jouait 1,3 coup par mesure, **dans toutes les boucles**. La rage en joue
 0,6, la drill 0,9, le hood trap 0,4 et la super trap 0,8, et la super trap n'en a pas dans une boucle sur trois. Les
 kits de trap mesurés en jouent 0,88 en tout et 1,5 dans les boucles qui en ont : environ 4 boucles sur 10 n'en ont
-pas. La trap 7 retire donc la perc de 4 boucles sur 10 et garde, dans les autres, celle de la trap 6.
+pas. Un premier correctif retirait la perc de 4 boucles sur 10 et gardait celle de la trap 6 dans les autres. À
+l'écoute, ce n'était pas assez : « 1,3 par mesure, c'est insensé… les percs sont là comme des ear candies ». Les guides
+de production placent ces ornements dans les silences et les transitions, sans charger la batterie
+([Audient](https://audient.com/tutorial/ear-candy-production-tips/),
+[Soundtrap](https://blog.soundtrap.com/what-is-ear-candy/),
+[eMastered](https://emastered.com/blog/trap-drum-patterns)). **Ici aussi, l'oreille et ces guides l'emportent sur
+les stems mesurés.**
+
+Dans la trap 7, la perc (`styles/trap/v3/perc7.rs`) manque dans 4 boucles sur 10. Dans les autres, elle joue un seul
+coup en fin de mesure de transition (pas 14, 12 ou 10, le même pour toute la boucle) : à la 8e mesure seule, aux 4e
+et 8e, ou à la 2e mesure de chaque cellule. Cela fait de 1 à 4 coups par boucle, au lieu d'environ 10.
 
 ## Version 6 : jamais deux snares au même instant (2026-12-26)
 
