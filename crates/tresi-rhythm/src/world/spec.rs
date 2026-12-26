@@ -43,6 +43,8 @@ pub struct Part {
     pub fill: Fill,
     /// Part des boucles où la piste joue, en % (100 : toujours).
     pub presence: u8,
+    /// Décalage de chaque double croche du temps (0 à 3), en centièmes de pas : négatif en avance, positif en retard.
+    pub push: [i8; 4],
 }
 
 /// La basse (808, basse ou log drum).
@@ -114,6 +116,7 @@ pub const fn part(key: TrackKey, bar: [u8; 16], strong: (u8, u8), weak: (u8, u8)
         vary: 30,
         fill: Fill::None,
         presence: 100,
+        push: [0; 4],
     }
 }
 

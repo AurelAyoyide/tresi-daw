@@ -79,7 +79,7 @@ fn hits(rng: &mut Rng, part: &Part, cell: &[bool; 32], from: usize) -> Vec<Draft
     (0..CELL)
         .filter(|&i| cell[i])
         .map(|i| {
-            let step = f64::from(small(from + i));
+            let step = f64::from(small(from + i)) + f64::from(part.push[i % 4]) / 100.0;
             Draft::hit(step, force(rng, part.steps[i]))
         })
         .collect()
