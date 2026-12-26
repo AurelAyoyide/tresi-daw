@@ -2,17 +2,42 @@
 
 Un shaker qui balance, un rim ou une charleston sur le tresillo, des congas dans les trous. Moteur commun, fiches
 dans `crates/tresi-rhythm/src/world/data/afro.rs` (versions 1), `afro2.rs` (versions 2 et afro-pop française) et
-`afro3.rs` (afrobeats 3).
+`afro3.rs` (afrobeats 3 et 4).
 
 | Style | Code | Tempo | Ce qui le distingue |
 | --- | --- | --- | --- |
-| Afrobeats | `afrobeats-3-…` | 95 à 118 (105) | kick à chaque temps, rim sur 0, 3, 6, 8, 11, 14, congas sur 6 et 14, percs sur 2 et 10 qui esquivent le kick, shaker sur 2, 3, 10, 11 ; ni clap, ni caisse claire, ni charleston ; une 808 aérée (une note longue par mesure, parfois une reprise) |
+| Afrobeats | `afrobeats-4-…` | 95 à 118 (100) | kick à chaque temps, rim sur 0, 3, 6, 8, 11, 14, congas sur 6 et 14, percs sur 2 et 10 qui esquivent le kick, shaker dense (trois doubles croches par temps) dont la croche du milieu part en avance ; ni clap, ni caisse claire, ni charleston ; une 808 aérée |
 | Afroswing | `afroswing-2-…` | 95 à 112 (103) | kick 0 et 6 (10 souvent), rim sur 3 et 12, clap sur le 4, charlestons rares et un ou deux roulements, charleston ouverte rare, 808 qui glisse |
 | Afro trap | `afrotrap-2-…` | 95 à 130 (122) | plus rapide (MHD), kick à chaque temps, clap sur la clave 3, 6, 10, 12, charleston en croches et roulements, wood block sur les contretemps |
 | Afro-pop française | `afropop-1-…` | 85 à 100 (92) | plus lente, kick à chaque temps, charleston sur le tresillo (3 et 6 sûrs), clap sur le 4, rimshot doux ; moins sûre |
 | Azonto | `azonto-1-…` | 110 à 128 (120) | afro-pop ghanéen : snare sur le 2 et le 4, toms qui répondent (pas encore relevé) |
 | Bongo flava | `bongoflava-1-…` | 90 à 108 (98) | plus lent et plus doux, rim syncopé (pas encore relevé) |
 | Champeta | `champeta-1-…` | 105 à 125 (115) | soukous de Carthagène : kick 1 et 3, snare 2 et 4, toms en contretemps (pas encore relevé) |
+
+## L'afrobeats 4 : le shaker et la croche avancée (2026-12-27)
+
+À l'écoute de l'afrobeats 3, l'utilisateur a entendu « des airs de compas ». Raison : le squelette kick à chaque temps
+et rim 0, 3, 6, 8, 11, 14 est commun au compas et au zouk. Ce qui fait l'afro dans les projets, c'est le shaker :
+
+| Source | Ce qu'elle montre |
+| --- | --- |
+| `hrlt4G5vaN8` (« How to add Swing/Groove to your Afrobeat Drum », 100 BPM) | shaker 0, 2, 3, 4, 6, 7, 8, 10, 11, 12, 14, 15 ; doux sur le temps, appuyé sur la double croche 3 ; la croche du milieu (2, 6, 10, 14) poussée un quart de pas en avance ; swing global « 10, 15 ou 20 % » dans FL |
+| `RCtqb3O1Ccw` (« How to make afrobeat shaker loop ») | trois ou quatre coups par temps, la croche du milieu à 1,75 pas au lieu de 2 |
+| `O81Efa5gpwY`, `s44HVZkGVuc`, Chopstix (`CbbPNTrKyW4`) | une boucle de shaker ou de percussions continue, en audio |
+| ZUZLAND (`sOuoxAf5jDM`) | shaker appuyé sur 2, 3, 10, 11, sans le temps |
+
+Le swing du moteur retardait la croche du milieu, à l'inverse des projets : l'afrobeats 4 est droit, et une piste peut
+désormais avancer ou retarder une double croche du temps (`push` d'une `Part`). Le shaker avance sa croche du milieu
+de 30 ticks. Le contrôleur ne compte plus un coup seul hors de la grille comme un roulement. Le rim n'a plus le 12 et
+les congas plus le 7 : la version 3 les avait ajoutés pour varier, aucun projet ne les montre.
+
+Contrôle de 300 boucles à 100 BPM :
+
+- aucun défaut ;
+- seule la croche avancée du shaker est hors grille ;
+- 14 notes de 808 par boucle ;
+- 28 % de mesures répétées ;
+- 9 boucles identiques à celle de la même graine à une autre énergie.
 
 ## L'afrobeats 3, après le refus à l'écoute (2026-12-26)
 
