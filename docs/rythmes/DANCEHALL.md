@@ -67,3 +67,10 @@ change (rolls, contre-rim). <https://www.youtube.com/watch?v=h_MlFa8kXNY>
 
 Cette source contredit MusicRadar (kick 0, 3, 8, 11 ; snare 6 et 14). Une seule petite vidéo dont le motif bouge ne
 suffit pas pour changer la fiche : elle reste sur MusicRadar, et le désaccord est à trancher à l'oreille.
+
+## L'afro-dancehall dans un tuto YouTube (2026-12-26), lecture partielle
+
+**ePianoh, « 5 Ultimate Afrobeat Drum Patterns »**, partie afro-dancehall à 100 BPM : « most dancehall always have
+constant kick » (kick à chaque temps) ; la snare est posée sur 3, 6 et 10 pendant qu'on la regarde, la fin n'est pas
+lisible ; congas sur le 9. <https://www.youtube.com/watch?v=O81Efa5gpwY> La fiche n'est pas changée : c'est trop
+partiel.
