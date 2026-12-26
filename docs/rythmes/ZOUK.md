@@ -17,3 +17,38 @@ Lente et roulée : la cloche ou le rim tiennent le motif, le kick sur le 1 et le
 - En local : `kompa_Loop_Perc_01.wav` et les sons de kompa (cloche, conga, tom, shaker) du pack Mandragonbeat.
 
 **Reste à faire** : l'écoute.
+
+## Mesure de la boucle locale (2026-12-26)
+
+`kompa_Loop_Perc_01.wav` (pack Mandragonbeat, 3 min 15) : tempo trouvé par un peigne fin sur l'enveloppe des attaques,
+**113 BPM** ; les percussions jouent des croches, jamais de doubles croches, plus appuyées sur la première moitié de
+la mesure (61 à 86 % des mesures) que sur la seconde (14 à 43 %). La cloche du kompa passe des noires aux croches
+(entre-temps à 60 %).
+
+## Les positions trouvées (2026-12-26)
+
+- Kompa : une notation de forum de percussionnistes (mycongaplace, 2006) : cloche sur 0, 3, 4, 8, 10, 12, charleston
+  fermée sur 0, 2, 3, 5, 8, 10, 11, 13 et ouverte sur 6 et 14, slaps de conga sur 4 et 8, tom grave étouffé sur le 4.
+  Une seule source : à confirmer à l'oreille. <https://www.mycongaplace.com/forum/eng/viewtopic.php?p=20765>
+- Zouk : Wikipedia, « Tresillo » : le rim joue un 3 + 3 + 2 presque constant (déjà dans la fiche), la charleston le
+  cinquillo (0, 2, 3, 5, 6 par demi-mesure, conversion de la notation de l'article). La charleston du zouk le prend.
+- Kizomba, ghetto zouk : les sources se contredisent (snare sur le 3, ou sur le 2 et le 4) : rien ne change.
+
+## Le kompa relevé dans un tuto YouTube (2026-12-26)
+
+**Samy Beatz, « How to Make Smooth Konpa Beats from Scratch »** (46 k vues), grille du channel rack lue image par
+image : deux kicks à chaque temps (« fill each 4 steps ») ; « Kale » sur 0, 2, 3, 5, 6, 8, 10, 11, 13, 14 (le
+cinquillo, deux fois par mesure) ; snare « Nou Mele » sur 0, 6, 11, 14 puis 3, 6, 11, 14 ; « Zouk Tom » sur 6 et 14.
+<https://www.youtube.com/watch?v=WxkheWeeNmY>
+
+Le cinquillo recoupe la notation de mycongaplace (fermée sur 0, 2, 3, 5, 8, 10, 11, 13 ; ouverte sur 6 et 14). Le
+kompa prend ce kick à chaque temps, cette snare et ce tom ; la cloche reste celle de mycongaplace.
+
+## Le zouk relevé dans un tuto YouTube (2026-12-26)
+
+**Guto Keys, « [TUTO] Comment faire une bonne base instru zouk kompa sur FL STUDIO »** (31 k vues), projet à **85
+BPM**, grille lue image par image : cross-stick sur 0, 3, 6, 8, 11, 14 (la cellule 3 + 3 + 2, deux fois par mesure,
+comme la fiche) ; cloche « Kloch » sur 0, 3, 8, 11 et une autre sur le 14 ; tambours grave sur 1, 13, 14, 15 et aigu
+sur 5, 6 ; slap de conga sur 9 et 12 puis 8 et 11 ; kick à chaque temps. <https://www.youtube.com/watch?v=Ecp5skIIGQE>
+
+Le zouk prend le kick à chaque temps (le 4 un peu moins sûr) et cette cloche ; plage de tempo élargie à 82.

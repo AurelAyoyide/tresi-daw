@@ -8,7 +8,7 @@
 
 use tresi_session::groove::Feel;
 
-use crate::note::TrackKey::{Bass808, Clap, Conga, Hat, Kick, OpenHat, Perc, Rim, Shaker, Snare};
+use crate::note::TrackKey::{Bass808, Clap, Conga, Cowbell, Hat, Kick, OpenHat, Perc, Rim, Shaker, Snare};
 use crate::world::data::grid::{DEMBOW, EIGHTHS, GHOST, LOUD, MID, SHAKER, SOFT, at, plus};
 use crate::world::meta::{Meta, bpm};
 use crate::world::spec::{Bass, Fill, Part, Spec, cell, part, two};
@@ -29,13 +29,21 @@ const BASE: Meta = Meta {
 /// Le kick du dancehall : le 1 et le 3 sûrs, la croche pointée (pas 6) et la fin de mesure souvent.
 const KICK: [u8; 16] = [100, 0, 0, 0, 25, 0, 55, 0, 100, 0, 0, 0, 25, 0, 40, 0];
 
+/// Le dancehall d'après `MusicRadar` : le kick sur les 1re et 4e doubles croches du 1 et du 3 (0, 3, 8, 11), la snare
+/// sur la dernière croche de chaque groupe (6, 14) ; l'autre forme (snare sur toute la cellule, kick à chaque temps)
+/// reste en coups possibles.
 const DANCEHALL: Spec = Spec {
     tracks: &[Kick, Snare, Rim, Hat, Perc, Bass808],
     parts: &[
-        part(Kick, KICK, LOUD, MID),
+        part(
+            Kick,
+            [100, 0, 0, 80, 20, 0, 0, 0, 100, 0, 0, 80, 20, 0, 0, 0],
+            LOUD,
+            MID,
+        ),
         Part {
             fill: Fill::PhraseEnd,
-            ..part(Snare, plus(DEMBOW, &[3, 11], 85), LOUD, SOFT)
+            ..part(Snare, plus(at(&[6, 14], 100), &[3, 11], 25), LOUD, SOFT)
         },
         Part {
             vary: 45,
@@ -100,34 +108,31 @@ pub const TRAP_META: Meta = Meta {
 
 /// Le shatta : le dancehall de Martinique, kick lourd et sec, snare et rim en 3 + 3 + 2, 808 qui glisse, percussions
 /// courtes.
+/// Le shatta relevé dans deux tutos `YouTube` (SKT KOSMO à 101 BPM, « SHATTA BLAIZ FAYAH » à 98) : la cellule 3 + 3 + 2
+/// (0, 3, 6, 8, 11, 14) à la charleston chez l'un, à la snare chez l'autre ; snare sur 3, 11 et 14 ; cloche sur les
+/// pas du dembow (3, 6, 11, 14) ; slap sur 6 et 14 ; kick sur le 1, le 3 et le 4 (« pas sur le deuxième temps »),
+/// absent chez le second, où la basse porte le grave.
 const SHATTA: Spec = Spec {
-    tracks: &[Kick, Snare, Rim, Hat, Perc, Bass808],
+    tracks: &[Kick, Snare, Hat, Cowbell, Perc, Shaker, Bass808],
     parts: &[
-        part(
-            Kick,
-            [100, 0, 0, 30, 0, 0, 70, 0, 100, 0, 0, 30, 0, 0, 45, 0],
-            LOUD,
-            MID,
-        ),
+        part(Kick, plus(at(&[0, 8, 12], 100), &[4], 25), LOUD, MID),
         Part {
             fill: Fill::PhraseEnd,
-            ..part(Snare, plus(at(&[3, 6, 11, 14], 90), &[12], 30), LOUD, SOFT)
+            ..part(Snare, plus(at(&[3, 11, 14], 100), &[0, 6, 8], 35), LOUD, MID)
         },
         Part {
+            fill: Fill::Rolls { most: 2, triplet: true },
+            ..part(Hat, plus(at(&[0, 3, 6, 8, 11, 14], 100), &[2, 10], 20), MID, SOFT)
+        },
+        Part {
+            presence: 70,
+            ..part(Cowbell, at(&[3, 6, 11, 14], 85), MID, SOFT)
+        },
+        part(Perc, at(&[6, 14], 90), MID, SOFT),
+        Part {
+            presence: 60,
             vary: 50,
-            ..part(Rim, at(&[2, 5, 9, 10, 13], 40), MID, GHOST)
-        },
-        Part {
-            fill: Fill::Rolls {
-                most: 2,
-                triplet: false,
-            },
-            ..part(Hat, plus(EIGHTHS, &[3, 7, 11, 15], 35), MID, SOFT)
-        },
-        Part {
-            presence: 65,
-            vary: 50,
-            ..part(Perc, at(&[7, 10, 15], 30), MID, SOFT)
+            ..part(Shaker, at(&[6, 7, 8, 11, 14], 70), SOFT, GHOST)
         },
     ],
     bass: Bass::OnKicks { most: 5, glide: 30 },
@@ -139,8 +144,9 @@ const SHATTA: Spec = Spec {
 pub const SHATTA_META: Meta = Meta {
     id: "shatta",
     label: "shatta",
-    tempo: bpm(90, 100, 130),
+    tempo: bpm(92, 100, 110),
     specs: &[&SHATTA],
+    missing: "écoute de l'utilisateur ; positions relevées dans deux tutos (SKT KOSMO, SHATTA BLAIZ FAYAH), aucun MIDI",
     ..BASE
 };
 

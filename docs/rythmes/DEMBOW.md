@@ -27,3 +27,33 @@ Tempo : 85 à 105 BPM, 95 par défaut.
 
 **Reste à faire** : l'écoute de l'utilisateur. Aucune source MIDI de reggaeton en local (les « Drum Patterns MIDI
 Multitracks » des téléchargements sont illisibles et ne viennent d'aucun producteur).
+
+## Mesures sur les boucles WAV locales (2026-12-26)
+
+Attaques détectées par bande (grave, médium, aigu), ramenées sur la grille des doubles croches ; le tempo vient de la
+durée des boucles (`kits/onsets.py` dans le bloc-notes de la session, rien de recopié, aucun fichier publié).
+
+- **« Dembow Nuevos Colores 2 »**, 20 boucles de batterie, 80 mesures, **120 BPM** : les pas 0, 3, 4, 6, 8, 11, 12,
+  14 jouent dans 80 à 95 % des mesures, le 2 et le 10 dans 25 à 60 %, les doubles croches impaires dans 10 à 30 %.
+  C'est le kick à chaque temps sous la snare en 3 + 3 + 2. Le dembow dominicain passe à 120 par défaut, sa
+  charleston perd ses doubles croches impaires (de 60 à 20 %).
+- Le même pack, 16 boucles de percussions : 0, 2, 3, 6, 10, 14 dans 65 à 90 %, 8, 11, 12 vers 55 % : les congas du
+  dembow dominicain suivent ces pas.
+- **« MegaDembowPack 2017 »**, dossier « Parte 3 », 26 boucles, 44 mesures, **97 BPM** : les mêmes pas (0, 3, 4, 6,
+  8, 11, 12, 14 dans 84 à 98 %) au tempo du reggaeton. La fiche du reggaeton les avait déjà.
+- Le même pack, 6 boucles de basse (28 mesures, 120 BPM) : la basse attaque 0, 4, 6, 8, 12, 14 dans 50 à 64 % des
+  mesures, presque jamais le 3 ni le 11 (moins de 15 %). Le dembow dominicain a sa propre basse ; celle du
+  reggaeton ne change pas (rien de mesuré à 95).
+
+## MegaDembowPack, « Parte 2 » (2026-12-26)
+
+16 boucles marquées « BPM 104.500 » (21 mesures). Pourcentage des mesures où chaque pas sonne :
+
+| Bande | Pas forts |
+| --- | --- |
+| grave (kick) | 0, 8 (100), 12 (95), 4 (90) ; 3, 6, 11, 14 (52-57) |
+| médium (caisse) | 6 (86), 14 (90), 3 (71), 11 (62) ; 8 (86) déborde du kick |
+| aigu (charleston) | croches 0, 2, 6, 8, 10, 14 (90-95) ; 3, 11 (71) |
+
+Même motif que le reggaeton de la fiche (kick à chaque temps, caisse sur 3, 6, 11, 14, charleston en croches), joué
+plus vite. La fiche ne change pas ; sa plage de tempo (jusqu'à 105) couvre ces boucles.

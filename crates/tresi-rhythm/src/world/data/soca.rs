@@ -9,10 +9,10 @@
 
 use tresi_session::groove::Feel;
 
-use crate::note::TrackKey::{Bass808, Clap, Cowbell, Hat, Kick, OpenHat, Perc, Snare, Tom};
-use crate::world::data::grid::{BACKBEAT, DEMBOW, FOUR, GHOST, LOUD, MID, OFFBEATS, SOFT, at, plus};
+use crate::note::TrackKey::{Bass808, Clap, Cowbell, Hat, Kick, OpenHat, Perc, Rim, Snare, Tom};
+use crate::world::data::grid::{BACKBEAT, DEMBOW, EIGHTHS, FOUR, GHOST, LOUD, MID, OFFBEATS, SOFT, at, plus};
 use crate::world::meta::{Meta, bpm};
-use crate::world::spec::{Bass, Fill, Part, Spec, part, two};
+use crate::world::spec::{Bass, Fill, Part, Spec, cell, part, two};
 
 /// Ce que partagent les fiches de la famille.
 const BASE: Meta = Meta {
@@ -34,22 +34,43 @@ const OFFBASS: Bass = Bass::Own {
     glide: 0,
 };
 
+/// Le bouyon d'après les guides de Mandragonbeat (l'auteur du pack local) et de Nogar Beats : le kick à chaque temps,
+/// la snare ou le rim qui répondent sur le « et » du 2 et du 4 (pas 6 et 14), la charleston fermée en croches, la
+/// cloche en ostinato, les congas entre les temps.
+/// Le bouyon relevé dans trois tutos `YouTube` (SKT KOSMO à 158 BPM, Hitsound à 145, Djibril à 160) : kick à chaque
+/// temps et snare sur les pas 3 et 10 chez les trois ; toms sur 6 et 14 (SKT KOSMO, Djibril) ; cloche sur le 2 et le
+/// 14 (SKT KOSMO) ; charleston en croches avec 5 et 15 (Djibril).
 const BOUYON: Spec = Spec {
-    tracks: &[Kick, Snare, Clap, Cowbell, OpenHat, Bass808],
+    tracks: &[Kick, Snare, Tom, Cowbell, Hat, OpenHat, Rim, Bass808],
     parts: &[
         part(Kick, FOUR, LOUD, LOUD),
         Part {
             fill: Fill::PhraseEnd,
-            ..part(Snare, plus(BACKBEAT, &[7, 15], 40), LOUD, MID)
+            ..part(Snare, plus(at(&[3, 10], 100), &[2, 14], 20), LOUD, MID)
         },
         Part {
-            presence: 70,
-            ..part(Clap, BACKBEAT, MID, SOFT)
+            vary: 40,
+            ..cell(
+                Tom,
+                two(plus(at(&[6], 100), &[14], 85), plus(at(&[6, 14], 100), &[10, 11], 50)),
+                MID,
+                SOFT,
+            )
         },
-        part(Cowbell, plus(OFFBEATS, &[3, 11], 40), LOUD, MID),
+        cell(
+            Cowbell,
+            two(plus(at(&[2], 85), &[14], 75), plus(at(&[6], 85), &[2, 14], 40)),
+            MID,
+            SOFT,
+        ),
+        part(Hat, plus(EIGHTHS, &[5, 15], 55), MID, GHOST),
         Part {
             presence: 60,
-            ..part(OpenHat, at(&[6, 14], 60), MID, SOFT)
+            ..part(OpenHat, at(&[6], 85), MID, SOFT)
+        },
+        Part {
+            vary: 50,
+            ..part(Rim, at(&[7, 15], 35), SOFT, GHOST)
         },
     ],
     bass: OFFBASS,
@@ -61,8 +82,9 @@ const BOUYON: Spec = Spec {
 pub const BOUYON_META: Meta = Meta {
     id: "bouyon",
     label: "bouyon",
-    tempo: bpm(150, 160, 170),
+    tempo: bpm(140, 155, 168),
     specs: &[&BOUYON],
+    missing: "écoute de l'utilisateur ; positions relevées dans trois tutos (SKT KOSMO, Hitsound, Djibril)",
     ..BASE
 };
 

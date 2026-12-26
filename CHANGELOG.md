@@ -18,6 +18,17 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ### Ajouté
 
+- **Les fiches du catalogue confrontées aux sources** (toujours PAS FINIES, codes en version 1, jamais écoutés) :
+  - le dembow dominicain suit 42 boucles WAV locales (120 BPM ; congas et basse mesurées), le reggaeton est confirmé
+    sur 26 boucles puis sur 16 du MegaDembowPack ;
+  - le kompa prend son tempo de la boucle locale (113 BPM) ;
+  - la drill de New York et l'afro-drill passent la snare sur le 3 puis le 4 (SYFER, Pop Smoke) ;
+  - lus image par image dans des tutos YouTube (grille de FL Studio) : le bouyon (3 tutos, 155 BPM, snare sur 3 et
+    10, toms 6 et 14), le shatta (2 tutos, 100 BPM, charleston 0, 3, 6, 8, 11, 14), le kompa et le zouk (kick à
+    chaque temps), le tamborzão du funk carioca (guide vidéo PMM) ;
+  - le dancehall, l'amapiano, l'afrobeats, le UK garage et le jersey club suivent les positions données par
+    MusicRadar, Roland, Audeobox, Reason et Native Instruments.
+
 - **Le catalogue** (`docs/rythmes/CATALOGUE.md`) : 122 styles de batterie qui font danser, rangés par moteur, et les
   MIDI locaux qui restaient à exploiter.
 - **Un moteur commun** (`crates/tresi-rhythm/src/world/`) et **107 styles PAS FINIS** : chaque style est une fiche

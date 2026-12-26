@@ -17,3 +17,19 @@ Moteur commun, fiches dans `crates/tresi-rhythm/src/world/data/brasil.rs`.
 - Le phonk brésilien local mesuré (cloche 0, 3, 6, 10, 12).
 
 **Reste à faire** : l'écoute ; aucune transcription exacte du tamborzão trouvée, à confirmer à l'oreille.
+
+Recherche du 2026-12-26 : aucune source ne donne le tamborzão pas par pas (musicproductionwiki le montre seulement
+en image) ; la fiche ne change pas.
+
+## Le funk relevé dans un guide vidéo (2026-12-26)
+
+**PMM (avec WAY 2), « O Guia Definitivo dos Beats de Funk »** (63 k vues, kit « Funk Archives ») : le funk classique
+est à **130 BPM** (150 pour certains styles, 80 à 85 pour le rasteiro de São Paulo, jusqu'à 170-180 pour d'autres).
+Le rythme de base : « une marque initiale grave, deux au contretemps plus aiguës, et une marque sur le 4e temps,
+aiguë aussi ». Dans sa grille FL Studio : grave sur le pas 0 (et 10 en variante), aigu sur 3, 6 et 12. Il ajoute que
+la plupart des producteurs **avancent légèrement les deux premiers aigus** (« microritmos ») pour un jeu plus
+naturel, sauf dans le tambor classique de Rio et le rasteiro, plus carrés ; et que l'automotivo met le kick sur
+chaque temps. <https://www.youtube.com/watch?v=X17tuYXbiP4>
+
+Le tamborzão et le funk 150 prennent ce grave et cet aigu (avant : kick 0, 6, 8 ; clap 3, 10, 12). Le moteur ne sait
+pas encore avancer un coup de quelques millisecondes : les « microritmos » restent à faire.

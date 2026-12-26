@@ -128,7 +128,7 @@ const LOFI: Spec = Spec {
         part(Snare, BACKBEAT, MID, SOFT),
         Part {
             vary: 50,
-            ..part(Rim, at(&[7, 14], 25), SOFT, GHOST)
+            ..part(Rim, at(&[7, 14], 40), SOFT, GHOST)
         },
         part(
             Hat,

@@ -7,7 +7,7 @@ kick qui joue le 1 et le 3. Moteur commun, fiches dans `crates/tresi-rhythm/src/
 | --- | --- | --- | --- |
 | Dancehall | `dancehall-1-…` | 88 à 112 (100) | kick 1 et 3, croche pointée (pas 6) ; snare en 3 + 3 + 2 ; rim ; un léger swing |
 | Dancehall trap | `dancehalltrap-1-…` | 85 à 108 (96) | la snare du dancehall, les charlestons de la trap (2 à 3 roulements en triolets), une 808 qui glisse |
-| Shatta | `shatta-1-…` | 90 à 130 (100) | le dancehall de Martinique : kick lourd, snare et rim en 3 + 3 + 2, 808 qui glisse, percussions courtes |
+| Shatta | `shatta-1-…` | 88 à 110 (100) | le dancehall de Martinique, à mi-vitesse : kick cassé en 3 + 3 + 2 (0, 6, 12), snare sur le 3, rim sec qui répond au kick, roulements en triolets, 808 qui glisse |
 | Afro-dancehall | `afrodancehall-1-…` | 92 à 112 (102) | la snare du dancehall sur le shaker et les congas de l'afrobeats |
 | Gengetone | `gengetone-1-…` | 95 à 115 (104) | le dancehall de Nairobi, clap sur le 2 et le 4 |
 | Reggae one drop | `reggae-1-…` | 66 à 90 (76) | kick et rim ensemble sur le 3 seulement, charleston en croches swinguées |
@@ -23,5 +23,38 @@ kick qui joue le 1 et le 3. Moteur commun, fiches dans `crates/tresi-rhythm/src/
 - Tempos du shatta autour de 100 BPM (morceaux listés sur SongBPM et songdata.io) ; un guide de dancehall trap :
   85 à 105 BPM, souvent ressenti à mi-vitesse.
 
-**Reste à faire** : l'écoute. Aucune source MIDI de ces styles en local ; les sons de shatta du pack « FREE Caribbean
-Drum Starter Pack » (Mandragonbeat) servent au lecteur (rim).
+**Reste à faire** : l'écoute.
+
+## Le shatta d'après les producteurs (2026-12-26)
+
+- Mandragonbeat, « Shatta Production Checklist » : 95 à 105 BPM, kick en sous-divisions cassées (la cellule 3 + 3 + 2),
+  « le kick à chaque temps, c'est le bouyon », rim sec qui répond au kick, snare sur le 3, percussions métalliques
+  courtes entre les kicks. <https://drumkits.mandragonbeat.com/shatta-production-checklist/>
+- Mandragonbeat, « Shatta Drum Kit » : 90 à 110 BPM (88 à 95 aux Antilles françaises), charlestons souvent en
+  triolets. <https://drumkits.mandragonbeat.com/shatta-drum-kit/>
+
+Pages de vendeurs de kits : à confirmer à l'oreille. Aucune source MIDI de ces styles en local ; les sons de
+shatta du pack « FREE Caribbean Drum Starter Pack » (Mandragonbeat) servent au lecteur (rim).
+
+## Le dancehall d'après MusicRadar (2026-12-26)
+
+« How to program dancehall drum patterns » : kick sur les 1re et 4e doubles croches du 1 et du 3 (0, 3, 8, 11), snare
+sur la dernière croche de chaque groupe (6, 14), charleston en croches ; l'autre forme : snare sur toute la cellule
+sur un kick à chaque temps. Le dancehall prend la première forme (avant : snare sur 3, 6, 11, 14).
+
+## Le shatta relevé dans des tutos YouTube (2026-12-26)
+
+Lu image par image dans FL Studio, plus la transcription :
+
+- **SKT KOSMO, « FAIRE UNE INSTRU SHATTA »** (50 k vues), projet à **101 BPM** : kick à chaque temps, puis « pas sur
+  le deuxième temps », seulement le 1, le 3 et le 4 ; charleston « Kompet » sur 0, 3, 6, 8, 11, 14 (la cellule
+  3 + 3 + 2, deux fois par mesure) ; snare sur 3, 11, 14 ; slap sur 6 et 14 ; shaker sur 6, 7, 8, 11, 14. Il dit que
+  « le minimum requis » est une snare sur ce rythme, que la basse courte est « le truc le plus important », qu'une
+  charleston peut remplacer la snare par endroits, et qu'il faut éviter de « sonner trop reggaeton ».
+  <https://www.youtube.com/watch?v=PvKZUVQ1hyE>
+- **« {FLP} Shatta Beat in Under 2 Min EASY »** (5,7 k vues), projet « SHATTA BLAIZ FAYAH » à **98 BPM** : snare et sa
+  couche sur 0, 3, 6, 8, 11, 14 ; cloche sur 3, 6, 11, 14 ; accords de clavinet sur 6 et 14 ; basse sur 0 et 8 ;
+  **aucun kick**. <https://www.youtube.com/watch?v=XZF6xb5pJps>
+
+Les deux s'accordent sur le tempo (98 à 101) et sur la cellule 3 + 3 + 2 en doubles croches. La fiche ne joue plus à
+mi-vitesse ni avec la snare sur le 3 (guide de Mandragonbeat) : elle suit les deux projets.

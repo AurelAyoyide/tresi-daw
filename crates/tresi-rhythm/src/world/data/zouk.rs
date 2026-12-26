@@ -7,10 +7,10 @@
 
 use tresi_session::groove::Feel;
 
-use crate::note::TrackKey::{Bass808, Conga, Cowbell, Hat, Kick, Rim, Shaker, Snare, Tom};
-use crate::world::data::grid::{BACKBEAT, EIGHTHS, GHOST, LOUD, MID, SHAKER, SOFT, TRESILLO, at, plus};
+use crate::note::TrackKey::{Bass808, Conga, Cowbell, Hat, Kick, OpenHat, Rim, Shaker, Snare, Tom};
+use crate::world::data::grid::{BACKBEAT, EIGHTHS, FOUR, GHOST, LOUD, MID, SHAKER, SOFT, TRESILLO, at, plus};
 use crate::world::meta::{Meta, bpm};
-use crate::world::spec::{Bass, Part, Spec, part, two};
+use crate::world::spec::{Bass, Part, Spec, cell, part, two};
 
 /// Ce que partagent les fiches de la famille.
 const BASE: Meta = Meta {
@@ -32,20 +32,32 @@ const BASS: Bass = Bass::Own {
     glide: 10,
 };
 
+/// Le kompa : kick à chaque temps, snare sur 0 (ou 3), 6, 11, 14 et tom sur 6 et 14 (Samy Beatz, « How to Make Smooth
+/// Konpa Beats from Scratch ») ; la charleston en cinquillo (0, 2, 3, 5, 6 par demi-mesure) chez Samy Beatz et dans la
+/// notation de mycongaplace ; la cloche de mycongaplace.
 const KOMPA: Spec = Spec {
-    tracks: &[Kick, Snare, Cowbell, Shaker, Tom, Conga, Bass808],
+    tracks: &[Kick, Snare, Cowbell, Hat, OpenHat, Tom, Conga, Bass808],
     parts: &[
-        part(Kick, plus(at(&[0, 8], 100), &[6, 14], 50), LOUD, MID),
-        part(Snare, plus(at(&[12], 100), &[4, 7, 15], 30), MID, SOFT),
-        part(Cowbell, plus(at(&[0, 4, 8, 12], 100), &[2, 10], 40), MID, SOFT),
-        part(Shaker, SHAKER, GHOST, GHOST),
+        part(Kick, FOUR, LOUD, MID),
+        cell(
+            Snare,
+            two(
+                plus(at(&[6, 11, 14], 100), &[0], 85),
+                plus(at(&[6, 11, 14], 100), &[3], 85),
+            ),
+            MID,
+            SOFT,
+        ),
+        part(Cowbell, plus(at(&[0, 4, 8, 12], 100), &[3, 10], 85), MID, SOFT),
+        part(Hat, plus(at(&[0, 2, 8, 10], 99), &[3, 5, 11, 13], 70), SOFT, GHOST),
         Part {
-            vary: 50,
-            ..part(Tom, at(&[5, 10, 13, 15], 40), MID, SOFT)
+            presence: 80,
+            ..part(OpenHat, at(&[6, 14], 80), MID, SOFT)
         },
+        part(Tom, plus(at(&[6, 14], 100), &[12], 35), MID, SOFT),
         Part {
             vary: 50,
-            ..part(Conga, at(&[3, 7, 11, 14], 45), MID, SOFT)
+            ..part(Conga, plus(at(&[4, 8], 90), &[0, 6, 10, 11, 14, 15], 50), MID, SOFT)
         },
     ],
     bass: BASS,
@@ -58,16 +70,23 @@ pub const KOMPA_META: Meta = Meta {
     id: "kompa",
     label: "kompa",
     specs: &[&KOMPA],
+    missing: "écoute de l'utilisateur ; tempo (113) mesuré sur `kompa_Loop_Perc_01.wav`, positions d'un tuto (Samy Beatz) et de mycongaplace",
     ..BASE
 };
 
+/// Le zouk : cross-stick en 3 + 3 + 2 (0, 3, 6, 8, 11, 14), kick à chaque temps et cloche sur 0, 3, 8, 11 (Guto Keys,
+/// « Comment faire une bonne base instru zouk kompa », 85 BPM) ; la charleston en cinquillo (Wikipedia, « Tresillo »).
 const ZOUK: Spec = Spec {
-    tracks: &[Kick, Rim, Snare, Hat, Shaker, Bass808],
+    tracks: &[Kick, Rim, Snare, Cowbell, Hat, Shaker, Bass808],
     parts: &[
-        part(Kick, plus(at(&[0, 8], 100), &[6, 14], 40), LOUD, MID),
+        part(Kick, plus(at(&[0, 4, 8], 100), &[12], 80), LOUD, MID),
         part(Rim, TRESILLO, MID, SOFT),
         part(Snare, at(&[12], 90), MID, SOFT),
-        part(Hat, plus(EIGHTHS, &[3, 11], 30), SOFT, GHOST),
+        Part {
+            presence: 70,
+            ..part(Cowbell, plus(at(&[0, 3, 8, 11], 90), &[14], 40), MID, SOFT)
+        },
+        part(Hat, at(&[0, 2, 3, 5, 6, 8, 10, 11, 13, 14], 85), SOFT, GHOST),
         Part {
             presence: 70,
             ..part(Shaker, SHAKER, GHOST, GHOST)
@@ -82,8 +101,9 @@ const ZOUK: Spec = Spec {
 pub const ZOUK_META: Meta = Meta {
     id: "zouk",
     label: "zouk",
-    tempo: bpm(86, 96, 108),
+    tempo: bpm(82, 96, 108),
     specs: &[&ZOUK],
+    missing: "écoute de l'utilisateur ; positions d'un tuto (Guto Keys, zouk-kompa à 85 BPM) et de Wikipedia",
     ..BASE
 };
 

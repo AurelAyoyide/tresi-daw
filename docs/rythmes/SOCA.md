@@ -5,7 +5,7 @@ Le kick à chaque temps qui court, la snare et la cloche qui poussent les contre
 
 | Style | Code | Tempo | Ce qui le distingue |
 | --- | --- | --- | --- |
-| Bouyon | `bouyon-1-…` | 150 à 170 (160) | kick à chaque temps appuyé, cloche entre les temps, snare 2 et 4 qui pousse (« a » du 2 et du 4), basse entre les kicks |
+| Bouyon | `bouyon-1-…` | 125 à 165 (150) | kick à chaque temps appuyé, snare sur le « et » du 2 et du 4, rim qui répond, charleston fermée en croches, cloche entre les temps, congas, basse entre les kicks |
 | Soca | `soca-1-…` | 150 à 168 (158) | ouverte entre les temps, snare 2 et 4 et syncopes, cloche |
 | Groovy soca | `groovysoca-1-…` | 110 à 135 (120) | plus lente : snare en 3 + 3 + 2, basse en tresillo |
 | Kuduro | `kuduro-1-…` | 128 à 140 (134) | kick cassé (0, 3, 6, 8, 11, 14), toms, Angola |
@@ -18,4 +18,39 @@ Le kick à chaque temps qui court, la snare et la cloche qui poussent les contre
 - Red Bull Music Academy, « Kuduro ».
 - En local : les sons de bouyon du pack « FREE Caribbean Drum Starter Pack » (Mandragonbeat), sans MIDI.
 
-**Reste à faire** : l'écoute. Le tempo du bouyon varie selon les sources (120 à 170) ; 160 est le cœur du jump-up.
+**Reste à faire** : l'écoute.
+
+## Le bouyon d'après les producteurs (2026-12-26)
+
+- Mandragonbeat (l'auteur du pack local), « Common Bouyon Rhythm Patterns » : kick à chaque temps de 140 à 160 BPM,
+  snare ou rim qui répondent sur le « et » du 2 et du 4, charleston fermée en croches ; roulements de snare en
+  triolets avant les changements ; « Bouyon Drum Kit Breakdown » : 150 BPM, ouvertes en fin de phrase.
+  <https://drumkits.mandragonbeat.com/bouyon-rhythm-patterns/>
+- Nogar Beats, « How to make a bouyon beat » : 125 à 160 BPM (classique 130 à 145, moderne 150 à 160), kick à chaque
+  temps ou sur le « et » du 2, cloche en ostinato, congas entre les temps, basse qui suit le kick.
+  <https://nogarbeats.com/how-to-make-a-bouyon-beat/>
+
+Le tempo par défaut passe à 150 (la plage de 125 à 165 couvre le classique et le moderne). Ce sont des pages de
+vendeurs de kits : à confirmer à l'oreille.
+
+## Le bouyon relevé dans des tutos YouTube (2026-12-26)
+
+Lu image par image dans FL Studio (grille du channel rack et piano roll), plus la transcription :
+
+- **SKT KOSMO, « FAIRE UNE INSTRU BOUYON »** (32 k vues) : « le BPM idéal […] dans les alentours de 160 », de 145 à
+  166 ; il prend 158. Kick à chaque temps. Snare (deux couches) sur les pas 3 et 10 de chaque mesure ; contre-snare
+  sur le pas 2 de la 2e mesure. Tom 1 sur le 6 ; tom 2 sur le 14, puis 10 et 11 en 2e mesure. Cloches sur le 2, le
+  14, et le 6 de la 2e mesure. Charleston fermée sur 0 et 8, mi-ouverte sur 6. Il dit que les toms et les cloches
+  sont « essentiels » et que toms et basses varient tout au long du morceau.
+  <https://www.youtube.com/watch?v=jx8BWrdaI88>
+- **Hitsound, « How To Make a Perfect BOUYON Rhythm in FL Studio »** : 145 BPM, kick « continu » à chaque temps,
+  snare sur les pas 3 et 10 (lus dans le piano roll), charleston en petites rafales autour de 10, 11 et 14, un tom
+  par mesure. <https://www.youtube.com/watch?v=UiBccwCUNIE>
+- **Djibril, « TUTO DRUMS BOUYON »** (20 k vues, consignes écrites à l'écran) : « mettre à 160 BPM », kick sur les 4
+  temps, snare sur les pas 3 et 10, toms sur 6 et 14, crash au début du motif, charleston en croches avec 5 et 15.
+  <https://www.youtube.com/watch?v=YvkWVgwEVTA>
+- Deux vidéos courtes regardées et écartées : l'une montre une mélodie, l'autre est filmée au téléphone, illisible.
+
+Les trois tutos s'accordent sur la snare 3 et 10 (et deux sur les toms 6 et 14) ; tempo par défaut 155, plage 140 à
+168 ; le guide de Mandragonbeat (snare sur le « et » du 2 et du 4, soit
+6 et 14) décrit plutôt les coups que portent ici le tom et la cloche. La fiche suit les deux tutos.

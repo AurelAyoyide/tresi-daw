@@ -21,3 +21,10 @@ trous. Moteur commun, fiches dans `crates/tresi-rhythm/src/world/data/afro.rs`.
 
 **Reste à faire** : l'écoute. Le kit « Afrobeat Drumkit.zip » n'a que des sons, aucun MIDI ; les « Drum Patterns MIDI
 Multitracks » des téléchargements sont illisibles.
+
+## Les positions trouvées (2026-12-26)
+
+Audeobox, « How to make afrobeats in FL Studio » : kick sur le 1, le « et » du 2, le 3 plus doux et le « et » du 4 une
+mesure sur deux (0, 6, 8, 14), clap sur le 2 et le 4, note fantôme vers la fin du 4, charleston en croches. Une seule
+source : l'afrobeats prend ce kick et ce clap, le reste ne change pas.
+<https://www.audeobox.com/learn/fl-studio/how-to-make-afrobeats-in-fl-studio/>

@@ -32,15 +32,20 @@ const JERSEY_KICK: [u8; 32] = two(
 );
 
 const JERSEY: Spec = Spec {
-    tracks: &[Kick, Clap, Hat, Perc, Bass808],
+    tracks: &[Kick, Snare, Hat, Perc, Bass808],
     parts: &[
         cell(Kick, JERSEY_KICK, LOUD, MID),
-        part(Clap, plus(BACKBEAT, &[6, 14], 25), LOUD, MID),
-        part(Hat, plus(EIGHTHS, &[3, 7, 11, 15], 20), MID, SOFT),
+        cell(
+            Snare,
+            two(at(&[8, 11], 100), plus(at(&[8, 11], 100), &[10], 70)),
+            LOUD,
+            MID,
+        ),
+        part(Hat, plus(at(&[4, 12], 100), &[2, 6, 10, 14], 20), MID, SOFT),
         Part {
             presence: 70,
             vary: 60,
-            ..part(Perc, at(&[2, 7, 13], 35), MID, SOFT)
+            ..cell(Perc, two(at(&[2, 6], 45), at(&[2, 3, 6], 40)), MID, SOFT)
         },
     ],
     bass: Bass::OnKicks { most: 4, glide: 15 },

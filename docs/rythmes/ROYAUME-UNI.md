@@ -19,3 +19,13 @@ Moteur commun, fiches dans `crates/tresi-rhythm/src/world/data/uk.rs`.
 
 **Reste à faire** : l'écoute. La jungle demanderait des breaks découpés (Amen) plutôt qu'une grille ; ici une grille
 qui l'imite.
+
+## Les positions des producteurs (2026-12-26)
+
+- Reason Studios, « How to make UK garage » : kick 0 et 10 (plus un coup doux en 2e mesure), clap 4 et 12, snares
+  douces 7 et 9, ouverte 2, 6, 10, 14, fermée 3, 7, 11, 15, percussions 1, 9, 13, **swing 58 %**.
+  <https://www.reasonstudios.com/news/post/how-to-make-uk-garage>
+- Native Instruments, « UK garage music » : kick 1 et « et » du 3, snare 2 et 4, ouvertes entre les temps.
+- MusicRadar : kick 0 et 10, rim 2 et 4, swing de 50 à 60 %.
+
+Le UK garage suit Reason : clap sur le 2 et le 4, ouvertes et fermées séparées, snares douces, swing 58 % (avant : 60).
