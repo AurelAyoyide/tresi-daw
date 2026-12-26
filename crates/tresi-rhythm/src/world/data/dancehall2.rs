@@ -16,7 +16,9 @@
 //! Une seule source pour les positions : à confirmer à l'oreille.
 
 use crate::note::TrackKey::{Bass808, Clap, Hat, Kick, Perc, Rim, Snare};
-use crate::world::data::grid::{GHOST, LOUD, MID, SOFT, at, plus};
+use crate::world::data::dancehall::BASE;
+use crate::world::data::grid::{EIGHTHS, GHOST, LOUD, MID, SOFT, at, plus};
+use crate::world::meta::{Meta, bpm};
 use crate::world::spec::{Bass, Fill, Part, Spec, cell, part, two};
 
 /// Le dancehall moderne : kick sur 0 et 10, rim sur 3 et 12, peu de chose autour.
@@ -67,6 +69,122 @@ pub const MODERN: Spec = Spec {
     bass: Bass::OnKicks { most: 4, glide: 15 },
     swing: 52,
     degrees: &[0, 0, 7, 5, 10],
+};
+
+/// Les pistes des trois dancehalls d'avant.
+const REAL: &[crate::note::TrackKey] = &[Kick, Snare, Rim, Hat, Perc, Bass808];
+
+/// La perc rare des trois dancehalls d'avant : un ornement.
+const PERC: Part = Part {
+    presence: 50,
+    ..part(Perc, at(&[7, 15], 14), MID, SOFT)
+};
+
+/// Le dancehall classique (`MusicRadar`, Missy Melon « standard », `DancehallMag`) : le kick en 3 + 3 + 2 sur le 1 et le
+/// 3 (0, 3, 8, 11, parfois 6 et 14), la snare sur 6 et 14, un rim doux sur les contretemps, la charleston en croches.
+pub const CLASSIC: Spec = Spec {
+    tracks: REAL,
+    parts: &[
+        part(
+            Kick,
+            plus(plus(at(&[0, 8], 100), &[3, 11], 85), &[6, 14], 30),
+            LOUD,
+            MID,
+        ),
+        part(Snare, at(&[6, 14], 100), LOUD, MID),
+        Part {
+            presence: 50,
+            ..part(Rim, at(&[2, 10], 35), MID, GHOST)
+        },
+        part(Hat, plus(EIGHTHS, &[5, 13], 30), MID, SOFT),
+        PERC,
+    ],
+    bass: Bass::OnKicks { most: 4, glide: 10 },
+    swing: 52,
+    degrees: &[0, 0, 7, 5, 10],
+};
+
+/// La génération de Stephen `McGregor` (`TrackStar`) : kick 0, 3, 10 ; snare 6, 12 puis 6, 14 ; charleston en doubles
+/// croches.
+pub const STEPHEN: Spec = Spec {
+    tracks: &[Kick, Snare, Hat, Perc, Bass808],
+    parts: &[
+        Part {
+            vary: 60,
+            ..part(Kick, plus(at(&[0, 3, 10], 100), &[6, 8, 14], 25), LOUD, MID)
+        },
+        cell(
+            Snare,
+            two(plus(at(&[6, 12], 100), &[3], 15), plus(at(&[6, 14], 100), &[3, 11], 15)),
+            LOUD,
+            MID,
+        ),
+        part(Hat, plus([99; 16], &[0, 4, 8, 12], 100), MID, GHOST),
+        PERC,
+    ],
+    bass: Bass::OnKicks { most: 4, glide: 10 },
+    swing: 52,
+    degrees: &[0, 0, 7, 5, 10],
+};
+
+/// La génération suivante (`TrackStar`) : kick 0 et 10 ; le rim prend la snare sur 3, 6, 12 (et 15 une mesure sur
+/// deux) ; une snare qui double le 12 parfois ; charleston simple (0, 3, 9, 10 puis 0, 3) et ses premiers roulements.
+pub const HAMPTON: Spec = Spec {
+    tracks: REAL,
+    parts: &[
+        Part {
+            vary: 60,
+            ..part(Kick, plus(plus(at(&[0, 10], 100), &[6], 35), &[14], 20), LOUD, MID)
+        },
+        part(Snare, at(&[12], 35), MID, SOFT),
+        cell(
+            Rim,
+            two(plus(at(&[3, 6, 12], 100), &[14, 15], 20), at(&[3, 6, 12, 15], 100)),
+            LOUD,
+            MID,
+        ),
+        Part {
+            fill: Fill::Rolls {
+                most: 2,
+                triplet: false,
+            },
+            ..cell(Hat, two(at(&[0, 3, 9, 10], 100), at(&[0, 3], 100)), MID, SOFT)
+        },
+        PERC,
+    ],
+    bass: Bass::OnKicks { most: 4, glide: 10 },
+    swing: 52,
+    degrees: &[0, 0, 7, 5, 10],
+};
+
+/// Le dancehall classique, la figure 3 + 3 + 2 (« quasi éteinte » aujourd'hui, d'après `TrackStar`).
+pub const CLASSIC_META: Meta = Meta {
+    id: "dancehallclassique",
+    label: "dancehall classique",
+    tempo: bpm(88, 96, 108),
+    specs: &[&CLASSIC],
+    missing: "écoute de l'utilisateur ; positions de `MusicRadar`, Missy Melon et `DancehallMag`",
+    ..BASE
+};
+
+/// Le dancehall de la génération de Stephen `McGregor`.
+pub const STEPHEN_META: Meta = Meta {
+    id: "dancehallmcgregor",
+    label: "dancehall génération McGregor",
+    tempo: bpm(90, 100, 110),
+    specs: &[&STEPHEN],
+    missing: "écoute de l'utilisateur ; positions d'un seul projet (`TrackStar`)",
+    ..BASE
+};
+
+/// Le dancehall de la génération du rimshot, entre `McGregor` et le dancehall d'aujourd'hui.
+pub const RIM_META: Meta = Meta {
+    id: "dancehallrim",
+    label: "dancehall génération rimshot",
+    tempo: bpm(90, 100, 110),
+    specs: &[&HAMPTON],
+    missing: "écoute de l'utilisateur ; positions d'un seul projet (`TrackStar`)",
+    ..BASE
 };
 
 /// L'afro-dancehall de « BADMAN GANGSTA » : le rim sur 6 et 14, un kick rare, la charleston en 3 + 3 + 3 + 2 + 2.

@@ -2,7 +2,7 @@
 //! poids par double croche, de remplissages et de basse, jouée par le même moteur. Un style s'ajoute en écrivant sa
 //! fiche et sa ligne dans `TABLE`, sans toucher aux six premiers moteurs.
 //!
-//! Un style est PAS FINI tant que l'utilisateur ne l'a pas validé à l'écoute (`Meta::validated_on`) ; le bouyon et le shatta le sont.
+//! Un style est PAS FINI tant que l'utilisateur ne l'a pas validé à l'écoute (`Meta::validated_on`) ; le bouyon, le shatta, le dancehall et l'afro-dancehall le sont.
 
 mod bass;
 mod data;

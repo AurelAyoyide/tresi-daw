@@ -14,7 +14,7 @@ use crate::world::meta::{Meta, bpm};
 use crate::world::spec::{Bass, Fill, Part, Spec, cell, part, two};
 
 /// Ce que partagent les fiches de la famille.
-const BASE: Meta = Meta {
+pub(crate) const BASE: Meta = Meta {
     id: "",
     label: "",
     family: "dancehall",
@@ -67,7 +67,8 @@ pub const DANCEHALL_META: Meta = Meta {
     label: "dancehall",
     tempo: bpm(88, 102, 112),
     specs: &[&DANCEHALL, &crate::world::data::dancehall2::MODERN],
-    missing: "écoute de l'utilisateur ; positions relevées dans quatre projets `YouTube` (voir `dancehall2.rs`)",
+    missing: "positions relevées dans quatre projets `YouTube` (voir `dancehall2.rs`)",
+    validated_on: Some("2026-12-26"),
     ..BASE
 };
 
@@ -186,7 +187,8 @@ pub const AFRO_META: Meta = Meta {
     label: "afro-dancehall",
     tempo: bpm(92, 97, 112),
     specs: &[&AFRO, &crate::world::data::dancehall2::BADMAN],
-    missing: "écoute de l'utilisateur ; positions de « BADMAN GANGSTA » relevées dans un seul projet (DJ Toka)",
+    missing: "positions de « BADMAN GANGSTA » relevées dans un seul projet (DJ Toka)",
+    validated_on: Some("2026-12-26"),
     ..BASE
 };
 
