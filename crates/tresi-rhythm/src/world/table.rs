@@ -1,6 +1,6 @@
 //! La table des styles du moteur commun, dans l'ordre de la page.
 
-use crate::world::data::{afro, dancehall, dembow, mzansi};
+use crate::world::data::{afro, club, dancehall, dembow, house, mzansi, uk};
 use crate::world::meta::Meta;
 
 /// Tous les styles du moteur commun.
@@ -27,4 +27,21 @@ pub const TABLE: &[&Meta] = &[
     &mzansi::THREESTEP_META,
     &mzansi::GQOM_META,
     &mzansi::KWAITO_META,
+    &house::HOUSE_META,
+    &house::DEEP_META,
+    &house::AFROHOUSE_META,
+    &house::TECH_META,
+    &house::TECHNO_META,
+    &house::DISCO_META,
+    &uk::GARAGE_META,
+    &uk::GRIME_META,
+    &uk::DUBSTEP_META,
+    &uk::DNB_META,
+    &uk::JUNGLE_META,
+    &uk::FUNKY_META,
+    &club::JERSEY_META,
+    &club::JDRILL_META,
+    &club::BALTIMORE_META,
+    &club::FOOTWORK_META,
+    &club::BOUNCE_META,
 ];
