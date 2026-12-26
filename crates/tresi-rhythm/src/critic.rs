@@ -65,7 +65,9 @@ fn roll_issues(name: &str, key: TrackKey, found: &[(u32, u32)]) -> Vec<String> {
 fn track_issues(r: &Rhythm, key: TrackKey, notes: &[Note]) -> Vec<String> {
     let mut out = Vec::new();
     let name = key.id();
-    let swung = r.style == Style::BoomBap;
+    let swung = r.style == Style::BoomBap || r.groove.swing().percent() != 50;
+    // Le catalogue (reggaeton, afro…) appuie ses contretemps : c'est son rythme, pas une erreur.
+    let syncopated = matches!(r.style, Style::World(_));
     for w in notes.windows(2) {
         if w[0].start_tick == w[1].start_tick {
             out.push(format!("{name} : deux coups au tick {}", w[0].start_tick));
@@ -85,7 +87,7 @@ fn track_issues(r: &Rhythm, key: TrackKey, notes: &[Note]) -> Vec<String> {
             out.push(format!("{name} : hors des temps au tick {t}"));
         }
         let accent = matches!(key, TrackKey::Snare | TrackKey::Clap) && n.velocity >= LOUD;
-        if !swung && accent && on_grid(t) && (t / STEP) % 2 == 1 && !in_roll(t) && alone(t) {
+        if !swung && !syncopated && accent && on_grid(t) && (t / STEP) % 2 == 1 && !in_roll(t) && alone(t) {
             out.push(format!(
                 "{name} : coup fort sur un contretemps de double croche (pas {})",
                 t / STEP % 16

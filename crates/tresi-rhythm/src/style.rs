@@ -3,6 +3,7 @@
 use crate::maturity::Maturity;
 use crate::note::TrackKey;
 use crate::tracks::{FIVE_TRACKS, HOOD_TRACKS, HOOD2_TRACKS, HOOD3_TRACKS, HOOD4_TRACKS, HOOD5_TRACKS, SEVEN_TRACKS};
+use crate::world::World;
 use tresi_session::groove::Feel;
 
 /// Un style de rythme.
@@ -20,7 +21,22 @@ pub enum Style {
     Rage,
     /// Super trap (`supertrap-…`), de la famille trap.
     SuperTrap,
+    /// Un style du catalogue, joué par le moteur commun (`crate::world`).
+    World(World),
 }
+
+/// Les six premiers styles, chacun son moteur.
+const FIRST: [Style; 6] = [
+    Style::UkDrill,
+    Style::BoomBap,
+    Style::Trap,
+    Style::HoodTrap,
+    Style::Rage,
+    Style::SuperTrap,
+];
+
+/// Les numéros de version des styles du moteur commun.
+const VERSIONS: [u32; 9] = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 /// Plage de tempo d'un style, en BPM.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -34,15 +50,20 @@ pub struct TempoRange {
 }
 
 impl Style {
-    /// Tous les styles, dans l'ordre de la page.
-    pub const ALL: [Self; 6] = [
-        Self::UkDrill,
-        Self::BoomBap,
-        Self::Trap,
-        Self::HoodTrap,
-        Self::Rage,
-        Self::SuperTrap,
-    ];
+    /// Tous les styles, dans l'ordre de la page : les six premiers, puis ceux du catalogue.
+    pub const ALL: [Self; 6 + World::COUNT] = {
+        let mut all = [Self::UkDrill; 6 + World::COUNT];
+        let mut i = 0;
+        while i < all.len() {
+            all[i] = if i < 6 {
+                FIRST[i]
+            } else {
+                Self::World(World::nth(i - 6))
+            };
+            i += 1;
+        }
+        all
+    };
 
     /// Identifiant du style (`drill`, `boombap`, `trap`, `hoodtrap`, `rage`, `supertrap`), aussi préfixe de ses codes.
     #[must_use]
@@ -54,13 +75,14 @@ impl Style {
             Self::HoodTrap => "hoodtrap",
             Self::Rage => "rage",
             Self::SuperTrap => "supertrap",
+            Self::World(w) => w.meta().id,
         }
     }
 
     /// Le style d'un préfixe de code.
     #[must_use]
     pub fn from_prefix(prefix: &str) -> Option<Self> {
-        Self::ALL.into_iter().find(|s| s.id() == prefix)
+        Self::ALL.iter().copied().find(|s| s.id() == prefix)
     }
 
     /// Nom du style dans les messages d'erreur de tempo.
@@ -73,6 +95,7 @@ impl Style {
             Self::HoodTrap => "hood trap",
             Self::Rage => "rage",
             Self::SuperTrap => "super trap",
+            Self::World(w) => w.meta().label,
         }
     }
 
@@ -86,6 +109,7 @@ impl Style {
             Self::HoodTrap => "hood-trap",
             Self::Rage => "rage",
             Self::SuperTrap => "super-trap",
+            Self::World(w) => w.meta().id,
         }
     }
 
@@ -98,6 +122,7 @@ impl Style {
             Self::Trap => 7,
             Self::HoodTrap => 6,
             Self::BoomBap | Self::Rage => 2,
+            Self::World(w) => w.meta().version(),
         }
     }
 
@@ -110,6 +135,7 @@ impl Style {
             Self::Trap => &[1, 2, 3, 4, 5, 6, 7],
             Self::HoodTrap => &[1, 2, 3, 4, 5, 6],
             Self::BoomBap | Self::Rage => &[1, 2],
+            Self::World(w) => VERSIONS.split_at(w.meta().specs.len()).0,
         }
     }
 
@@ -149,6 +175,7 @@ impl Style {
                 max: 170,
                 default: 144,
             },
+            Self::World(w) => w.meta().tempo,
         }
     }
 
@@ -157,6 +184,7 @@ impl Style {
     pub const fn tempo_digits(self) -> (usize, usize) {
         match self {
             Self::BoomBap => (2, 3),
+            Self::World(w) if w.meta().tempo.min < 100 => (2, 3),
             _ => (3, 3),
         }
     }
@@ -172,6 +200,7 @@ impl Style {
             Self::HoodTrap if version == 4 => HOOD4_TRACKS,
             Self::HoodTrap => HOOD5_TRACKS, // 5 et 6
             Self::Trap | Self::Rage | Self::SuperTrap => SEVEN_TRACKS,
+            Self::World(w) => w.meta().spec(version).tracks,
         }
     }
 
@@ -190,6 +219,7 @@ impl Style {
     pub const fn bass_name(self) -> &'static str {
         match self {
             Self::BoomBap => "Bass",
+            Self::World(w) => w.meta().bass_name,
             _ => "808",
         }
     }
@@ -200,6 +230,7 @@ impl Style {
         match self {
             Self::BoomBap => Feel::Normal,
             Self::UkDrill | Self::Trap | Self::HoodTrap | Self::Rage | Self::SuperTrap => Feel::HalfTime,
+            Self::World(w) => w.meta().feel,
         }
     }
 

@@ -1,0 +1,195 @@
+//! Le rap des années 2000 et la côte Ouest : le son des Neptunes, le « swag » de la fin des années 2000, Compton,
+//! West Coast d'aujourd'hui, G-funk.
+//!
+//! Sources : mesures du kit local « IMPERIUM II COMPTON 2000s » (20 batteries, 94 à 101 BPM : clap sur 4, 7, 12,
+//! kick sur 0, 10, 13 puis 0, 3, 8, 10, 11, 14, shaker en doubles croches) : des moyennes, aucun motif recopié ;
+//! `MusicRadar`, « Pioneers: Pharrell » et `RouteNote`, « Producer profile: Pharrell Williams » (snares et charlestons
+//! courtes et aiguës, kick tenu, peu de réverbération, beaucoup de vide) ; Wikipedia, « G-funk » (85 à 100 BPM, swing).
+//! Voir `docs/rythmes/RAP-2000.md`.
+
+use tresi_session::groove::Feel;
+
+use crate::note::TrackKey::{Bass808, Clap, Hat, Kick, OpenHat, Perc, Rim, Shaker, Snare};
+use crate::world::data::grid::{BACKBEAT, EIGHTHS, GHOST, LOUD, MID, SHAKER, SOFT, at, plus};
+use crate::world::meta::{Meta, bpm};
+use crate::world::spec::{Bass, Part, Spec, cell, part, two};
+
+/// Ce que partagent les fiches de la famille.
+const BASE: Meta = Meta {
+    id: "",
+    label: "",
+    family: "rap 2000",
+    tempo: bpm(88, 96, 106),
+    feel: Feel::Normal,
+    specs: &[],
+    missing: "écoute de l'utilisateur ; aucune batterie MIDI des Neptunes, des guides croisés",
+    doc: "docs/rythmes/RAP-2000.md",
+    bass_name: "Bass",
+};
+
+const NEPTUNES: Spec = Spec {
+    tracks: &[Kick, Snare, Rim, Hat, Perc, Bass808],
+    parts: &[
+        cell(
+            Kick,
+            two(
+                [100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 100, 0, 0, 0, 0, 0],
+                [100, 0, 0, 60, 0, 0, 0, 0, 0, 0, 70, 0, 0, 40, 0, 0],
+            ),
+            LOUD,
+            MID,
+        ),
+        part(Snare, BACKBEAT, LOUD, MID),
+        Part {
+            vary: 50,
+            ..part(Rim, at(&[3, 7, 9, 14], 45), MID, GHOST)
+        },
+        part(
+            Hat,
+            plus(at(&[0, 2, 4, 6, 8, 10, 12, 14], 99), &[5, 13], 40),
+            SOFT,
+            GHOST,
+        ),
+        Part {
+            presence: 60,
+            vary: 60,
+            ..part(Perc, at(&[6, 11, 15], 35), MID, SOFT)
+        },
+    ],
+    bass: Bass::OnKicks { most: 4, glide: 0 },
+    swing: 54,
+    degrees: &[0, 0, 7, 3, 10],
+};
+
+/// Le rap des années 2000 à la Pharrell (les Neptunes).
+pub const NEPTUNES_META: Meta = Meta {
+    id: "neptunes",
+    label: "rap des années 2000 (Neptunes)",
+    specs: &[&NEPTUNES],
+    ..BASE
+};
+
+const SWAG: Spec = Spec {
+    tracks: &[Kick, Clap, Snare, Hat, Bass808],
+    parts: &[
+        part(Kick, [100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 80, 0, 0, 0, 0, 30], LOUD, MID),
+        part(Clap, BACKBEAT, LOUD, MID),
+        Part {
+            presence: 60,
+            ..part(Snare, at(&[12], 80), LOUD, MID)
+        },
+        part(Hat, plus(EIGHTHS, &[3, 11], 30), MID, SOFT),
+    ],
+    bass: Bass::OnKicks { most: 8, glide: 0 },
+    swing: 50,
+    degrees: &[0, 0, 3, 7],
+};
+
+/// Le « swag » (2007-2011) : la snap music et le rap des sonneries, des claquements de doigts sur un kick rare.
+pub const SWAG_META: Meta = Meta {
+    id: "swag",
+    label: "swag (snap, 2007-2011)",
+    tempo: bpm(70, 76, 84),
+    missing: "écoute de l'utilisateur ; le mot « swag » est à confirmer avec l'utilisateur (Soulja Boy ou Neptunes ?)",
+    specs: &[&SWAG],
+    bass_name: "808",
+    ..BASE
+};
+
+/// Le kick de Compton, mesuré.
+const COMPTON_KICK: [u8; 32] = two(
+    [100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 80, 0, 0, 70, 0, 0],
+    [100, 0, 0, 50, 0, 0, 0, 0, 60, 0, 70, 40, 0, 0, 40, 0],
+);
+
+const COMPTON: Spec = Spec {
+    tracks: &[Kick, Clap, Shaker, Hat, Bass808],
+    parts: &[
+        cell(Kick, COMPTON_KICK, LOUD, MID),
+        part(Clap, plus(at(&[4, 12], 100), &[7], 60), LOUD, MID),
+        part(Shaker, SHAKER, GHOST, GHOST),
+        part(Hat, EIGHTHS, MID, SOFT),
+    ],
+    bass: Bass::Own {
+        steps: two(at(&[0, 10, 13], 90), plus(at(&[0], 90), &[2, 10], 70)),
+        len: 3,
+        glide: 15,
+    },
+    swing: 52,
+    degrees: &[0, 0, 7, 5, 3],
+};
+
+/// La West Coast des années 2000 (Compton).
+pub const COMPTON_META: Meta = Meta {
+    id: "compton",
+    label: "West Coast des années 2000",
+    tempo: bpm(90, 97, 104),
+    missing: "écoute de l'utilisateur ; poids mesurés sur un kit, à confirmer à l'oreille",
+    specs: &[&COMPTON],
+    bass_name: "808",
+    ..BASE
+};
+
+const WESTCOAST: Spec = Spec {
+    tracks: &[Kick, Clap, Snare, Hat, OpenHat, Bass808],
+    parts: &[
+        cell(Kick, COMPTON_KICK, LOUD, MID),
+        part(Clap, BACKBEAT, LOUD, MID),
+        Part {
+            presence: 50,
+            ..part(Snare, at(&[7, 15], 30), MID, SOFT)
+        },
+        part(Hat, plus(plus(EIGHTHS, &[3, 11], 25), &[14], 0), MID, SOFT),
+        Part {
+            presence: 50,
+            ..part(OpenHat, at(&[14], 60), MID, SOFT)
+        },
+    ],
+    bass: Bass::OnKicks { most: 6, glide: 20 },
+    swing: 54,
+    degrees: &[0, 0, 7, 10, 5],
+};
+
+/// La West Coast d'aujourd'hui (Larry June, Shoreline Mafia).
+pub const WESTCOAST_META: Meta = Meta {
+    id: "westcoast",
+    label: "West Coast d'aujourd'hui",
+    tempo: bpm(88, 98, 120),
+    specs: &[&WESTCOAST],
+    bass_name: "808",
+    ..BASE
+};
+
+const GFUNK: Spec = Spec {
+    tracks: &[Kick, Snare, Hat, Shaker, Bass808],
+    parts: &[
+        part(Kick, [100, 0, 0, 0, 0, 0, 0, 40, 0, 0, 80, 0, 0, 0, 0, 0], LOUD, MID),
+        part(Snare, plus(BACKBEAT, &[15], 15), LOUD, SOFT),
+        part(
+            Hat,
+            plus(at(&[0, 2, 4, 6, 8, 10, 12, 14], 99), &[3, 11], 30),
+            SOFT,
+            GHOST,
+        ),
+        Part {
+            presence: 60,
+            ..part(Shaker, SHAKER, GHOST, GHOST)
+        },
+    ],
+    bass: Bass::Own {
+        steps: two(at(&[0, 3, 7, 10], 80), plus(at(&[0, 7, 10], 80), &[12, 14], 50)),
+        len: 2,
+        glide: 30,
+    },
+    swing: 58,
+    degrees: &[0, 0, 7, 10, 5, 3],
+};
+
+/// Le G-funk des années 90.
+pub const GFUNK_META: Meta = Meta {
+    id: "gfunk",
+    label: "G-funk",
+    tempo: bpm(85, 92, 100),
+    specs: &[&GFUNK],
+    ..BASE
+};

@@ -18,6 +18,11 @@ const fn drum(key: TrackKey, style: RhythmStyle) -> Option<&'static str> {
         TrackKey::Hat => Some("hihat"),
         TrackKey::OpenHat => Some("openhat"),
         TrackKey::Perc => Some("perc"),
+        TrackKey::Rim => Some("rim"),
+        TrackKey::Shaker => Some("shaker"),
+        TrackKey::Conga => Some("conga"),
+        TrackKey::Tom => Some("tom"),
+        TrackKey::Cowbell => Some("cowbell"),
         TrackKey::Bass808 => None,
     }
 }
@@ -28,7 +33,7 @@ pub const SAMPLE_ROOT: u8 = 60;
 
 /// Une piste par instrument de batterie, chaque coup à la hauteur que la rythmique lui donne (le do central, sauf
 /// variation voulue).
-fn drums(rhythm: &Rhythm) -> Vec<Track> {
+pub fn drums(rhythm: &Rhythm) -> Vec<Track> {
     let tracks = rhythm
         .tracks
         .iter()

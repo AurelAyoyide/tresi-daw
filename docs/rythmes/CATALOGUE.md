@@ -1,0 +1,315 @@
+# Le catalogue : tous les styles de batterie qui font danser
+
+Écrit le 2026-12-26. C'est la liste à suivre, un genre à la fois : un genre n'est ouvert que quand le précédent est
+validé à l'écoute. Rien n'est commencé sans l'accord de l'utilisateur.
+
+**Un moteur** est un squelette de batterie : son motif de kick et de snare, son tempo, ses instruments. **Une
+variante** réutilise un moteur avec d'autres réglages (comme le hood trap, la rage et la super trap sur le moteur de
+la trap). Une variante coûte peu ; un moteur coûte cher (nouvelles règles, souvent de nouveaux sons).
+
+**Les tempos** viennent de guides de producteurs et de bases de tempos : ils sont approximatifs et devront être
+mesurés sur de vraies sources avant d'écrire le moteur. « ? » : rien de sûr trouvé.
+
+**Sources en main** : MIDI déjà extraits dans `tresi-sources` (voir `docs/mesures/STYLES-DES-KITS.md`). « YouTube » :
+aucune source en main, à apprendre sur des vidéos longues de producteurs.
+
+Légende de l'état : ✅ validé · 🟡 sources en main, pas commencé · ⬜ aucune source
+
+## A. Moteurs qui existent déjà
+
+### A1. Trap (half-time, 808), 130 à 170 BPM
+
+| # | Style | Où | Sources en main | État |
+| --- | --- | --- | --- | --- |
+| 1 | Trap d'Atlanta | États-Unis | Proof, JRHITMAKER, Billboard | ✅ trap 7 |
+| 2 | Hood trap | États-Unis | JSewell, JayStacks | ✅ hood trap 6 |
+| 3 | Rage | États-Unis | che, Uzi (1 192 MIDI), 2093 de Yeat (179) | ✅ rage 2 |
+| 4 | Super trap | États-Unis | DEMON DRUMS | ✅ super trap 4 |
+| 5 | Jerk (le jerk récent, 2023-2026) | États-Unis, Royaume-Uni | LEGION « JERK » (8), JayStacks « HOODTRAP JERK », album « Rebel » (262) | 🟡 |
+| 6 | Pluggnb | États-Unis | Fxel « 90s Pluggnb » (9), mayze (accords), Smash29k (99) | 🟡 |
+| 7 | Plugg | États-Unis | Smash29k (probable) | 🟡 à confirmer |
+| 8 | Phonk de Memphis | États-Unis | `raw-phonk` (221, « $UICIDEBOY$ ») | 🟡 |
+| 9 | Drift phonk (cloche, 808) | Russie, monde | — | ⬜ YouTube |
+| 10 | Rap UK underground (cloud, trap, jerk) | Royaume-Uni | album « Rebel » d'EsDeeKid (262) | 🟡 |
+| 11 | Trap mélodique | États-Unis | Billboard (par titre) | 🟡 contrôle |
+| 12 | Trap « jeune » (mist, pxnk0r) | États-Unis | 600+ mélodies, peu de batterie | 🟡 mélodie surtout |
+| 13 | Detroit / Flint | États-Unis | Proof « Flint Type » (2) | 🟡 maigre |
+| 14 | Crunk (années 2000) | Sud des États-Unis | — | ⬜ YouTube |
+| 15 | Snap (années 2000) | Atlanta | — | ⬜ YouTube |
+| 16 | Trap expérimentale (Utopia) | États-Unis | Travis Scott, piste par piste | 🟡 contrôle |
+| 17 | Dubstep et riddim (half-time 140) | Royaume-Uni, monde | — | ⬜ |
+
+Trap française, latine, allemande, coréenne : même rythme que la trap d'Atlanta, ce qui change est la voix et la
+mélodie. Pas un style de batterie à part.
+
+### A2. Drill, 140 BPM
+
+| # | Style | Où | Sources en main | État |
+| --- | --- | --- | --- | --- |
+| 18 | UK drill | Royaume-Uni | Falcone, `uk-drill-grime-collection` (317), madenka (501) | ✅ drill 4 |
+| 19 | Drill de New York (Brooklyn, Bronx) | États-Unis | HELLSCAPE « DRILL » (21), LEGION « DRILL » (6), OBSIDIAN « Kay Flock », Pop Smoke (Billboard) | 🟡 le plus fourni |
+| 20 | Sexy drill | New York | HELLSCAPE « SEXY DRILL » (5) | 🟡 |
+| 21 | Drill de Chicago (la première, 2012) | États-Unis | — | ⬜ YouTube |
+| 22 | Drill française | France | — | ⬜ YouTube |
+| 23 | Drill irlandaise, australienne, néerlandaise, canadienne | monde | — | ⬜ probablement des réglages de la UK drill |
+| 24 | Drill ghanéenne (Asakaa) et afro-drill | Ghana, Nigeria | — | ⬜ |
+| 25 | Grime | Royaume-Uni | `uk-drill-grime-collection` | 🟡 contrôle |
+
+### A3. Boom bap et rap à swing, 85 à 105 BPM
+
+| # | Style | Où | Sources en main | État |
+| --- | --- | --- | --- | --- |
+| 26 | Boom bap | New York | Clark Audio, dopesonix (100 classiques) | ✅ boom bap 2 |
+| 27 | **Rap des années 2000** (à la Pharrell, Neptunes) | États-Unis | Fxel « 2000s » (5, 88-105 BPM), OBSIDIAN « 2000s » (53 mélodies : guitare, cordes) | 🟡 |
+| 28 | **West Coast des années 2000** (Compton) | Los Angeles | IMPERIUM II « COMPTON 2000s » (20 batteries et 808) | 🟡 |
+| 29 | West Coast d'aujourd'hui (Larry June, Shoreline Mafia) | Californie | Fxel « West Coast » (5, 87-122 BPM) | 🟡 |
+| 30 | G-funk des années 90 | Californie | — | ⬜ YouTube |
+| 31 | Hyphy (Bay Area) | Californie | — | ⬜ |
+| 32 | Lo-fi | monde | — | ⬜ |
+| 33 | Jazz rap, new jazz | monde | mayze « newjazz » (accords) | 🟡 accords seulement |
+| 34 | R&B des années 2000 | États-Unis | Fxel « 2000s » (à trancher avec le 27) | 🟡 |
+
+## B. Nouveaux moteurs (batterie électronique)
+
+### B1. Dembow / tresillo (3+3+2), 85 à 105 BPM
+
+| # | Style | Où | Sources | État |
+| --- | --- | --- | --- | --- |
+| 35 | Reggaeton | Porto Rico, monde latin | — | ⬜ YouTube |
+| 36 | Perreo, neoperreo | Porto Rico | — | ⬜ |
+| 37 | Dancehall (moderne) | Jamaïque | — | ⬜ |
+| 38 | **Dancehall trap** (trapdancehall, 85-105 en half-time) | Jamaïque | — | ⬜ |
+| 39 | **Shatta** | Martinique | — | ⬜ YouTube |
+| 40 | Afro-dancehall | Nigeria, Ghana | — | ⬜ |
+| 41 | Moombahton (110) | États-Unis, Pays-Bas | — | ⬜ |
+| 42 | Gengetone | Kenya | — | ⬜ |
+| 43 | Dembow dominicain (plus rapide, 120-130) | Rép. dominicaine | — | ⬜ peut-être un moteur à part |
+| 44 | Reggae one drop (70-80) | Jamaïque | — | ⬜ variante lointaine |
+
+### B2. Afro (shaker à swing, kick hors des temps), 95 à 118 BPM
+
+| # | Style | Où | Sources | État |
+| --- | --- | --- | --- | --- |
+| 45 | Afrobeats | Nigeria | « Afrobeat Drumkit » : sons, aucun MIDI | ⬜ YouTube |
+| 46 | Afro-pop ghanéenne, azonto | Ghana | — | ⬜ |
+| 47 | Afroswing | Royaume-Uni | — | ⬜ |
+| 48 | Afro trap (MHD) | France | — | ⬜ trap + percussions afro |
+| 49 | Coupé-décalé | Côte d'Ivoire | — | ⬜ peut-être un moteur à part |
+| 50 | Zouglou, logobi | Côte d'Ivoire | — | ⬜ |
+| 51 | Ndombolo, rumba congolaise (seben) | Congo | — | ⬜ guitares surtout |
+| 52 | Bongo flava | Tanzanie | — | ⬜ |
+| 53 | Champeta | Colombie | — | ⬜ |
+| 54 | Alté, afro-fusion | Nigeria | — | ⬜ |
+
+### B3. Amapiano (log drum), 108 à 118 BPM
+
+| # | Style | Où | Sources | État |
+| --- | --- | --- | --- | --- |
+| 55 | Amapiano | Afrique du Sud | — | ⬜ YouTube ; il faut un son de log drum |
+| 56 | Private school piano | Afrique du Sud | — | ⬜ |
+| 57 | Bacardi | Pretoria | — | ⬜ |
+| 58 | 3-step | Afrique du Sud | — | ⬜ |
+
+### B4. Four-on-the-floor (house), 118 à 130 BPM
+
+| # | Style | Où | Sources | État |
+| --- | --- | --- | --- | --- |
+| 59 | House, deep house | monde | — | ⬜ |
+| 60 | Afro house | Afrique du Sud, monde | — | ⬜ |
+| 61 | Tech house | monde | — | ⬜ |
+| 62 | Techno, techno mélodique | Europe | — | ⬜ |
+| 63 | EDM, big room | monde | — | ⬜ |
+| 64 | Disco, nu disco, French touch | monde | — | ⬜ |
+| 65 | Eurodance | Europe | — | ⬜ |
+| 66 | Trance (138) | Europe | — | ⬜ |
+| 67 | Hardstyle (150) | Pays-Bas | — | ⬜ peut-être un moteur à part |
+| 68 | Kwaito (plus lent) | Afrique du Sud | — | ⬜ |
+| 69 | Gqom (cassé, 120-128) | Durban | — | ⬜ |
+| 70 | Guaracha, aleteo | Colombie | — | ⬜ |
+| 71 | Budots | Philippines | — | ⬜ |
+| 72 | Funkot (160-200) | Indonésie | — | ⬜ |
+| 73 | K-pop dansante | Corée | — | ⬜ mélange de house, de trap et de pop |
+
+### B5. Club (le kick à cinq coups), 130 à 140 BPM
+
+| # | Style | Où | Sources | État |
+| --- | --- | --- | --- | --- |
+| 74 | Jersey club | New Jersey | HELLSCAPE « JERSEY » (8 : 808, percussions) | 🟡 |
+| 75 | Jersey drill | New Jersey, New York | HELLSCAPE « JERSEY » | 🟡 |
+| 76 | Baltimore club | Baltimore | — | ⬜ |
+| 77 | Philly club | Philadelphie | — | ⬜ |
+| 78 | Miami bass | Floride | — | ⬜ |
+| 79 | Footwork, juke (160) | Chicago | — | ⬜ peut-être un moteur à part |
+
+### B6. UK garage (kicks sautés, shuffle), 130 à 140 BPM
+
+| # | Style | Où | Sources | État |
+| --- | --- | --- | --- | --- |
+| 80 | UK garage, 2-step | Royaume-Uni | MIDI DRUM KIT : une charleston « 2 STEP » | ⬜ maigre |
+| 81 | Speed garage, bassline | Royaume-Uni | — | ⬜ |
+| 82 | UK funky | Royaume-Uni | — | ⬜ |
+
+### B7. Breakbeat rapide, 160 à 175 BPM
+
+| # | Style | Où | Sources | État |
+| --- | --- | --- | --- | --- |
+| 83 | Drum & bass | Royaume-Uni | — | ⬜ |
+| 84 | Jungle | Royaume-Uni | — | ⬜ |
+| 85 | Breakbeat, big beat (130) | Royaume-Uni | — | ⬜ |
+| 86 | Breakcore | monde | — | ⬜ |
+
+### B8. Funk brésilien, 130 à 150 BPM
+
+| # | Style | Où | Sources | État |
+| --- | --- | --- | --- | --- |
+| 87 | Funk carioca (tamborzão) | Rio | — | ⬜ YouTube |
+| 88 | Funk 150 BPM | Rio | — | ⬜ |
+| 89 | Mandelão, automotivo | São Paulo | — | ⬜ |
+| 90 | Phonk brésilien | Brésil | — | ⬜ |
+
+### B9. Soca et bouyon (rapide, cloche, contretemps), 115 à 160 BPM
+
+| # | Style | Où | Sources | État |
+| --- | --- | --- | --- | --- |
+| 91 | **Bouyon** (jump-up) | Dominique, Guadeloupe, Martinique | — | ⬜ YouTube |
+| 92 | Soca, power soca | Trinité-et-Tobago | — | ⬜ |
+| 93 | Groovy soca, afro soca (110-135) | Trinité-et-Tobago | — | ⬜ |
+| 94 | Kuduro (128-140) | Angola | — | ⬜ peut-être un moteur à part |
+
+### B10. Zouk et kompa (lent, roulé), 86 à 120 BPM
+
+| # | Style | Où | Sources | État |
+| --- | --- | --- | --- | --- |
+| 95 | Kompa | Haïti | — | ⬜ YouTube |
+| 96 | Zouk, zouk love | Guadeloupe, Martinique | — | ⬜ |
+| 97 | Kizomba, ghetto zouk | Angola, Portugal | — | ⬜ |
+| 98 | Kadans | Antilles | — | ⬜ |
+
+### B11. Maqsum et rythmes arabes
+
+| # | Style | Où | Sources | État |
+| --- | --- | --- | --- | --- |
+| 99 | Raï | Algérie | — | ⬜ |
+| 100 | Chaabi | Maroc, Algérie | — | ⬜ |
+| 101 | Mahraganat | Égypte | — | ⬜ |
+| 102 | Pop arabe, khaleeji | Moyen-Orient, Golfe | — | ⬜ |
+| 103 | Pop turque | Turquie | — | ⬜ |
+
+### B12. Dhol (bhangra)
+
+| # | Style | Où | Sources | État |
+| --- | --- | --- | --- | --- |
+| 104 | Bhangra | Pendjab, Royaume-Uni | — | ⬜ |
+| 105 | Bollywood dansant | Inde | — | ⬜ |
+| 106 | Pop punjabi | Inde | — | ⬜ |
+
+### B13. Cumbia (2 temps, güira)
+
+| # | Style | Où | Sources | État |
+| --- | --- | --- | --- | --- |
+| 107 | Cumbia colombienne | Colombie | — | ⬜ |
+| 108 | Cumbia villera, sonidera, rebajada | Argentine, Mexique | — | ⬜ |
+
+### B14. Autres moteurs régionaux
+
+| # | Style | Où | Sources | État |
+| --- | --- | --- | --- | --- |
+| 109 | Singeli (160-200) | Tanzanie | — | ⬜ |
+| 110 | Dangdut, dangdut koplo | Indonésie | — | ⬜ |
+| 111 | Lagu timur | Est de l'Indonésie | — | ⬜ |
+| 112 | Pop générale, pop-rock (backbeat droit) | monde | — | ⬜ |
+
+## C. Musiques jouées par un groupe (percussions réelles)
+
+Elles font danser des centaines de millions de gens, mais leur batterie est jouée par des musiciens (clave, congas,
+güira, tambora, accordéon) et non programmée. Il faudra d'autres sons et un autre moteur pour chacune.
+
+| # | Style | Où |
+| --- | --- | --- |
+| 113 | Salsa, timba, son | Cuba, Porto Rico, Colombie |
+| 114 | Bachata | Rép. dominicaine |
+| 115 | Merengue | Rép. dominicaine |
+| 116 | Corridos tumbados, regional mexicano | Mexique |
+| 117 | Samba, pagode, axé | Brésil |
+| 118 | Forró, piseiro | Brésil |
+| 119 | Sertanejo | Brésil |
+| 120 | Mbalax (sabar) | Sénégal |
+| 121 | Turbo-folk, chalga (mesures 7/8, 9/8) | Balkans |
+| 122 | Gwoka, bèlè | Guadeloupe, Martinique |
+
+## Le compte
+
+- **122 styles** dans cette liste. Elle n'est pas exhaustive au sens strict : Spotify compte des milliers de genres.
+  Mais les autres sont des cousins de ceux-ci (une langue ou une scène de plus, le même rythme).
+- **Environ 20 moteurs** de batterie électronique (3 qui existent, 14 nouveaux de B1 à B14, plus 3 qui pourraient
+  devenir des moteurs à part : dembow dominicain, hardstyle, footwork), et **environ 10 moteurs de groupe** (partie C).
+- Fait : **4 styles sur 122, dans 3 moteurs** (validés à l'écoute), et **107 styles PAS FINIS** dans le moteur commun (ci-dessous).
+
+## Où en est chaque style (nuit du 26 décembre 2026)
+
+**107 styles écrits dans le moteur commun, tous PAS FINIS** (rien n'est encore écouté). Par famille :
+
+- **drill** : drill de New York (`nydrill`), sexy drill (`sexydrill`), drill de Chicago (`chicagodrill`), afro-drill (Asakaa) (`afrodrill`).
+- **trap** : jerk (`jerk`), pluggnb (`pluggnb`), plugg (`plugg`), phonk de Memphis (`phonk`), drift phonk (`driftphonk`), phonk brésilien (`brphonk`), rap UK underground (`ukunder`).
+- **rap 2000** : rap des années 2000 (Neptunes) (`neptunes`), swag (snap, 2007-2011) (`swag`), West Coast des années 2000 (`compton`), West Coast d'aujourd'hui (`westcoast`), G-funk (`gfunk`).
+- **dembow** : reggaeton (`reggaeton`), neoperreo (`neoperreo`), dembow dominicain (`dembow`), moombahton (`moombahton`).
+- **dancehall** : dancehall (`dancehall`), dancehall trap (`dancehalltrap`), shatta (`shatta`), afro-dancehall (`afrodancehall`), gengetone (`gengetone`), reggae one drop (`reggae`).
+- **afro** : afrobeats (`afrobeats`), afroswing (`afroswing`), azonto (`azonto`), afro trap (`afrotrap`), bongo flava (`bongoflava`), champeta (`champeta`).
+- **afrique du sud** : amapiano (`amapiano`), private school (`privateschool`), bacardi (`bacardi`), 3-step (`threestep`), gqom (`gqom`), kwaito (`kwaito`).
+- **house** : house (`house`), deep house (`deephouse`), afro house (`afrohouse`), tech house (`techhouse`), techno (`techno`), disco (`disco`).
+- **royaume-uni** : UK garage (2-step) (`ukgarage`), grime (`grime`), dubstep (`dubstep`), drum and bass (`dnb`), jungle (`jungle`), UK funky (`ukfunky`).
+- **club** : jersey club (`jerseyclub`), jersey drill (`jerseydrill`), Baltimore club (`baltimore`), footwork (`footwork`), bounce (Nouvelle-Orléans) (`bounce`).
+- **soca** : bouyon (`bouyon`), soca (`soca`), groovy soca (`groovysoca`), kuduro (`kuduro`).
+- **zouk** : kompa (`kompa`), zouk (`zouk`), kizomba, ghetto zouk (`kizomba`), kadans (`kadans`).
+- **funk brésilien** : funk carioca (tamborzão) (`funkcarioca`), funk 150 (`funkcent`), mandelão, automotivo (`mandelao`), brega funk (`bregafunk`).
+- **edm** : EDM, big room (`bigroom`), eurodance (`eurodance`), trance (`trance`), hardstyle (`hardstyle`), guaracha, aleteo (`guaracha`), funkot (`funkot`).
+- **orient** : raï (`rai`), chaabi (`chaabi`), mahraganat (`mahraganat`), khaleeji, pop arabe (`khaleeji`), pop turque (`popturque`).
+- **asie** : bhangra (`bhangra`), pop pendjabie (`punjabi`), Bollywood dansant (`bollywood`), dangdut, koplo (`dangdut`), budots (`budots`).
+- **divers** : cumbia (`cumbia`), cumbia villera, sonidera (`villera`), singeli (`singeli`), pop (`pop`), K-pop dansante (`kpop`), Miami bass (`miamibass`).
+- **breaks** : breakbeat, big beat (`breakbeat`), breakcore (`breakcore`), speed garage, bassline (`speedgarage`), Philly club (`phillyclub`).
+- **rap** : crunk (`crunk`), hyphy (`hyphy`), Detroit, Flint (`detroit`), lo-fi (`lofi`), R&B des années 2000 (`rnb`).
+- **latin** : salsa, son (`salsa`), bachata (`bachata`), merengue (`merengue`), corridos tumbados (`corridos`).
+- **groupe** : samba, pagode (`samba`), forró, piseiro (`forro`), sertanejo (`sertanejo`), mbalax (`mbalax`), gwoka, bèlè (`gwoka`).
+
+Restent hors du moteur commun, avec la raison :
+
+- **réglages d'un moteur qui existe** (pas un style à part) : trap mélodique, trap « jeune », trap expérimentale
+  (la trap), drill française, irlandaise, australienne, néerlandaise, canadienne (la UK drill), riddim (le dubstep),
+  techno mélodique (la techno), French touch (le disco et la house), jazz rap et new jazz (le lo-fi), lagu timur (la
+  kizomba), axé (la samba) ;
+- **mesures impaires** : turbo-folk et chalga (7/8, 9/8), que la cellule de deux mesures de 4/4 ne tient pas.
+
+Les boucles d'écoute : `cargo run -q --release -p tresi-ecoute -- ecoute/catalogue 4 catalogue` (quatre par style,
+énergies 30, 50 et 80, piste par piste).
+
+## Ce qu'on peut faire avec les MIDI déjà en main
+
+Ces styles ont des sources dans `tresi-sources`, donc pas de YouTube à faire d'abord :
+
+| Style | Fichiers | Moteur |
+| --- | --- | --- |
+| Drill de New York (19) + sexy drill (20) | environ 35 MIDI de batterie et de 808, plus Pop Smoke | variante de la drill |
+| Rap et West Coast des années 2000 (27, 28) | 25 batteries et 808, 53 mélodies des années 2000 | variante du boom bap, à vérifier |
+| West Coast d'aujourd'hui (29) | 5 boucles | variante du boom bap, à vérifier |
+| Jerk (5) | 8 MIDI, plus « Rebel » | variante de la trap |
+| Pluggnb (6) | 9 boucles, accords, 99 MIDI de Smash29k | variante de la trap |
+| Phonk de Memphis (8) | 221 MIDI | variante de la trap |
+| Rap UK underground (10) | 262 MIDI, un album titré | variante de la trap |
+| Jersey club / jersey drill (74, 75) | 8 MIDI | **nouveau moteur** (club) |
+
+Rien en main pour le reggaeton, l'afro, l'amapiano, la house, le shatta, le bouyon, le zouk ou le kompa : ce sera
+YouTube.
+
+## Sources
+
+- Spotify Loud & Clear 2026 (croissance du funk brésilien, de la K-pop, du reggaeton) :
+  <https://hollywoodreporter.com/music/music-industry-news/spotify-loud-and-clear-2026-global-music-increases-1236527084>
+- Le dembow et le tresillo : <https://www.berklee.edu/news/dembow-explained-19-songs-featuring-iconic-rhythm>,
+  <https://en.wikipedia.org/wiki/Dembow_beat>
+- Shatta et bouyon : <https://fr.billboard.com/?p=1684>, <https://EN.wikipedia.com/wiki/Bouyon_music>
+- Soca : <https://daily.redbullmusicacademy.com/2017/03/soca-guide>
+- Amapiano : <https://splice.com/blog/what-is-amapiano-music/>
+- Jersey club : <https://Wikipedia.com/wiki/Jersey_club>
+- Funk brésilien : <https://en.wikipedia.com/wiki/Baile_Funk>
+- Gqom, kuduro : <https://EN.wikipedia.com/wiki/Gqom>, <https://africanmusiclibrary.org/genre/Kuduro>
+- Zouk : <https://www.melodigging.com/genre/zouk-riddim>

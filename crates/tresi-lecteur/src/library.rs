@@ -33,15 +33,22 @@ pub fn find_packs() -> Option<PathBuf> {
 /// Les WAV lisibles d'un genre de son : ceux du premier dossier qui en a, triés par nom.
 pub fn files(packs: &Path, kind: Kind, boom_bap: bool) -> Vec<PathBuf> {
     for folder in kind.folders(boom_bap) {
+        let (folder, word) = folder.split_once('#').unwrap_or((folder, ""));
         let mut out = Vec::new();
         wavs(&packs.join(folder), &mut out);
-        out.retain(|p| readable(p));
+        out.retain(|p| readable(p) && named(p, word));
         if !out.is_empty() {
             out.sort();
             return out;
         }
     }
     Vec::new()
+}
+
+/// Vrai si le nom du fichier contient `word` (sans tenir compte des majuscules) ; un mot vide va à tous.
+fn named(path: &Path, word: &str) -> bool {
+    path.file_name()
+        .is_some_and(|n| n.to_string_lossy().to_lowercase().contains(&word.to_lowercase()))
 }
 
 pub fn wavs(dir: &Path, out: &mut Vec<PathBuf>) {

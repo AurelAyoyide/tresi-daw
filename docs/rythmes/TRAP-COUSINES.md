@@ -1,0 +1,21 @@
+# Les cousines de la trap (PAS FINIES)
+
+Moteur commun, fiches dans `crates/tresi-rhythm/src/world/data/trapvar.rs`.
+
+| Style | Code | Tempo | Ce qui le distingue |
+| --- | --- | --- | --- |
+| Jerk | `jerk-1-…` | 130 à 155 (150) | mesuré : 808 et kick sur 0 et 12, puis 2, 4, 10 ; snare qui suit le même dessin décalé |
+| Pluggnb | `pluggnb-1-…` | 140 à 160 (150) | 808 très longue, clap sur le 3, charleston en noires avec roulements |
+| Plugg | `plugg-1-…` | 140 à 165 (150) | charleston en croches douces, 808 longue |
+| Phonk de Memphis | `phonk-1-…` | 108 à 140 (125) | mesuré ($UICIDEBOY$) : 808 sur 0, 12 puis 4, 10 ; cloche ; charleston en doubles croches |
+| Drift phonk | `driftphonk-1-…` | 115 à 132 (122) | mesuré : la cloche partout (0 et 6 sûrs, 2, 8, 10, 12, 14 à 70 %) |
+| Phonk brésilien | `brphonk-1-…` | 125 à 142 (130) | mesuré : la cloche en clave 0, 3, 6, 10, 12 ; le kick du funk |
+| Rap UK underground | `ukunder-1-…` | 135 à 155 (145) | mesuré (« Rebel ») : clap sur le 3, kick presque seul, 808 tenue, ouverte sur le 4 une fois sur deux |
+
+## Sources
+
+- Mesures locales (moyennes par pas, rien de recopié) : « LEGION JERK » (130 à 152 BPM), `raw-phonk` (221 MIDI
+  groupés par artiste), l'album « Rebel » d'EsDeeKid (262 MIDI).
+- Pluggnb et plugg : aucune batterie MIDI locale (les « 90s Pluggnb » de Fxel sont des mélodies) ; guides croisés.
+
+**Reste à faire** : l'écoute.

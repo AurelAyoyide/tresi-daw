@@ -1,0 +1,27 @@
+# Famille dancehall (PAS FINIE)
+
+La figure de deux croches pointées et d'une croche (3 + 3 + 2), répartie entre le kick et la snare, souvent sur un
+kick qui joue le 1 et le 3. Moteur commun, fiches dans `crates/tresi-rhythm/src/world/data/dancehall.rs`.
+
+| Style | Code | Tempo | Ce qui le distingue |
+| --- | --- | --- | --- |
+| Dancehall | `dancehall-1-…` | 88 à 112 (100) | kick 1 et 3, croche pointée (pas 6) ; snare en 3 + 3 + 2 ; rim ; un léger swing |
+| Dancehall trap | `dancehalltrap-1-…` | 85 à 108 (96) | la snare du dancehall, les charlestons de la trap (2 à 3 roulements en triolets), une 808 qui glisse |
+| Shatta | `shatta-1-…` | 90 à 130 (100) | le dancehall de Martinique : kick lourd, snare et rim en 3 + 3 + 2, 808 qui glisse, percussions courtes |
+| Afro-dancehall | `afrodancehall-1-…` | 92 à 112 (102) | la snare du dancehall sur le shaker et les congas de l'afrobeats |
+| Gengetone | `gengetone-1-…` | 95 à 115 (104) | le dancehall de Nairobi, clap sur le 2 et le 4 |
+| Reggae one drop | `reggae-1-…` | 66 à 90 (76) | kick et rim ensemble sur le 3 seulement, charleston en croches swinguées |
+
+## Sources
+
+- MusicRadar, « How to program dancehall drum patterns » : deux croches pointées et une croche, réparties librement
+  entre kick et snare. <https://www.musicradar.com/how-to/how-to-program-dancehall-drum-patterns>
+- Soundtrap, « The Art of Dancehall » : snare ou clap sur les pas 4, 7, 12, 15 (en comptant de 1).
+  <https://blog.soundtrap.com/?p=1599>
+- Billboard France, « Shatta, bouyon : les Antilles influencent les plus gros hits du moment » : le shatta vient du
+  dancehall, quartier Volga-Plage à Fort-de-France. <https://fr.billboard.com/?p=1684>
+- Tempos du shatta autour de 100 BPM (morceaux listés sur SongBPM et songdata.io) ; un guide de dancehall trap :
+  85 à 105 BPM, souvent ressenti à mi-vitesse.
+
+**Reste à faire** : l'écoute. Aucune source MIDI de ces styles en local ; les sons de shatta du pack « FREE Caribbean
+Drum Starter Pack » (Mandragonbeat) servent au lecteur (rim).
