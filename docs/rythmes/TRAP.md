@@ -1,4 +1,4 @@
-# Rythmique : trap d'Atlanta (moteur trap 6)
+# Rythmique : trap d'Atlanta (moteur trap 7)
 
 > Document de conception repris du projet web Tresi le 2026-12-23. Les chemins `src/…` et `tests/…` y désignent
 > l'ancien moteur JavaScript de ce projet, qui sert de référence ; ici, le style vit dans
@@ -10,6 +10,24 @@ comme variantes de la trap d'Atlanta (voir `docs/RYTHMIQUE-FEUILLE-DE-ROUTE.md`)
 Date : 22 décembre 2026. Moteur : `src/rhythm/trap-rhythm.js`. Test : `tests/rhythm/trap-rhythm.test.mjs`.
 Code : `trap-3-graine-tempo-énergie-tonalité`, tempo 130 à 160 (140 par défaut). Les codes `trap-1-…` et `trap-2-…`
 restent lus et rejouent exactement la boucle de leur version (huit empreintes SHA-256 figées dans le test).
+
+## Version 7 : l'ouverte rare, à une seule place (2026-12-26)
+
+Écoute de quatre boucles de trap 6, les plus risquées selon le contrôleur. La batterie est jugée bonne, sauf
+l'ouverte : « très très récurrent… je ne pense pas qu'on utilise des open hats comme ça, peu importe le genre ». La
+charleston « sonne un peu des fois comme la drill », mais elle peut rester.
+
+La lecture des MIDI le confirme : deux ouvertes par mesure (sur 4 et 12, ou sur 0 et 12), dans chacune des
+8 mesures. C'est ce que mesuraient les stems `AngelicVibes` (1,2 à 1,9 par mesure), et c'est le seul kit à en jouer
+autant. Les vidéos de super trap en jouent une toutes les deux à quatre mesures, le kit de rage 0,6 à 1,2 par
+mesure, et l'écoute a déjà fait baisser les ouvertes du hood trap et de la rage. **Ici, l'oreille et les autres
+sources l'emportent sur ce kit.**
+
+La trap 7 (`styles/trap/v3/open7.rs`) garde les places mesurées (12, puis 4, puis 0) et en tire **une pour la
+boucle**. Elle la joue selon une figure fixe : aucune ouverte, une par phrase de quatre mesures (mesures 4 et 8, ou
+2 et 6), ou une mesure sur deux. Elle n'en met jamais dans un roulement. Cela fait de 0,2 à 0,4 ouverte par mesure,
+au lieu de 1,2 à 1,9. Le kick, le clap, la snare, la perc et la 808 sont ceux de la trap 6 (`tests/trap7.rs`), et
+les codes `trap-1-…` à `trap-6-…` rejouent leur boucle.
 
 ## Version 6 : jamais deux snares au même instant (2026-12-26)
 

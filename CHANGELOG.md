@@ -18,6 +18,9 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ### Ajouté
 
+- **Trap 7** (`trap-7-…`) : la charleston ouverte rare (de 0,2 à 0,4 par mesure au lieu de 1,2 à 1,9), à une
+  seule place pour la boucle. À l'écoute, elle était « très très récurrente ». Les codes `trap-1-…` à `trap-6-…`
+  rejouent leur boucle.
 - **Drill 4** (`drill-4-…`) : le roulement de snare de fin de phrase part toujours d'une croche, sans coup doux
   dans son passage. À l'écoute, il sonnait « un peu en retard ou en avance ». Deux roulements de charleston qui se
   suivent durent une croche chacun, avec une croche entre eux, au lieu de s'enchaîner sur huit pas. Les codes `drill-1-…` à `drill-3-…`
