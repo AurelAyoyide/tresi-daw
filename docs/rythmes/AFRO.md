@@ -1,17 +1,48 @@
 # Famille afro (PAS FINIE)
 
 Un shaker qui balance, un rim ou une charleston sur le tresillo, des congas dans les trous. Moteur commun, fiches
-dans `crates/tresi-rhythm/src/world/data/afro.rs` (versions 1) et `afro2.rs` (versions 2 et afro-pop française).
+dans `crates/tresi-rhythm/src/world/data/afro.rs` (versions 1), `afro2.rs` (versions 2 et afro-pop française) et
+`afro3.rs` (afrobeats 3).
 
 | Style | Code | Tempo | Ce qui le distingue |
 | --- | --- | --- | --- |
-| Afrobeats | `afrobeats-2-…` | 95 à 118 (105) | kick à chaque temps, rim sur 0, 3, 6, 8, 11, 14 (le 10 remplace parfois le 11), shaker appuyé sur 2, 3, 10, 11, congas sur 6 et 14, percs rares, snare légère sur le 4 ; ni clap ni charleston |
+| Afrobeats | `afrobeats-3-…` | 95 à 118 (105) | kick à chaque temps, rim sur 0, 3, 6, 8, 11, 14, congas sur 6 et 14, percs sur 2 et 10 qui esquivent le kick, shaker sur 2, 3, 10, 11 ; ni clap, ni caisse claire, ni charleston ; une 808 aérée (une note longue par mesure, parfois une reprise) |
 | Afroswing | `afroswing-2-…` | 95 à 112 (103) | kick 0 et 6 (10 souvent), rim sur 3 et 12, clap sur le 4, charlestons rares et un ou deux roulements, charleston ouverte rare, 808 qui glisse |
 | Afro trap | `afrotrap-2-…` | 95 à 130 (122) | plus rapide (MHD), kick à chaque temps, clap sur la clave 3, 6, 10, 12, charleston en croches et roulements, wood block sur les contretemps |
 | Afro-pop française | `afropop-1-…` | 85 à 100 (92) | plus lente, kick à chaque temps, charleston sur le tresillo (3 et 6 sûrs), clap sur le 4, rimshot doux ; moins sûre |
 | Azonto | `azonto-1-…` | 110 à 128 (120) | afro-pop ghanéen : snare sur le 2 et le 4, toms qui répondent (pas encore relevé) |
 | Bongo flava | `bongoflava-1-…` | 90 à 108 (98) | plus lent et plus doux, rim syncopé (pas encore relevé) |
 | Champeta | `champeta-1-…` | 105 à 125 (115) | soukous de Carthagène : kick 1 et 3, snare 2 et 4, toms en contretemps (pas encore relevé) |
+
+## L'afrobeats 3, après le refus à l'écoute (2026-12-26)
+
+L'utilisateur a refusé les quatre styles afro des versions 2. Les erreurs relevées, en imprimant une boucle :
+
+- la 808 jouait sous chaque kick : 32 notes sur 8 mesures, avec un kick à chaque temps ;
+- à énergie moyenne, les congas disparaissaient ;
+- à énergie haute, une caisse claire (9, 12, 14) entrait alors qu'aucun projet n'en a ;
+- aucune ligne de basse n'avait été relevée.
+
+Sources de la version 3, lues image par image :
+
+| Source | Vues | Ce qu'elle montre |
+| --- | --- | --- |
+| « Calm Down » (Rema) refait par Manifxt, `bFqbxqdilJw`, 107 BPM | 30 k | kick à chaque temps ; rim 0, 3, 6, 11, 14 ; rims doublés 3 et 11 ; low perc 6, 14 ; perc rare ; ni clap ni caisse claire |
+| « 5 Ultimate Afrobeat Drum Patterns », `O81Efa5gpwY`, 95 BPM | 82 k | « constant kick » ; rim en clave 0, 3, 6, 10, 12 ; conga 2 ; rim 14 ; perc 10 ; shaker « pas obligé » ; un peu de swing |
+| SC Tuts, « 6 Afrobeat drum patterns », `QzuavrpQkz8`, 100 BPM | 104 k | kick 0, 4, 8, 12 ; rim 0, 3, 6, 8, 11, 14 ; percs 2, 6 et 10, « qui esquivent le kick » |
+| ZUZLAND, `sOuoxAf5jDM`, 97 BPM | 444 k | kick à chaque temps ; rim 0, 3, 6, 8, 11, 14 ; shaker 2, 3, 10, 11 ; conga 14 |
+| Vesh Beats, `ElV3AlcgYFw` | 143 k | kick à chaque temps ; rim 0, 3, 6, 8, 11, 14 ; conga 6, 14 |
+| `s44HVZkGVuc`, 110 BPM | 817 k | kick à chaque temps ; rimshot 0, 3 ; rims 10, 11, 14 ; slap 6 |
+| Chopstix, producteur de « Last Last », `CbbPNTrKyW4`, 88 BPM | 418 k | « des batteries simples » ; une seule note de 808 en quatre mesures |
+| « 3 bass patterns », `W0ucFRSvhpQ` | 12 k | basse qui suit les accords (notes longues) ; basse percussive : trois notes en deux mesures (2, 10, 14) ; les croches serrées ne servent qu'à monter vers le refrain |
+| « 3 Afrobeats Bassline Grooves », `pTRnW4n6rUA` | 5 k | basse douce : une note longue au 1, une reprise au 3 ou au 4 ; deux lignes plus chargées (rythmique, profonde) pour d'autres usages |
+
+Contrôle de 300 boucles (graines 1 à 100, énergies 15, 50 et 85, 105 BPM) :
+
+- aucun défaut, aucune note hors grille ;
+- 14 notes de 808 par boucle en moyenne (32 avant) ;
+- 26 % de mesures répétées ;
+- 7 boucles identiques à celle de la même graine à une autre énergie. C'est moins qu'un style validé : le dancehall rim en a 85 et 25 % de mesures répétées.
 
 ## Le classement de l'afro (2026-12-26)
 
