@@ -141,6 +141,19 @@ un roulement en triples croches en fin de mesure) ; une charleston plus rapide p
 mesures ; la 808 glisse. Recoupé avec le Skillibeng de `WolfHillLeaks` (kick 0, 6, 10 puis 0, 9, 10) et la quatrième
 génération de `TrackStar` (« surtout la trap »).
 
+## Dancehall trap 3 et le projet relomidi (2026-12-26)
+
+Le projet FL « Trap Dancehall » de l'utilisateur (96 BPM, lu dans le fichier `.flp`) a le même squelette que le
+dancehall trap 2 (kick 0, 6, 10, snare 3 et 12, dans les huit mesures), mais une charleston en rafales : trois ou
+quatre doubles croches collées, à une place qui change à chaque mesure, environ cinq coups par mesure. C'est la
+charleston « qui rebondit » de Jay Cactus. Le moteur gagne un remplissage en rafales (`Fill::Bursts`) et le dancehall
+trap passe en version 3 (la forme, pas les notes du projet). Sur 10 000 graines au même tempo et à la même tonalité :
+10 000 boucles différentes, 6 803 squelettes kick et snare différents.
+
+Le projet relomidi (104 BPM) a kick 0 et 10, clap 3, 6 et 12 : la figure de la génération rimshot, jouée au clap, avec
+une charleston en croches et des relances. Il confirme le squelette de `dancehallrim` (deuxième source) ; sa charleston
+diffère de celle de `TrackStar`, la fiche n'est pas changée.
+
 ## Un tuto vidéo de dancehall, en désaccord (2026-12-26)
 
 **JobeatzLab, « How To Make Popular Dancehall Drum Pattern Easy »** (5,4 k vues), channel rack lu à 2 min 50 :

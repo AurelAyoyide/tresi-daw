@@ -75,7 +75,7 @@ pub const DANCEHALL_META: Meta = Meta {
 /// Le dancehall trap : la snare du dancehall, les charlestons et la 808 de la trap (roulements, glissés).
 /// La dancehall trap : kick sur 0, 6, 10 et snare sur 3 et 12, vers 100 BPM (Jay Cactus, « Trap Dancehall Beats Are
 /// Going Crazy »).
-const TRAP: Spec = Spec {
+pub(crate) const TRAP: Spec = Spec {
     tracks: &[Kick, Snare, Clap, Hat, OpenHat, Bass808],
     parts: &[
         cell(
@@ -104,16 +104,6 @@ const TRAP: Spec = Spec {
     bass: Bass::OnKicks { most: 6, glide: 35 },
     swing: 50,
     degrees: &[0, 0, -2, 3, 5, 7],
-};
-
-/// Le dancehall trap (Jamaïque, Ghana).
-pub const TRAP_META: Meta = Meta {
-    id: "dancehalltrap",
-    label: "dancehall trap",
-    tempo: bpm(88, 100, 110),
-    specs: &[&TRAP, &crate::world::data::dancehalltrap::TRAP2],
-    missing: "écoute de l'utilisateur ; positions de trois projets `YouTube` (voir `dancehalltrap.rs`)",
-    ..BASE
 };
 
 /// Le shatta : le dancehall de Martinique, kick lourd et sec, snare et rim en 3 + 3 + 2, 808 qui glisse, percussions
