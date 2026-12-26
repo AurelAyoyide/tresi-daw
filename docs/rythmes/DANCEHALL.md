@@ -41,3 +41,20 @@ shatta du pack « FREE Caribbean Drum Starter Pack » (Mandragonbeat) servent au
 « How to program dancehall drum patterns » : kick sur les 1re et 4e doubles croches du 1 et du 3 (0, 3, 8, 11), snare
 sur la dernière croche de chaque groupe (6, 14), charleston en croches ; l'autre forme : snare sur toute la cellule
 sur un kick à chaque temps. Le dancehall prend la première forme (avant : snare sur 3, 6, 11, 14).
+
+## Le shatta relevé dans des tutos YouTube (2026-12-26)
+
+Lu image par image dans FL Studio, plus la transcription :
+
+- **SKT KOSMO, « FAIRE UNE INSTRU SHATTA »** (50 k vues), projet à **101 BPM** : kick à chaque temps, puis « pas sur
+  le deuxième temps », seulement le 1, le 3 et le 4 ; charleston « Kompet » sur 0, 3, 6, 8, 11, 14 (la cellule
+  3 + 3 + 2, deux fois par mesure) ; snare sur 3, 11, 14 ; slap sur 6 et 14 ; shaker sur 6, 7, 8, 11, 14. Il dit que
+  « le minimum requis » est une snare sur ce rythme, que la basse courte est « le truc le plus important », qu'une
+  charleston peut remplacer la snare par endroits, et qu'il faut éviter de « sonner trop reggaeton ».
+  <https://www.youtube.com/watch?v=PvKZUVQ1hyE>
+- **« {FLP} Shatta Beat in Under 2 Min EASY »** (5,7 k vues), projet « SHATTA BLAIZ FAYAH » à **98 BPM** : snare et sa
+  couche sur 0, 3, 6, 8, 11, 14 ; cloche sur 3, 6, 11, 14 ; accords de clavinet sur 6 et 14 ; basse sur 0 et 8 ;
+  **aucun kick**. <https://www.youtube.com/watch?v=XZF6xb5pJps>
+
+Les deux s'accordent sur le tempo (98 à 101) et sur la cellule 3 + 3 + 2 en doubles croches. La fiche ne joue plus à
+mi-vitesse ni avec la snare sur le 3 (guide de Mandragonbeat) : elle suit les deux projets.
