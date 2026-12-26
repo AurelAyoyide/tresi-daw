@@ -53,7 +53,7 @@ const DANCEHALL: Spec = Spec {
         part(Hat, plus(EIGHTHS, &[5, 13], 30), MID, SOFT),
         Part {
             presence: 60,
-            ..part(Perc, at(&[7, 15], 35), MID, SOFT)
+            ..part(Perc, at(&[7, 15], 14), MID, SOFT)
         },
     ],
     bass: Bass::OnKicks { most: 4, glide: 10 },
