@@ -74,8 +74,8 @@ const AFROBEATS: Spec = Spec {
 pub const AFROBEATS_META: Meta = Meta {
     id: "afrobeats",
     label: "afrobeats",
-    specs: &[&AFROBEATS],
-    missing: "écoute de l'utilisateur ; kick et rim de deux tutos YouTube (ePianoh, Afrobeat Drums), le reste d'Audeobox",
+    specs: &[&AFROBEATS, &crate::world::data::afro2::AFROBEATS2],
+    missing: "écoute de l'utilisateur (version 2 : cinq projets YouTube lus image par image)",
     ..BASE
 };
 
@@ -102,7 +102,8 @@ pub const AFROSWING_META: Meta = Meta {
     id: "afroswing",
     label: "afroswing",
     tempo: bpm(95, 103, 112),
-    specs: &[&AFROSWING],
+    specs: &[&AFROSWING, &crate::world::data::afro2::AFROSWING2],
+    missing: "écoute de l'utilisateur (version 2 : deux projets YouTube et le motif « bounce » de Vesh Beats)",
     ..BASE
 };
 
@@ -158,8 +159,9 @@ const AFROTRAP: Spec = Spec {
 pub const AFROTRAP_META: Meta = Meta {
     id: "afrotrap",
     label: "afro trap",
-    tempo: bpm(95, 104, 115),
-    specs: &[&AFROTRAP],
+    tempo: bpm(95, 122, 130),
+    specs: &[&AFROTRAP, &crate::world::data::afro2::AFROTRAP2],
+    missing: "écoute de l'utilisateur (version 2 : trois projets YouTube, dont deux remakes de MHD)",
     ..BASE
 };
 

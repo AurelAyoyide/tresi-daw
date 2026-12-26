@@ -90,10 +90,10 @@ mélodie. Pas un style de batterie à part.
 
 | # | Style | Où | Sources | État |
 | --- | --- | --- | --- | --- |
-| 45 | Afrobeats | Nigeria | « Afrobeat Drumkit » : sons, aucun MIDI | ⬜ YouTube |
+| 45 | Afrobeats | Nigeria | cinq projets FL Studio sur YouTube (ZUZLAND, Vesh Beats…) | 🟡 afrobeats 2, PAS FINI |
 | 46 | Afro-pop ghanéenne, azonto | Ghana | — | ⬜ |
-| 47 | Afroswing | Royaume-Uni | — | ⬜ |
-| 48 | Afro trap (MHD) | France | — | ⬜ trap + percussions afro |
+| 47 | Afroswing | Royaume-Uni | Jay Cactus (J Hus), Seventh' Beats, Vesh Beats | 🟡 afroswing 2, PAS FINI |
+| 48 | Afro trap (MHD) | France | deux remakes de MHD (Edson Business), Seventh' Beats | 🟡 afro trap 2, PAS FINI |
 | 49 | Coupé-décalé : l'ancien (La Jet Set, Douk Saga, années 2000) et le nouveau, mêlé au rap (« Mélo Décalé » de Tiakola, Jeune Morty) | Côte d'Ivoire, France | — | ⬜ peut-être un moteur à part |
 | 50 | Zouglou, logobi | Côte d'Ivoire | — | ⬜ |
 | 51 | Ndombolo, rumba congolaise (seben) | Congo | — | ⬜ guitares surtout |
@@ -280,7 +280,7 @@ liste (coupé-décalé 49, afroswing 47, afro trap 48, bouyon 91) ; le mélange,
 
 | # | Style | Où | Sources | État |
 | --- | --- | --- | --- | --- |
-| 142 | Afro-pop française (Aya Nakamura ; Theodora : bouyon, afro, hyperpop) | France | — | ⬜ |
+| 142 | Afro-pop française (Aya Nakamura ; Theodora : bouyon, afro, hyperpop) | France | deux projets « type Aya Nakamura » | 🟡 `afropop`, PAS FINI, moins sûr |
 
 ## G. Brésil, ce qui manquait (ajouté le 2026-12-26)
 
@@ -301,11 +301,11 @@ brega funk, déjà dans le moteur commun (`bregafunk`), n'avait pas sa ligne.
   Mais les autres sont des cousins de ceux-ci (une langue ou une scène de plus, le même rythme).
 - **Environ 20 moteurs** de batterie électronique (3 qui existent, 14 nouveaux de B1 à B14, plus 3 qui pourraient
   devenir des moteurs à part : dembow dominicain, hardstyle, footwork), et **environ 10 moteurs de groupe** (partie C).
-- Fait : **15 lignes sur 146** validées à l'écoute, et **98 styles PAS FINIS** dans le moteur commun (ci-dessous).
+- Fait : **15 lignes sur 146** validées à l'écoute, et **99 styles PAS FINIS** dans le moteur commun (ci-dessous).
 
 ## Où en est chaque style (nuit du 26 décembre 2026)
 
-**107 styles écrits dans le moteur commun, tous PAS FINIS** (rien n'est encore écouté). Par famille :
+**108 styles écrits dans le moteur commun, tous PAS FINIS** (rien n'est encore écouté). Par famille :
 
 - **drill** : drill de New York (`nydrill`), sexy drill (`sexydrill`), drill de Chicago (`chicagodrill`), afro-drill (Asakaa) (`afrodrill`).
 - **trap** : jerk (`jerk`), pluggnb (`pluggnb`), plugg (`plugg`), phonk de Memphis (`phonk`), drift phonk (`driftphonk`), phonk brésilien (`brphonk`), rap UK underground (`ukunder`).
@@ -313,7 +313,7 @@ brega funk, déjà dans le moteur commun (`bregafunk`), n'avait pas sa ligne.
 - **dembow** : reggaeton classique (`reggaeton`), rich (`reggaetonrich`), old school (`reggaetonoldschool`), moderne
   (`reggaetonmoderne`), neoperreo (`neoperreo`), dembow dominicain (`dembow`), moombahton (`moombahton`).
 - **dancehall** : dancehall (`dancehall`), dancehall trap (`dancehalltrap`), shatta (`shatta`), afro-dancehall (`afrodancehall`), gengetone (`gengetone`), reggae one drop (`reggae`).
-- **afro** : afrobeats (`afrobeats`), afroswing (`afroswing`), azonto (`azonto`), afro trap (`afrotrap`), bongo flava (`bongoflava`), champeta (`champeta`).
+- **afro** : afrobeats (`afrobeats`), afroswing (`afroswing`), azonto (`azonto`), afro trap (`afrotrap`), afro-pop française (`afropop`), bongo flava (`bongoflava`), champeta (`champeta`).
 - **afrique du sud** : amapiano (`amapiano`), private school (`privateschool`), bacardi (`bacardi`), 3-step (`threestep`), gqom (`gqom`), kwaito (`kwaito`).
 - **house** : house (`house`), deep house (`deephouse`), afro house (`afrohouse`), tech house (`techhouse`), techno (`techno`), disco (`disco`).
 - **royaume-uni** : UK garage (2-step) (`ukgarage`), grime (`grime`), dubstep (`dubstep`), drum and bass (`dnb`), jungle (`jungle`), UK funky (`ukfunky`).
