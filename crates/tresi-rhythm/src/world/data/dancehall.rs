@@ -119,11 +119,12 @@ pub const TRAP_META: Meta = Meta {
 /// (0, 3, 6, 8, 11, 14) à la charleston chez l'un, à la snare chez l'autre ; snare sur 3, 11 et 14 ; cloche sur les
 /// pas du dembow (3, 6, 11, 14) ; slap sur 6 et 14, joué au rim (le « rim sec qui répond au kick » de Mandragonbeat,
 /// et la perc reste un ornement rare) ; kick sur le 1, le 3 et le 4 (« pas sur le deuxième temps »),
-/// absent chez le second, où la basse porte le grave.
+/// absent chez le second, où la basse porte le grave ; basse courte (« le truc le plus important »), trois doubles
+/// croches au plus, rarement glissée.
 const SHATTA: Spec = Spec {
     tracks: &[Kick, Snare, Hat, Cowbell, Rim, Shaker, Bass808],
     parts: &[
-        part(Kick, plus(at(&[0, 8, 12], 100), &[4], 25), LOUD, MID),
+        part(Kick, at(&[0, 8, 12], 100), LOUD, MID),
         Part {
             fill: Fill::PhraseEnd,
             ..part(Snare, plus(at(&[3, 11, 14], 100), &[0, 6, 8], 35), LOUD, MID)
@@ -143,7 +144,7 @@ const SHATTA: Spec = Spec {
             ..part(Shaker, at(&[6, 7, 8, 11, 14], 70), SOFT, GHOST)
         },
     ],
-    bass: Bass::OnKicks { most: 5, glide: 30 },
+    bass: Bass::OnKicks { most: 3, glide: 15 },
     swing: 50,
     degrees: &[0, 0, 7, 3, 5, -2],
 };
