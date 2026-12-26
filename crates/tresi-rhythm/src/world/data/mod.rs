@@ -21,6 +21,7 @@ pub mod latin;
 pub mod mzansi;
 pub mod orient;
 pub mod reggaeton;
+pub mod reggaeton2;
 pub mod soca;
 pub mod south;
 pub mod trapvar;

@@ -75,9 +75,9 @@ mélodie. Pas un style de batterie à part.
 
 | # | Style | Où | Sources | État |
 | --- | --- | --- | --- | --- |
-| 35 | Reggaeton (classique des années 2000, « rich », old school, moderne) | Porto Rico, monde latin | projets FL sur `YouTube` (Crivas, CarlitosWayz12, Tainy, Servida) | ✅ 4 styles |
+| 35 | Reggaeton (classique des années 2000, « rich », old school, moderne) | Porto Rico, monde latin | projets FL sur `YouTube` (Crivas, CarlitosWayz12, Tainy, Servida) | ✅ classique, rich ; 🟡 old school 2 et moderne 2 à l'écoute |
 | 36 | Neoperreo (le perreo est la danse, pas un rythme à part) | Chili, Mexique, Espagne | Pr0d.4DF (boucles, aucune position) | ✅ neoperreo 1 (moins sûr) |
-| 37 | Dancehall (moderne, classique, McGregor, rimshot) | Jamaïque | projets FL sur `YouTube` | ✅ 4 styles |
+| 37 | Dancehall (moderne, classique, McGregor, rimshot) | Jamaïque | projets FL sur `YouTube` | ✅ classique, rich ; 🟡 old school 2 et moderne 2 à l'écoute |
 | 38 | **Dancehall trap** (trapdancehall, 85-105 en half-time) | Jamaïque | Jay Cactus, projet FL de l'utilisateur | ✅ dancehall trap 3 |
 | 39 | **Shatta** | Martinique | `YouTube` | ✅ shatta |
 | 40 | Afro-dancehall | Nigeria, Ghana | « BADMAN GANGSTA » (DJ Toka) | ✅ afro-dancehall 2 |

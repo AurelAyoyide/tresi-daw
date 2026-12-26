@@ -140,8 +140,9 @@ pub const OLD_META: Meta = Meta {
     id: "reggaetonoldschool",
     label: "reggaeton old school",
     tempo: bpm(85, 92, 100),
-    specs: &[&OLD],
-    missing: "positions de deux projets `YouTube` (Crivas, CarlitosWayz12)",
+    specs: &[&OLD, &crate::world::data::reggaeton2::OLD2],
+    missing: "écoute de la version 2 (le tom de Crivas) ; positions de deux projets `YouTube` (Crivas, CarlitosWayz12)",
+    validated_on: None,
     ..BASE
 };
 
@@ -186,7 +187,8 @@ pub const MODERN_META: Meta = Meta {
     id: "reggaetonmoderne",
     label: "reggaeton moderne",
     tempo: bpm(80, 90, 100),
-    specs: &[&MODERN],
-    missing: "Tainy (Pitchfork), Servida Music et Crivas, voir `reggaeton.rs`",
+    specs: &[&MODERN, &crate::world::data::reggaeton2::MODERN2],
+    missing: "écoute de la version 2 (sans charleston) ; Tainy (Pitchfork), Servida Music et Crivas, voir `reggaeton2.rs`",
+    validated_on: None,
     ..BASE
 };
