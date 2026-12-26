@@ -21,3 +21,15 @@ pour l'amapiano : c'est une basse jouée comme une percussion.
 - Roland : un motif proche du kwaito garde le kick à chaque temps.
 
 **Reste à faire** : l'écoute, et un vrai son de log drum dans le lecteur (il joue aujourd'hui une 808).
+
+## Les positions des producteurs (2026-12-26)
+
+- Roland, « Creating amapiano tracks » : kick 909 sur chaque noire (0, 4, 8, 12), ouverte sur la 3e double croche de
+  chaque temps (2, 6, 10, 14), shaker en doubles croches, clave à la conga sur le 2, le « a » du 2, le « et » du 3, le
+  4 (4, 7, 10, 12). <https://articles.roland.com/?p=67237>
+- audio.com, « What is amapiano » (lu seulement par un moteur de recherche, non vérifié) : kick à chaque temps, rim
+  sur 3, 6, 10, 14, log drum sur 0, 3, 7, 10, 13.
+- Native Instruments, « Amapiano music » : kick à chaque temps, 114 BPM.
+
+L'amapiano prend le kick à chaque temps (avant : le 1 seul sûr), le rim de audio.com, la clave de Roland à la conga
+et le log drum de audio.com (la 2e mesure varie). Aucune source ne chiffre le swing : il reste à 54 %.
