@@ -117,10 +117,11 @@ pub const TRAP_META: Meta = Meta {
 /// courtes.
 /// Le shatta relevé dans deux tutos `YouTube` (SKT KOSMO à 101 BPM, « SHATTA BLAIZ FAYAH » à 98) : la cellule 3 + 3 + 2
 /// (0, 3, 6, 8, 11, 14) à la charleston chez l'un, à la snare chez l'autre ; snare sur 3, 11 et 14 ; cloche sur les
-/// pas du dembow (3, 6, 11, 14) ; slap sur 6 et 14 ; kick sur le 1, le 3 et le 4 (« pas sur le deuxième temps »),
+/// pas du dembow (3, 6, 11, 14) ; slap sur 6 et 14, joué au rim (le « rim sec qui répond au kick » de Mandragonbeat,
+/// et la perc reste un ornement rare) ; kick sur le 1, le 3 et le 4 (« pas sur le deuxième temps »),
 /// absent chez le second, où la basse porte le grave.
 const SHATTA: Spec = Spec {
-    tracks: &[Kick, Snare, Hat, Cowbell, Perc, Shaker, Bass808],
+    tracks: &[Kick, Snare, Hat, Cowbell, Rim, Shaker, Bass808],
     parts: &[
         part(Kick, plus(at(&[0, 8, 12], 100), &[4], 25), LOUD, MID),
         Part {
@@ -135,7 +136,7 @@ const SHATTA: Spec = Spec {
             presence: 70,
             ..part(Cowbell, at(&[3, 6, 11, 14], 85), MID, SOFT)
         },
-        part(Perc, at(&[6, 14], 90), MID, SOFT),
+        part(Rim, at(&[6, 14], 90), MID, SOFT),
         Part {
             presence: 60,
             vary: 50,
