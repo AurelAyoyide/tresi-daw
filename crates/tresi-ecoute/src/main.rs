@@ -4,7 +4,11 @@
 //! sur ces tempos ; sans lui, chaque style joue à son tempo par défaut. Les boucles d'avant du dossier sont effacées
 //! d'abord : il ne reste que les nouvelles. `défaut` (un bout du message du contrôleur, par exemple `plus d'une noire`)
 //! ne garde que les boucles qui ont ce défaut ; `tempos` peut alors valoir `-`.
+//!
+//! Pour un style du catalogue (`reggaeton`…), ou `catalogue` pour tous, seule la batterie s'écrit (avec sa basse) :
+//! ces styles n'ont pas de fiche de mélodie.
 
+mod batterie;
 mod midi;
 mod session;
 mod tracks;
@@ -39,9 +43,9 @@ fn main() -> ExitCode {
     let mut args = std::env::args().skip(1);
     let folder = PathBuf::from(args.next().unwrap_or_else(|| "ecoute".to_owned()));
     let loops: u64 = args.next().and_then(|n| n.parse().ok()).unwrap_or(6);
-    let Some(styles) = styles(args.next().as_deref()) else {
-        eprintln!("style inconnu");
-        return ExitCode::FAILURE;
+    let name = args.next();
+    let Some(styles) = styles(name.as_deref()) else {
+        return drums_only(&folder, loops, name.as_deref(), args.next(), args.next().as_deref());
     };
     let tempos: Vec<u32> = args.next().map_or_else(Vec::new, |t| {
         t.split(',').filter_map(|x| x.trim().parse().ok()).collect()
@@ -55,7 +59,8 @@ fn main() -> ExitCode {
         let tempo_of = |index: u64| {
             (!tempos.is_empty()).then(|| tempos[usize::try_from(index).unwrap_or_default() % tempos.len()])
         };
-        for index in riskiest(id, loops, &tempo_of, only.as_deref()) {
+        let risk = |index: u64| session::risk(id, index, tempo_of(index));
+        for index in riskiest(id.style().name, loops, &risk, only.as_deref()) {
             match session::write(id, index, &folder, tempo_of(index)) {
                 Ok(path) => println!("{}", path.display()),
                 Err(error) => {
@@ -84,10 +89,10 @@ fn prepare(folder: &Path) -> Result<(), String> {
 /// l'oreille (roulements, coups hors de la grille, ouvertes). Une candidate avec une erreur connue est signalée et
 /// passe devant les autres. Avec `only`, seules les boucles dont une erreur contient ce texte, parmi deux cents fois
 /// plus de candidates.
-fn riskiest(id: StyleId, loops: u64, tempo_of: &dyn Fn(u64) -> Option<u32>, only: Option<&str>) -> Vec<u64> {
+fn riskiest(name: &str, loops: u64, risk: &Risk<'_>, only: Option<&str>) -> Vec<u64> {
     let pool = if only.is_some() { 200 * loops } else { 5 * loops };
     let mut scored: Vec<(u32, u64)> = (0..pool)
-        .filter_map(|index| match session::risk(id, index, tempo_of(index)) {
+        .filter_map(|index| match risk(index) {
             Ok((risk, mut issues)) => {
                 if let Some(text) = only {
                     issues.retain(|i| i.contains(text));
@@ -97,12 +102,12 @@ fn riskiest(id: StyleId, loops: u64, tempo_of: &dyn Fn(u64) -> Option<u32>, only
                 }
                 let flagged = u32::try_from(issues.len()).unwrap_or(u32::MAX);
                 for issue in issues {
-                    eprintln!("{} {index} : erreur connue : {issue}", id.style().name);
+                    eprintln!("{name} {index} : erreur connue : {issue}");
                 }
                 Some((risk.saturating_add(flagged.saturating_mul(1_000)), index))
             }
             Err(error) => {
-                eprintln!("{} {index} : {error}", id.style().name);
+                eprintln!("{name} {index} : {error}");
                 None
             }
         })
@@ -115,6 +120,45 @@ fn riskiest(id: StyleId, loops: u64, tempo_of: &dyn Fn(u64) -> Option<u32>, only
         .collect();
     picked.sort_unstable();
     picked
+}
+
+/// Ce que risque une boucle à l'oreille, et ses erreurs connues.
+type Risk<'a> = dyn Fn(u64) -> Result<(u32, Vec<String>), String> + 'a;
+
+/// La batterie seule des styles du catalogue : `catalogue` pour tous, ou un seul par son préfixe (`reggaeton`).
+fn drums_only(folder: &Path, loops: u64, name: Option<&str>, tempos: Option<String>, only: Option<&str>) -> ExitCode {
+    let styles: Vec<tresi_rhythm::Style> = tresi_rhythm::Style::ALL
+        .into_iter()
+        .filter(|s| matches!(s, tresi_rhythm::Style::World(_)))
+        .filter(|s| name.is_some_and(|n| n == "catalogue" || n == s.id()))
+        .collect();
+    if styles.is_empty() {
+        eprintln!("style inconnu");
+        return ExitCode::FAILURE;
+    }
+    let tempos: Vec<u32> = tempos.map_or_else(Vec::new, |t| {
+        t.split(',').filter_map(|x| x.trim().parse().ok()).collect()
+    });
+    if let Err(error) = prepare(folder) {
+        eprintln!("{error}");
+        return ExitCode::FAILURE;
+    }
+    for style in styles {
+        let tempo_of = |index: u64| {
+            (!tempos.is_empty()).then(|| tempos[usize::try_from(index).unwrap_or_default() % tempos.len()])
+        };
+        let risk = |index: u64| batterie::risk(style, index, tempo_of(index));
+        for index in riskiest(style.id(), loops, &risk, only) {
+            match batterie::write(style, index, folder, tempo_of(index)) {
+                Ok(path) => println!("{}", path.display()),
+                Err(error) => {
+                    eprintln!("{} {index} : {error}", style.id());
+                    return ExitCode::FAILURE;
+                }
+            }
+        }
+    }
+    ExitCode::SUCCESS
 }
 
 /// Les styles à écrire : tous, ou le seul nommé (`hoodtrap`…) ; rien si le nom est inconnu.
