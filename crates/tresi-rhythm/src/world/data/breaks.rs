@@ -22,6 +22,7 @@ const BASE: Meta = Meta {
     missing: "écoute de l'utilisateur ; aucune source MIDI, les poids viennent de guides croisés",
     doc: "docs/rythmes/BREAKS.md",
     bass_name: "Bass",
+    validated_on: None,
 };
 
 const BREAKBEAT: Spec = Spec {
@@ -153,5 +154,6 @@ pub const PHILLY_META: Meta = Meta {
     tempo: bpm(128, 134, 140),
     specs: &[&PHILLY],
     bass_name: "808",
+    validated_on: None,
     ..BASE
 };

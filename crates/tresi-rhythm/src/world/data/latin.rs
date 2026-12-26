@@ -24,6 +24,7 @@ const BASE: Meta = Meta {
     missing: "écoute de l'utilisateur ; musique de groupe imitée par une batterie ; guides croisés",
     doc: "docs/rythmes/LATIN.md",
     bass_name: "Bass",
+    validated_on: None,
 };
 
 const SALSA: Spec = Spec {

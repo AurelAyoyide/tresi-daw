@@ -24,6 +24,7 @@ const BASE: Meta = Meta {
     missing: "écoute de l'utilisateur ; aucune source MIDI, les poids viennent de guides croisés",
     doc: "docs/rythmes/RAP-SUD.md",
     bass_name: "808",
+    validated_on: None,
 };
 
 const CRUNK: Spec = Spec {
@@ -153,6 +154,7 @@ pub const LOFI_META: Meta = Meta {
     tempo: bpm(70, 82, 92),
     specs: &[&LOFI],
     bass_name: "Bass",
+    validated_on: None,
     ..BASE
 };
 

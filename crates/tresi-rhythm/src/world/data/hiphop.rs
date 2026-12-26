@@ -25,6 +25,7 @@ const BASE: Meta = Meta {
     missing: "écoute de l'utilisateur ; aucune batterie MIDI des Neptunes, des guides croisés",
     doc: "docs/rythmes/RAP-2000.md",
     bass_name: "Bass",
+    validated_on: None,
 };
 
 const NEPTUNES: Spec = Spec {
@@ -93,6 +94,7 @@ pub const SWAG_META: Meta = Meta {
     missing: "écoute de l'utilisateur ; le mot « swag » est à confirmer avec l'utilisateur (Soulja Boy ou Neptunes ?)",
     specs: &[&SWAG],
     bass_name: "808",
+    validated_on: None,
     ..BASE
 };
 
@@ -127,6 +129,7 @@ pub const COMPTON_META: Meta = Meta {
     missing: "écoute de l'utilisateur ; poids mesurés sur un kit, à confirmer à l'oreille",
     specs: &[&COMPTON],
     bass_name: "808",
+    validated_on: None,
     ..BASE
 };
 
@@ -157,6 +160,7 @@ pub const WESTCOAST_META: Meta = Meta {
     tempo: bpm(88, 98, 120),
     specs: &[&WESTCOAST],
     bass_name: "808",
+    validated_on: None,
     ..BASE
 };
 

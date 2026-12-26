@@ -26,6 +26,8 @@ pub struct Meta {
     pub doc: &'static str,
     /// Le nom de la piste `bass808` (`808`, `Bass`, `Log drum`).
     pub bass_name: &'static str,
+    /// Le jour où l'utilisateur l'a validé à l'écoute, s'il l'a fait.
+    pub validated_on: Option<&'static str>,
 }
 
 impl Meta {

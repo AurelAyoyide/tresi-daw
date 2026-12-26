@@ -23,6 +23,7 @@ const BASE: Meta = Meta {
     missing: "écoute de l'utilisateur ; aucune source MIDI, les poids viennent de guides croisés",
     doc: "docs/rythmes/ROYAUME-UNI.md",
     bass_name: "Bass",
+    validated_on: None,
 };
 
 const GARAGE: Spec = Spec {
@@ -89,6 +90,7 @@ pub const GRIME_META: Meta = Meta {
     feel: Feel::HalfTime,
     specs: &[&GRIME],
     bass_name: "808",
+    validated_on: None,
     ..BASE
 };
 

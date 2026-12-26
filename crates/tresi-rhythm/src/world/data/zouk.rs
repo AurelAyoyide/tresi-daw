@@ -23,6 +23,7 @@ const BASE: Meta = Meta {
     missing: "écoute de l'utilisateur ; aucune source MIDI, les poids viennent de guides croisés",
     doc: "docs/rythmes/ZOUK.md",
     bass_name: "Bass",
+    validated_on: None,
 };
 
 /// La basse du zouk : le 1, l'avant du 3, le 3.
@@ -150,6 +151,7 @@ pub const KIZOMBA_META: Meta = Meta {
     specs: &[&KIZOMBA],
     missing: "écoute de l'utilisateur ; positions de deux tutos (Guto Keys à 92 BPM, Malcom Beatz)",
     bass_name: "808",
+    validated_on: None,
     ..BASE
 };
 

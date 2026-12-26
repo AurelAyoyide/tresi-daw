@@ -23,6 +23,7 @@ const BASE: Meta = Meta {
     missing: "écoute de l'utilisateur ; aucune source MIDI, les poids viennent de guides croisés",
     doc: "docs/rythmes/FUNK-BRESILIEN.md",
     bass_name: "808",
+    validated_on: None,
 };
 
 /// Le grave du funk d'après le guide de PMM (« O Guia Definitivo dos Beats de Funk ») : une marque grave sur le 1, le

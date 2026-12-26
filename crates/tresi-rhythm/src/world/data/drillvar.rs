@@ -23,6 +23,7 @@ const BASE: Meta = Meta {
     missing: "écoute de l'utilisateur ; poids mesurés sur des kits, à confirmer à l'oreille",
     doc: "docs/rythmes/DRILL-MONDE.md",
     bass_name: "808",
+    validated_on: None,
 };
 
 /// La charleston de la drill : 0, 3, 6, 10, 12 (le motif en croches pointées), d'autres pas parfois.

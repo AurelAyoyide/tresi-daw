@@ -24,6 +24,7 @@ const BASE: Meta = Meta {
     missing: "écoute de l'utilisateur ; poids mesurés sur des kits, à confirmer à l'oreille",
     doc: "docs/rythmes/TRAP-COUSINES.md",
     bass_name: "808",
+    validated_on: None,
 };
 
 /// La 808 et le kick du jerk, mesurés : 0 et 12 sûrs, puis 2, 4, 10 dans la deuxième mesure.

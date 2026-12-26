@@ -45,6 +45,27 @@ const RAGE: Maturity = Maturity::Finished {
 
 const ARRANGEMENT: &str = "arrangement (intro, refrain, crash, toms)";
 
+/// Ce qui reste à faire pour un style du catalogue validé.
+const CATALOGUE_LATER: &[&str] = &[
+    ARRANGEMENT,
+    "sons intégrés",
+    "formes plus longues que 8 mesures (roulements de transition, solos)",
+];
+
+/// Un style du catalogue : fini s'il a sa date de validation.
+const fn world(meta: &crate::world::Meta) -> Maturity {
+    match meta.validated_on {
+        Some(validated_on) => Maturity::Finished {
+            validated_on,
+            later: CATALOGUE_LATER,
+        },
+        None => Maturity::Unfinished {
+            missing: meta.missing,
+            doc: meta.doc,
+        },
+    }
+}
+
 pub(crate) const fn of(style: Style) -> Maturity {
     match style {
         Style::UkDrill => Maturity::Finished {
@@ -74,9 +95,6 @@ pub(crate) const fn of(style: Style) -> Maturity {
             ],
         },
         Style::Rage => RAGE,
-        Style::World(w) => Maturity::Unfinished {
-            missing: w.meta().missing,
-            doc: w.meta().doc,
-        },
+        Style::World(w) => world(w.meta()),
     }
 }

@@ -25,6 +25,7 @@ const BASE: Meta = Meta {
     missing: "écoute de l'utilisateur ; aucune source MIDI, les poids viennent de guides croisés",
     doc: "docs/rythmes/SOCA.md",
     bass_name: "Bass",
+    validated_on: None,
 };
 
 /// La basse de la soca : entre les kicks, en croches.
@@ -85,7 +86,8 @@ pub const BOUYON_META: Meta = Meta {
     label: "bouyon",
     tempo: bpm(145, 160, 170),
     specs: &[&BOUYON],
-    missing: "écoute de l'utilisateur ; positions mesurées dans dix MIDI fournis et trois tutos",
+    missing: "positions mesurées dans dix MIDI fournis et trois tutos",
+    validated_on: Some("2026-12-26"),
     ..BASE
 };
 

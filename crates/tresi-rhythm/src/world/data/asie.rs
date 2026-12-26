@@ -24,6 +24,7 @@ const BASE: Meta = Meta {
     missing: "écoute de l'utilisateur ; aucune source MIDI, les poids viennent de guides croisés",
     doc: "docs/rythmes/ASIE.md",
     bass_name: "Bass",
+    validated_on: None,
 };
 
 /// La peau grave du dhol : le 1, l'avant du 2, le 3.
@@ -72,6 +73,7 @@ pub const PUNJABI_META: Meta = Meta {
     tempo: bpm(88, 96, 106),
     specs: &[&PUNJABI],
     bass_name: "808",
+    validated_on: None,
     ..BASE
 };
 
@@ -150,5 +152,6 @@ pub const BUDOTS_META: Meta = Meta {
     tempo: bpm(100, 110, 120),
     specs: &[&BUDOTS],
     bass_name: "808",
+    validated_on: None,
     ..BASE
 };
