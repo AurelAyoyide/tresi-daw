@@ -33,3 +33,14 @@ chaque temps. <https://www.youtube.com/watch?v=X17tuYXbiP4>
 
 Le tamborzão et le funk 150 prennent ce grave et cet aigu (avant : kick 0, 6, 8 ; clap 3, 10, 12). Le moteur ne sait
 pas encore avancer un coup de quelques millisecondes : les « microritmos » restent à faire.
+
+## Le funk 150 expliqué par PMM (2026-12-26)
+
+**PMM, « COMO FAZER UM BEAT DE FUNK 150BPM (Estilo Medley da Gaiola) »** (748 k vues). D'après la transcription :
+le funk se jouait à 130 BPM ou moins, puis Rio l'a accéléré à 150 ; la voix chante comme à la moitié du tempo (150
+se sent comme 75). La batida est un échantillon (« beat bom », « tamborzão ») posé en clips, pas une grille de pas :
+la vidéo ne donne donc aucune position à relever. Elle laisse souvent la voix seule, sans batterie, et répète la
+dernière syllabe de la batida avec un delay pour les transitions. <https://www.youtube.com/watch?v=wgXAwg8kNSw>
+
+Cela confirme le tempo de la fiche (145 à 155, défaut 150) et le tamborzão partagé avec le funk carioca. Les trous
+où seule la voix reste relèvent de l'arrangement, pas du motif de deux mesures.
