@@ -1,6 +1,7 @@
 //! Les fiches du moteur commun, une famille par fichier.
 
 pub mod afro;
+pub mod afro2;
 pub mod asie;
 pub mod band;
 pub mod brasil;
