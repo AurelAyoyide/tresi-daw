@@ -45,6 +45,7 @@ fn every_style_has_a_unique_code_prefix_and_an_unfinished_state() {
                     | "dancehallclassique"
                     | "dancehallmcgregor"
                     | "dancehallrim"
+                    | "dancehalltrap"
             ),
             "{} : seuls le bouyon, le shatta et les dancehalls écoutés sont validés",
             style.id()
