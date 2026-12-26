@@ -94,7 +94,7 @@ mélodie. Pas un style de batterie à part.
 | 46 | Afro-pop ghanéenne, azonto | Ghana | — | ⬜ |
 | 47 | Afroswing | Royaume-Uni | — | ⬜ |
 | 48 | Afro trap (MHD) | France | — | ⬜ trap + percussions afro |
-| 49 | Coupé-décalé | Côte d'Ivoire | — | ⬜ peut-être un moteur à part |
+| 49 | Coupé-décalé : l'ancien (La Jet Set, Douk Saga, années 2000) et le nouveau, mêlé au rap (« Mélo Décalé » de Tiakola, Jeune Morty) | Côte d'Ivoire, France | — | ⬜ peut-être un moteur à part |
 | 50 | Zouglou, logobi | Côte d'Ivoire | — | ⬜ |
 | 51 | Ndombolo, rumba congolaise (seben) | Congo | — | ⬜ guitares surtout |
 | 52 | Bongo flava | Tanzanie | — | ⬜ |
@@ -273,14 +273,23 @@ d'autres sons et sans doute un moteur à part. La pop-rock (112) et la pop-punk 
 | 140 | Indie rock, garage rock (années 2000) | États-Unis, Royaume-Uni | — | ⬜ |
 | 141 | Funk, funk rock (ghost notes, 95-120) | États-Unis | — | ⬜ |
 
+## F. Afro de France (ajouté le 2026-12-26)
+
+Des artistes français mêlent les sons africains et caribéens à la pop et au rap. Leurs ingrédients sont déjà dans la
+liste (coupé-décalé 49, afroswing 47, afro trap 48, bouyon 91) ; le mélange, lui, est un style à part.
+
+| # | Style | Où | Sources | État |
+| --- | --- | --- | --- | --- |
+| 142 | Afro-pop française (Aya Nakamura ; Theodora : bouyon, afro, hyperpop) | France | — | ⬜ |
+
 ## Le compte
 
-- **141 styles** dans cette liste (122, puis 13 du rap et de la pop des États-Unis et 6 du rock). Elle n'est pas
-  exhaustive au sens strict : Spotify compte des milliers de genres.
+- **142 styles** dans cette liste (122, puis 13 du rap et de la pop des États-Unis, 6 du rock et l'afro-pop
+  française). Elle n'est pas exhaustive au sens strict : Spotify compte des milliers de genres.
   Mais les autres sont des cousins de ceux-ci (une langue ou une scène de plus, le même rythme).
 - **Environ 20 moteurs** de batterie électronique (3 qui existent, 14 nouveaux de B1 à B14, plus 3 qui pourraient
   devenir des moteurs à part : dembow dominicain, hardstyle, footwork), et **environ 10 moteurs de groupe** (partie C).
-- Fait : **15 lignes sur 141** validées à l'écoute, et **98 styles PAS FINIS** dans le moteur commun (ci-dessous).
+- Fait : **15 lignes sur 142** validées à l'écoute, et **98 styles PAS FINIS** dans le moteur commun (ci-dessous).
 
 ## Où en est chaque style (nuit du 26 décembre 2026)
 
