@@ -59,6 +59,14 @@ Lu image par image dans FL Studio, plus la transcription :
 Les deux s'accordent sur le tempo (98 à 101) et sur la cellule 3 + 3 + 2 en doubles croches. La fiche ne joue plus à
 mi-vitesse ni avec la snare sur le 3 (guide de Mandragonbeat) : elle suit les deux projets.
 
+## Le shatta avant la première écoute (2026-12-26)
+
+Contrôlé sur 300 boucles : aucun défaut du contrôleur, aucun doublon, 15 % de mesures répétées note pour note. Le slap
+sur 6 et 14 jouait à la perc à chaque mesure, contre la règle d'oreille (la perc est un ornement rare) : il passe au
+rim, le « rim sec qui répond au kick » de Mandragonbeat, joué avec le rim du kit shatta. Le kit
+« FREE Caribbean Drum Starter Pack » n'a que des sons, aucun rythme à mesurer ; le séquenceur en ligne d'où viennent
+les MIDI de bouyon demande une vérification anti-robot, il reste à l'utilisateur d'y chercher du shatta.
+
 ## Un tuto vidéo de dancehall, en désaccord (2026-12-26)
 
 **JobeatzLab, « How To Make Popular Dancehall Drum Pattern Easy »** (5,4 k vues), channel rack lu à 2 min 50 :
