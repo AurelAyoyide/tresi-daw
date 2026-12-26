@@ -90,6 +90,37 @@ aucun doublon, aucun défaut du contrôleur, 22 % de mesures répétées note po
 quand elle jouait, contre la règle d'oreille (1 à 4) : poids de 35 à 14, elle en fait 3 ou 4 et reste absente 4 fois
 sur 10. Le rim doux (2, 7, 10, 15) n'a pas de source : à trancher à l'oreille.
 
+## Le dancehall 2 et l'afro-dancehall 2, d'après des projets FL Studio (2026-12-26)
+
+À la première écoute du dancehall 1 : « pas sûr que ce soit du dancehall », « des fois trop chargé ». Recherche :
+
+- **Itz-Beez-Da TrackStar, « The Evolution Of Dancehall Drum Patterns »** (17 k vues, 108 BPM), quatre générations
+  lues dans le channel rack : la forme 3 + 3 + 2 du vieux dancehall est « quasi éteinte » ; puis kick 0, 3, 10 et
+  snare 6, 12 (14) ; puis kick 0, 10 et snare 3, 6, 12 ; aujourd'hui kick 0, 10 et rim 3, 12 (6 et 15 une mesure
+  sur deux). <https://www.youtube.com/watch?v=vXufoS4s1s8>
+- **WolfHillLeaks, « SIMPLE dancehall beats for Skillibeng »** (16 k vues, 104 BPM) : kick 0, 6, 10 puis 0, 9, 10 ;
+  rim 3, 12 puis 3, 12, 14 ; snare sur 6 et clap sur 12 une mesure sur deux ; charlestons retirées.
+  <https://www.youtube.com/watch?v=QsIZtgYSaJY>
+- **Missy Melon Beats, « Learn 3 Dancehall Drum Patterns »** (13 k vues) : la forme « standard » (kick 3 + 3 + 2,
+  snare sur le 3e et le 6e kick : 6 et 14) et la forme « moderne » (kick sur 0 et 10, rim sur 3 et 12).
+  <https://www.youtube.com/watch?v=5oGXCOsmnaY>
+- Jay Cactus (déjà cité pour le dancehall trap) : kick 0, 6, 10, snare 3, 12.
+- Pages web (DancehallMag, kickdrum.io, beatkey) : kick 0, 3, 8, 11 ou 0, 2, 8, 10, clap 6 et 14 ; elles se
+  contredisent entre elles et décrivent la forme ancienne.
+
+Le **dancehall 2** suit les quatre projets : kick 0 et 10, rim 3 et 12, snare et clap une mesure sur deux,
+charleston douce présente une boucle sur deux, perc rare ; 102 BPM par défaut. Le dancehall 1 rejoue ses anciens codes.
+
+**« BADMAN GANGSTA »** (Asake et Tiakola, produit par P.Priime) : 97 BPM (Beatport, remake de BadMan Beats, projet
+de DJ Toka). Projet de DJ Toka, « Beat Breakdown of ASAKE - BADMAN GANGSTA from scratch », lu dans le channel rack :
+rim 6 et 14 à chaque mesure (doublé une mesure sur deux), rim sur 3 dans la seconde mesure, kick 0 puis 11 et 13
+(8 et 11 plus loin), charleston 0, 3, 6, 9, 11, 13, 14 avec un petit roulement en fin des mesures 4 et 8.
+<https://www.youtube.com/watch?v=2zh7vzbJIas> La presse le range dans l'afrobeats : il devient l'**afro-dancehall 2**
+(97 BPM par défaut). Une seule source pour les positions, et le morceau tourne en boucle : 54 % de mesures répétées.
+
+Contrôle sur 300 boucles : aucune note hors grille, aucun doublon, aucun défaut du contrôleur ; dancehall 2 : 28 % de
+mesures répétées.
+
 ## Un tuto vidéo de dancehall, en désaccord (2026-12-26)
 
 **JobeatzLab, « How To Make Popular Dancehall Drum Pattern Easy »** (5,4 k vues), channel rack lu à 2 min 50 :
