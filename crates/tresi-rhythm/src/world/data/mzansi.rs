@@ -26,24 +26,28 @@ const BASE: Meta = Meta {
     bass_name: "Log drum",
 };
 
-/// Le log drum : des coups syncopés, qui changent d'une mesure à l'autre.
+/// Le log drum : des coups syncopés (0, 3, 7, 10, 13 selon audio.com), qui changent d'une mesure à l'autre.
 const LOG: Bass = Bass::Own {
     steps: two(
-        [70, 0, 0, 60, 0, 0, 55, 0, 0, 0, 60, 45, 0, 0, 50, 0],
-        [60, 0, 0, 55, 0, 40, 0, 50, 0, 0, 60, 0, 0, 45, 0, 40],
+        [75, 0, 0, 65, 0, 0, 0, 60, 0, 0, 65, 0, 0, 55, 0, 0],
+        [65, 0, 0, 60, 0, 40, 0, 55, 0, 0, 60, 0, 0, 50, 0, 35],
     ),
     len: 2,
     glide: 20,
 };
 
 const AMAPIANO: Spec = Spec {
-    tracks: &[Kick, Clap, Rim, Shaker, OpenHat, Snare, Bass808],
+    tracks: &[Kick, Clap, Rim, Conga, Shaker, OpenHat, Snare, Bass808],
     parts: &[
-        part(Kick, plus(at(&[0], 100), &[4, 8, 12], 55), LOUD, MID),
+        part(Kick, FOUR, LOUD, MID),
         part(Clap, plus(at(&[12], 100), &[4], 45), MID, SOFT),
         Part {
             vary: 50,
-            ..part(Rim, at(&[3, 7, 10, 15], 45), MID, GHOST)
+            ..part(Rim, at(&[3, 6, 10, 14], 55), MID, GHOST)
+        },
+        Part {
+            vary: 40,
+            ..part(Conga, at(&[4, 7, 10, 12], 70), MID, SOFT)
         },
         part(Shaker, SHAKER, SOFT, GHOST),
         Part {
