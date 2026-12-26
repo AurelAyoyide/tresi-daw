@@ -25,13 +25,14 @@ const BASE: Meta = Meta {
     bass_name: "808",
 };
 
-/// Le kick du tamborzão : le 1, l'avant du 2, le 3, l'avant du 4.
+/// Le grave du funk d'après le guide de PMM (« O Guia Definitivo dos Beats de Funk ») : une marque grave sur le 1, le
+/// pas 10 en variante une mesure sur deux.
 const TAMBOR_KICK: [u8; 32] = two(
-    [100, 0, 0, 0, 0, 0, 85, 0, 100, 0, 0, 0, 0, 0, 60, 0],
-    [100, 0, 0, 0, 0, 0, 85, 0, 100, 0, 0, 40, 0, 0, 70, 0],
+    [100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25, 0, 0, 0, 0, 0],
+    [100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 80, 0, 0, 0, 20, 0],
 );
-/// Le clap du tamborzão : entre les kicks (pas 3, 10, 12).
-const TAMBOR_CLAP: [u8; 16] = [0, 0, 0, 100, 0, 0, 0, 0, 0, 0, 90, 0, 60, 0, 0, 0];
+/// L'aigu du funk : « deux au contretemps » (pas 3 et 6) et une sur le 4e temps (pas 12).
+const TAMBOR_CLAP: [u8; 16] = [0, 0, 0, 100, 0, 0, 100, 0, 0, 0, 20, 0, 100, 0, 0, 0];
 
 const TAMBORZAO: Spec = Spec {
     tracks: &[Kick, Clap, Tom, Hat, Perc, Bass808],
