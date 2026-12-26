@@ -8,9 +8,9 @@
 use tresi_session::groove::Feel;
 
 use crate::note::TrackKey::{Bass808, Clap, Conga, Hat, Kick, Rim, Shaker, Snare, Tom};
-use crate::world::data::grid::{CLAVE, EIGHTHS, GHOST, LOUD, MID, SHAKER, SOFT, at, plus};
+use crate::world::data::grid::{BACKBEAT, CLAVE, EIGHTHS, GHOST, LOUD, MID, SHAKER, SOFT, at, plus};
 use crate::world::meta::{Meta, bpm};
-use crate::world::spec::{Bass, Fill, Part, Spec, part, two};
+use crate::world::spec::{Bass, Fill, Part, Spec, cell, part, two};
 
 /// Ce que partagent les fiches de la famille.
 const BASE: Meta = Meta {
@@ -39,12 +39,18 @@ const BASS: Bass = Bass::Own {
 /// Les congas dans les trous.
 const CONGA: [u8; 16] = [0, 0, 0, 0, 0, 0, 0, 45, 0, 0, 0, 50, 0, 40, 0, 55];
 
+/// Le kick de l'afrobeats d'après Audeobox : le 1, le « et » du 2, le 3 plus doux, le « et » du 4 une mesure sur deux.
+const AFROBEATS_KICK: [u8; 32] = two(
+    [100, 0, 0, 20, 0, 0, 85, 0, 75, 0, 25, 0, 0, 0, 30, 0],
+    [100, 0, 0, 20, 0, 0, 85, 0, 75, 0, 25, 0, 0, 0, 70, 0],
+);
+
 const AFROBEATS: Spec = Spec {
     tracks: &[Kick, Rim, Clap, Shaker, Conga, Hat, Bass808],
     parts: &[
-        part(Kick, KICK, LOUD, MID),
+        cell(Kick, AFROBEATS_KICK, LOUD, MID),
         part(Rim, plus(CLAVE, &[0], 60), MID, SOFT),
-        part(Clap, plus(at(&[12], 100), &[4], 50), LOUD, MID),
+        part(Clap, plus(BACKBEAT, &[13], 20), LOUD, MID),
         part(Shaker, SHAKER, SOFT, GHOST),
         Part {
             vary: 50,
