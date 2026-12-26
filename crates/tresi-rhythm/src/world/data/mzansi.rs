@@ -180,7 +180,7 @@ const GQOM: Spec = Spec {
 pub const GQOM_META: Meta = Meta {
     id: "gqom",
     label: "gqom",
-    tempo: bpm(118, 124, 130),
+    tempo: bpm(118, 124, 134),
     specs: &[&GQOM],
     bass_name: "Bass",
     ..BASE
