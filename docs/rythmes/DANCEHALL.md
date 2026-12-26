@@ -58,3 +58,12 @@ Lu image par image dans FL Studio, plus la transcription :
 
 Les deux s'accordent sur le tempo (98 à 101) et sur la cellule 3 + 3 + 2 en doubles croches. La fiche ne joue plus à
 mi-vitesse ni avec la snare sur le 3 (guide de Mandragonbeat) : elle suit les deux projets.
+
+## Un tuto vidéo de dancehall, en désaccord (2026-12-26)
+
+**JobeatzLab, « How To Make Popular Dancehall Drum Pattern Easy »** (5,4 k vues), channel rack lu à 2 min 50 :
+kick sur 0, 3, 10 ; rim sur 6 et 12, puis snare sur 12 à la seconde mesure ; plus tard dans la vidéo, le motif
+change (rolls, contre-rim). <https://www.youtube.com/watch?v=h_MlFa8kXNY>
+
+Cette source contredit MusicRadar (kick 0, 3, 8, 11 ; snare 6 et 14). Une seule petite vidéo dont le motif bouge ne
+suffit pas pour changer la fiche : elle reste sur MusicRadar, et le désaccord est à trancher à l'oreille.
