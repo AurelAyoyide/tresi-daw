@@ -33,6 +33,16 @@ impl Maturity {
     }
 }
 
+/// La rage : validée à l'écoute, kick supposé.
+const RAGE: Maturity = Maturity::Finished {
+    validated_on: "2026-12-26",
+    later: &[
+        ARRANGEMENT,
+        "kick supposé (aucun des deux kits mesurés n'a de MIDI de kick), accepté à l'écoute",
+        "le lead de synthé, qui fait l'écart avec les type beats : chantier de la mélodie",
+    ],
+};
+
 const ARRANGEMENT: &str = "arrangement (intro, refrain, crash, toms)";
 
 pub(crate) const fn of(style: Style) -> Maturity {
@@ -63,13 +73,10 @@ pub(crate) const fn of(style: Style) -> Maturity {
                 "un seul kit (DEMON DRUMS), sans morceau titré ni kick : le kick est supposé, accepté à l'écoute",
             ],
         },
-        Style::Rage => Maturity::Finished {
-            validated_on: "2026-12-26",
-            later: &[
-                ARRANGEMENT,
-                "kick supposé (aucun des deux kits mesurés n'a de MIDI de kick), accepté à l'écoute",
-                "le lead de synthé, qui fait l'écart avec les type beats : chantier de la mélodie",
-            ],
+        Style::Rage => RAGE,
+        Style::World(w) => Maturity::Unfinished {
+            missing: w.meta().missing,
+            doc: w.meta().doc,
         },
     }
 }

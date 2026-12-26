@@ -112,6 +112,8 @@ pub enum Extras {
     HoodTrap,
     /// Super trap : rien de plus.
     SuperTrap,
+    /// Un style du moteur commun : rien de plus.
+    World,
     /// Rage : la manière de jouer la charleston (0, 1 ou 2).
     Rage {
         /// Façon de jouer le charleston (`hatMode`).

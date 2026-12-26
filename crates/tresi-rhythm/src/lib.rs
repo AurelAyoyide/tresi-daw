@@ -22,9 +22,10 @@ mod names;
 mod note;
 mod settings;
 mod style;
-mod styles;
+pub(crate) mod styles;
 mod ticks;
 mod tracks;
+pub mod world;
 
 pub use code::{RhythmCode, format_code, parse_code};
 pub use error::RhythmError;

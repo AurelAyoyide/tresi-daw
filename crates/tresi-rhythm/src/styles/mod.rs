@@ -1,7 +1,7 @@
 //! Les moteurs des styles : un dossier par style, un fichier par piste.
 
 mod boombap;
-mod common;
+pub(crate) mod common;
 mod drill;
 mod hoodtrap;
 mod rage;
@@ -21,5 +21,6 @@ pub fn generate(style: Style, settings: &Settings) -> Rhythm {
         Style::HoodTrap => hoodtrap::generate(settings),
         Style::Rage => rage::generate(settings),
         Style::SuperTrap => supertrap::generate(settings),
+        Style::World(w) => crate::world::generate(w, settings),
     }
 }

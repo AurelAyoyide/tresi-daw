@@ -38,7 +38,7 @@ fn extras(o: &mut Object<'_>, r: &Rhythm) {
         Extras::Drill { snare_skip } => o.number("snareSkip", snare_skip),
         Extras::BoomBap { .. } => o.string("bassVoice", "upright"),
         Extras::Rage { hat_mode } => o.number("hatMode", hat_mode),
-        Extras::Trap | Extras::HoodTrap | Extras::SuperTrap => {}
+        Extras::Trap | Extras::HoodTrap | Extras::SuperTrap | Extras::World => {}
     }
 }
 
