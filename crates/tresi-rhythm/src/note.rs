@@ -72,8 +72,7 @@ impl TrackKey {
     /// La piste d'une clé.
     #[must_use]
     pub fn from_id(id: &str) -> Option<Self> {
-        Self::ALL.into_iter()
-        .find(|k| k.id() == id)
+        Self::ALL.into_iter().find(|k| k.id() == id)
     }
 }
 
