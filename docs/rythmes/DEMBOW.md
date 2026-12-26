@@ -41,3 +41,6 @@ durée des boucles (`kits/onsets.py` dans le bloc-notes de la session, rien de r
   dembow dominicain suivent ces pas.
 - **« MegaDembowPack 2017 »**, dossier « Parte 3 », 26 boucles, 44 mesures, **97 BPM** : les mêmes pas (0, 3, 4, 6,
   8, 11, 12, 14 dans 84 à 98 %) au tempo du reggaeton. La fiche du reggaeton les avait déjà.
+- Le même pack, 6 boucles de basse (28 mesures, 120 BPM) : la basse attaque 0, 4, 6, 8, 12, 14 dans 50 à 64 % des
+  mesures, presque jamais le 3 ni le 11 (moins de 15 %). Le dembow dominicain a sa propre basse ; celle du
+  reggaeton ne change pas (rien de mesuré à 95).
