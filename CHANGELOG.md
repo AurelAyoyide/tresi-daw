@@ -18,6 +18,20 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ### Ajouté
 
+- **Le catalogue** (`docs/rythmes/CATALOGUE.md`) : 122 styles de batterie qui font danser, rangés par moteur, et les
+  MIDI locaux qui restaient à exploiter.
+- **Un moteur commun** (`crates/tresi-rhythm/src/world/`) et **107 styles PAS FINIS** : chaque style est une fiche
+  de poids par double croche sur deux mesures (des moyennes de kits mesurés, ou des guides croisés quand aucun MIDI
+  n'existe en local), jouée en A B A C avec les règles d'oreille (roulements partis d'une croche, d'une noire au plus,
+  deux ou trois par boucle ; jamais deux coups d'une pièce au même instant). Familles : dembow, dancehall, afro,
+  Afrique du Sud, house, Royaume-Uni, club, drills hors du Royaume-Uni, cousines de la trap, rap 2000, rap du Sud,
+  soca, zouk, funk brésilien, EDM, orient, Asie, divers, breaks, latin, groupe. Une page par famille dans
+  `docs/rythmes/`. Deux boucles figées par style (`tests/world_frozen.rs`).
+- **Cinq pistes** : rim, shaker, conga, tom, cowbell, avec leurs sons dans le lecteur (packs locaux de FL Studio,
+  filtrés par mot dans le nom du fichier).
+- **`tresi-ecoute <dossier> 4 catalogue`** : quatre boucles de batterie par style du catalogue, piste par piste ;
+  **`tresi-ecoute <dossier> 0 fiches`** écrit les lignes du tableau des genres.
+
 - **Trap 7** (`trap-7-…`) : la charleston ouverte rare (de 0,2 à 0,4 par mesure au lieu de 1,2 à 1,9), à une
   seule place pour la boucle. À l'écoute, elle était « très très récurrente ». La perc devient un ornement : absente
   de 4 boucles sur 10, sinon de 1 à 4 coups en fin de mesure de transition, au lieu d'environ 10 par boucle. Les codes `trap-1-…` à `trap-6-…`
