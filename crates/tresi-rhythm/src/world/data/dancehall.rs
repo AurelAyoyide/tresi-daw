@@ -65,7 +65,9 @@ const DANCEHALL: Spec = Spec {
 pub const DANCEHALL_META: Meta = Meta {
     id: "dancehall",
     label: "dancehall",
-    specs: &[&DANCEHALL],
+    tempo: bpm(88, 102, 112),
+    specs: &[&DANCEHALL, &crate::world::data::dancehall2::MODERN],
+    missing: "écoute de l'utilisateur ; positions relevées dans quatre projets `YouTube` (voir `dancehall2.rs`)",
     ..BASE
 };
 
@@ -182,8 +184,9 @@ const AFRO: Spec = Spec {
 pub const AFRO_META: Meta = Meta {
     id: "afrodancehall",
     label: "afro-dancehall",
-    tempo: bpm(92, 102, 112),
-    specs: &[&AFRO],
+    tempo: bpm(92, 97, 112),
+    specs: &[&AFRO, &crate::world::data::dancehall2::BADMAN],
+    missing: "écoute de l'utilisateur ; positions de « BADMAN GANGSTA » relevées dans un seul projet (DJ Toka)",
     ..BASE
 };
 
