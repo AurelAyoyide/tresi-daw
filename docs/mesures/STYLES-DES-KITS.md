@@ -38,6 +38,9 @@ contrôle ; un kit qui ressemble à un autre sous-genre est gardé à part pour 
 | Money Pack (JayStacksBeats) | hood trap, jerk | noms de fichiers | contrôle du hood trap |
 | LEGION (JSewell Beats) | **drill de New York** (DRILL, 143 à 151 BPM), **jerk** (JERK, 130 à 152) | noms de dossier | moyennes par pas pour `nydrill` et `jerk` (moteur commun, PAS FINIS, 2026-12-26) |
 | raw-phonk (221 MIDI) | **phonk** : de Memphis (« $UICIDEBOY$ »), drift (KUTE, MC ORSEN, MELXMVNE, ARCHEZ), brésilien | noms d'artistes dans les fichiers ; tempos par groupe (108 à 135, 118 à 130, 125 à 142) | moyennes par pas pour `phonk`, `driftphonk`, `brphonk` (PAS FINIS, 2026-12-26) |
+| SYFER DRILL MIDI PACK (926 MIDI) | **UK drill** | nom du pack ; kicks, snares, contre-snares et roulements découpés par élément | contrôle de `nydrill` et `sexydrill` (2026-12-26) : mêmes pas |
+| Unison Essential MIDI Drum Kits (5 kits) | **trap** (kits 01 et 04, 130 et 150), **house** (kit 02, 120 : kick à chaque temps, clap 2 et 4), **inconnu** (kit 03, 110 : snare entre les temps), **boom bap probable** (kit 05, 90) | tempos et motifs | une boucle par kit : trop peu pour une moyenne, contrôles seulement |
+| `13_dancehall_Ab-major_103bpm_S4242.mid` | **aucun** : sortie d'un autre générateur (« ReloMidi », version 27), sans batterie | ses métadonnées | rien |
 | Les autres kits du 2026-12-25 | **à confirmer** | noms de fichiers seulement (`KITS-2026-12-25.md`) | rien avant l'oreille de l'utilisateur |
 
 Les kits d'avant (`docs/mesures/FALCONE.md`, `docs/mesures/JAYSTACKS.md`) ont leur style dans leur page : la drill
