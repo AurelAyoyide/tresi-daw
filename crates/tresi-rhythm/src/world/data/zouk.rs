@@ -148,7 +148,7 @@ pub const KIZOMBA_META: Meta = Meta {
     label: "kizomba, ghetto zouk",
     tempo: bpm(80, 90, 98),
     specs: &[&KIZOMBA],
-    missing: "écoute de l'utilisateur ; positions d'un seul tuto (Guto Keys, 92 BPM)",
+    missing: "écoute de l'utilisateur ; positions de deux tutos (Guto Keys à 92 BPM, Malcom Beatz)",
     bass_name: "808",
     ..BASE
 };

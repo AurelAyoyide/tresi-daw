@@ -71,4 +71,11 @@ channel rack lu sur l'image à 7 min (32 pas, deux mesures) :
 <https://www.youtube.com/watch?v=nJjzC5R6UWw>
 
 La fiche suit ce tableau. L'ancienne (kick 0, 6, 8 sans source) rejoignait déjà le rim 3, 6, 11, 14. Il n'y a plus de
-snare sur 4 et 12 : le tuto n'en met pas. C'est une seule source ; tempo par défaut 90.
+snare sur 4 et 12 : le tuto n'en met pas. Tempo par défaut 90.
+
+**Second tuto, Malcom Beatz, « How to Create a Rhythm for Kizomba (Drums) »** (4,4 k vues), lu sur l'image à 4 min
+10 : kick à chaque temps ; charleston sur 0, 3, 6, 8, 11, 14 ; second kick sur 6 et 14 ; rimshot sur 0, 3, 8, 11 ;
+conga sur 3 et 11. <https://www.youtube.com/watch?v=HJKy9BuiGxc>
+
+Les deux tutos s'accordent sur le kick, la charleston et la frappe grave sur 6 et 14. Le rim diffère : 3, 6, 11, 14
+chez Guto Keys, 0, 3, 8, 11 chez Malcom Beatz. La fiche garde le premier.
