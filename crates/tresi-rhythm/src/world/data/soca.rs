@@ -10,7 +10,7 @@
 use tresi_session::groove::Feel;
 
 use crate::note::TrackKey::{Bass808, Clap, Cowbell, Hat, Kick, OpenHat, Perc, Rim, Snare, Tom};
-use crate::world::data::grid::{BACKBEAT, DEMBOW, FOUR, GHOST, LOUD, MID, OFFBEATS, SOFT, at, plus};
+use crate::world::data::grid::{BACKBEAT, DEMBOW, EIGHTHS, FOUR, GHOST, LOUD, MID, OFFBEATS, SOFT, at, plus};
 use crate::world::meta::{Meta, bpm};
 use crate::world::spec::{Bass, Fill, Part, Spec, cell, part, two};
 
@@ -37,9 +37,9 @@ const OFFBASS: Bass = Bass::Own {
 /// Le bouyon d'après les guides de Mandragonbeat (l'auteur du pack local) et de Nogar Beats : le kick à chaque temps,
 /// la snare ou le rim qui répondent sur le « et » du 2 et du 4 (pas 6 et 14), la charleston fermée en croches, la
 /// cloche en ostinato, les congas entre les temps.
-/// Le bouyon relevé dans deux tutos `YouTube` (SKT KOSMO à 158 BPM, Hitsound à 145) : kick à chaque temps, snare sur
-/// les pas 3 et 10 chez les deux ; chez SKT KOSMO, tom sur le 6, second tom et cloche sur le 14, cloche sur le 2,
-/// charleston fermée sur 0 et 8, mi-ouverte sur 6.
+/// Le bouyon relevé dans trois tutos `YouTube` (SKT KOSMO à 158 BPM, Hitsound à 145, Djibril à 160) : kick à chaque
+/// temps et snare sur les pas 3 et 10 chez les trois ; toms sur 6 et 14 (SKT KOSMO, Djibril) ; cloche sur le 2 et le
+/// 14 (SKT KOSMO) ; charleston en croches avec 5 et 15 (Djibril).
 const BOUYON: Spec = Spec {
     tracks: &[Kick, Snare, Tom, Cowbell, Hat, OpenHat, Rim, Bass808],
     parts: &[
@@ -52,7 +52,7 @@ const BOUYON: Spec = Spec {
             vary: 40,
             ..cell(
                 Tom,
-                two(plus(at(&[6], 100), &[14], 70), plus(at(&[6], 100), &[10, 11], 60)),
+                two(plus(at(&[6], 100), &[14], 85), plus(at(&[6, 14], 100), &[10, 11], 50)),
                 MID,
                 SOFT,
             )
@@ -63,7 +63,7 @@ const BOUYON: Spec = Spec {
             MID,
             SOFT,
         ),
-        part(Hat, plus(at(&[0, 8], 100), &[4, 10, 11, 12, 14], 35), MID, GHOST),
+        part(Hat, plus(EIGHTHS, &[5, 15], 55), MID, GHOST),
         Part {
             presence: 60,
             ..part(OpenHat, at(&[6], 85), MID, SOFT)
@@ -82,9 +82,9 @@ const BOUYON: Spec = Spec {
 pub const BOUYON_META: Meta = Meta {
     id: "bouyon",
     label: "bouyon",
-    tempo: bpm(125, 150, 165),
+    tempo: bpm(140, 155, 168),
     specs: &[&BOUYON],
-    missing: "écoute de l'utilisateur ; positions relevées dans deux tutos (SKT KOSMO, Hitsound), tempo des guides (Mandragonbeat)",
+    missing: "écoute de l'utilisateur ; positions relevées dans trois tutos (SKT KOSMO, Hitsound, Djibril)",
     ..BASE
 };
 
