@@ -106,6 +106,7 @@ pub fn track(rng: &mut Rng, part: &Part, e: f64, order: Order) -> Vec<Draft> {
         Fill::None => {}
         Fill::Rolls { most, triplet } => crate::world::fill::rolls(rng, &mut notes, part, most, triplet),
         Fill::PhraseEnd => crate::world::fill::phrase_end(rng, &mut notes, part),
+        Fill::Bursts => crate::world::fill::bursts(rng, &mut notes, part),
     }
     notes
 }

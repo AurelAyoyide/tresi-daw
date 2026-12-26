@@ -80,9 +80,32 @@ pub fn phrase_end(rng: &mut Rng, notes: &mut Vec<Draft>, part: &Part) {
     }
 }
 
+/// Les rafales : dans chaque mesure, une (souvent) ou deux suites de trois ou quatre doubles croches collées, parties
+/// d'une place tirée et finies dans la mesure ; elles s'ajoutent aux coups tirés sans les doubler.
+pub fn bursts(rng: &mut Rng, notes: &mut Vec<Draft>, part: &Part) {
+    for bar in 0..8 {
+        let count = if chance(rng, 0.3) { 2 } else { 1 };
+        for _ in 0..count {
+            let len = if chance(rng, 0.5) { 4 } else { 3 };
+            let from = small(index(rng, 17 - len));
+            let start = f64::from(bar * 16 + from);
+            let end = start + f64::from(small(len));
+            clear(notes, start, end);
+            let mut step = start;
+            while step < end {
+                notes.push(Draft::hit(
+                    step,
+                    vel(rng, i32::from(part.weak.0), i32::from(part.strong.1)),
+                ));
+                step += 1.0;
+            }
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{phrase_end, rolls};
+    use super::{bursts, phrase_end, rolls};
     use crate::draft::Draft;
     use crate::note::TrackKey;
     use crate::world::spec::part;
@@ -149,5 +172,20 @@ mod tests {
                 .windows(2)
                 .all(|w| (w[1].step - w[0].step - 1.0).abs() > 1e-9 || w[0].v <= w[1].v)
         );
+    }
+
+    #[test]
+    fn bursts_stay_on_the_grid_and_in_their_bar() {
+        let p = part(TrackKey::Hat, [0; 16], (90, 110), (50, 70));
+        for seed in 1..200 {
+            let mut notes = Vec::new();
+            bursts(
+                &mut Rng::new(tresi_core::rng::Seed::new(seed).expect("graine")),
+                &mut notes,
+                &p,
+            );
+            assert!(notes.iter().all(|n| n.step.fract() == 0.0 && n.step < 128.0));
+            assert!(notes.len() >= 24, "au moins une rafale de trois par mesure");
+        }
     }
 }

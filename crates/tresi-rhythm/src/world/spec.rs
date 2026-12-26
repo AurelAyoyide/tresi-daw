@@ -20,6 +20,9 @@ pub enum Fill {
     },
     /// Des doubles croches sur le dernier temps des mesures 4 et 8 (fin de phrase).
     PhraseEnd,
+    /// Des rafales de trois ou quatre doubles croches collées, une ou deux par mesure, à une place tirée (la
+    /// charleston du dancehall trap).
+    Bursts,
 }
 
 /// Une piste de batterie.
