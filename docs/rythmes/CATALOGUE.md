@@ -75,15 +75,15 @@ mélodie. Pas un style de batterie à part.
 
 | # | Style | Où | Sources | État |
 | --- | --- | --- | --- | --- |
-| 35 | Reggaeton (classique des années 2000, « rich », old school, moderne) | Porto Rico, monde latin | projets FL sur `YouTube` (Crivas, CarlitosWayz12, Tainy, Servida) | 🟡 4 styles, à l'écoute |
-| 36 | Neoperreo (le perreo est la danse, pas un rythme à part) | Chili, Mexique, Espagne | Pr0d.4DF (boucles, aucune position) | 🟡 neoperreo 1, moins sûr |
+| 35 | Reggaeton (classique des années 2000, « rich », old school, moderne) | Porto Rico, monde latin | projets FL sur `YouTube` (Crivas, CarlitosWayz12, Tainy, Servida) | ✅ 4 styles |
+| 36 | Neoperreo (le perreo est la danse, pas un rythme à part) | Chili, Mexique, Espagne | Pr0d.4DF (boucles, aucune position) | ✅ neoperreo 1 (moins sûr) |
 | 37 | Dancehall (moderne, classique, McGregor, rimshot) | Jamaïque | projets FL sur `YouTube` | ✅ 4 styles |
 | 38 | **Dancehall trap** (trapdancehall, 85-105 en half-time) | Jamaïque | Jay Cactus, projet FL de l'utilisateur | ✅ dancehall trap 3 |
 | 39 | **Shatta** | Martinique | `YouTube` | ✅ shatta |
 | 40 | Afro-dancehall | Nigeria, Ghana | « BADMAN GANGSTA » (DJ Toka) | ✅ afro-dancehall 2 |
-| 41 | Moombahton (96-118) | États-Unis, Pays-Bas | Veguzzi, Retrohandz | 🟡 moombahton 2, à l'écoute |
+| 41 | Moombahton (96-118) | États-Unis, Pays-Bas | Veguzzi, Retrohandz | ✅ moombahton 2 |
 | 42 | Gengetone | Kenya | — | ⬜ |
-| 43 | Dembow dominicain (plus rapide, 120-130) | Rép. dominicaine | Veguzzi (El Alfa), Las2k, boucles WAV | 🟡 dembow 2, à l'écoute |
+| 43 | Dembow dominicain (plus rapide, 120-130) | Rép. dominicaine | Veguzzi (El Alfa), Las2k, boucles WAV | ✅ dembow 2 |
 | 44 | Reggae one drop (70-80) | Jamaïque | — | ⬜ variante lointaine |
 
 ### B2. Afro (shaker à swing, kick hors des temps), 95 à 118 BPM

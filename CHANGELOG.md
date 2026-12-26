@@ -35,6 +35,8 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 - Dancehall trap 3 : la charleston en rafales de trois ou quatre doubles croches (`Fill::Bursts`), d'après le projet
   FL de l'utilisateur.
 - Dancehall classique, génération McGregor et génération rimshot validés à l'écoute (2026-12-26).
+- Famille dembow validée à l'écoute (2026-12-26) : les quatre reggaetons, le neoperreo, le dembow dominicain et le
+  moombahton.
 - Dancehall trap 3 validé à l'écoute (2026-12-26) : le dancehall est fini.
 - Dancehall : la perc reste un ornement (3 ou 4 coups par boucle) ; dix boucles à l'écoute.
 - Dancehall 2 : le dancehall moderne (kick 0 et 10, rim 3 et 12), d'après quatre projets FL Studio ; afro-dancehall 2 :

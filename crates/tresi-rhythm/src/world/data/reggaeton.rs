@@ -56,7 +56,7 @@ pub const REGGAETON_META: Meta = Meta {
     id: "reggaeton",
     label: "reggaeton classique",
     specs: &[&crate::world::data::dembow::REGGAETON, &CLASSIC],
-    missing: "écoute de l'utilisateur ; positions de deux projets `YouTube` (Crivas, CarlitosWayz12), voir `reggaeton.rs`",
+    missing: "positions de deux projets `YouTube` (Crivas, CarlitosWayz12), voir `reggaeton.rs`",
     ..BASE
 };
 
@@ -97,7 +97,7 @@ pub const RICH_META: Meta = Meta {
     label: "reggaeton rich",
     tempo: bpm(88, 95, 102),
     specs: &[&RICH],
-    missing: "écoute de l'utilisateur ; positions de deux projets `YouTube` (Crivas, CarlitosWayz12)",
+    missing: "positions de deux projets `YouTube` (Crivas, CarlitosWayz12)",
     ..BASE
 };
 
@@ -141,7 +141,7 @@ pub const OLD_META: Meta = Meta {
     label: "reggaeton old school",
     tempo: bpm(85, 92, 100),
     specs: &[&OLD],
-    missing: "écoute de l'utilisateur ; positions de deux projets `YouTube` (Crivas, CarlitosWayz12)",
+    missing: "positions de deux projets `YouTube` (Crivas, CarlitosWayz12)",
     ..BASE
 };
 
@@ -187,6 +187,6 @@ pub const MODERN_META: Meta = Meta {
     label: "reggaeton moderne",
     tempo: bpm(80, 90, 100),
     specs: &[&MODERN],
-    missing: "écoute de l'utilisateur ; Tainy (Pitchfork), Servida Music et Crivas, voir `reggaeton.rs`",
+    missing: "Tainy (Pitchfork), Servida Music et Crivas, voir `reggaeton.rs`",
     ..BASE
 };

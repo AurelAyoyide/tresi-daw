@@ -46,8 +46,15 @@ fn every_style_has_a_unique_code_prefix_and_an_unfinished_state() {
                     | "dancehallmcgregor"
                     | "dancehallrim"
                     | "dancehalltrap"
+                    | "reggaeton"
+                    | "reggaetonrich"
+                    | "reggaetonoldschool"
+                    | "reggaetonmoderne"
+                    | "neoperreo"
+                    | "dembow"
+                    | "moombahton"
             ),
-            "{} : seuls le bouyon, le shatta et les dancehalls écoutés sont validés",
+            "{} : seuls le bouyon, le shatta, les dancehalls et la famille dembow écoutés sont validés",
             style.id()
         );
         let t = style.tempo();

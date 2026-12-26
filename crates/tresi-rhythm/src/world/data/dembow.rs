@@ -19,10 +19,10 @@ pub const BASE: Meta = Meta {
     tempo: bpm(85, 95, 105),
     feel: Feel::Normal,
     specs: &[],
-    missing: "écoute de l'utilisateur ; aucune source MIDI, les poids viennent de guides croisés",
+    missing: "aucune source MIDI, les poids viennent de guides croisés",
     doc: "docs/rythmes/DEMBOW.md",
     bass_name: "808",
-    validated_on: None,
+    validated_on: Some("2026-12-26"),
 };
 
 /// La basse du dembow : 0 et 8 toujours, le tresillo souvent.
@@ -90,7 +90,7 @@ pub const NEOPERREO_META: Meta = Meta {
     label: "neoperreo",
     tempo: bpm(88, 98, 110),
     specs: &[&NEOPERREO],
-    missing: "écoute de l'utilisateur ; aucune position relevée : les tutos (Pr0d.4DF) jouent des boucles ; dembow, charlestons de la trap, 90 BPM",
+    missing: "aucune position relevée : les tutos (Pr0d.4DF) jouent des boucles ; dembow, charlestons de la trap, 90 BPM",
     ..BASE
 };
 
@@ -124,7 +124,7 @@ pub const DOMINICANO_META: Meta = Meta {
     label: "dembow dominicain",
     tempo: bpm(110, 120, 135),
     specs: &[&DOMINICANO, &crate::world::data::dembow2::DOMINICANO2],
-    missing: "écoute de l'utilisateur ; deux projets `YouTube` (Veguzzi, Las2k) et les boucles WAV de deux packs, voir `dembow2.rs`",
+    missing: "deux projets `YouTube` (Veguzzi, Las2k) et les boucles WAV de deux packs, voir `dembow2.rs`",
     ..BASE
 };
 
@@ -152,6 +152,6 @@ pub const MOOMBAHTON_META: Meta = Meta {
     label: "moombahton",
     tempo: bpm(96, 105, 118),
     specs: &[&MOOMBAHTON, &crate::world::data::dembow2::MOOMBAHTON2],
-    missing: "écoute de l'utilisateur ; deux projets `YouTube` (Veguzzi, Retrohandz), voir `dembow2.rs`",
+    missing: "deux projets `YouTube` (Veguzzi, Retrohandz), voir `dembow2.rs`",
     ..BASE
 };
