@@ -42,3 +42,11 @@ log drum, lu sur l'image à 1 min 52, est creux : deux ou trois coups par mesure
 
 La résolution de l'image (environ 5 pixels par double croche) ne suffit pas pour relever chaque note sans doute. La
 fiche n'est donc pas changée. Elle reste plus dense que cet exemple : c'est à confirmer à l'oreille.
+
+## L'amapiano dans « 6 Afrobeat drum patterns you must know » (2026-12-26)
+
+Partie amapiano à 112 BPM (vidéo de 103 k vues), channel rack lu à 21 min 40 : trois rimshots différents sur **4, 7 et
+10** (« count two steps », un pas sur trois), kick doux sur **0, 4, 8, 12** ; shakers en boucle audio. « Amapiano is
+typically between 108 and 115 », le plus souvent 112 ou 113. <https://www.youtube.com/watch?v=QzuavrpQkz8>
+
+Cela confirme la fiche : kick à chaque temps, ligne de percussion sur 4, 7, 10 (et 12), tempo par défaut 113.
