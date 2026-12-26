@@ -30,13 +30,13 @@ fn code_and_plan_agree() {
 }
 
 #[test]
-fn only_hood_trap_and_super_trap_are_unfinished() {
+fn every_genre_is_finished() {
     let unfinished: Vec<&str> = Style::ALL
         .iter()
         .filter(|s| !s.maturity().is_finished())
         .map(|s| s.id())
         .collect();
-    assert_eq!(unfinished, ["hoodtrap", "supertrap"]);
+    assert_eq!(unfinished, Vec::<&str>::new());
 }
 
 #[test]

@@ -1,7 +1,7 @@
-# Rythmique : super trap (moteur super trap 1)
+# Rythmique : super trap (moteur super trap 4)
 
-**PAS FINIE** : moteur 1 écouté le 2026-12-26 (« ça y ressemble assez »), moteur 2 pas encore écouté. Code :
-`supertrap-2-graine-tempo-énergie-tonalité`, tempo 130 à 170 (144 par défaut). Moteur :
+**Finie le 2026-12-26** (super trap 4). Moteur 1 écouté le 2026-12-26 (« ça y ressemble assez »), puis corrigé jusqu'au moteur 4. Code :
+`supertrap-4-graine-tempo-énergie-tonalité`, tempo 130 à 170 (144 par défaut). Moteur :
 `crates/tresi-rhythm/src/styles/supertrap/`. Test : `crates/tresi-rhythm/tests/supertrap.rs`.
 
 ## La source

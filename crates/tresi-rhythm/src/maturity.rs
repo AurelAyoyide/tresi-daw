@@ -38,7 +38,7 @@ const ARRANGEMENT: &str = "arrangement (intro, refrain, crash, toms)";
 pub(crate) const fn of(style: Style) -> Maturity {
     match style {
         Style::UkDrill => Maturity::Finished {
-            validated_on: "2026-12-23",
+            validated_on: "2026-12-26",
             later: &[ARRANGEMENT, "sons intégrés pas encore validés à l'écoute"],
         },
         Style::BoomBap => Maturity::Finished {
@@ -46,23 +46,25 @@ pub(crate) const fn of(style: Style) -> Maturity {
             later: &[ARRANGEMENT, "sons intégrés réglés à l'oreille, pas mesurés"],
         },
         Style::Trap => Maturity::Finished {
-            validated_on: "2026-12-23",
+            validated_on: "2026-12-26",
+            later: &[ARRANGEMENT, "sons intégrés"],
+        },
+        Style::HoodTrap => Maturity::Finished {
+            validated_on: "2026-12-26",
             later: &[
                 ARRANGEMENT,
-                "sons intégrés",
-                "808 de la trap 5 (mesurée sur les MIDI de ProofOnTheTrack) pas encore écoutée",
+                "deux kits (JayStacksBeats, JSewell Beats), sans morceau titré",
             ],
         },
-        Style::HoodTrap => Maturity::Unfinished {
-            missing: "moteurs 1 et 2 jugés faux à l'écoute, moteur 3 proche, moteur 4 pas encore écouté ; deux kits (JayStacksBeats, JSewell Beats), sans morceau titré",
-            doc: "docs/rythmes/HOOD-TRAP.md",
-        },
-        Style::SuperTrap => Maturity::Unfinished {
-            missing: "pas encore écoutée ; un seul kit (DEMON DRUMS, sans morceau titré ni kick), reconnu à l'écoute par l'utilisateur",
-            doc: "docs/rythmes/SUPER-TRAP.md",
+        Style::SuperTrap => Maturity::Finished {
+            validated_on: "2026-12-26",
+            later: &[
+                ARRANGEMENT,
+                "un seul kit (DEMON DRUMS), sans morceau titré ni kick : le kick est supposé, accepté à l'écoute",
+            ],
         },
         Style::Rage => Maturity::Finished {
-            validated_on: "2026-12-24",
+            validated_on: "2026-12-26",
             later: &[
                 ARRANGEMENT,
                 "kick supposé (aucun des deux kits mesurés n'a de MIDI de kick), accepté à l'écoute",
