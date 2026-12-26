@@ -7,7 +7,7 @@
 
 use tresi_session::groove::Feel;
 
-use crate::note::TrackKey::{Bass808, Conga, Cowbell, Hat, Kick, OpenHat, Rim, Shaker, Snare, Tom};
+use crate::note::TrackKey::{Bass808, Conga, Cowbell, Hat, Kick, OpenHat, Perc, Rim, Shaker, Snare, Tom};
 use crate::world::data::grid::{BACKBEAT, EIGHTHS, FOUR, GHOST, LOUD, MID, SHAKER, SOFT, TRESILLO, at, plus};
 use crate::world::meta::{Meta, bpm};
 use crate::world::spec::{Bass, Part, Spec, cell, part, two};
@@ -107,13 +107,35 @@ pub const ZOUK_META: Meta = Meta {
     ..BASE
 };
 
+/// La kizomba : kick à chaque temps et sur le 14 (le 11 à la seconde mesure), rim et tom en 3 + 3 + 2 (3, 6, 11, 14 et
+/// 6, 14), charleston sur 0, 3, 6, 8, 11, 14, congas sur 1, 8, 9, 11, percussion sur 2 et 10 (Guto Keys, « Comment
+/// faire une bonne base instru kizomba », 92 BPM).
 const KIZOMBA: Spec = Spec {
-    tracks: &[Kick, Rim, Snare, Shaker, Bass808],
+    tracks: &[Kick, Rim, Tom, Hat, OpenHat, Conga, Perc, Bass808],
     parts: &[
-        part(Kick, plus(at(&[0, 6, 8], 100), &[14], 40), LOUD, MID),
-        part(Rim, plus(at(&[3, 6, 11, 14], 90), &[10], 30), MID, SOFT),
-        part(Snare, at(&[4, 12], 70), MID, SOFT),
-        part(Shaker, SHAKER, GHOST, GHOST),
+        cell(
+            Kick,
+            two(at(&[0, 4, 8, 12, 14], 100), at(&[0, 4, 8, 11, 14], 100)),
+            LOUD,
+            MID,
+        ),
+        part(Rim, plus(at(&[3, 6, 11, 14], 100), &[10], 25), MID, SOFT),
+        part(Tom, at(&[6, 14], 90), MID, SOFT),
+        part(Hat, plus(at(&[0, 3, 6, 8, 11, 14], 99), &[12], 25), SOFT, GHOST),
+        Part {
+            presence: 50,
+            ..part(OpenHat, at(&[11], 80), MID, SOFT)
+        },
+        Part {
+            vary: 40,
+            ..cell(
+                Conga,
+                two(at(&[1, 8, 9, 11], 85), plus(at(&[1, 8, 9, 11], 85), &[15], 70)),
+                MID,
+                SOFT,
+            )
+        },
+        part(Perc, at(&[2, 10], 80), SOFT, GHOST),
     ],
     bass: Bass::OnKicks { most: 6, glide: 25 },
     swing: 54,
@@ -124,8 +146,9 @@ const KIZOMBA: Spec = Spec {
 pub const KIZOMBA_META: Meta = Meta {
     id: "kizomba",
     label: "kizomba, ghetto zouk",
-    tempo: bpm(80, 88, 98),
+    tempo: bpm(80, 90, 98),
     specs: &[&KIZOMBA],
+    missing: "écoute de l'utilisateur ; positions d'un seul tuto (Guto Keys, 92 BPM)",
     bass_name: "808",
     ..BASE
 };
