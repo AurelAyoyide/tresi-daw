@@ -33,3 +33,12 @@ pour l'amapiano : c'est une basse jouée comme une percussion.
 
 L'amapiano prend le kick à chaque temps (avant : le 1 seul sûr), le rim de audio.com, la clave de Roland à la conga
 et le log drum de audio.com (la 2e mesure varie). Aucune source ne chiffre le swing : il reste à 54 %.
+
+## Le log drum vu dans un tuto YouTube (2026-12-26)
+
+**« How To Make The Perfect AmaPiano Log Drum Every Time »** (140 k vues), projet à **112 BPM**. Le piano roll du
+log drum, lu sur l'image à 1 min 52, est creux : deux ou trois coups par mesure, posés sur le 0, le 12 et le 13 (le
+0 tenu longtemps), avec quelques notes plus graves entre eux. <https://www.youtube.com/watch?v=AtZmFq8P0UI>
+
+La résolution de l'image (environ 5 pixels par double croche) ne suffit pas pour relever chaque note sans doute. La
+fiche n'est donc pas changée. Elle reste plus dense que cet exemple : c'est à confirmer à l'oreille.
