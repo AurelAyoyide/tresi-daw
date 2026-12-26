@@ -74,8 +74,12 @@ const AFROBEATS: Spec = Spec {
 pub const AFROBEATS_META: Meta = Meta {
     id: "afrobeats",
     label: "afrobeats",
-    specs: &[&AFROBEATS, &crate::world::data::afro2::AFROBEATS2],
-    missing: "écoute de l'utilisateur (version 2 : cinq projets YouTube lus image par image)",
+    specs: &[
+        &AFROBEATS,
+        &crate::world::data::afro2::AFROBEATS2,
+        &crate::world::data::afro3::AFROBEATS3,
+    ],
+    missing: "écoute de l'utilisateur (version 3 : sept projets YouTube et trois vidéos de basse ; versions 1 et 2 refusées à l'écoute)",
     ..BASE
 };
 
