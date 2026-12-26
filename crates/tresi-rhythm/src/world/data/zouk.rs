@@ -7,7 +7,7 @@
 
 use tresi_session::groove::Feel;
 
-use crate::note::TrackKey::{Bass808, Conga, Cowbell, Hat, Kick, Rim, Shaker, Snare, Tom};
+use crate::note::TrackKey::{Bass808, Conga, Cowbell, Hat, Kick, OpenHat, Rim, Shaker, Snare, Tom};
 use crate::world::data::grid::{BACKBEAT, EIGHTHS, GHOST, LOUD, MID, SHAKER, SOFT, TRESILLO, at, plus};
 use crate::world::meta::{Meta, bpm};
 use crate::world::spec::{Bass, Part, Spec, part, two};
@@ -33,19 +33,20 @@ const BASS: Bass = Bass::Own {
 };
 
 const KOMPA: Spec = Spec {
-    tracks: &[Kick, Snare, Cowbell, Shaker, Tom, Conga, Bass808],
+    tracks: &[Kick, Snare, Cowbell, Hat, OpenHat, Tom, Conga, Bass808],
     parts: &[
-        part(Kick, plus(at(&[0, 8], 100), &[6, 14], 50), LOUD, MID),
-        part(Snare, plus(at(&[12], 100), &[4, 7, 15], 30), MID, SOFT),
-        part(Cowbell, plus(at(&[0, 4, 8, 12], 100), &[2, 6, 10, 14], 60), MID, SOFT),
-        part(Shaker, SHAKER, GHOST, GHOST),
+        part(Kick, plus(at(&[0, 8], 100), &[6, 14], 40), MID, SOFT),
+        part(Snare, at(&[4, 7, 15], 25), MID, SOFT),
+        part(Cowbell, plus(at(&[0, 4, 8, 12], 100), &[3, 10], 85), MID, SOFT),
+        part(Hat, plus(at(&[0, 2, 8, 10], 99), &[3, 5, 11, 13], 70), SOFT, GHOST),
         Part {
-            vary: 50,
-            ..part(Tom, at(&[5, 10, 13, 15], 40), MID, SOFT)
+            presence: 80,
+            ..part(OpenHat, at(&[6, 14], 80), MID, SOFT)
         },
+        part(Tom, plus(at(&[12], 100), &[5, 13], 25), MID, SOFT),
         Part {
             vary: 50,
-            ..part(Conga, at(&[3, 7, 11, 14], 45), MID, SOFT)
+            ..part(Conga, plus(at(&[4, 8], 90), &[0, 6, 10, 11, 14, 15], 50), MID, SOFT)
         },
     ],
     bass: BASS,
@@ -68,7 +69,7 @@ const ZOUK: Spec = Spec {
         part(Kick, plus(at(&[0, 8], 100), &[6, 14], 40), LOUD, MID),
         part(Rim, TRESILLO, MID, SOFT),
         part(Snare, at(&[12], 90), MID, SOFT),
-        part(Hat, plus(EIGHTHS, &[3, 11], 30), SOFT, GHOST),
+        part(Hat, at(&[0, 2, 3, 5, 6, 8, 10, 11, 13, 14], 85), SOFT, GHOST),
         Part {
             presence: 70,
             ..part(Shaker, SHAKER, GHOST, GHOST)
