@@ -24,6 +24,8 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 - Bouyon validé à l'écoute (2026-12-26) : premier style du catalogue fini.
 - Shatta validé à l'écoute (2026-12-26), au 2e essai.
+- Dancehall (moderne) et afro-dancehall (« BADMAN GANGSTA ») validés à l'écoute (2026-12-26) ; trois styles pour les
+  dancehalls d'avant : `dancehallclassique`, `dancehallmcgregor`, `dancehallrim`.
 - Dancehall : la perc reste un ornement (3 ou 4 coups par boucle) ; dix boucles à l'écoute.
 - Dancehall 2 : le dancehall moderne (kick 0 et 10, rim 3 et 12), d'après quatre projets FL Studio ; afro-dancehall 2 :
   la batterie de « BADMAN GANGSTA » (97 BPM). Le test du swing suit la version du code.
