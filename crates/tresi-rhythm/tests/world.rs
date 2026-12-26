@@ -36,8 +36,8 @@ fn every_style_has_a_unique_code_prefix_and_an_unfinished_state() {
         assert!(style.id().chars().all(|c| c.is_ascii_lowercase()), "{}", style.id());
         assert_eq!(
             matches!(style.maturity(), Maturity::Finished { .. }),
-            style.id() == "bouyon",
-            "{} : seul le bouyon est validé dans le catalogue",
+            matches!(style.id(), "bouyon" | "shatta"),
+            "{} : seuls le bouyon et le shatta sont validés dans le catalogue",
             style.id()
         );
         let t = style.tempo();
