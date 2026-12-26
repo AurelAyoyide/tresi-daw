@@ -28,6 +28,8 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
   dancehalls d'avant : `dancehallclassique`, `dancehallmcgregor`, `dancehallrim`.
 - Dancehall trap 2 : kick 0, 6, 10, snare 3 et 12, charleston rare qui rebondit avec le kick et ses roulements, 808 qui
   glisse (Jay Cactus, Skillibeng, `TrackStar`).
+- Dancehall trap 3 : la charleston en rafales de trois ou quatre doubles croches (`Fill::Bursts`), d'après le projet
+  FL de l'utilisateur.
 - Dancehall : la perc reste un ornement (3 ou 4 coups par boucle) ; dix boucles à l'écoute.
 - Dancehall 2 : le dancehall moderne (kick 0 et 10, rim 3 et 12), d'après quatre projets FL Studio ; afro-dancehall 2 :
   la batterie de « BADMAN GANGSTA » (97 BPM). Le test du swing suit la version du code.
