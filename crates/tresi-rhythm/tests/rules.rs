@@ -23,6 +23,19 @@ fn loops(style: Style, versions: &[u32]) -> Vec<(String, Rhythm)> {
     out
 }
 
+/// La fiche d'un style du moteur commun, à la version de la boucle.
+fn spec(r: &Rhythm) -> Option<&'static tresi_rhythm::world::spec::Spec> {
+    match r.style {
+        Style::World(w) => Some(w.meta().spec(r.engine_version)),
+        _ => None,
+    }
+}
+
+/// Vrai si la fiche promet un kick sur le premier pas (un poids de 100).
+fn kick_on_one(r: &Rhythm) -> bool {
+    spec(r).is_none_or(|s| s.parts.iter().any(|p| p.key == TrackKey::Kick && p.steps[0] == 100))
+}
+
 fn all_loops() -> Vec<(String, Rhythm)> {
     Style::ALL
         .iter()
@@ -70,7 +83,8 @@ fn drums_play_one_note_and_only_the_bass_glides() {
 }
 
 /// Tout tombe dans les temps : chaque note part sur une subdivision du temps (double, triple ou quadruple croche,
-/// triolet, sextolet) : un multiple de 15 ticks (jusqu'à la 128e) ou de 20 (triolets et sextolets) à 480 par noire. Seul le boom bap s'en écarte, exprès : son swing
+/// triolet, sextolet) : un multiple de 15 ticks (jusqu'à la 128e) ou de 20 (triolets et sextolets) à 480 par noire. Seuls le boom bap et les styles swingués du
+/// catalogue s'en écartent, exprès : leur swing
 /// retarde régulièrement les contretemps, le décalage voulu qui reste dans les temps. Vérifié sur les moteurs
 /// actuels : les anciens codes rejouent leur boucle telle quelle.
 #[test]
@@ -78,6 +92,7 @@ fn every_note_falls_on_a_subdivision_of_the_beat() {
     for (code, r) in all_loops()
         .into_iter()
         .filter(|(_, r)| r.style != Style::BoomBap && r.engine_version == r.style.version())
+        .filter(|(_, r)| spec(r).is_none_or(|s| s.swing == 50))
     {
         for (key, track) in &r.tracks {
             for n in track {
@@ -124,13 +139,14 @@ fn bass_stays_near_the_key() {
                 n.midi
             );
         }
-        assert!(!notes(&r, TrackKey::Bass808).is_empty(), "{code} : pas de basse");
+        let has_bass = r.style.tracks(r.engine_version).contains(&TrackKey::Bass808);
+        assert_eq!(!notes(&r, TrackKey::Bass808).is_empty(), has_bass, "{code} : la basse");
     }
 }
 
 #[test]
 fn every_loop_starts_on_a_kick() {
-    for (code, r) in all_loops() {
+    for (code, r) in all_loops().into_iter().filter(|(_, r)| kick_on_one(r)) {
         assert_eq!(
             notes(&r, TrackKey::Kick).first().map(|n| n.start_tick),
             Some(0),
