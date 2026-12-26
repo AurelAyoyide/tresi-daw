@@ -4,6 +4,7 @@ mod boombap;
 mod common;
 mod drill;
 mod hoodtrap;
+mod ornament;
 mod rage;
 mod supertrap;
 mod trap;

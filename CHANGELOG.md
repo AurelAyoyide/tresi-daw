@@ -18,6 +18,8 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ### Ajouté
 
+- **Super trap 4** (`supertrap-4-…`) : la perc en ornement de fin de phrase et une ouverte au plus par cellule,
+  comme la trap 7. Les codes `supertrap-1-…` à `supertrap-3-…` rejouent leur boucle.
 - **Trap 7** (`trap-7-…`) : la charleston ouverte rare (de 0,2 à 0,4 par mesure au lieu de 1,2 à 1,9), à une
   seule place pour la boucle. À l'écoute, elle était « très très récurrente ». La perc devient un ornement : absente
   de 4 boucles sur 10, sinon de 1 à 4 coups en fin de mesure de transition, au lieu d'environ 10 par boucle. Les codes `trap-1-…` à `trap-6-…`

@@ -1,4 +1,4 @@
-//! Super trap (moteurs 1 à 3, voir `docs/rythmes/SUPER-TRAP.md` ; le moteur 2 est dans `v2.rs`, le 3 dans `v3.rs`).
+//! Super trap (moteurs 1 à 4, voir `docs/rythmes/SUPER-TRAP.md` ; les moteurs 2 à 4 sont dans `v2.rs` à `v4.rs`).
 //! Mesuré sur le kit DEMON DRUMS de `YUNGVLONESMOK`, que l'utilisateur reconnaît comme de la super trap : une 808
 //! courte qui monte en fin de cellule, une charleston très dense qui roule en sextolets et en triolets de doubles
 //! croches, le clap sur le 3, une snare de remplissage sur une phrase de 4 mesures. Le kit n'a pas de kick.
@@ -8,6 +8,7 @@ mod low;
 mod snare;
 mod v2;
 mod v3;
+mod v4;
 mod weights;
 
 use tresi_core::rng::Rng;
@@ -78,12 +79,36 @@ fn snares(rs: &mut Rng, e: f64, two: bool) -> Vec<Draft> {
     out
 }
 
+/// La charleston, l'ouverte et la perc de la boucle.
+fn highs(settings: &Settings, e: f64, rng: &dyn Fn(u32) -> Rng) -> (Vec<Draft>, Vec<Draft>, Vec<Draft>) {
+    let (mut rh, mut ro, mut rp) = (rng(0x4853), rng(0x4f53), rng(0x5053));
+    let (two, four) = (settings.version >= 2, settings.version >= 4);
+    let mut hats = hat_track(&mut rh, e, two);
+    if settings.version >= 3 {
+        v3::spread_rolls(&mut rng(0x5233), e, &mut hats);
+    }
+    let mut opens = if two {
+        v2::opens(&mut ro)
+    } else {
+        hat::opens(&mut ro, e)
+    };
+    if four {
+        opens = v4::one_open(opens);
+    }
+    let mut open_track = place(&[opens.clone(), opens]);
+    let mut perc = snare::perc(&mut rp, e);
+    if four {
+        open_track = v4::settle(&mut hats, open_track);
+        perc = crate::styles::ornament::ear_candy(&mut rng(0x5034));
+    }
+    (hats, open_track, perc)
+}
+
 /// Une boucle de super trap de 8 mesures, sept pistes.
 pub fn generate(settings: &Settings) -> Rhythm {
     let e = settings.e();
     let rng = |salt: u32| stream(settings, salt ^ 0x5354);
     let (mut rk, mut rb, mut rc, mut rs) = (rng(0x4b53), rng(0x4253), rng(0x4353), rng(0x5353));
-    let (mut rh, mut ro, mut rp) = (rng(0x4853), rng(0x4f53), rng(0x5053));
     let root = settings.root();
     let mut bass = pair(&mut rb, VARIANT_808, &mut |r| low::cell(r, e, root));
     for cell in &mut bass {
@@ -94,15 +119,7 @@ pub fn generate(settings: &Settings) -> Rhythm {
     }
     let kicks = [low::kicks(&mut rk, &bass[0]), low::kicks(&mut rk, &bass[1])];
     let two = settings.version >= 2;
-    let mut hats = hat_track(&mut rh, e, two);
-    if settings.version >= 3 {
-        v3::spread_rolls(&mut rng(0x5233), e, &mut hats);
-    }
-    let opens = if two {
-        v2::opens(&mut ro)
-    } else {
-        hat::opens(&mut ro, e)
-    };
+    let (hats, open_track, perc) = highs(settings, e, &rng);
     let clap = snare::clap(&mut rc);
     let snares = snares(&mut rs, e, two);
     let tracks = vec![
@@ -110,8 +127,8 @@ pub fn generate(settings: &Settings) -> Rhythm {
         (TrackKey::Clap, straight(place(&[clap.clone(), clap]))),
         (TrackKey::Snare, straight(snares)),
         (TrackKey::Hat, straight(hats)),
-        (TrackKey::OpenHat, straight(place(&[opens.clone(), opens]))),
-        (TrackKey::Perc, straight(snare::perc(&mut rp, e))),
+        (TrackKey::OpenHat, straight(open_track)),
+        (TrackKey::Perc, straight(perc)),
         (TrackKey::Bass808, straight(place(&bass))),
     ];
     let groove = groove(Style::SuperTrap, settings, Swing::STRAIGHT);
