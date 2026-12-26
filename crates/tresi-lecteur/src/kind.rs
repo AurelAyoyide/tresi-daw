@@ -26,6 +26,11 @@ pub enum Kind {
     /// Les effets du hood trap (impacts).
     Fx,
     Bass808,
+    Rim,
+    Shaker,
+    Conga,
+    Tom,
+    Cowbell,
     Tone(Timbre),
 }
 
@@ -41,6 +46,11 @@ impl Kind {
             "perc" => Self::Perc,
             "fx" => Self::Fx,
             "808" => Self::Bass808,
+            "rim" => Self::Rim,
+            "shaker" => Self::Shaker,
+            "conga" => Self::Conga,
+            "tom" => Self::Tom,
+            "cowbell" => Self::Cowbell,
             "basse" => Self::Tone(Timbre::Bass),
             "nappe" => Self::Tone(Timbre::Pad),
             "arpege" | "contre-melodie" => Self::Tone(Timbre::Pluck),
@@ -49,8 +59,8 @@ impl Kind {
     }
 
     /// Les dossiers d'échantillons à essayer, dans l'ordre, sous le dossier `Packs` de FL Studio ; aucun pour le
-    /// synthé. Le boom bap prend d'abord le kit boom bap de Clark Audio. Les dossiers `Drums` de FL Studio ne servent
-    /// pas : leurs WAV sont compressés en Ogg Vorbis, illisibles ici.
+    /// synthé. Le boom bap prend d'abord le kit boom bap de Clark Audio. Après `#`, un mot que le nom du fichier doit
+    /// contenir (le pack Caraïbes range tous ses sons dans un seul dossier par genre).
     pub const fn folders(self, boom_bap: bool) -> &'static [&'static str] {
         match (self, boom_bap) {
             (Self::Kick, true) => &["Clark Audio - Boom Bap Drum Kit/Drum Hits/Kicks", "Aurel kits/KICKS"],
@@ -71,6 +81,26 @@ impl Kind {
             (Self::Perc, _) => &["Aurel kits/PERCS"],
             (Self::Fx, _) => &["Aurel kits/RISER_FX", "Aurel kits/PERCS"],
             (Self::Bass808, _) => &["Aurel kits/808s"],
+            (Self::Rim, _) => &[
+                "FREE_Caribbean_Drum_Starter_Pack_Mandragonbeat/03_Shatta#rim",
+                "Aurel kits/PERCS",
+            ],
+            (Self::Shaker, _) => &[
+                "FREE_Caribbean_Drum_Starter_Pack_Mandragonbeat/02_Kompa#shaker",
+                "Drums/Percussion#cabasa",
+            ],
+            (Self::Conga, _) => &[
+                "FREE_Caribbean_Drum_Starter_Pack_Mandragonbeat/02_Kompa#conga",
+                "Drums/Percussion#conga",
+            ],
+            (Self::Tom, _) => &[
+                "FREE_Caribbean_Drum_Starter_Pack_Mandragonbeat/02_Kompa#tom",
+                "Drums/Toms",
+            ],
+            (Self::Cowbell, _) => &[
+                "FREE_Caribbean_Drum_Starter_Pack_Mandragonbeat/02_Kompa#cow",
+                "Drums/Percussion#cowbell",
+            ],
             (Self::Tone(_), _) => &[],
         }
     }
