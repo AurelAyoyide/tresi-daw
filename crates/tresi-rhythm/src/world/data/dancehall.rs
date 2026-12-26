@@ -100,34 +100,29 @@ pub const TRAP_META: Meta = Meta {
 
 /// Le shatta : le dancehall de Martinique, kick lourd et sec, snare et rim en 3 + 3 + 2, 808 qui glisse, percussions
 /// courtes.
+/// Le shatta d'après la liste de contrôle de Mandragonbeat : le kick cassé en 3 + 3 + 2 (pas 0, 6, 12), la snare sur
+/// le 3, le rim sec qui répond au kick, des roulements de charleston en triolets, de courtes percussions entre les
+/// kicks.
 const SHATTA: Spec = Spec {
     tracks: &[Kick, Snare, Rim, Hat, Perc, Bass808],
     parts: &[
-        part(
-            Kick,
-            [100, 0, 0, 30, 0, 0, 70, 0, 100, 0, 0, 30, 0, 0, 45, 0],
-            LOUD,
-            MID,
-        ),
+        part(Kick, [100, 0, 0, 0, 0, 0, 85, 0, 0, 0, 30, 0, 70, 0, 0, 0], LOUD, MID),
         Part {
             fill: Fill::PhraseEnd,
-            ..part(Snare, plus(at(&[3, 6, 11, 14], 90), &[12], 30), LOUD, SOFT)
+            ..part(Snare, plus(at(&[8], 100), &[14], 20), LOUD, SOFT)
         },
         Part {
             vary: 50,
-            ..part(Rim, at(&[2, 5, 9, 10, 13], 40), MID, GHOST)
+            ..part(Rim, at(&[3, 9, 11, 15], 45), MID, GHOST)
         },
         Part {
-            fill: Fill::Rolls {
-                most: 2,
-                triplet: false,
-            },
-            ..part(Hat, plus(EIGHTHS, &[3, 7, 11, 15], 35), MID, SOFT)
+            fill: Fill::Rolls { most: 3, triplet: true },
+            ..part(Hat, plus(EIGHTHS, &[3, 7, 11, 15], 25), MID, SOFT)
         },
         Part {
             presence: 65,
             vary: 50,
-            ..part(Perc, at(&[7, 10, 15], 30), MID, SOFT)
+            ..part(Perc, at(&[2, 4, 10], 30), MID, SOFT)
         },
     ],
     bass: Bass::OnKicks { most: 5, glide: 30 },
@@ -139,8 +134,10 @@ const SHATTA: Spec = Spec {
 pub const SHATTA_META: Meta = Meta {
     id: "shatta",
     label: "shatta",
-    tempo: bpm(90, 100, 130),
+    tempo: bpm(88, 100, 110),
+    feel: Feel::HalfTime,
     specs: &[&SHATTA],
+    missing: "écoute de l'utilisateur ; positions de guides de producteurs (Mandragonbeat), aucun MIDI",
     ..BASE
 };
 
