@@ -7,7 +7,7 @@ kick qui joue le 1 et le 3. Moteur commun, fiches dans `crates/tresi-rhythm/src/
 | --- | --- | --- | --- |
 | Dancehall | `dancehall-1-…` | 88 à 112 (100) | kick 1 et 3, croche pointée (pas 6) ; snare en 3 + 3 + 2 ; rim ; un léger swing |
 | Dancehall trap | `dancehalltrap-1-…` | 85 à 108 (96) | la snare du dancehall, les charlestons de la trap (2 à 3 roulements en triolets), une 808 qui glisse |
-| Shatta | `shatta-1-…` | 88 à 110 (100) | le dancehall de Martinique, à mi-vitesse : kick cassé en 3 + 3 + 2 (0, 6, 12), snare sur le 3, rim sec qui répond au kick, roulements en triolets, 808 qui glisse |
+| Shatta (**fini** le 2026-12-26) | `shatta-1-…` | 92 à 110 (100) | le dancehall de Martinique : charleston sur la cellule 3 + 3 + 2, snare sur 3, 11 et 14, kick sur le 1, le 3 et le 4, rim sec sur 6 et 14, cloche, shaker, 808 courte |
 | Afro-dancehall | `afrodancehall-1-…` | 92 à 112 (102) | la snare du dancehall sur le shaker et les congas de l'afrobeats |
 | Gengetone | `gengetone-1-…` | 95 à 115 (104) | le dancehall de Nairobi, clap sur le 2 et le 4 |
 | Reggae one drop | `reggae-1-…` | 66 à 90 (76) | kick et rim ensemble sur le 3 seulement, charleston en croches swinguées |
@@ -74,6 +74,14 @@ roulement de charleston en triolets parti du pas 10 effaçait l'accent du pas 11
 triolets à côté (l'accent manquait dans 11 % des mesures). Un roulement ne retire plus un coup sûr qu'il ne rejoue pas
 (`world/fill.rs`) ; aucun autre genre ne change. Aussi : plus de kick sur le 2e temps (le tuto le dit, l'utilisateur
 aussi), basse plus courte (trois doubles croches au plus) et moins glissée (15 % au lieu de 30).
+
+## Le shatta validé à l'écoute (2026-12-26)
+
+Au 2e essai : « ça fait très shatta ». Les pièces de toutes les sources y sont : kick (1, 3, 4), snare (3, 11, 14),
+charleston sur la cellule 3 + 3 + 2 et ses roulements en triolets, cloche, slap joué au rim, shaker, basse courte.
+Aucune source ne met de clap. Restent hors batterie : les accords de clavinet sur 6 et 14 (la mélodie, mise de côté) et
+la couche qui double la snare (un choix de son, pas de rythme). Il reste l'arrangement et les sons du kit shatta
+(kick, snare, charleston) dans le lecteur.
 
 ## Un tuto vidéo de dancehall, en désaccord (2026-12-26)
 

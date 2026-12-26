@@ -155,7 +155,8 @@ pub const SHATTA_META: Meta = Meta {
     label: "shatta",
     tempo: bpm(92, 100, 110),
     specs: &[&SHATTA],
-    missing: "écoute de l'utilisateur ; positions relevées dans deux tutos (SKT KOSMO, SHATTA BLAIZ FAYAH), aucun MIDI",
+    missing: "positions relevées dans deux tutos (SKT KOSMO, SHATTA BLAIZ FAYAH), aucun MIDI",
+    validated_on: Some("2026-12-26"),
     ..BASE
 };
 
