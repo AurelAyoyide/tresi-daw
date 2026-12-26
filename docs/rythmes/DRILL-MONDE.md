@@ -29,3 +29,10 @@ Moteur commun, fiches dans `crates/tresi-rhythm/src/world/data/drillvar.rs`. La 
   contre-snares de New York.
 
 Les fiches `nydrill` et `sexydrill` gardent leurs poids : SYFER les confirme.
+
+## La snare : le 3, puis le 4 (2026-12-26)
+
+Trois sources s'accordent : la snare tombe sur le 3 de la première mesure et sur le 4 de la seconde. Ce sont « Main
+Snares » de SYFER (55 % puis 54 %), « JACKBOYS, Pop Smoke & Travis Scott - GATTI » et « Pop Smoke - Dior » du kit
+Billboard (le 3, puis le 4), et la sexy drill mesurée. La drill de New York et l'afro-drill passent de « le 3 deux fois »
+à « le 3 puis le 4 ». Les kicks de Pop Smoke confirment aussi le 1 de la 1re mesure et le 3 de la 2e.
