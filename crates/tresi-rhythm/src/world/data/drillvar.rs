@@ -78,7 +78,12 @@ pub const NY_META: Meta = Meta {
 const SEXY: Spec = Spec {
     tracks: &[Kick, Snare, Perc, Hat, Bass808],
     parts: &[
-        cell(Kick, two(at(&[0, 10, 12], 85), at(&[8, 11, 14], 75)), LOUD, MID),
+        cell(
+            Kick,
+            two(plus(at(&[0], 100), &[10, 12], 85), at(&[8, 11, 14], 75)),
+            LOUD,
+            MID,
+        ),
         cell(Snare, two(at(&[8], 100), at(&[12], 100)), LOUD, MID),
         Part {
             vary: 50,
