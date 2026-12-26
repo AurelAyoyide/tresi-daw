@@ -82,7 +82,7 @@ impl Style {
     /// Le style d'un préfixe de code.
     #[must_use]
     pub fn from_prefix(prefix: &str) -> Option<Self> {
-        Self::ALL.into_iter().find(|s| s.id() == prefix)
+        Self::ALL.iter().copied().find(|s| s.id() == prefix)
     }
 
     /// Nom du style dans les messages d'erreur de tempo.

@@ -114,6 +114,15 @@ pub const fn part(key: TrackKey, bar: [u8; 16], strong: (u8, u8), weak: (u8, u8)
     }
 }
 
+/// Une piste sans remplissage, toujours présente, dont la cellule a deux mesures différentes.
+#[must_use]
+pub const fn cell(key: TrackKey, steps: [u8; 32], strong: (u8, u8), weak: (u8, u8)) -> Part {
+    Part {
+        steps,
+        ..part(key, [0; 16], strong, weak)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::{part, two};
