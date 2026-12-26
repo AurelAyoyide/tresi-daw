@@ -16,6 +16,9 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- Afroswing 3, aussi le « bounce » nigérian : refait sur cinq projets (dont « Last Last » par son producteur et
+  un tuto J Hus), basse comprise ; kick 0 et 6, rim 3 et 12, charleston rare, droit (le swing du moteur retardait le
+  kick du 6) et une basse à elle (la 808 de la version 2 jouait sous chaque kick, toujours la même note) ; 100 BPM.
 - Afrobeats 4 : shaker dense dont la croche du milieu part en avance, comme dans cinq projets ; droit (le swing
   retardait cette croche). Une piste du moteur commun peut avancer ou retarder une double croche du temps ; un coup
   seul hors de la grille n'est plus un roulement pour le contrôleur.
