@@ -48,8 +48,6 @@ fn every_style_has_a_unique_code_prefix_and_an_unfinished_state() {
                     | "dancehalltrap"
                     | "reggaeton"
                     | "reggaetonrich"
-                    | "reggaetonoldschool"
-                    | "reggaetonmoderne"
                     | "neoperreo"
                     | "dembow"
                     | "moombahton"
