@@ -282,14 +282,26 @@ liste (coupé-décalé 49, afroswing 47, afro trap 48, bouyon 91) ; le mélange,
 | --- | --- | --- | --- | --- |
 | 142 | Afro-pop française (Aya Nakamura ; Theodora : bouyon, afro, hyperpop) | France | — | ⬜ |
 
+## G. Brésil, ce qui manquait (ajouté le 2026-12-26)
+
+Le Brésil avait déjà le funk (B8) et ses musiques de groupe (C) ; il manquait trois genres très écoutés là-bas, et le
+brega funk, déjà dans le moteur commun (`bregafunk`), n'avait pas sa ligne.
+
+| # | Style | Où | Sources | État |
+| --- | --- | --- | --- | --- |
+| 143 | Brega funk (Recife) | Pernambouc | — | 🟡 dans le moteur commun, PAS FINI |
+| 144 | Trap brasileiro (Matuê, Teto, L7nnon) | Brésil | — | ⬜ trap |
+| 145 | Pagodão baiano (pagode de Bahia, plus rapide que celui de Rio) | Bahia | — | ⬜ |
+| 146 | Arrocha | Nord-Est du Brésil | — | ⬜ |
+
 ## Le compte
 
-- **142 styles** dans cette liste (122, puis 13 du rap et de la pop des États-Unis, 6 du rock et l'afro-pop
-  française). Elle n'est pas exhaustive au sens strict : Spotify compte des milliers de genres.
+- **146 styles** dans cette liste (122, puis 13 du rap et de la pop des États-Unis, 6 du rock, l'afro-pop
+  française et 4 du Brésil). Elle n'est pas exhaustive au sens strict : Spotify compte des milliers de genres.
   Mais les autres sont des cousins de ceux-ci (une langue ou une scène de plus, le même rythme).
 - **Environ 20 moteurs** de batterie électronique (3 qui existent, 14 nouveaux de B1 à B14, plus 3 qui pourraient
   devenir des moteurs à part : dembow dominicain, hardstyle, footwork), et **environ 10 moteurs de groupe** (partie C).
-- Fait : **15 lignes sur 142** validées à l'écoute, et **98 styles PAS FINIS** dans le moteur commun (ci-dessous).
+- Fait : **15 lignes sur 146** validées à l'écoute, et **98 styles PAS FINIS** dans le moteur commun (ci-dessous).
 
 ## Où en est chaque style (nuit du 26 décembre 2026)
 
