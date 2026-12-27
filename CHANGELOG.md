@@ -16,6 +16,7 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **G-funk des années 90 validé à l'écoute** (`gfunk-2`, 2026-12-27).
 - **West Coast des années 2000 validée à l'écoute** (`compton-2`, 2026-12-27) et renommée à l'affichage « West Coast
   des années 2000 (son Dr. Dre, The Game, 50 Cent) » : « Compton » était le nom du dossier du kit, pas un genre. Le
   préfixe de code `compton-` ne change pas, les codes donnés rejouent leur boucle.
