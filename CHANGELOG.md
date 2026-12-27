@@ -16,6 +16,12 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- La grammaire de l'harmonie dans `tresi-theory` (module `grammar`) : fonction des accords et chiffrage romain,
+  cadences (parfaite, plagale, modale, rompue, demi-cadence), dominantes et sensibles secondaires, ii–V vers un
+  accord, substitution tritonique, accords relatifs, échange modal, renversements et basse la plus conjointe,
+  accords de passage (I – I/3 – IV, I – ♯I°7 – ii), relance de fin de boucle, tension d'un accord et rôle d'une note,
+  courbe de tension d'une phrase, quintes et octaves parallèles, sensible qui monte ; drop 2, drop 3 et accords
+  « shell » dans `voicing`. Aucun moteur ne s'en sert encore : la sortie des boucles ne change pas.
 - Drills de New York, sexy, de Chicago et afro-drill validées à l'écoute le 2026-12-27 (version 2). L'oreille
   trouve la New York et la sexy pauvres en éléments, la Chicago proche de la trap, l'afro-drill africaine par ses
   percussions.

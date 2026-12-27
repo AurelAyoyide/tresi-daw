@@ -7,11 +7,15 @@
 //! - [`pc_set`] : un ensemble de classes de hauteur ;
 //! - [`scale`] : les 52 gammes et modes, et ce qu'on lit dedans (degrés, notes d'une plage) ;
 //! - [`chord`] : les qualités d'accord, leur dictionnaire et les accords construits sur un degré ;
-//! - [`voicing`] : la conduite des voix, la résolution de la septième et le registre de l'accompagnement ;
+//! - [`voicing`] : la conduite des voix, la résolution de la septième, le registre de l'accompagnement, le drop 2 et
+//!   les accords « shell » ;
+//! - [`grammar`] : la grammaire de l'harmonie (fonctions, cadences, dominantes secondaires, substitutions,
+//!   renversements, accords de passage, relance, tension, contrepoint) ;
 //! - [`error`] : les refus.
 
 pub mod chord;
 pub mod error;
+pub mod grammar;
 pub mod pc_set;
 pub mod pitch;
 pub mod scale;

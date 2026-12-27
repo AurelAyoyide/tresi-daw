@@ -1,10 +1,12 @@
 //! La disposition des accords : conduite des voix d'un accord au suivant, résolution de la septième, registre de
-//! l'accompagnement.
+//! l'accompagnement, dispositions ouvertes (drop 2, drop 3) et accords « shell ».
 
+mod drop;
 mod leading;
 mod register;
 mod seventh;
 
+pub use drop::{drop2, drop3, shell};
 pub use leading::{MAX_VOICES, minimum_movement};
 pub use register::fit_register;
 pub use seventh::resolve_seventh;
