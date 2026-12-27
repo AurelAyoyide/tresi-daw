@@ -170,3 +170,79 @@ mesure d'avant (la drill 4 et les styles validés sont du même ordre).
 Ce qui reste incertain (environ 80 %, pas 95) : la seconde caisse claire (28 ou 30, deux sources chacun) ; la 808,
 lue dans deux projets seulement ; l'influence afro, laissée de côté (le style `afrodrill` existe). La mélodie, les
 chœurs et les violons qui font l'essentiel de la différence ne sont pas du ressort de la batterie.
+
+## Les drills hors du Royaume-Uni, version 2 (2026-12-27)
+
+Fiches dans `crates/tresi-rhythm/src/world/data/drillvar2.rs` (les versions 1 restent dans `drillvar.rs` et leurs
+codes rejouent toujours la même boucle). Projets de producteurs lus sur YouTube, case par case (rien recopié,
+rien téléchargé). Cellule de 32 pas : 0 à 15 pour la 1re mesure, 16 à 31 pour la 2e.
+
+### Drill de New York (`nydrill-2-…`, 138 à 152 BPM, 144)
+
+| Source | Caisse claire | Kick | Charleston | Le reste |
+| --- | --- | --- | --- | --- |
+| Jay Cactus, « NY drill pour Fivio Foreign et Pop Smoke » (161 k, 143 BPM) | 8, 28 | 0, 3, 12, puis 0 | non lue | deux pistes de contre-snares (8, 17, 25, 28) ; 808 sur les basses du piano, qui glisse « dans elle-même » |
+| Prod. JG, « bases de la drill NY/UK » (66 k, 145 BPM) | 8, 28 | 0, 20, puis 0, 20, 24, 28 | « deux sautées, une posée » | 808 sur les kicks (0, 20, 24) et croches en fin de phrase |
+| JSewell, percussions de drill (12 k) | 8, puis juste avant la fin de la 2e mesure | — | 0, 3, 6, 8 par demi-mesure | une seconde snare « juste avant la snare » |
+
+La version 2 garde le kick rare et la 808 qui glisse des mesures de kits (HELLSCAPE, LEGION, SYFER) et change : la
+charleston en 3 + 3 + 2 (0, 3, 6, 8, 11, 14) au lieu de 0, 3, 6, 10, 12 ; des contre-snares moins serrées
+(absentes d'une boucle sur sept, 1 à 2 coups par mesure, une juste avant la snare). Certitude : ~90 %.
+
+### Sexy drill (`sexydrill-2-…`, 138 à 160 BPM, 150)
+
+| Source | Ce qui est lu |
+| --- | --- |
+| Jay Cactus et Lifestyle, « pour Cash Cobain » (60 k) | pas de kick dans cette partie (« les percs font office de kick ») ; charleston 0, 3, 6, 8 puis 0, 3, 6, 8, 11, 14 ; rim 8 ; perc 0, 24, 27, 30 ; « deux snaps » au milieu pour le rebond |
+| SlipperyHaze, « sexy drill de A à Z » (52 k, 158 BPM) | clap 8, 28 et un clap d'accent doux 14 ; le « stomp » fait le kick (0, 12, puis 24) ; la « basse sexy drill » tenue sur les fondamentales, des trous remplis de « spins » ; crash et charleston ouverte |
+| Jay Cactus, « pour Ice Spice et Cash Cobain » (105 k) | « spins » 0, 6, 12 puis 2, 4, 8 ; contre-snare « avec parcimonie » ; perc toutes les 8 mesures ; « deux kicks sur les premières » |
+
+Version 2 : stomp à la place du kick (absent d'une boucle sur cinq, 0 et 12 dans la 1re mesure) ; clap 8 puis 28
+avec un accent doux sur 14 ; « spins » sur la piste perc (0, 6, 12 puis 2, 4, 8) ; charleston 0, 3, 6, 8 avec un
+trou en 1re mesure, 3 + 3 + 2 en 2e ; basse longue (8 pas) qui glisse peu. Tempo plus haut (150, contre 145).
+Certitude : ~85 % (le tempo varie de 145 à 158, les « spins » ne sont lus que chez deux sources).
+
+### Drill de Chicago (`chicagodrill-2-…`, 120 à 160 BPM, 135)
+
+| Source | Caisse claire / clap | Kick | Charleston | Le reste |
+| --- | --- | --- | --- | --- |
+| Young Chop, LANDR Sessions (210 k, 160 BPM) | clap 8, 24 ; snare 2, 18 | non lu | croches, un trou | 808 en notes courtes qui bougent |
+| Young Chop, « Bang Bang O Block » (143 k, 122 BPM) | clap 8, 24 | non lu (petit) | dense, roulements | cloche 0, 8, 16, 24 ; crash 0 |
+| Jay Cactus, « pour Chief Keef » (116 k, « 126 à 140 ») | 8, 24 et 18 ; contre-snares 14, 22, 28, 30 | 0, 10, 12, 20 | « une case sur deux » et « de gros roulements » | crash « Lex Luger » 0, 12, 24 ; 808 « presque tout le temps », quelques glissés |
+
+Trois sources sur trois : la caisse claire tombe sur le 3 de **chaque** mesure (pas de décalage au 4 comme à
+Londres). Version 2 : snare 8 et 24, snare d'appel sur le pas 2 (surtout en 2e mesure), contre-snares douces ;
+kick 0, 10, 12 puis 4 ; charleston en croches, deux ou trois roulements en triolets ; crash 0, 12, 24 sur la piste
+perc ; 808 longue (12 pas au plus). Certitude : ~90 % pour la batterie, ~70 % pour la 808.
+
+### Afro-drill / Asakaa (`afrodrill-2-…`, 138 à 150 BPM, 144)
+
+| Source | Ce qui est lu |
+| --- | --- |
+| Jay Cactus, « afro-drill, tout est dans les percussions » (62 k, 140 BPM) | bongo 0, 3 ; bongo 2 6, 14 ; congas 7, 8, 10, 12 ; un kick « avec un avant » ; un rim principal doublé ; 808 simple qui glisse « dans elle-même » en fin de phrase |
+| Jay Cactus, afro-drill (51 k, 145 BPM) | kick 0, 10 puis 10 ; perc 3, 6 puis 6 ; rim 12 puis 14 ; « pas beaucoup de charleston, surtout des percussions » ; 808 dans certaines parties seulement |
+
+Version 2 : kick 0, 10 puis 10 ; perc (bongos) 0, 3, 6, 14 dans chaque mesure ; congas 7, 10, 12, 15 ; charleston
+rare (absente de 4 boucles sur 10) ; sans swing (règle afro) ; 808 simple. La caisse claire reste celle de la
+drill (8 puis 28) : une seule source la met ailleurs (12 puis 30). **Sources minces** (deux vidéos du même
+producteur ; les tutos ghanéens trouvés ont moins de 3 000 vues ; le remake de « Second Sermon » ne montre pas le
+projet). Certitude : ~75 %.
+
+### Mesures sur 300 boucles
+
+Aucun défaut du contrôleur pour les quatre. Par boucle de 8 mesures : New York kick 13, caisse claire 8,
+charleston 54, perc 10 (présente dans 258 boucles), 808 12 ; sexy drill kick 6 (237), caisse claire 10,
+charleston 48, perc 8 (213), basse 9 ; Chicago kick 13, caisse claire 14, charleston 70, crash 3 (189), 808 13 ;
+afro-drill kick 10, perc 20, congas 15, charleston 19 (186), 808 7. Mesures répétées : 19 à 22 %.
+
+### Traits mélodiques vus dans les tutos (pour le futur moteur de mélodie, rien de fait)
+
+- **New York** : orchestral et sombre (cordes tenues, piano grave doublé, violons, mellotron, chœurs, une voix
+  solo), accords trouvés à l'oreille sans gamme fixe, peu de notes ; la 808 porte l'harmonie (sur les basses du piano).
+- **Sexy drill** : accords R&B (septièmes, neuvièmes, renversements, plaqués « grattés »), piano électrique (DX7,
+  Rhodes), nappes, orgue, cordes qui tiennent la fondamentale, voix hachées en effet « téléphone » ; souvent en mineur
+  (do, fa).
+- **Chicago** : nappes Nexus, piano à queue simple, cloches qui suivent la suite d'accords, un lead de dance d'une
+  note, sombre ; mineur (ré♯) ; boucles de piano chez Young Chop, flûte.
+- **Afro-drill** : mélodie simple et accrocheuse (cuivres de mellotron, mallets, guitare électrique claire, flûte,
+  cordes ethniques), voix africaines en nappe ; autour du mi, couleur « arabe » ou diminuée.
