@@ -2,17 +2,34 @@
 
 Un shaker qui balance, un rim ou une charleston sur le tresillo, des congas dans les trous. Moteur commun, fiches
 dans `crates/tresi-rhythm/src/world/data/afro.rs` (versions 1), `afro2.rs` (versions 2 et afro-pop française),
-`afro3.rs` (afrobeats 3 et 4), `afro4.rs` (afroswing 3) et `afro5.rs` (afro trap 3).
+`afro3.rs` (afrobeats 3 et 4), `afro4.rs` (afroswing 3), `afro5.rs` (afro trap 3) et `afro6.rs` (afrobeats classique).
 
 | Style | Code | Tempo | Ce qui le distingue |
 | --- | --- | --- | --- |
 | Afrobeats | `afrobeats-4-…` | 95 à 118 (100) | kick à chaque temps, rim sur 0, 3, 6, 8, 11, 14, congas sur 6 et 14, percs sur 2 et 10 qui esquivent le kick, shaker dense (trois doubles croches par temps) dont la croche du milieu part en avance ; ni clap, ni caisse claire, ni charleston ; une 808 aérée |
 | Afroswing (et le « bounce » nigérian) | `afroswing-3-…` | 88 à 112 (100) | kick 0 et 6 (10 parfois, 14 dans la seconde mesure), rim sur 3 et 12, clap sur le 4 dans 6 boucles sur 10, charleston rare (0, 6, 10, 14) et un ou deux roulements, charleston ouverte sur le 10 de la seconde mesure, shaker 10 et 11, percs 1, 7, 8, 14 ; droit ; basse longue au 1, reprises au 6 et au 14 |
 | Afro trap | `afrotrap-3-…` | 95 à 130 (122) | plus rapide (MHD), kick à chaque temps (11 et 14 en fin de phrase), clap sur la clave 3, 6, 10, 12 (0 souvent), shaker toujours là (2, 3, 6, 7…), bambou sur les contretemps 2, 6, 10, 14, charleston en croches dans 6 boucles sur 10, sans roulements ; basse rare et longue |
+| Afrobeats classique | `afrobeatsclassique-1-…` | 95 à 112 (102) | 2014-2018 (« Fall », « Ojuelegba », « Pana ») : clap empilé sur la clave 0, 3, 6, 10, 12, kick 0 et 12 (6 et 10 souvent), shaker serré, ouverte sur 6, bongo 6 et 14 ; basse tenue par demi-mesure |
 | Afro-pop française | `afropop-1-…` | 85 à 100 (92) | plus lente, kick à chaque temps, charleston sur le tresillo (3 et 6 sûrs), clap sur le 4, rimshot doux ; moins sûre |
 | Azonto | `azonto-1-…` | 110 à 128 (120) | afro-pop ghanéen : snare sur le 2 et le 4, toms qui répondent (pas encore relevé) |
 | Bongo flava | `bongoflava-1-…` | 90 à 108 (98) | plus lent et plus doux, rim syncopé (pas encore relevé) |
 | Champeta | `champeta-1-…` | 105 à 125 (115) | soukous de Carthagène : kick 1 et 3, snare 2 et 4, toms en contretemps (pas encore relevé) |
+
+## L'afrobeats classique (2026-12-27)
+
+L'utilisateur a comparé l'afrobeats 4 à « Fall », « Ojuelegba », « Pana » et « Leg Over » : « pas la même technique,
+le clap domine ». C'est juste : l'afrobeats 4 suit l'afrobeats récent (« Calm Down », rim et kick à chaque temps),
+ces morceaux sont de 2014-2018. D'où un style à part, `afrobeatsclassique` (`afro6.rs`). Trois remakes lus :
+
+| Source | Vues | Ce qu'elle montre |
+| --- | --- | --- |
+| « Fall » (Davido), Carlos A. Denkey, `7LrIN6ucuSg`, 104 BPM | 129 k | clap et caisse claire empilés sur 0, 3, 6, 10, 12 ; kick 0 et 12 ; charleston rare 5, 7, 8 (10, 12 en mesure 2) |
+| « Ojuelegba » (Wizkid), iafrobeatz, `cdmEjhB0hJ4`, 100 BPM | 15 k | kick à chaque temps ; caisse claire 3, 10 (1 en mesure 2) ; bongo 6, 14 ; ouverte 0, 4 ; trois shakers ; basse à la guitare, une note tenue par demi-mesure |
+| « Pana » (Tekno), Emerald Pinot, `OjyidFg-nio`, 100 BPM | 3,7 k | kick 0, 6, 10, 12 ; clap, « tak » et une perc empilés sur 0, 3, 6, 10, 12 ; shaker à chaque double croche ; ouverte 6 |
+
+« Leg Over » (DavidAcekeyz, 33 k) et « Come Closer » (28 k) n'ont pas pu être lus : un motif par instrument, sans
+grille visible. Le kick « à chaque temps » d'« Ojuelegba » n'est pas repris : il rapproche de l'afrobeats 4.
+Contrôle de 300 boucles à 102 BPM : aucun défaut, rien hors grille, 29 % de mesures répétées.
 
 ## L'afro trap 3 (2026-12-27)
 

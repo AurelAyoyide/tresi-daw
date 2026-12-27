@@ -5,6 +5,7 @@ pub mod afro2;
 pub mod afro3;
 pub mod afro4;
 pub mod afro5;
+pub mod afro6;
 pub mod asie;
 pub mod band;
 pub mod brasil;
