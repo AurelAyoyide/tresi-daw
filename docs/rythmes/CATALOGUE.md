@@ -63,9 +63,9 @@ mélodie. Pas un style de batterie à part.
 | --- | --- | --- | --- | --- |
 | 26 | Boom bap | New York | Clark Audio, dopesonix (100 classiques) | ✅ boom bap 2 |
 | 27 | **Rap des années 2000** (à la Pharrell, Neptunes) | États-Unis | Fxel « 2000s » (5, 88-105 BPM), OBSIDIAN « 2000s » (53 mélodies : guitare, cordes) | 🟡 |
-| 28 | **West Coast des années 2000** (Compton) | Los Angeles | IMPERIUM II « COMPTON 2000s » (20 batteries et 808) | 🟡 |
+| 28 | **West Coast des années 2000** (son Dr. Dre, The Game, 50 Cent ; code `compton-`) | Los Angeles | IMPERIUM II « COMPTON 2000s » (20 batteries et 808), Jay Cactus | ✅ validée le 2026-12-27 (`compton-2`) |
 | 29 | West Coast d'aujourd'hui (Larry June, Shoreline Mafia) | Californie | Fxel « West Coast » (5, 87-122 BPM) | 🟡 |
-| 30 | G-funk des années 90 | Californie | guides écrits, voir la fiche | 🟡 `gfunk`, PAS FINI (fait d'après des guides écrits ; YouTube) |
+| 30 | G-funk des années 90 | Californie | guides écrits, puis trois tutos YouTube (`BroBeatzTV`, Servida, `IIInfinite`) | 🟡 `gfunk-2`, PAS FINI (en attente d'écoute) |
 | 31 | Hyphy (Bay Area) | Californie | guides écrits, voir la fiche | 🟡 `hyphy`, PAS FINI (fait d'après des guides écrits) |
 | 32 | Lo-fi | monde | guides écrits, voir la fiche | 🟡 `lofi`, PAS FINI (fait d'après des guides écrits) |
 | 33 | Jazz rap, new jazz | monde | mayze « newjazz » (accords) | 🟡 accords seulement |

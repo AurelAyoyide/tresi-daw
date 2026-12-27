@@ -121,15 +121,16 @@ const COMPTON: Spec = Spec {
     degrees: &[0, 0, 7, 5, 3],
 };
 
-/// La West Coast des années 2000 (Compton).
+/// La West Coast des années 2000, le son de Dr. Dre et de The Game. Le préfixe de code reste `compton-` (le nom
+/// du dossier du kit) pour que les codes déjà donnés rejouent leur boucle ; le nom affiché est le vrai nom du son.
 pub const COMPTON_META: Meta = Meta {
     id: "compton",
-    label: "West Coast des années 2000",
+    label: "West Coast des années 2000 (son Dr. Dre, The Game, 50 Cent)",
     tempo: bpm(90, 97, 104),
-    missing: "écoute de l'utilisateur ; poids mesurés sur un kit, à confirmer à l'oreille",
+    missing: "validée à l'écoute le 2026-12-27 sur la foi des sources (un seul kit) ; charleston en croches à trancher",
     specs: &[&COMPTON, &crate::world::data::hiphop2::COMPTON2],
     bass_name: "808",
-    validated_on: None,
+    validated_on: Some("2026-12-27"),
     ..BASE
 };
 
@@ -192,8 +193,9 @@ const GFUNK: Spec = Spec {
 /// Le G-funk des années 90.
 pub const GFUNK_META: Meta = Meta {
     id: "gfunk",
-    label: "G-funk",
     tempo: bpm(85, 92, 100),
-    specs: &[&GFUNK],
+    label: "G-funk des années 90",
+    missing: "écoute de l'utilisateur ; version 2 d'après trois tutos YouTube, aucune batterie MIDI d'époque",
+    specs: &[&GFUNK, &crate::world::data::hiphop2::GFUNK2],
     ..BASE
 };
