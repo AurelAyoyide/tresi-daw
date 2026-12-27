@@ -16,6 +16,10 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **West Coast bounce** (`westbounce-1`), le son de YG sur « Still Brazy » (2016) : kick 0, 6, 8 et le 9 collé ;
+  clap 2 et 4 ; charleston en grappes 1, 3, 4 et 9, 11, 12 qui rebondit vers le clap ; shaker, ouverte et
+  percussion rares ; 92 à 110 BPM d'après trois instrumentales mesurées. Bêta, en attente d'écoute.
+- Le ratchet s'affiche « West Coast club (son DJ Mustard, 2011-2014) » ; son code `ratchet-` ne change pas.
 - **Ratchet** (`ratchet-1`), le son de YG et DJ Mustard (2010-2015) : kick 0 toujours, 6 et 10 souvent ; clap 2 et
   4 avec un roulement en fin de phrase ; charleston en croches et roulements en triples croches ; ouverte rare sur
   le « et » du 2 ; le « hey » sur les contretemps (piste perc, une boucle sur deux) ; 86 à 104 BPM d'après quatre

@@ -40,5 +40,6 @@ pub mod soca;
 pub mod south;
 pub mod trapvar;
 pub mod uk;
+pub mod westbounce;
 pub mod winnersdrill;
 pub mod zouk;
