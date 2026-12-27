@@ -16,6 +16,9 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **West Coast des années 2000, version 2** (`compton-2-…`) : poids lus pas par pas dans les 20 MIDI du kit
+  « COMPTON 2000s » (kick 0, 10, 3 ; clap 2, 4 et le « a » du 2 ; shaker en grappes ; 808 longue) ; croches de
+  charleston douces dans 4 boucles sur 10. Les codes `compton-1-…` rejouent leur boucle.
 - Les écoles de la théorie dans `tresi-theory::school`, chaque valeur avec sa source : le système turc
   d'Arel-Ezgi-Uzdilek (53 commas, tétracordes, 7 makams pas à pas), la théorie arabe en 24 quarts de ton, les
   tierces neutres médiévales et l'ordre régional de la tierce du rast (Égypte, Syrie, Turquie), les 22 shrutis, et
