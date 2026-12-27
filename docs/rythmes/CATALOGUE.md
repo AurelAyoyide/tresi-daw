@@ -106,7 +106,7 @@ mélodie. Pas un style de batterie à part.
 
 | # | Style | Où | Sources | État |
 | --- | --- | --- | --- | --- |
-| 55 | Amapiano | Afrique du Sud | guides écrits, voir la fiche | 🟡 `amapiano`, PAS FINI (fait d'après des guides écrits ; YouTube ; il faut un son de log drum) |
+| 55 | Amapiano | Afrique du Sud | trois vidéos de producteurs (Kooldrink, SC Tuts, « drums like a pro ») | 🟡 amapiano 2, PAS FINI (il faut un son de log drum) |
 | 56 | Private school piano | Afrique du Sud | guides écrits, voir la fiche | 🟡 `privateschool`, PAS FINI (fait d'après des guides écrits) |
 | 57 | Bacardi | Pretoria | guides écrits, voir la fiche | 🟡 `bacardi`, PAS FINI (fait d'après des guides écrits) |
 | 58 | 3-step | Afrique du Sud | guides écrits, voir la fiche | 🟡 `threestep`, PAS FINI (fait d'après des guides écrits) |

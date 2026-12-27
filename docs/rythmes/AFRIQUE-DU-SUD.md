@@ -1,11 +1,11 @@
 # Styles d'Afrique du Sud (PAS FINIS)
 
-Moteur commun, fiches dans `crates/tresi-rhythm/src/world/data/mzansi.rs`. La piste `bass808` s'appelle « Log drum »
+Moteur commun, fiches dans `crates/tresi-rhythm/src/world/data/mzansi.rs` (amapiano 2 : `mzansi2.rs`). La piste `bass808` s'appelle « Log drum »
 pour l'amapiano : c'est une basse jouée comme une percussion.
 
 | Style | Code | Tempo | Ce qui le distingue |
 | --- | --- | --- | --- |
-| Amapiano | `amapiano-1-…` | 108 à 118 (113) | kick rare (le 1 sûr), shaker continu, ouvertes entre les temps, log drum syncopé qui change d'une mesure à l'autre, roulement de fin de phrase |
+| Amapiano | `amapiano-2-…` | 108 à 118 (113 ; Kooldrink : 110 à 115) | kick doux à chaque temps, percussion grave sur 12, percussions sur 6, rims espacés de trois doubles croches (4, 7, 10), shaker continu, ouvertes entre les temps, roulement 12 à 15 une mesure sur deux, log drum syncopé |
 | Private school | `privateschool-1-…` | 106 à 116 (112) | doux et jazzy, peu de log drum, rim et shaker |
 | Bacardi | `bacardi-1-…` | 112 à 124 (118) | house de Pretoria : kick à chaque temps, log drum court |
 | 3-step | `threestep-1-…` | 110 à 122 (116) | kick groupé par trois (pas 0, 6, 12 puis 2, 8, 14) |
@@ -21,6 +21,22 @@ pour l'amapiano : c'est une basse jouée comme une percussion.
 - Roland : un motif proche du kwaito garde le kick à chaque temps.
 
 **Reste à faire** : l'écoute, et un vrai son de log drum dans le lecteur (il joue aujourd'hui une 808).
+
+## L'amapiano 2 (2026-12-27)
+
+La version 1 venait de guides écrits (kick rare). Trois vidéos de producteurs disent autre chose : le kick tape
+chaque temps, doux.
+
+| Source | Vues | Ce qu'elle montre |
+| --- | --- | --- |
+| Kooldrink (Tyla), « How to make amapiano », `eRuv90hkBow` | 382 k | 110 à 115 BPM, « jamais au-dessus de 115 » ; kick doux, « le log drum mène toujours » ; ouverte pour compter, poussée un peu en retard ; roulement une mesure avant chaque partie (filmé à la caméra : aucune position lisible) |
+| SC Tuts, « 6 Afrobeat drum patterns », motif 4, `QzuavrpQkz8` | 103 k | 112 BPM ; kick à chaque temps ; trois rims espacés de trois doubles croches (4, 7, 10) ; percussions 2 et 14, 5 |
+| « How to make amapiano drums like a pro », `zuTJInzBygI` | 35 k | 112 BPM, rack de quatre mesures lu : kick à chaque temps ; percussion grave sur 12 à chaque mesure ; percussions sur 6 ; roulement 12, 13, 14, 15 une mesure sur deux ; rim 3 une mesure sur deux |
+
+**Le moins sûr** : le log drum (aucun lu ; la ligne de la version 1 est gardée), le swing de 54 (gardé : Kooldrink
+pousse ses ouvertes en retard, mais aucune source ne donne de chiffre), le tempo maximum de 118 (gardé pour ne pas
+changer les codes publiés, alors que Kooldrink dit 115). Contrôle de 300 boucles à 112 BPM : aucun défaut, 23 % de
+mesures répétées.
 
 ## Les positions des producteurs (2026-12-26)
 
