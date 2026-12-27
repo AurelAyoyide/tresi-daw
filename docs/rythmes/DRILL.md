@@ -146,6 +146,27 @@ Une seule différence mesurable avec notre moteur : deux sources sur trois posen
 30 (le « et » du 4) ; la drill 4 la pose sur 28 (ou 24), comme le kit de UK drill. Ysos fait de la UK drill : ce
 n'est donc pas un trait français. On n'y touche pas sans l'oreille de l'utilisateur (la drill 4 est validée).
 
-Verdict : pas de style « drill française ». La ligne 22 du catalogue renvoie à `ukdrill`. Écoute de contrôle : quatre
-boucles de drill 4 à 140, 143 et 146 BPM, comparées à Gazo « Drill FR », « Drill FR 4 » et Freeze Corleone
-« Freeze Raël ».
+Premier verdict (PR #57) : pas de style à part. **Revu le jour même** : l'utilisateur tient à deux genres distincts.
+Ce qu'il entend : la UK drill glisse beaucoup, a des percussions syncopées, une charleston irrégulière (3-3-2) et une
+ambiance froide ; la drill française a plus de mélodie, l'influence trap et parfois afro, une ambiance orchestrale ou
+agressive, et mise sur le flow plutôt que sur le groove.
+
+### Le style `drillfr` (bêta)
+
+Ce qui, dans ce qu'il dit, touche la batterie, croisé avec les sources :
+
+| Trait | Sources | La fiche |
+| --- | --- | --- |
+| 808 qui glisse peu, suit les accords | Flem (« assez rare »), Quasar (petits glissés en fin de phrase) ; l'oreille | 808 à elle : début de cellule, 20, 24, 26, 28 ; notes de 6 pas ; 20 % de glissés ; fondamentale, sixte, quinte |
+| Seconde caisse claire sur le « et » du 4 (pas 30) | Quasar, Ysos (Flem et Quasar mélodique : 28) | 8 puis 30, coup doux sur 26 parfois (Ysos) |
+| Kick au début, puis 2 ou 3 coups dans la 2e mesure | Flem 0, 20, 26 ; Quasar 0, 24, 28 et 0, 20, 26 | 0, puis 20 et 26 une fois sur deux, 24 et 28 moins |
+| Charleston plus régulière, influence trap | 3-3-2 chez Quasar mélodique, 3-3-4-4 chez Flem, petits coups à contretemps 2, 5 (Quasar mélodique), roulement en doubles croches (Quasar) ; l'oreille | 0, 3, 6, 14 sûrs ; 8, 10, 11 souvent ; 2, 5 rares et doux ; deux roulements au plus, en triples croches, pas en triolets |
+| Percussions moins syncopées | « quelques percs pour faire bouncer » (Flem) ; l'oreille | absentes de 4 boucles sur 10, 2 coups par boucle |
+
+Mesures sur 300 boucles à 142 BPM : aucun défaut du contrôleur ; par boucle de 8 mesures, kick 10,7, caisse claire
+10,4, charleston 54, 808 10,6 notes, percussions 2 (présentes dans 144 boucles) ; 23 % des mesures répètent une
+mesure d'avant (la drill 4 et les styles validés sont du même ordre).
+
+Ce qui reste incertain (environ 80 %, pas 95) : la seconde caisse claire (28 ou 30, deux sources chacun) ; la 808,
+lue dans deux projets seulement ; l'influence afro, laissée de côté (le style `afrodrill` existe). La mélodie, les
+chœurs et les violons qui font l'essentiel de la différence ne sont pas du ressort de la batterie.

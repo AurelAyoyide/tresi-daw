@@ -50,7 +50,7 @@ mélodie. Pas un style de batterie à part.
 | 19 | Drill de New York (Brooklyn, Bronx) | États-Unis | HELLSCAPE « DRILL » (21), LEGION « DRILL » (6), OBSIDIAN « Kay Flock », Pop Smoke (Billboard) | 🟡 le plus fourni |
 | 20 | Sexy drill | New York | HELLSCAPE « SEXY DRILL » (5) | 🟡 |
 | 21 | Drill de Chicago (la première, 2012) | États-Unis | guides écrits, voir la fiche | 🟡 `chicagodrill`, PAS FINI (fait d'après des guides écrits ; YouTube) |
-| 22 | Drill française | France | 4 tutos YouTube (Flem, Quasar, Ysos, fallafel), voir `DRILL.md` | = UK drill (`ukdrill`) : même batterie, écoute de contrôle en cours |
+| 22 | Drill française | France | 4 tutos YouTube (Flem, Quasar, Ysos, fallafel), voir `DRILL.md` | 🟡 `drillfr`, bêta : squelette de la UK drill, 808 qui glisse peu, seconde caisse claire sur le « et » du 4, charleston plus régulière |
 | 23 | Drill irlandaise, australienne, néerlandaise, canadienne | monde | — | ⬜ probablement des réglages de la UK drill |
 | 24 | Drill ghanéenne (Asakaa) et afro-drill | Ghana, Nigeria | guides écrits, voir la fiche | 🟡 `afrodrill`, PAS FINI (fait d'après des guides écrits) |
 | 25 | Grime | Royaume-Uni | `uk-drill-grime-collection` | 🟡 contrôle |
@@ -308,7 +308,7 @@ brega funk, déjà dans le moteur commun (`bregafunk`), n'avait pas sa ligne.
 
 **108 styles écrits dans le moteur commun, tous PAS FINIS** (rien n'est encore écouté). Par famille :
 
-- **drill** : drill de New York (`nydrill`), sexy drill (`sexydrill`), drill de Chicago (`chicagodrill`), afro-drill (Asakaa) (`afrodrill`).
+- **drill** : drill de New York (`nydrill`), sexy drill (`sexydrill`), drill de Chicago (`chicagodrill`), afro-drill (Asakaa) (`afrodrill`), drill française (`drillfr`).
 - **trap** : jerk (`jerk`), pluggnb (`pluggnb`), plugg (`plugg`), phonk de Memphis (`phonk`), drift phonk (`driftphonk`), phonk brésilien (`brphonk`), rap UK underground (`ukunder`).
 - **rap 2000** : rap des années 2000 (Neptunes) (`neptunes`), swag (snap, 2007-2011) (`swag`), West Coast des années 2000 (`compton`), West Coast d'aujourd'hui (`westcoast`), G-funk (`gfunk`).
 - **dembow** : reggaeton classique (`reggaeton`), rich (`reggaetonrich`), old school (`reggaetonoldschool`), moderne
