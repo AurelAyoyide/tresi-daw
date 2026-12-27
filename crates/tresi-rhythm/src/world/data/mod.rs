@@ -27,6 +27,7 @@ pub mod hiphop;
 pub mod house;
 pub mod latin;
 pub mod mzansi;
+pub mod mzansi2;
 pub mod orient;
 pub mod reggaeton;
 pub mod reggaeton2;
