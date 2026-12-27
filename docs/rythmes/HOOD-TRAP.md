@@ -6,6 +6,12 @@ ressemble fortement » à l'écoute (2026-12-26), avec trop peu de variations ; 
 `hoodtrap-3-…` rejoue toujours sa boucle. Le style vit dans `crates/tresi-rhythm/src/styles/hoodtrap/` ; il
 appartient à la famille trap. Pistes du moteur 4 : kick, snare, clap (un coup doux), FX (sur la piste perc), 808.
 
+## Un artiste de référence
+
+Le 2026-12-27, l'utilisateur a comparé deux boucles de hood trap 6 (avec mélodie) au rappeur de Manchester Nemzzz :
+« oui ça y ressemble vraiment ». Nemzzz sert donc de référence à l'oreille pour ce style (la presse décrit ses
+morceaux comme du rap UK rebondissant, tourné vers la drill, avec des 808 qui tournent et des voix samplées).
+
 ## La source
 
 Le dossier « Hoodtrap » du kit JayStacksBeats (`docs/mesures/JAYSTACKS.md`), gardé hors du dépôt. C'est une source
