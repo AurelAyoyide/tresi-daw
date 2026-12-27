@@ -32,6 +32,7 @@ pub mod latin;
 pub mod mzansi;
 pub mod mzansi2;
 pub mod orient;
+pub mod ratchet;
 pub mod reggaeton;
 pub mod reggaeton2;
 pub mod rnbdrill;
