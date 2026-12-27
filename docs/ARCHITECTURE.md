@@ -62,7 +62,8 @@ tresi-daw/                (ce dépôt ; à l'origine melodymind/rust/)
     tresi-style/          les fiches de style et leurs familles : UK drill, boom bap, trap, hood trap, rage, super trap
     tresi-theory/         la théorie musicale : gammes, accords, mesures, instruments, maqamat, ragas, accordages, série
                           harmonique, orchestration, grammaire de l'harmonie, du contrepoint, de la basse chiffrée, de
-                          Schenker et du morceau ; sans hasard
+                          Schenker et du morceau, les écoles sourcées (makams turcs en 53 commas, quarts de ton
+                          arabes et écarts régionaux, 22 shrutis, règles des ragas) ; sans hasard
     tresi-guard/          règles de taille du code, vérifiées par cargo test
   docs/ARCHITECTURE.md    ce plan
   fixtures/
