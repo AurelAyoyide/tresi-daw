@@ -16,6 +16,7 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- Winners Circle drill (`winnersdrill`) et R&B drill (`rnbdrill`) validées à l'écoute le 2026-12-27.
 - Correctif : une 808 qui glissait vers un accord dont aucune note n'était à une octave du glissé faisait échouer
   la session (« Note invalide », graine de trap trouvée par la couverture de tests) ; la note se joue maintenant sans
   glisser. Les boucles qui marchaient ne changent pas.
