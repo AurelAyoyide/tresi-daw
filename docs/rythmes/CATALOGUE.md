@@ -281,7 +281,7 @@ liste (coupé-décalé 49, afroswing 47, afro trap 48, bouyon 91) ; le mélange,
 
 | # | Style | Où | Sources | État |
 | --- | --- | --- | --- | --- |
-| 142 | Afro-pop française (Aya Nakamura ; Theodora : bouyon, afro, hyperpop) | France | deux projets « type Aya Nakamura » | 🟡 `afropop`, PAS FINI, moins sûr |
+| 142 | Afro-pop française (Aya Nakamura ; Theodora : bouyon, afro, hyperpop) | France | les beatmakers de « Djadja » (Into the Track), trois projets « type Aya Nakamura » | 🟡 afro-pop 2, PAS FINI |
 
 ## G. Brésil, ce qui manquait (ajouté le 2026-12-26)
 

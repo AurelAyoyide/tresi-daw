@@ -2,7 +2,7 @@
 
 Un shaker qui balance, un rim ou une charleston sur le tresillo, des congas dans les trous. Moteur commun, fiches
 dans `crates/tresi-rhythm/src/world/data/afro.rs` (versions 1), `afro2.rs` (versions 2 et afro-pop française),
-`afro3.rs` (afrobeats 3 et 4), `afro4.rs` (afroswing 3), `afro5.rs` (afro trap 3) et `afro6.rs` (afrobeats classique).
+`afro3.rs` (afrobeats 3 et 4), `afro4.rs` (afroswing 3), `afro5.rs` (afro trap 3), `afro6.rs` (afrobeats classique) et `afro7.rs` (afro-pop 2).
 
 | Style | Code | Tempo | Ce qui le distingue |
 | --- | --- | --- | --- |
@@ -10,10 +10,26 @@ dans `crates/tresi-rhythm/src/world/data/afro.rs` (versions 1), `afro2.rs` (vers
 | Afroswing (et le « bounce » nigérian) | `afroswing-3-…` | 88 à 112 (100) | kick 0 et 6 (10 parfois, 14 dans la seconde mesure), rim sur 3 et 12, clap sur le 4 dans 6 boucles sur 10, charleston rare (0, 6, 10, 14) et un ou deux roulements, charleston ouverte sur le 10 de la seconde mesure, shaker 10 et 11, percs 1, 7, 8, 14 ; droit ; basse longue au 1, reprises au 6 et au 14 |
 | Afro trap | `afrotrap-3-…` | 95 à 130 (122) | plus rapide (MHD), kick à chaque temps (11 et 14 en fin de phrase), clap sur la clave 3, 6, 10, 12 (0 souvent), shaker toujours là (2, 3, 6, 7…), bambou sur les contretemps 2, 6, 10, 14, charleston en croches dans 6 boucles sur 10, sans roulements ; basse rare et longue |
 | Afrobeats classique | `afrobeatsclassique-1-…` | 95 à 112 (102) | 2014-2018 (« Fall », « Ojuelegba », « Pana ») : clap empilé sur la clave 0, 3, 6, 10, 12, kick 0 et 12 (6 et 10 souvent), shaker serré, ouverte sur 6, bongo 6 et 14 ; basse tenue par demi-mesure |
-| Afro-pop française | `afropop-1-…` | 85 à 100 (92) | plus lente, kick à chaque temps, charleston sur le tresillo (3 et 6 sûrs), clap sur le 4, rimshot doux ; moins sûre |
+| Afro-pop française | `afropop-2-…` | 85 à 105 (95) | kick à chaque temps (« comme dans la techno »), clap 3 et 6 sûrs, 11 et 14 souvent, seconde caisse claire douce sur 10, shaker serré (2, 3, 6, 7…), charleston sur le tresillo une boucle sur deux ; droite, basse à elle (supposée) |
 | Azonto | `azonto-1-…` | 110 à 128 (120) | afro-pop ghanéen : snare sur le 2 et le 4, toms qui répondent (pas encore relevé) |
 | Bongo flava | `bongoflava-1-…` | 90 à 108 (98) | plus lent et plus doux, rim syncopé (pas encore relevé) |
 | Champeta | `champeta-1-…` | 105 à 125 (115) | soukous de Carthagène : kick 1 et 3, snare 2 et 4, toms en contretemps (pas encore relevé) |
+
+## L'afro-pop française 2 (2026-12-27)
+
+La version 1 n'a jamais été écoutée, mais elle avait les deux défauts qui ont fait refuser l'afro trap 2 : une 808
+sous chaque kick (`OnKicks`) et un swing de 53, qui retarde les croches du milieu. La version 2 est droite, avec une
+basse à elle. Sources :
+
+| Source | Vues | Ce qu'elle montre |
+| --- | --- | --- |
+| Les beatmakers de « Djadja » (Le Side), « Into the Track », `fsqcRGUnFDM` | 187 k | kick « mouvement droit, comme dans la techno » ; un clap « plutôt afro », un deuxième clap, une ligne de percussions, une ouverte (positions illisibles : clips audio trop petits) |
+| « Comment faire facilement une instru pour Aya Nakamura », `ELAK30ob7Bw` | 26 k | kick « à tous les temps » ; caisse claire 3, 6, 11, 14 (pas toutes à chaque mesure) ; seconde caisse claire sur 10 à chaque mesure ; trois boucles de shaker ; une vraie 808 |
+| Seventh' Beats, « Aya Nakamura Type Beat » (version 1) | 9,9 k | kick à chaque temps, charleston 0, 3, 6, 8, 11, 14 |
+| « Type beat Emma'a x Aya Nakamura » (version 1) | 4,3 k | charleston 3, 6, 9, (12), ouverte sur 14 |
+
+La basse n'est lue nulle part : elle reprend la ligne aérée de l'afrobeats (une note au 1, une reprise au 3 ou
+après). Contrôle de 300 boucles à 95 BPM : aucun défaut, rien hors grille, 27 % de mesures répétées.
 
 ## L'afrobeats classique (2026-12-27)
 
