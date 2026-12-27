@@ -16,6 +16,8 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- Drill française : quatre tutos lus (Flem, Quasar, Ysos, fallafel) ; sa batterie est celle de la UK drill, pas de
+  style à part. Le catalogue renvoie à `ukdrill` (`docs/rythmes/DRILL.md`).
 - Validés à l'écoute : afrobeats 4, afrobeats classique, afro trap 3, afro-pop française 2, coupé-décalé. Le
   zouglou (une seule source) et l'azonto restent en bêta.
 - Amapiano 2 : kick doux à chaque temps, percussion grave sur 12, rims 4, 7, 10, roulement de fin de mesure

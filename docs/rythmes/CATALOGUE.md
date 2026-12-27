@@ -50,7 +50,7 @@ mélodie. Pas un style de batterie à part.
 | 19 | Drill de New York (Brooklyn, Bronx) | États-Unis | HELLSCAPE « DRILL » (21), LEGION « DRILL » (6), OBSIDIAN « Kay Flock », Pop Smoke (Billboard) | 🟡 le plus fourni |
 | 20 | Sexy drill | New York | HELLSCAPE « SEXY DRILL » (5) | 🟡 |
 | 21 | Drill de Chicago (la première, 2012) | États-Unis | guides écrits, voir la fiche | 🟡 `chicagodrill`, PAS FINI (fait d'après des guides écrits ; YouTube) |
-| 22 | Drill française | France | — | ⬜ YouTube |
+| 22 | Drill française | France | 4 tutos YouTube (Flem, Quasar, Ysos, fallafel), voir `DRILL.md` | = UK drill (`ukdrill`) : même batterie, écoute de contrôle en cours |
 | 23 | Drill irlandaise, australienne, néerlandaise, canadienne | monde | — | ⬜ probablement des réglages de la UK drill |
 | 24 | Drill ghanéenne (Asakaa) et afro-drill | Ghana, Nigeria | guides écrits, voir la fiche | 🟡 `afrodrill`, PAS FINI (fait d'après des guides écrits) |
 | 25 | Grime | Royaume-Uni | `uk-drill-grime-collection` | 🟡 contrôle |

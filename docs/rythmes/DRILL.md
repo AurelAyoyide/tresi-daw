@@ -121,3 +121,31 @@ validant.
 - Les mélodies du kit n'ont pas servi : environ 1 mélodie sur 4 y est rapide (des cloches ou des arpèges en croches), et Tresi ne sait pas encore faire ce genre de drill. On ne le fera que si on peut le vérifier avec les chiffres du kit, sans dépendre de l'oreille.
 - La note de la 808 est cherchée par autocorrélation. Pour le son KINO, elle trouve Fa#1, et une analyse de fréquences le confirme. Pour le son KARMA, la fondamentale est très faible : la page dit Do1, mais le son le plus fort est un Sol2. Sur cette page, sans mélodie, ça ne s'entend pas.
 - Les autres styles (rap, boom bap, afro…) ne sont pas commencés : il n'y a pas de MIDI de référence pour eux.
+
+## La drill française (2026-12-27) : la même batterie
+
+Question : la drill française (Gazo, Freeze Corleone) demande-t-elle un moteur à part ? Réponse des sources : non,
+sa batterie est celle de la UK drill. Ce qui la distingue est la mélodie (piano grave, céleste, chœurs, violons) et
+les bruits (armes, voix, discours radio), pas la grille.
+
+Projets lus sur YouTube (piano roll lu case par case, rien recopié) :
+
+| Source | Caisse claire (cellule de 32 pas) | Kick | Charleston | 808 |
+| --- | --- | --- | --- | --- |
+| « Ce qui rend les instrus de Freeze Corleone uniques » (style de Flem, producteur de Freeze et de Gazo ; 4,4 k) | 8, 28 | 0, 20, 26 | 0, 3, 6, 10, 14 (+15) par mesure | suit la fondamentale des accords ; glissé « assez rare » chez Flem |
+| Quasar, « instru drill pour Freeze Corleone » (74 k, 140 BPM) | 8, 30 (clap ; 8 seul en mesure 4) | 0, 24, 28 puis 0, 20, 26 | tous les 3 pas, coupée par endroits, roulement de 4 doubles croches 12-15 | note longue en début de cellule, notes sur les kicks, glissés en croches en fin de phrase |
+| Ysos, « FAIRE une INSTRU UK DRILL » (777 k, 140 BPM) | 8, 30 (26 et 30 en fin de phrase) | non lu | « pas sur tous les temps », roulements | « énormément de glide », changements d'octave |
+| fallafel, « drill pour Gazo » (13 k, 137 BPM) | illisible (rack en cours d'écriture) | — | — | notes longues et notes de glisse au-dessus |
+
+Les mots des producteurs vont dans le même sens : Flem et Freeze « deviennent le porte-étendard d'un nouveau genre
+arrivant tout droit du Royaume-Uni » ; les type beats se vendent « UK/FR drill ». Tout ce qui est lu tient dans les
+règles de la drill 4 (caisse claire du 3 puis décalée, kick au début de cellule et sur 20 à 28, charleston par sauts
+de 3, 808 sur les kicks qui glisse en fin de phrase).
+
+Une seule différence mesurable avec notre moteur : deux sources sur trois posent la seconde caisse claire sur le pas
+30 (le « et » du 4) ; la drill 4 la pose sur 28 (ou 24), comme le kit de UK drill. Ysos fait de la UK drill : ce
+n'est donc pas un trait français. On n'y touche pas sans l'oreille de l'utilisateur (la drill 4 est validée).
+
+Verdict : pas de style « drill française ». La ligne 22 du catalogue renvoie à `ukdrill`. Écoute de contrôle : quatre
+boucles de drill 4 à 140, 143 et 146 BPM, comparées à Gazo « Drill FR », « Drill FR 4 » et Freeze Corleone
+« Freeze Raël ».
