@@ -2,7 +2,7 @@
 
 Un shaker qui balance, un rim ou une charleston sur le tresillo, des congas dans les trous. Moteur commun, fiches
 dans `crates/tresi-rhythm/src/world/data/afro.rs` (versions 1), `afro2.rs` (versions 2 et afro-pop française),
-`afro3.rs` (afrobeats 3 et 4), `afro4.rs` (afroswing 3), `afro5.rs` (afro trap 3), `afro6.rs` (afrobeats classique) et `afro7.rs` (afro-pop 2).
+`afro3.rs` (afrobeats 3 et 4), `afro4.rs` (afroswing 3), `afro5.rs` (afro trap 3), `afro6.rs` (afrobeats classique), `afro7.rs` (afro-pop 2) et `afro8.rs` (coupé-décalé).
 
 | Style | Code | Tempo | Ce qui le distingue |
 | --- | --- | --- | --- |
@@ -11,9 +11,26 @@ dans `crates/tresi-rhythm/src/world/data/afro.rs` (versions 1), `afro2.rs` (vers
 | Afro trap | `afrotrap-3-…` | 95 à 130 (122) | plus rapide (MHD), kick à chaque temps (11 et 14 en fin de phrase), clap sur la clave 3, 6, 10, 12 (0 souvent), shaker toujours là (2, 3, 6, 7…), bambou sur les contretemps 2, 6, 10, 14, charleston en croches dans 6 boucles sur 10, sans roulements ; basse rare et longue |
 | Afrobeats classique | `afrobeatsclassique-1-…` | 95 à 112 (102) | 2014-2018 (« Fall », « Ojuelegba », « Pana ») : clap empilé sur la clave 0, 3, 6, 10, 12, kick 0 et 12 (6 et 10 souvent), shaker serré, ouverte sur 6, bongo 6 et 14 ; basse tenue par demi-mesure |
 | Afro-pop française | `afropop-2-…` | 85 à 105 (95) | kick à chaque temps (« comme dans la techno »), clap 3 et 6 sûrs, 11 et 14 souvent, seconde caisse claire douce sur 10, shaker serré (2, 3, 6, 7…), charleston sur le tresillo une boucle sur deux ; droite, basse à elle (supposée) |
+| Coupé-décalé | `coupedecale-1-…` | 128 à 150 (135) | kick à chaque temps, rim et caisse claire sur la clave doublée 0, 3, 6, 7, 10, 12, notes douces entre, conga et claquement en croches pointées (le pas 1 joué une demie ou trois quarts de pas en retard), roulade en fin de phrase ; basse supposée |
 | Azonto | `azonto-1-…` | 110 à 128 (120) | afro-pop ghanéen : snare sur le 2 et le 4, toms qui répondent (pas encore relevé) |
 | Bongo flava | `bongoflava-1-…` | 90 à 108 (98) | plus lent et plus doux, rim syncopé (pas encore relevé) |
 | Champeta | `champeta-1-…` | 105 à 125 (115) | soukous de Carthagène : kick 1 et 3, snare 2 et 4, toms en contretemps (pas encore relevé) |
+
+## Le coupé-décalé (2026-12-27)
+
+Né à Paris au début des années 2000 dans les soirées de la Jet Set (Douk Saga, « Saga Cité », 2003), passé en Côte
+d'Ivoire, revenu en France en 2025-2026 (Theodora « Miskitoko », Jeune Morty « Ivoire Feeling », Tiakola « Mélo
+Décalé »). Deux projets lus, qui s'accordent sur la clave doublée :
+
+| Source | Vues | Ce qu'elle montre |
+| --- | --- | --- |
+| SKT KOSMO, « Faire une prod coupé décalé », `CDsNLJACdlU` | 37 k | 134 BPM (« 130 à 150 ») ; « un kick tous les temps » ; rim et caisse claire 0, 3, 6, 7, 10, 12 à chaque mesure (lus dans la grille), une seconde caisse claire 3, 6, 7, 10 (12) ; une relance toutes les huit mesures (« des roulades ») ; bongos, toms, shaker, cloche |
+| Baris Beats, « Batterie pro coupé décalé à la Elvis Second », `8WcH_bwOdlQ` | 9,7 k | 135 BPM ; caisse claire appuyée 0, 3, 6, 7, 10, 12 (6 et 10 un peu tôt), notes douces entre ; conga 0, 1½, 3, 5½, 8, 9½, 11, 13½ à chaque mesure ; claquement 0, 1¾, 3, 9¾, 12 |
+
+Les demi-pas sont rendus par le décalage du moteur (le pas 1 de chaque temps joue une demie ou trois quarts de pas en
+retard), pas par une grille plus fine. **Le moins sûr** : la basse (aucune lue), la cloche de SKT KOSMO (non placée,
+laissée de côté), les roulades (approchées par des doubles croches de fin de phrase). Contrôle de 300 boucles à
+135 BPM : aucun défaut, 25 % de mesures répétées.
 
 ## L'afro-pop française 2 (2026-12-27)
 

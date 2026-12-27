@@ -16,6 +16,8 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- Coupé-décalé (bêta) : kick à chaque temps, rim et caisse claire sur la clave doublée 0, 3, 6, 7, 10, 12, conga et
+  claquement en croches pointées, roulade en fin de phrase (SKT KOSMO, Baris Beats).
 - Afro-pop française 2 : droite (le swing de 53 retardait les croches), basse à elle au lieu d'une 808 sous chaque
   kick ; kick à chaque temps, clap 3, 6 (11, 14), seconde caisse claire sur 10, shaker serré (beatmakers de « Djadja »).
 - Nouveau style `afrobeatsclassique` : l'afrobeats de 2014-2018 (« Fall », « Ojuelegba », « Pana »), clap empilé sur
