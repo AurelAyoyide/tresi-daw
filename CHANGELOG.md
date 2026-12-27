@@ -16,6 +16,9 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- Afro trap 3 : refait sur quatre projets (deux remakes de MHD, Seventh' Beats, Kamal) ; shaker toujours présent
+  (2, 3, 6, 7…), bambou sur les contretemps, clap sur la clave, kick à chaque temps, basse rare et longue (8 notes par
+  boucle au lieu de 36), charleston en croches sans roulements de trap.
 - Afroswing 3 validé à l'écoute.
 - Afroswing 3, aussi le « bounce » nigérian : refait sur cinq projets (dont « Last Last » par son producteur et
   un tuto J Hus), basse comprise ; kick 0 et 6, rim 3 et 12, charleston rare, droit (le swing du moteur retardait le
