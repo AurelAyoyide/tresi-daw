@@ -10,7 +10,11 @@
 //! - [`voicing`] : la conduite des voix, la résolution de la septième, le registre de l'accompagnement, le drop 2 et
 //!   les accords « shell » ;
 //! - [`instrument`] : les tessitures des instruments et des voix, la transposition d'écriture ;
-//! - [`maqam`] : les maqamat et leurs quarts de ton, le pitch bend MIDI ;
+//! - [`maqam`] : les maqamat, leurs familles et leurs quarts de ton, le pitch bend MIDI ;
+//! - [`raga`] : les thaat, des ragas (montée, descente, notes maîtresses, heure), les 72 melakarta ;
+//! - [`tuning`] : les accordages (Pythagore, mésotonique, juste, gamelan) ;
+//! - [`spectral`] : la série harmonique et les accords spectraux ;
+//! - [`orchestration`] : les limites des intervalles graves, l'instrument de chaque ligne et de chaque voix ;
 //! - [`rhythm`] : les lignes du temps (claves, tresillo, cloche bembé), le rythme euclidien, les tala ;
 //! - [`meter`] : les mesures (4/4, 3/4, 6/8, 5/4, 7/8, 12/8…), le groupement des temps et les appuis ;
 //! - [`grammar`] : la grammaire de l'harmonie (fonctions, cadences, dominantes secondaires, substitutions,
@@ -23,8 +27,12 @@ pub mod grammar;
 pub mod instrument;
 pub mod maqam;
 pub mod meter;
+pub mod orchestration;
 pub mod pc_set;
 pub mod pitch;
+pub mod raga;
 pub mod rhythm;
 pub mod scale;
+pub mod spectral;
+pub mod tuning;
 pub mod voicing;

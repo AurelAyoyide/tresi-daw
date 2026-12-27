@@ -16,6 +16,11 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- Les spécialités de la théorie dans `tresi-theory` : basse chiffrée lue et réalisée à quatre voix
+  (`grammar::figured`), analyse de Schenker (réduction, ligne fondamentale, arpège de la basse, `grammar::schenker`),
+  ragas (thaat, 14 ragas, 72 melakarta, `raga`), 15 maqamat en 9 familles, accordages (Pythagore, mésotonique, juste,
+  gamelan, `tuning`), série harmonique et accords spectraux (`spectral`), orchestration (intervalles graves, un
+  instrument par voix, `orchestration`). Aucun moteur ne s'en sert encore : la sortie des boucles ne change pas.
 - **Super trap 4** (`supertrap-4-…`) : la perc en ornement de fin de phrase et une ouverte au plus par cellule,
   comme la trap 7 (validée à l'écoute le 2026-12-26, code resté sur sa branche, rapatrié le 2026-12-27). Les codes
   `supertrap-1-…` à `supertrap-3-…` rejouent leur boucle.
