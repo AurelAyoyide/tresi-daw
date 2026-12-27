@@ -16,6 +16,14 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- La théorie complétée dans `tresi-theory` : contrepoint des espèces de Fux (première à quatrième), fugue (réponse
+  réelle et tonale, exposition, strette), harmonie à quatre voix (tessitures, écart, croisements, sensible doublée,
+  parallèles), travail du motif (transposition, renversement, rétrogradation, augmentation, diminution,
+  fragmentation, marche), ornements (trille, mordant, gruppetto, appoggiature brève), tessitures de 23 instruments et
+  voix (`instrument`), jazz moderne (accord et gamme, accords en quartes, So What, structures supérieures, cycle de
+  Coltrane), harmonie négative, série de douze sons, maqamat en quarts de ton et pitch bend (`maqam`), lignes du temps
+  du monde, rythme euclidien et tala (`rhythm`), quarte et sixte de cadence, pédale. Aucun moteur ne s'en sert
+  encore : la sortie des boucles ne change pas.
 - Winners Circle drill (`winnersdrill`) et R&B drill (`rnbdrill`) validées à l'écoute le 2026-12-27.
 - Correctif : une 808 qui glissait vers un accord dont aucune note n'était à une octave du glissé faisait échouer
   la session (« Note invalide », graine de trap trouvée par la couverture de tests) ; la note se joue maintenant sans

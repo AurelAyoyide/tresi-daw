@@ -10,7 +10,9 @@
 //!   la basse, puis l'accord deux fois.
 
 use super::cadence::Cadence;
-use crate::chord::{Chord, on_degree};
+use super::chord;
+use super::inversion::SlashChord;
+use crate::chord::{Chord, ChordKind, on_degree};
 use crate::pitch::{Pitch, PitchClass};
 use crate::scale::Scale;
 
@@ -93,4 +95,22 @@ pub fn alberti(low: Pitch, middle: Pitch, high: Pitch) -> [Pitch; 4] {
 #[must_use]
 pub fn waltz(bass: Pitch, chord: &[Pitch]) -> [Vec<Pitch>; 3] {
     [vec![bass], chord.to_vec(), chord.to_vec()]
+}
+
+/// La quarte et sixte de cadence : l'accord de tonique sur sa quinte (I64), juste avant la dominante ; elle retarde la
+/// cadence et la rend solennelle (le soliste du concerto y place sa cadence).
+#[must_use]
+pub fn cadential_six_four(tonic: PitchClass, minor: bool) -> SlashChord {
+    let kind = if minor { ChordKind::Minor } else { ChordKind::Major };
+    SlashChord {
+        chord: chord(tonic, kind),
+        bass: tonic.transpose(7),
+    }
+}
+
+/// La pédale : chaque accord de `chords` posé sur la même basse `bass`, tenue sous eux (pédale de tonique ou de
+/// dominante, l'attente avant la fin d'une fugue, la nappe grave de la musique de film).
+#[must_use]
+pub fn pedal(bass: PitchClass, chords: &[Chord]) -> Vec<SlashChord> {
+    chords.iter().map(|c| SlashChord { chord: c.clone(), bass }).collect()
 }
