@@ -90,12 +90,12 @@ mélodie. Pas un style de batterie à part.
 
 | # | Style | Où | Sources | État |
 | --- | --- | --- | --- | --- |
-| 45 | Afrobeats (récent, « Calm Down ») | Nigeria | sept projets FL Studio sur YouTube (« Calm Down » refait, SC Tuts, ZUZLAND, Vesh Beats…) et trois vidéos de basse | 🟡 afrobeats 4, PAS FINI (versions 1 et 2 refusées à l'écoute, 3 trop proche du compas) |
-| 45 b | Afrobeats classique (2014-2018 : « Fall », « Ojuelegba », « Pana ») | Nigeria | trois remakes lus (Carlos A. Denkey, iafrobeatz, Emerald Pinot) | 🟡 `afrobeatsclassique`, PAS FINI |
+| 45 | **Afrobeats** (récent, « Calm Down ») | Nigeria | sept projets FL Studio sur YouTube (« Calm Down » refait, SC Tuts, ZUZLAND, Vesh Beats…) et trois vidéos de basse | ✅ afrobeats 4 (versions 1 et 2 refusées à l'écoute, 3 trop proche du compas) |
+| 45 b | **Afrobeats classique** (2014-2018 : « Fall », « Ojuelegba », « Pana ») | Nigeria | trois remakes lus (Carlos A. Denkey, iafrobeatz, Emerald Pinot) | ✅ `afrobeatsclassique` |
 | 46 | Afro-pop ghanéenne, azonto | Ghana | guides écrits, voir la fiche | 🟡 `azonto`, PAS FINI (fait d'après des guides écrits) |
 | 47 | **Afroswing** (et le « bounce » nigérian) | Royaume-Uni, Nigeria | Chopstix (« Last Last »), Vesh Beats, Jay Cactus (J Hus), Seventh' Beats, SC Tuts | ✅ afroswing 3 |
-| 48 | Afro trap (MHD) | France | Edson Business (deux remakes de MHD), Seventh' Beats, Kamal | 🟡 afro trap 3, PAS FINI |
-| 49 | Coupé-décalé : l'ancien (La Jet Set, Douk Saga, années 2000) et le nouveau, mêlé au rap (« Mélo Décalé » de Tiakola, Jeune Morty) | Côte d'Ivoire, France | deux projets lus (SKT KOSMO, Baris Beats « à la Elvis Second ») | 🟡 `coupedecale`, PAS FINI |
+| 48 | **Afro trap** (MHD) | France | Edson Business (deux remakes de MHD), Seventh' Beats, Kamal | ✅ afro trap 3 |
+| 49 | **Coupé-décalé** : l'ancien (La Jet Set, Douk Saga, années 2000) et le nouveau, mêlé au rap (« Mélo Décalé » de Tiakola, Jeune Morty) | Côte d'Ivoire, France | deux projets lus (SKT KOSMO, Baris Beats « à la Elvis Second ») | ✅ `coupedecale` |
 | 50 | Zouglou, logobi | Côte d'Ivoire | un projet lu (Mister Janoh), maigre ; le logobi n'est pas fait | 🟡 `zouglou`, PAS FINI |
 | 51 | Ndombolo, rumba congolaise (seben) | Congo | — | ⬜ guitares surtout |
 | 52 | Bongo flava | Tanzanie | guides écrits, voir la fiche | 🟡 `bongoflava`, PAS FINI (fait d'après des guides écrits) |
@@ -281,7 +281,7 @@ liste (coupé-décalé 49, afroswing 47, afro trap 48, bouyon 91) ; le mélange,
 
 | # | Style | Où | Sources | État |
 | --- | --- | --- | --- | --- |
-| 142 | Afro-pop française (Aya Nakamura ; Theodora : bouyon, afro, hyperpop) | France | les beatmakers de « Djadja » (Into the Track), trois projets « type Aya Nakamura » | 🟡 afro-pop 2, PAS FINI |
+| 142 | **Afro-pop française** (Aya Nakamura ; Theodora : bouyon, afro, hyperpop) | France | les beatmakers de « Djadja » (Into the Track), trois projets « type Aya Nakamura » | ✅ afro-pop 2 |
 
 ## G. Brésil, ce qui manquait (ajouté le 2026-12-26)
 

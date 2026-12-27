@@ -220,8 +220,8 @@ pub const AFROPOP_META: Meta = Meta {
     tempo: bpm(85, 95, 105),
     feel: Feel::Normal,
     specs: &[&AFROPOP, &crate::world::data::afro7::AFROPOP2],
-    missing: "écoute de l'utilisateur (version 2 : les beatmakers de « Djadja » et trois projets ; la basse supposée)",
+    missing: "les beatmakers de « Djadja » et trois projets ; la basse supposée (version 2)",
     doc: "docs/rythmes/AFRO.md",
     bass_name: "808",
-    validated_on: None,
+    validated_on: Some("2026-12-27"),
 };

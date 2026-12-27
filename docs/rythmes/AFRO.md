@@ -1,4 +1,4 @@
-# Famille afro (PAS FINIE ; l'afroswing est validé)
+# Famille afro (validée à l'écoute le 2026-12-27, sauf le zouglou et l'azonto)
 
 Un shaker qui balance, un rim ou une charleston sur le tresillo, des congas dans les trous. Moteur commun, fiches
 dans `crates/tresi-rhythm/src/world/data/afro.rs` (versions 1), `afro2.rs` (versions 2 et afro-pop française),
@@ -34,6 +34,8 @@ n'est pas lue. Contrôle de 300 boucles à 109 BPM : aucun défaut, 23 % de mesu
 
 ## Le coupé-décalé (2026-12-27)
 
+**Validé à l'écoute par l'utilisateur le 2026-12-27.**
+
 Né à Paris au début des années 2000 dans les soirées de la Jet Set (Douk Saga, « Saga Cité », 2003), passé en Côte
 d'Ivoire, revenu en France en 2025-2026 (Theodora « Miskitoko », Jeune Morty « Ivoire Feeling », Tiakola « Mélo
 Décalé »). Deux projets lus, qui s'accordent sur la clave doublée :
@@ -49,6 +51,8 @@ laissée de côté), les roulades (approchées par des doubles croches de fin de
 135 BPM : aucun défaut, 25 % de mesures répétées.
 
 ## L'afro-pop française 2 (2026-12-27)
+
+**Validé à l'écoute par l'utilisateur le 2026-12-27.**
 
 La version 1 n'a jamais été écoutée, mais elle avait les deux défauts qui ont fait refuser l'afro trap 2 : une 808
 sous chaque kick (`OnKicks`) et un swing de 53, qui retarde les croches du milieu. La version 2 est droite, avec une
@@ -66,6 +70,8 @@ après). Contrôle de 300 boucles à 95 BPM : aucun défaut, rien hors grille, 2
 
 ## L'afrobeats classique (2026-12-27)
 
+**Validé à l'écoute par l'utilisateur le 2026-12-27.**
+
 L'utilisateur a comparé l'afrobeats 4 à « Fall », « Ojuelegba », « Pana » et « Leg Over » : « pas la même technique,
 le clap domine ». C'est juste : l'afrobeats 4 suit l'afrobeats récent (« Calm Down », rim et kick à chaque temps),
 ces morceaux sont de 2014-2018. D'où un style à part, `afrobeatsclassique` (`afro6.rs`). Trois remakes lus :
@@ -81,6 +87,8 @@ grille visible. Le kick « à chaque temps » d'« Ojuelegba » n'est pas repris
 Contrôle de 300 boucles à 102 BPM : aucun défaut, rien hors grille, 29 % de mesures répétées.
 
 ## L'afro trap 3 (2026-12-27)
+
+**Validé à l'écoute par l'utilisateur le 2026-12-27.**
 
 L'afro trap 2 a été refusé (« ne ressemble pas à l'afro », « 808 trop chargée »). Une boucle imprimée montre : une 808
 sous chaque kick (36 notes par boucle), des charlestons en croches serrées qui roulent en triolets comme la trap, un
@@ -129,6 +137,8 @@ Contrôle de 300 boucles à 100 BPM (graines 1 à 100, énergies 15, 50 et 85) :
 - 4 boucles identiques à celle de la même graine à une autre énergie.
 
 ## L'afrobeats 4 : le shaker et la croche avancée (2026-12-27)
+
+**Validé à l'écoute par l'utilisateur le 2026-12-27.**
 
 À l'écoute de l'afrobeats 3, l'utilisateur a entendu « des airs de compas ». Raison : le squelette kick à chaque temps
 et rim 0, 3, 6, 8, 11, 14 est commun au compas et au zouk. Ce qui fait l'afro dans les projets, c'est le shaker :

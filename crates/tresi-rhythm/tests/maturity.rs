@@ -56,11 +56,11 @@ fn an_unfinished_genre_points_to_a_real_document() {
     }
 }
 
-/// Le badge « bêta » suit l'état : la trap validée n'en a pas, l'afro trap pas encore écoutée en porte un.
+/// Le badge « bêta » suit l'état : la trap validée n'en a pas, le zouglou pas encore validé en porte un.
 #[test]
 fn the_beta_badge_follows_maturity() {
     let trap = Style::from_prefix("trap").expect("trap");
     assert_eq!(trap.display_name(), "trap");
-    let afrotrap = Style::from_prefix("afrotrap").expect("afrotrap");
-    assert_eq!(afrotrap.display_name(), "afro trap (bêta)");
+    let zouglou = Style::from_prefix("zouglou").expect("zouglou");
+    assert_eq!(zouglou.display_name(), "zouglou (bêta)");
 }
