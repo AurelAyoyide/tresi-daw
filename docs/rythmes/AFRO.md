@@ -2,7 +2,7 @@
 
 Un shaker qui balance, un rim ou une charleston sur le tresillo, des congas dans les trous. Moteur commun, fiches
 dans `crates/tresi-rhythm/src/world/data/afro.rs` (versions 1), `afro2.rs` (versions 2 et afro-pop française),
-`afro3.rs` (afrobeats 3 et 4), `afro4.rs` (afroswing 3), `afro5.rs` (afro trap 3), `afro6.rs` (afrobeats classique), `afro7.rs` (afro-pop 2) et `afro8.rs` (coupé-décalé).
+`afro3.rs` (afrobeats 3 et 4), `afro4.rs` (afroswing 3), `afro5.rs` (afro trap 3), `afro6.rs` (afrobeats classique), `afro7.rs` (afro-pop 2), `afro8.rs` (coupé-décalé) et `afro9.rs` (zouglou).
 
 | Style | Code | Tempo | Ce qui le distingue |
 | --- | --- | --- | --- |
@@ -12,9 +12,25 @@ dans `crates/tresi-rhythm/src/world/data/afro.rs` (versions 1), `afro2.rs` (vers
 | Afrobeats classique | `afrobeatsclassique-1-…` | 95 à 112 (102) | 2014-2018 (« Fall », « Ojuelegba », « Pana ») : clap empilé sur la clave 0, 3, 6, 10, 12, kick 0 et 12 (6 et 10 souvent), shaker serré, ouverte sur 6, bongo 6 et 14 ; basse tenue par demi-mesure |
 | Afro-pop française | `afropop-2-…` | 85 à 105 (95) | kick à chaque temps (« comme dans la techno »), clap 3 et 6 sûrs, 11 et 14 souvent, seconde caisse claire douce sur 10, shaker serré (2, 3, 6, 7…), charleston sur le tresillo une boucle sur deux ; droite, basse à elle (supposée) |
 | Coupé-décalé | `coupedecale-1-…` | 128 à 150 (135) | kick à chaque temps, rim et caisse claire sur la clave doublée 0, 3, 6, 7, 10, 12, notes douces entre, conga et claquement en croches pointées (le pas 1 joué une demie ou trois quarts de pas en retard), roulade en fin de phrase ; basse supposée |
+| Zouglou | `zouglou-1-…` | 100 à 118 (109) | kick à chaque temps, rim et caisse claire 3, 6, (7), 10 puis 0, 3, 6, (7), 10, percussion sur la clave 0, 3, 6, 10, 12, tam-tam et congas rares ; plus lent et plus droit que le coupé-décalé ; basse supposée |
 | Azonto | `azonto-1-…` | 110 à 128 (120) | afro-pop ghanéen : snare sur le 2 et le 4, toms qui répondent (pas encore relevé) |
 | Bongo flava | `bongoflava-1-…` | 90 à 108 (98) | plus lent et plus doux, rim syncopé (pas encore relevé) |
 | Champeta | `champeta-1-…` | 105 à 125 (115) | soukous de Carthagène : kick 1 et 3, snare 2 et 4, toms en contretemps (pas encore relevé) |
+
+## Le zouglou (2026-12-27), source maigre
+
+Le zouglou (Côte d'Ivoire, années 90 : Magic System, Espoir 2000) précède le coupé-décalé, avec « un rythme moins
+rapide » (SKT KOSMO). Un seul projet lu, d'un petit producteur : Mister Janoh on the Beat, « Comment faire un beat
+zouglou » (`blMl0xqX54c`, 610 vues, 109 BPM), lu dans le rack de FL Studio :
+
+- kick à chaque temps ;
+- rim et caisse claire superposés : 3, 6, (7), 10 en mesure 1, 0, 3, 6, (7), 10 en mesure 2 (le 7 collé au 6) ;
+- une percussion sur la clave 0, 3, 6, 10, 12 à chaque mesure ;
+- un tam-tam rare (2, 5, 10 ; 14 ; 1, 3) et des congas rares (6 ; 11, 12).
+
+C'est la même clave doublée que le coupé-décalé, plus lente, sans les croches pointées. **Le moins sûr** : tout, faute
+d'une seconde source (les deux autres vidéos trouvées sont du même producteur, ou une playlist illisible) ; la basse
+n'est pas lue. Contrôle de 300 boucles à 109 BPM : aucun défaut, 23 % de mesures répétées.
 
 ## Le coupé-décalé (2026-12-27)
 
