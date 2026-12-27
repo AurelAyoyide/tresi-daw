@@ -2,17 +2,33 @@
 
 Un shaker qui balance, un rim ou une charleston sur le tresillo, des congas dans les trous. Moteur commun, fiches
 dans `crates/tresi-rhythm/src/world/data/afro.rs` (versions 1), `afro2.rs` (versions 2 et afro-pop française),
-`afro3.rs` (afrobeats 3 et 4) et `afro4.rs` (afroswing 3).
+`afro3.rs` (afrobeats 3 et 4), `afro4.rs` (afroswing 3) et `afro5.rs` (afro trap 3).
 
 | Style | Code | Tempo | Ce qui le distingue |
 | --- | --- | --- | --- |
 | Afrobeats | `afrobeats-4-…` | 95 à 118 (100) | kick à chaque temps, rim sur 0, 3, 6, 8, 11, 14, congas sur 6 et 14, percs sur 2 et 10 qui esquivent le kick, shaker dense (trois doubles croches par temps) dont la croche du milieu part en avance ; ni clap, ni caisse claire, ni charleston ; une 808 aérée |
 | Afroswing (et le « bounce » nigérian) | `afroswing-3-…` | 88 à 112 (100) | kick 0 et 6 (10 parfois, 14 dans la seconde mesure), rim sur 3 et 12, clap sur le 4 dans 6 boucles sur 10, charleston rare (0, 6, 10, 14) et un ou deux roulements, charleston ouverte sur le 10 de la seconde mesure, shaker 10 et 11, percs 1, 7, 8, 14 ; droit ; basse longue au 1, reprises au 6 et au 14 |
-| Afro trap | `afrotrap-2-…` | 95 à 130 (122) | plus rapide (MHD), kick à chaque temps, clap sur la clave 3, 6, 10, 12, charleston en croches et roulements, wood block sur les contretemps |
+| Afro trap | `afrotrap-3-…` | 95 à 130 (122) | plus rapide (MHD), kick à chaque temps (11 et 14 en fin de phrase), clap sur la clave 3, 6, 10, 12 (0 souvent), shaker toujours là (2, 3, 6, 7…), bambou sur les contretemps 2, 6, 10, 14, charleston en croches dans 6 boucles sur 10, sans roulements ; basse rare et longue |
 | Afro-pop française | `afropop-1-…` | 85 à 100 (92) | plus lente, kick à chaque temps, charleston sur le tresillo (3 et 6 sûrs), clap sur le 4, rimshot doux ; moins sûre |
 | Azonto | `azonto-1-…` | 110 à 128 (120) | afro-pop ghanéen : snare sur le 2 et le 4, toms qui répondent (pas encore relevé) |
 | Bongo flava | `bongoflava-1-…` | 90 à 108 (98) | plus lent et plus doux, rim syncopé (pas encore relevé) |
 | Champeta | `champeta-1-…` | 105 à 125 (115) | soukous de Carthagène : kick 1 et 3, snare 2 et 4, toms en contretemps (pas encore relevé) |
+
+## L'afro trap 3 (2026-12-27)
+
+L'afro trap 2 a été refusé (« ne ressemble pas à l'afro », « 808 trop chargée »). Une boucle imprimée montre : une 808
+sous chaque kick (36 notes par boucle), des charlestons en croches serrées qui roulent en triolets comme la trap, un
+shaker absent et un wood block rare. Sources, lues image par image :
+
+| Source | Vues | Ce qu'elle montre |
+| --- | --- | --- |
+| Edson Business, remake de « La Puissance » (MHD), `SsNoc7pBuWo`, 123 BPM | 56 k | clap 3, 6, 10, 12 ; mélodie aiguë sur 3, 6, 10, 14 (ce que j'avais pris pour une « 808-conga ») |
+| Edson Business, remake de « Ngatie Abedi » (MHD), `6gI_4-AqSFg`, 128 BPM | 34 k | kick à chaque temps ; snare et clap 0, 3, 6, 10, 12 (14 dans la seconde mesure) ; charleston en croches droites |
+| Seventh' Beats, `7RutM7bhQRY`, 122 BPM | 36 k | kick à chaque temps, 11 et 14 à la fin des mesures 4 et 8 ; snare 3, 6, 11, 14 ; seconde snare, bambou et wood block sur 2, 6, 10, 14 avec un doublé par mesure (10-11, 2-3, 14-15, 6-7) ; boucle de shaker ; 808 longue, une note toutes les deux mesures |
+| Kamal, « INSTRU AFRO Trap », `7uEVGEtTA80`, 122 BPM | 20 k | clave, clap et perc en couche sur 0, 3, 6, 10, 12 ; « checker » (shaker) 2, 3, 6, 7, 10, 11, 14, 15 ; tambourin ; la basse n'entre qu'au refrain |
+
+Contrôle de 300 boucles à 122 BPM : aucun défaut, rien hors de la grille, 8 notes de basse par boucle (36 avant),
+27 % de mesures répétées, 2 boucles identiques à celle de la même graine à une autre énergie.
 
 ## L'afroswing 3 : le « bounce » (2026-12-27)
 
