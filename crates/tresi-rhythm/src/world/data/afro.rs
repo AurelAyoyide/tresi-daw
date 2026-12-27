@@ -114,8 +114,8 @@ pub const AFROSWING_META: Meta = Meta {
         &crate::world::data::afro2::AFROSWING2,
         &crate::world::data::afro4::AFROSWING3,
     ],
-    missing: "écoute de l'utilisateur (version 3 : le « bounce », cinq projets lus, basse comprise ; versions 1 et 2 \
-              refusées ou mises de côté à l'écoute)",
+    missing: "le « bounce », cinq projets lus, basse comprise (version 3)",
+    validated_on: Some("2026-12-27"),
     ..BASE
 };
 

@@ -1,4 +1,4 @@
-# Famille afro (PAS FINIE)
+# Famille afro (PAS FINIE ; l'afroswing est validé)
 
 Un shaker qui balance, un rim ou une charleston sur le tresillo, des congas dans les trous. Moteur commun, fiches
 dans `crates/tresi-rhythm/src/world/data/afro.rs` (versions 1), `afro2.rs` (versions 2 et afro-pop française),
@@ -15,6 +15,8 @@ dans `crates/tresi-rhythm/src/world/data/afro.rs` (versions 1), `afro2.rs` (vers
 | Champeta | `champeta-1-…` | 105 à 125 (115) | soukous de Carthagène : kick 1 et 3, snare 2 et 4, toms en contretemps (pas encore relevé) |
 
 ## L'afroswing 3 : le « bounce » (2026-12-27)
+
+**Validé à l'écoute par l'utilisateur le 2026-12-27.**
 
 L'afroswing 2 a été refusé à l'écoute. En imprimant une de ses boucles :
 
