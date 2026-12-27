@@ -16,6 +16,9 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- Nouveau style `drillfr` (bêta) : la drill française, à part de la UK drill à la demande de l'utilisateur ; 808 qui
+  suit les accords et glisse peu, seconde caisse claire sur le « et » du 4, charleston 3-3-2 avec petits coups à
+  contretemps et roulements en doubles croches, percussions rares (Flem, Quasar, Ysos).
 - Drill française : quatre tutos lus (Flem, Quasar, Ysos, fallafel) ; sa batterie est celle de la UK drill, pas de
   style à part. Le catalogue renvoie à `ukdrill` (`docs/rythmes/DRILL.md`).
 - Validés à l'écoute : afrobeats 4, afrobeats classique, afro trap 3, afro-pop française 2, coupé-décalé. Le
