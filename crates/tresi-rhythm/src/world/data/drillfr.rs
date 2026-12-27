@@ -77,9 +77,8 @@ pub const DRILLFR_META: Meta = Meta {
     tempo: bpm(136, 142, 148),
     feel: Feel::HalfTime,
     specs: &[&DRILLFR],
-    missing: "écoute de l'utilisateur ; quatre projets lus, deux seulement pour la 808 ; la seconde caisse claire \
-              (28 ou 30) partage les sources",
+    missing: "quatre projets lus, deux seulement pour la 808 ; la seconde caisse claire (28 ou 30) partage les sources",
     doc: "docs/rythmes/DRILL.md",
     bass_name: "808",
-    validated_on: None,
+    validated_on: Some("2026-12-27"),
 };

@@ -16,6 +16,7 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- Validée à l'écoute : la drill française (`drillfr`).
 - Nouveau style `drillfr` (bêta) : la drill française, à part de la UK drill à la demande de l'utilisateur ; 808 qui
   suit les accords et glisse peu, seconde caisse claire sur le « et » du 4, charleston 3-3-2 avec petits coups à
   contretemps et roulements en doubles croches, percussions rares (Flem, Quasar, Ysos).
