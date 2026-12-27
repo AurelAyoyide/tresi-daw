@@ -22,6 +22,8 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
   accords de passage (I – I/3 – IV, I – ♯I°7 – ii), relance de fin de boucle, tension d'un accord et rôle d'une note,
   courbe de tension d'une phrase, quintes et octaves parallèles, sensible qui monte ; drop 2, drop 3 et accords
   « shell » dans `voicing`. Aucun moteur ne s'en sert encore : la sortie des boucles ne change pas.
+- Nouveau style de batterie, la drill mélodique de Brooklyn (`drillmelodique`, bêta) : le son de Sleepy Hallow et
+  Sheff G, peu d'éléments, seconde caisse claire retardée, charleston clairsemée, 808 sur les kicks, 134 à 162 BPM.
 - Drills de New York, sexy, de Chicago et afro-drill validées à l'écoute le 2026-12-27 (version 2). L'oreille
   trouve la New York et la sexy pauvres en éléments, la Chicago proche de la trap, l'afro-drill africaine par ses
   percussions.

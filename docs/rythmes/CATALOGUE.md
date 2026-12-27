@@ -53,6 +53,7 @@ mélodie. Pas un style de batterie à part.
 | 22 | Drill française | France | 4 tutos YouTube (Flem, Quasar, Ysos, fallafel), voir `DRILL.md` | ✅ `drillfr`, validée à l'écoute le 2026-12-27 : squelette de la UK drill, 808 qui glisse peu, seconde caisse claire sur le « et » du 4, charleston plus régulière |
 | 23 | Drill irlandaise, australienne, néerlandaise, canadienne | monde | — | ⬜ probablement des réglages de la UK drill |
 | 24 | Drill ghanéenne (Asakaa) et afro-drill | Ghana, Nigeria | deux projets de Jay Cactus, voir `DRILL.md` ; aucun tuto ghanéen assez vu | ✅ `afrodrill` 2, validée à l'écoute le 2026-12-27 : de la drill avec une couleur africaine (percussions) |
+| 24b | Drill mélodique de Brooklyn (Sleepy Hallow, Sheff G) | New York | 3 projets YouTube (Music Nick sur Great John, Ayy Walker, Jay Cactus), tempo de « 2055 » mesuré, voir `DRILL.md` | 🟡 `drillmelodique`, en attente d'écoute |
 | 25 | Grime | Royaume-Uni | `uk-drill-grime-collection` | 🟡 contrôle |
 
 ### A3. Boom bap et rap à swing, 85 à 105 BPM
