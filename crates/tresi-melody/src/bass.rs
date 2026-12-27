@@ -35,7 +35,13 @@ pub fn shared_bass(rhythm: &Rhythm, harmony: &Harmony) -> Result<Layer, SessionE
             Some(from) => Some(follow(from, key, &chord, None)?),
             None => None,
         };
-        let pitch = follow(hit.midi, key, &chord, glide_from)?;
+        // Un glissé de plus d'une octave n'existe pas : si aucune note de l'accord n'est à portée du glissé, la note
+        // se joue sans glisser.
+        let (pitch, glide_from) = match follow(hit.midi, key, &chord, glide_from) {
+            Ok(pitch) => (pitch, glide_from),
+            Err(_) if glide_from.is_some() => (follow(hit.midi, key, &chord, None)?, None),
+            Err(error) => return Err(error),
+        };
         notes.push(note(hit, pitch, glide_from));
     }
     Layer::new(groove, Role::Bass, notes)
