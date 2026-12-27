@@ -153,6 +153,20 @@ et dure une croche, en triples croches, en triolets de triples croches ou en tri
 retombe toujours sur une croche jouée. Les autres pistes sont celles du moteur 2, octet par octet
 (`tests/supertrap3.rs`), et les codes `supertrap-1-…` et `supertrap-2-…` rejouent leur boucle.
 
+## Moteur 4 : les leçons de la trap, avant d'écouter (2026-12-26)
+
+Avant d'envoyer la super trap 3 à l'écoute, ses pistes ont été comptées sur 300 boucles, comme celles de la trap
+qui venait d'être corrigée. On y retrouvait les deux défauts relevés sur la trap 6. **La perc** reprenait un motif du
+kit dans chaque cellule, soit de 8 à 12 coups par boucle, dans deux boucles sur trois. **L'ouverte** pouvait jouer
+deux fois par cellule. À l'écoute de la trap, l'ouverte « très très récurrente » ne passait pas, ni la perc à
+1,3 coup par mesure (« les percs sont là comme des ear candies »).
+
+La super trap 4 (`styles/supertrap/v4.rs`) applique les mêmes corrections. La perc devient l'ornement partagé avec la
+trap 7 (`styles/ornament.rs`) : absente de 4 boucles sur 10, sinon un coup en fin de mesure de transition, de 1 à 4
+par boucle. L'ouverte est limitée à une par cellule (au plus 4 par boucle), jamais dans un roulement, et la
+charleston fermée ne joue plus sous une ouverte. Les roulements de charleston restent ceux de la super trap 3. Le
+kick, le clap, la snare et la 808 sont ceux de la super trap 3 (`tests/supertrap4.rs`).
+
 ## Ce qui n'est pas vérifié
 
 - **L'écoute du moteur 2** : pas faite.

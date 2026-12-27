@@ -16,6 +16,9 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Super trap 4** (`supertrap-4-…`) : la perc en ornement de fin de phrase et une ouverte au plus par cellule,
+  comme la trap 7 (validée à l'écoute le 2026-12-26, code resté sur sa branche, rapatrié le 2026-12-27). Les codes
+  `supertrap-1-…` à `supertrap-3-…` rejouent leur boucle.
 - La théorie complétée dans `tresi-theory` : contrepoint des espèces de Fux (première à quatrième), fugue (réponse
   réelle et tonale, exposition, strette), harmonie à quatre voix (tessitures, écart, croisements, sensible doublée,
   parallèles), travail du motif (transposition, renversement, rétrogradation, augmentation, diminution,

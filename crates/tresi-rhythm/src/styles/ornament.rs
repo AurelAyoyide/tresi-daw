@@ -1,8 +1,8 @@
-//! Trap 7 : la perc en ornement (« ear candy »), dans les transitions.
+//! La perc en ornement (« ear candy »), dans les transitions : la trap 7 et la super trap 4.
 //!
 //! À l'écoute de la trap 6 et de son premier correctif : « 1,3 par mesure, c'est insensé… les percs sont là comme des
 //! ear candies ». Les guides de production placent ces ornements dans les silences et les transitions, sans charger la
-//! batterie (Audient, Soundtrap, eMastered, 2026-12-26). La trap 7 joue donc la perc dans 6 boucles sur 10, et
+//! batterie (Audient, Soundtrap, eMastered, 2026-12-26). Ces moteurs jouent donc la perc dans 6 boucles sur 10, et
 //! seulement à la fin d'une mesure de transition : la 2e de chaque cellule, la 4e et la 8e, ou la 8e seule.
 
 use tresi_core::rng::Rng;
