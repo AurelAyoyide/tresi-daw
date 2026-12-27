@@ -8,6 +8,7 @@ pub mod afro5;
 pub mod afro6;
 pub mod afro7;
 pub mod afro8;
+pub mod afro9;
 pub mod asie;
 pub mod band;
 pub mod brasil;
