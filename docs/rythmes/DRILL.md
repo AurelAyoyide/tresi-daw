@@ -173,6 +173,12 @@ chœurs et les violons qui font l'essentiel de la différence ne sont pas du res
 
 ## Les drills hors du Royaume-Uni, version 2 (2026-12-27)
 
+**Validées à l'écoute le 2026-12-27.** Ce que l'oreille en dit : la New York et la sexy drill ont « peu
+d'éléments » (la sexy ressemble à la New York) ; la Chicago ressemble à la trap, ce que disent aussi les sources
+(Young Chop vient de la trap) ; l'afro-drill est de la drill avec une couleur africaine. Le peu d'éléments relève
+surtout de la mélodie et des couches, pas de la batterie seule. La « Brooklyn drill » est la drill de New York
+(`nydrill`) : Pop Smoke, Fivio Foreign, 808Melo.
+
 Fiches dans `crates/tresi-rhythm/src/world/data/drillvar2.rs` (les versions 1 restent dans `drillvar.rs` et leurs
 codes rejouent toujours la même boucle). Projets de producteurs lus sur YouTube, case par case (rien recopié,
 rien téléchargé). Cellule de 32 pas : 0 à 15 pour la 1re mesure, 16 à 31 pour la 2e.
