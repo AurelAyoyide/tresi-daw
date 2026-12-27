@@ -172,8 +172,13 @@ pub const AFROTRAP_META: Meta = Meta {
     id: "afrotrap",
     label: "afro trap",
     tempo: bpm(95, 122, 130),
-    specs: &[&AFROTRAP, &crate::world::data::afro2::AFROTRAP2],
-    missing: "écoute de l'utilisateur (version 2 : trois projets YouTube, dont deux remakes de MHD)",
+    specs: &[
+        &AFROTRAP,
+        &crate::world::data::afro2::AFROTRAP2,
+        &crate::world::data::afro5::AFROTRAP3,
+    ],
+    missing: "écoute de l'utilisateur (version 3 : quatre projets lus, basse comprise ; versions 1 et 2 refusées ou \
+              mises de côté à l'écoute)",
     ..BASE
 };
 
