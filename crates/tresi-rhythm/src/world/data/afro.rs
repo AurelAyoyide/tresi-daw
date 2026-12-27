@@ -81,8 +81,8 @@ pub const AFROBEATS_META: Meta = Meta {
         &crate::world::data::afro3::AFROBEATS4,
     ],
     tempo: bpm(95, 100, 118),
-    missing: "écoute de l'utilisateur (version 4 : shaker dense et croche avancée relevés dans cinq projets ; versions 1 à 3 \
-              refusées ou mises de côté à l'écoute)",
+    missing: "shaker dense et croche avancée relevés dans cinq projets (version 4)",
+    validated_on: Some("2026-12-27"),
     ..BASE
 };
 
@@ -177,8 +177,8 @@ pub const AFROTRAP_META: Meta = Meta {
         &crate::world::data::afro2::AFROTRAP2,
         &crate::world::data::afro5::AFROTRAP3,
     ],
-    missing: "écoute de l'utilisateur (version 3 : quatre projets lus, basse comprise ; versions 1 et 2 refusées ou \
-              mises de côté à l'écoute)",
+    missing: "quatre projets lus, basse comprise (version 3)",
+    validated_on: Some("2026-12-27"),
     ..BASE
 };
 

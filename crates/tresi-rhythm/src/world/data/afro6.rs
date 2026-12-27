@@ -84,8 +84,8 @@ pub const AFROBEATS_CLASSIC_META: Meta = Meta {
     tempo: bpm(95, 102, 112),
     feel: Feel::Normal,
     specs: &[&AFROBEATS_CLASSIC],
-    missing: "écoute de l'utilisateur ; trois remakes lus (« Fall », « Ojuelegba », « Pana »), la basse d'un seul",
+    missing: "trois remakes lus (« Fall », « Ojuelegba », « Pana »), la basse d'un seul",
     doc: "docs/rythmes/AFRO.md",
     bass_name: "Bass",
-    validated_on: None,
+    validated_on: Some("2026-12-27"),
 };

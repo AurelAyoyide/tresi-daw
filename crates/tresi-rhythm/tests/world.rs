@@ -25,6 +25,32 @@ fn loop_of(style: Style, seed: u64, energy: u32) -> Rhythm {
     generate(&parse_code(&c).unwrap_or_else(|e| panic!("{c} : {e}")))
 }
 
+/// Les styles validés à l'écoute : le bouyon, le shatta, les dancehalls, la famille dembow et la famille afro (sauf le
+/// zouglou et l'azonto).
+const VALIDATED: [&str; 21] = [
+    "bouyon",
+    "shatta",
+    "dancehall",
+    "afrodancehall",
+    "dancehallclassique",
+    "dancehallmcgregor",
+    "dancehallrim",
+    "dancehalltrap",
+    "reggaeton",
+    "reggaetonrich",
+    "reggaetonoldschool",
+    "reggaetonmoderne",
+    "neoperreo",
+    "dembow",
+    "moombahton",
+    "afroswing",
+    "afrobeats",
+    "afrobeatsclassique",
+    "afrotrap",
+    "afropop",
+    "coupedecale",
+];
+
 #[test]
 fn every_style_has_a_unique_code_prefix_and_an_unfinished_state() {
     let mut ids: Vec<&str> = Style::ALL.iter().map(|s| s.id()).collect();
@@ -36,26 +62,8 @@ fn every_style_has_a_unique_code_prefix_and_an_unfinished_state() {
         assert!(style.id().chars().all(|c| c.is_ascii_lowercase()), "{}", style.id());
         assert_eq!(
             matches!(style.maturity(), Maturity::Finished { .. }),
-            matches!(
-                style.id(),
-                "bouyon"
-                    | "shatta"
-                    | "dancehall"
-                    | "afrodancehall"
-                    | "dancehallclassique"
-                    | "dancehallmcgregor"
-                    | "dancehallrim"
-                    | "dancehalltrap"
-                    | "reggaeton"
-                    | "reggaetonrich"
-                    | "reggaetonoldschool"
-                    | "reggaetonmoderne"
-                    | "neoperreo"
-                    | "dembow"
-                    | "moombahton"
-                    | "afroswing"
-            ),
-            "{} : seuls le bouyon, le shatta, les dancehalls, la famille dembow et l'afroswing écoutés sont validés",
+            VALIDATED.contains(&style.id()),
+            "{} : seuls les styles de VALIDATED, écoutés, sont validés",
             style.id()
         );
         let t = style.tempo();

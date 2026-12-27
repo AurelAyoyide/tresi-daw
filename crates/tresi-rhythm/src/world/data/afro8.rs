@@ -76,9 +76,9 @@ pub const COUPE_DECALE_META: Meta = Meta {
     tempo: bpm(128, 135, 150),
     feel: Feel::Normal,
     specs: &[&COUPE_DECALE],
-    missing: "écoute de l'utilisateur ; deux projets lus (SKT KOSMO, Baris Beats), la basse supposée, les roulades \
+    missing: "deux projets lus (SKT KOSMO, Baris Beats), la basse supposée, les roulades \
               approchées par des doubles croches de fin de phrase",
     doc: "docs/rythmes/AFRO.md",
     bass_name: "Bass",
-    validated_on: None,
+    validated_on: Some("2026-12-27"),
 };
