@@ -65,6 +65,39 @@ pub const WESTBOUNCE: Spec = Spec {
     degrees: &[0, 0, 7, 10, 5, 3],
 };
 
+/// Version 2, après l'écoute du 2026-12-28 (« c'est trop, ça ne me laisse pas respirer » ; « deux coups ensemble et
+/// un troisième un peu éloigné ») : la charleston joue seulement ses grappes 1, 3, 4 et 9, 11, 12, comme dans la
+/// grille de Busy Works Beats, sans croches tirées ni roulement ; le kick perd ses coups ajoutés ; plus de shaker
+/// ni d'ouverte ; la percussion reste rare.
+const KICK2: [u8; 32] = two(
+    plus(plus(plus(at(&[0], 100), &[6], 90), &[8], 70), &[10, 14], 20),
+    plus(plus(plus(at(&[0], 100), &[6], 90), &[8, 9], 45), &[3, 14], 20),
+);
+
+/// Le West Coast bounce, version 2 : de l'air entre les coups.
+pub const WESTBOUNCE2: Spec = Spec {
+    tracks: &[Kick, Clap, Hat, Perc, Bass808],
+    parts: &[
+        Part {
+            vary: 55,
+            ..cell(Kick, KICK2, LOUD, MID)
+        },
+        part(Clap, at(&[4, 12], 100), LOUD, MID),
+        Part {
+            vary: 35,
+            ..part(Hat, plus(at(&[1, 3, 4, 9, 11, 12], 100), &[7, 15], 12), MID, SOFT)
+        },
+        Part {
+            presence: 40,
+            vary: 60,
+            ..cell(Perc, two(at(&[7], 10), at(&[15], 35)), MID, SOFT)
+        },
+    ],
+    bass: Bass::OnKicks { most: 3, glide: 25 },
+    swing: 50,
+    degrees: &[0, 0, 7, 10, 5, 3],
+};
+
 /// Le West Coast bounce (YG, « Still Brazy », 2016).
 pub const WESTBOUNCE_META: Meta = Meta {
     id: "westbounce",
@@ -72,8 +105,8 @@ pub const WESTBOUNCE_META: Meta = Meta {
     family: "rap 2000",
     tempo: bpm(92, 100, 110),
     feel: Feel::Normal,
-    specs: &[&WESTBOUNCE],
-    missing: "écoute de l'utilisateur ; trois tutos et trois tempos mesurés, une seule grille complète",
+    specs: &[&WESTBOUNCE, &WESTBOUNCE2],
+    missing: "écoute de l'utilisateur ; version 2 aérée après la première écoute (« trop chargé »)",
     doc: "docs/rythmes/RAP-2000.md",
     bass_name: "Bass",
     validated_on: None,
