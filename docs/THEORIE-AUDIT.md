@@ -52,6 +52,31 @@ modes de jeu de l'orchestre (tessitures des instruments), l'harmonie négative, 
 quartaux, réharmonisation), les gammes et mesures non occidentales au-delà du catalogue (maqam en quarts de ton,
 tala), et le rythme de la mélodie lui-même (motifs rythmiques classiques).
 
+## Fait le 2026-12-27, troisième partie : la théorie complétée
+
+| Savoir | Où |
+| --- | --- |
+| Contrepoint des espèces de Fux : première (note contre note), deuxième et troisième (notes de passage, broderies), quatrième (retards) | `grammar::species` |
+| Fugue : réponse réelle, réponse tonale, exposition, strette | `grammar::fugue` |
+| Harmonie à quatre voix : tessitures, écart, croisements, sensible doublée, parallèles | `grammar::satb` |
+| Motif : transposition chromatique et diatonique, renversement, rétrogradation, augmentation, diminution, fragmentation, marche | `grammar::motif` |
+| Ornements : trille, mordant, gruppetto, appoggiature brève | `grammar::ornament` |
+| Tessitures de 23 instruments et voix, registre aisé, transposition d'écriture | `instrument` |
+| Jazz moderne : accord et gamme, accords en quartes, So What, structures supérieures, cycle de Coltrane | `grammar::jazz` |
+| Harmonie négative | `grammar::negative` |
+| Série de douze sons : formes et carré | `grammar::serial` |
+| Maqamat (rast, bayati, saba, hijaz, nahawand, kurd, ajam) en quarts de ton, pitch bend MIDI | `maqam` |
+| Lignes du temps (claves, tresillo, cinquillo, habanera, cloche bembé), rythme euclidien, tala | `rhythm` |
+| Quarte et sixte de cadence, pédale | `grammar::phrase` |
+
+Tests : `crates/tresi-theory/tests/species.rs`, `motif.rs`, `colour.rs`.
+
+**Où en est la théorie.** Tout ce que cet audit listait est fait. La théorie musicale n'a pas de fin (chaque
+tradition a ses traités), mais ce qui reste n'est plus de la base : l'analyse schenkérienne, la basse chiffrée
+réalisée note à note, la musique spectrale, les ragas complets (leurs mouvements obligés), les autres familles de
+maqam, l'orchestration fine (doublures, timbres mêlés). Chacun s'ajoutera quand un style ou le compositeur en aura
+besoin. **La prochaine étape est le compositeur**, qui se sert de tout cela pour écrire un morceau.
+
 ## Le bilan en une phrase (avant la grammaire)
 
 Le vocabulaire est repris (gammes, accords, tensions, conduite des voix). Ce qui manque, c'est **la grammaire de

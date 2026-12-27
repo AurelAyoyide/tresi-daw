@@ -15,6 +15,14 @@
 //! - [`passing`] : les accords de passage ;
 //! - [`turnaround`] : la relance de fin de boucle ;
 //! - [`tension`] : la tension d'un accord, le rôle d'une note sur un accord, la courbe d'une phrase ;
+//! - [`species`] : le contrepoint des espèces de Fux (première, deuxième, troisième, quatrième) ;
+//! - [`fugue`] : réponse réelle et tonale, exposition, strette ;
+//! - [`motif`] : transposer, renverser, rétrograder, augmenter, fragmenter un motif, la marche mélodique ;
+//! - [`jazz`] : l'accord et sa gamme, les accords en quartes, les structures supérieures, le cycle de Coltrane ;
+//! - [`negative`] : l'harmonie négative ;
+//! - [`ornament`] : trille, mordant, gruppetto, appoggiature brève ;
+//! - [`satb`] : l'harmonie à quatre voix (tessitures, écart, croisements, sensible doublée, parallèles) ;
+//! - [`serial`] : la série de douze sons, ses formes et son carré ;
 //! - [`counterpoint`] : les quintes et octaves parallèles, la sensible qui monte.
 //!
 //! Ces règles ne tirent rien au hasard et ne connaissent aucun style. Leur usage dans une boucle est décidé par la
@@ -24,14 +32,22 @@ pub mod cadence;
 pub mod chromatic;
 pub mod counterpoint;
 pub mod form;
+pub mod fugue;
 pub mod function;
 pub mod inversion;
+pub mod jazz;
 pub mod key;
 pub mod modulation;
+pub mod motif;
+pub mod negative;
 pub mod nonchord;
+pub mod ornament;
 pub mod passing;
 pub mod phrase;
+pub mod satb;
 pub mod secondary;
+pub mod serial;
+pub mod species;
 pub mod substitution;
 pub mod tension;
 pub mod turnaround;
