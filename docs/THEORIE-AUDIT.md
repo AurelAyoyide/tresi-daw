@@ -5,7 +5,34 @@ connaître la théorie musicale de fond en comble ». On compare, fichier par fi
 fichiers, 2 147 lignes) à `tresi-theory`, `tresi-harmony`, `tresi-melody` et `tresi-style`. Le suivi plus large de la
 mélodie reste `docs/MELODIE-ECARTS-47.md`.
 
-## Le bilan en une phrase
+## Fait le 2026-12-27 : la grammaire de l'harmonie
+
+Demande de l'utilisateur : tout ce qui manquait en théorie, sauf les fiches de style (plus tard). Le module
+`tresi-theory::grammar` (et `voicing::drop`) sait maintenant, règle par règle, chacune testée
+(`crates/tresi-theory/tests/grammar.rs`) :
+
+| Savoir | Où |
+| --- | --- |
+| Fonction des accords (tonique, sous-dominante, dominante), chiffrage romain (ii7, V7, ♭VII) | `grammar::function` |
+| Cadences : parfaite, plagale, modale (v → i, ♭VII → i), rompue, demi-cadence | `grammar::cadence` |
+| Dominante secondaire (V7/x), sensible secondaire (vii°7/x), ii–V vers un accord (iiø7 vers un mineur) | `grammar::secondary` |
+| Substitution tritonique, accords relatifs (I ↔ vi, I ↔ iii, IV ↔ ii), échange modal, accords prêtés par la gamme parallèle | `grammar::substitution` |
+| Renversements, accord sur une autre basse, basse la plus conjointe | `grammar::inversion` |
+| Accords de passage : I – I/3 – IV, I – ♯I°7 – ii | `grammar::passing` |
+| Relance de fin de boucle : V7, ii–V, ♭II7 du premier accord | `grammar::turnaround` |
+| Tension d'un accord, rôle d'une note (de l'accord, tension, à éviter, hors gamme), courbe d'une phrase | `grammar::tension` |
+| Quintes et octaves parallèles, sensible qui monte | `grammar::counterpoint` |
+| Drop 2, drop 3, accord « shell » | `voicing::drop` |
+
+**Aucun moteur ne s'en sert encore** : la sortie des boucles ne change pas. Brancher ces règles dans l'harmonie et la
+mélodie se fera style par style, réglé dans la fiche et jugé à l'écoute.
+
+**Ce qui manque encore** : les 130 fiches de style (plus tard, à la demande de l'utilisateur) ; le morceau entier
+(sections, modulation par accord pivot) ; trouver la tonalité d'une mélodie importée ; la mélodie hors 4/4 ; les
+quarts de ton ; et des savoirs plus fins (contrepoint à plusieurs voix, harmonie négative, accords de couleur des
+styles comme le ♭II napolitain ou la sixte augmentée).
+
+## Le bilan en une phrase (avant la grammaire)
 
 Le vocabulaire est repris (gammes, accords, tensions, conduite des voix). Ce qui manque, c'est **la grammaire de
 l'harmonie** : les accords qu'un musicien ajoute (dominantes secondaires, accords de passage, relance de boucle),
