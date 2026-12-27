@@ -31,6 +31,15 @@ impl Maturity {
     pub const fn is_finished(self) -> bool {
         matches!(self, Self::Finished { .. })
     }
+
+    /// Le badge affiché à côté du nom d'un genre pas encore validé à l'écoute : « bêta ». Aucun pour un genre fini.
+    #[must_use]
+    pub const fn badge(self) -> Option<&'static str> {
+        match self {
+            Self::Finished { .. } => None,
+            Self::Unfinished { .. } => Some(BETA),
+        }
+    }
 }
 
 /// La rage : validée à l'écoute, kick supposé.
@@ -42,6 +51,9 @@ const RAGE: Maturity = Maturity::Finished {
         "le lead de synthé, qui fait l'écart avec les type beats : chantier de la mélodie",
     ],
 };
+
+/// Le badge des genres pas encore validés à l'écoute.
+pub const BETA: &str = "bêta";
 
 const ARRANGEMENT: &str = "arrangement (intro, refrain, crash, toms)";
 
@@ -63,6 +75,17 @@ const fn world(meta: &crate::world::Meta) -> Maturity {
             missing: meta.missing,
             doc: meta.doc,
         },
+    }
+}
+
+impl Style {
+    /// Le nom du style à afficher, avec son badge « bêta » s'il n'est pas encore validé à l'écoute.
+    #[must_use]
+    pub fn display_name(self) -> String {
+        match self.maturity().badge() {
+            Some(badge) => format!("{} ({badge})", self.label()),
+            None => self.label().to_owned(),
+        }
     }
 }
 

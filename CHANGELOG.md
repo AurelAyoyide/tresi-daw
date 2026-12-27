@@ -16,6 +16,8 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- Badge « bêta » : chaque genre pas encore validé à l'écoute le porte (`Maturity::badge`, `Style::display_name`,
+  tableau de `docs/ARCHITECTURE.md`, légende du catalogue).
 - Afro trap 3 : refait sur quatre projets (deux remakes de MHD, Seventh' Beats, Kamal) ; shaker toujours présent
   (2, 3, 6, 7…), bambou sur les contretemps, clap sur la clave, kick à chaque temps, basse rare et longue (8 notes par
   boucle au lieu de 36), charleston en croches sans roulements de trap.

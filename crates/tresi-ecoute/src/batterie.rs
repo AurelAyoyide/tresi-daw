@@ -102,8 +102,10 @@ pub fn rows() -> String {
             out,
             "| {} | {} : moteur commun, famille {}, `{}-{}-…`, {} à {} BPM ({} par défaut) ; {} | arrangement ; sons | `{}` |",
             m.label,
-            m.validated_on
-                .map_or_else(|| "**PAS FINIE**".to_owned(), |d| format!("**finie** le {d}")),
+            m.validated_on.map_or_else(
+                || "**BÊTA** (**PAS FINIE**)".to_owned(),
+                |d| format!("**finie** le {d}")
+            ),
             m.family,
             m.id,
             style.version(),

@@ -27,6 +27,8 @@ fn code_and_plan_agree() {
         let finished = style.maturity().is_finished();
         assert_eq!(row.contains("**finie**"), finished, "{row}");
         assert_eq!(row.contains("**PAS FINIE**"), !finished, "{row}");
+        assert_eq!(row.contains("**BÊTA**"), !finished, "{row}");
+        assert_eq!(style.maturity().badge().is_some(), !finished, "{}", style.id());
     }
 }
 
@@ -52,4 +54,13 @@ fn an_unfinished_genre_points_to_a_real_document() {
             );
         }
     }
+}
+
+/// Le badge « bêta » suit l'état : la trap validée n'en a pas, l'afro trap pas encore écoutée en porte un.
+#[test]
+fn the_beta_badge_follows_maturity() {
+    let trap = Style::from_prefix("trap").expect("trap");
+    assert_eq!(trap.display_name(), "trap");
+    let afrotrap = Style::from_prefix("afrotrap").expect("afrotrap");
+    assert_eq!(afrotrap.display_name(), "afro trap (bêta)");
 }
