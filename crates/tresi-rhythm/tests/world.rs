@@ -53,8 +53,9 @@ fn every_style_has_a_unique_code_prefix_and_an_unfinished_state() {
                     | "neoperreo"
                     | "dembow"
                     | "moombahton"
+                    | "afroswing"
             ),
-            "{} : seuls le bouyon, le shatta, les dancehalls et la famille dembow écoutés sont validés",
+            "{} : seuls le bouyon, le shatta, les dancehalls, la famille dembow et l'afroswing écoutés sont validés",
             style.id()
         );
         let t = style.tempo();
