@@ -16,6 +16,9 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- Correctif : une 808 qui glissait vers un accord dont aucune note n'était à une octave du glissé faisait échouer
+  la session (« Note invalide », graine de trap trouvée par la couverture de tests) ; la note se joue maintenant sans
+  glisser. Les boucles qui marchaient ne changent pas.
 - La théorie du morceau entier dans `tresi-theory` : les mesures autres que 4/4 (`meter` : 3/4, 5/4, 6/8, 7/8,
   12/8, groupements comme 2 + 2 + 3, appuis, place des changements d'accord), les accords rares (napolitain, sixtes
   augmentées italienne, française et allemande, médiantes chromatiques, ♭VII7, tierce picarde), la tonalité d'une

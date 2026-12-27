@@ -115,3 +115,18 @@ proptest! {
         prop_assert_eq!(session(&d).map_err(TestCaseError::fail)?, first);
     }
 }
+
+/// Une graine de trap trouvée par la couverture de tests (2026-12-27) : la 808 glissait vers un accord dont aucune
+/// note n'était à une octave du glissé ; la note se joue maintenant sans glisser.
+#[test]
+fn a_glide_out_of_reach_is_dropped() {
+    let d = Draw {
+        id: StyleId::Trap,
+        seed: 6_279_763_252_319_648,
+        energy: 49,
+        ambiance: 49,
+        key: None,
+        tempo: 130,
+    };
+    assert!(session(&d).is_ok(), "{:?}", session(&d).err());
+}
