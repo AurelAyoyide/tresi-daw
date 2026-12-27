@@ -32,6 +32,26 @@ mélodie se fera style par style, réglé dans la fiche et jugé à l'écoute.
 quarts de ton ; et des savoirs plus fins (contrepoint à plusieurs voix, harmonie négative, accords de couleur des
 styles comme le ♭II napolitain ou la sixte augmentée).
 
+## Fait le 2026-12-27, deuxième partie : le morceau, les mesures, les couleurs
+
+| Savoir | Où |
+| --- | --- |
+| Mesures 3/4, 5/4, 7/4, 6/8, 9/8, 12/8, 5/8, 7/8, 11/8 ; groupements d'usage ou donnés (7/8 en 3 + 2 + 2) ; appuis ; changement d'accord au début d'un groupe | `meter` |
+| Napolitain (♭II6), sixtes augmentées (italienne, française, allemande), médiantes chromatiques, ♭VII7, tierce picarde | `grammar::chromatic` |
+| La tonalité d'une mélodie : la durée de chaque note comparée aux profils de Krumhansl et Kessler, les 24 tonalités classées | `grammar::key` |
+| Tonalités voisines, accords pivots, modulation (pivot, V7, nouvelle tonique) | `grammar::modulation` |
+| Formes : rap, pop, AABA, binaire, ternaire, rondo, sonate, blues de 12 mesures ; énergie et tonalité de chaque section | `grammar::form` |
+| Période (question, réponse) et phrase classique, marches (quintes, tierces, degrés), basse d'Alberti, valse | `grammar::phrase` |
+| Notes étrangères : passage, broderie, retard, appoggiature, échappée, anticipation | `grammar::nonchord` |
+
+Tests : `crates/tresi-theory/tests/meter.rs`, `grammar_classical.rs`, `grammar_song.rs`. Toujours aucun moteur ne s'en
+sert : la prochaine étape est un compositeur qui les utilise (voir plus bas).
+
+**Ce qui manque encore à la théorie** : le contrepoint à plusieurs voix selon les espèces (Fux), la fugue, les
+modes de jeu de l'orchestre (tessitures des instruments), l'harmonie négative, le jazz moderne (accords
+quartaux, réharmonisation), les gammes et mesures non occidentales au-delà du catalogue (maqam en quarts de ton,
+tala), et le rythme de la mélodie lui-même (motifs rythmiques classiques).
+
 ## Le bilan en une phrase (avant la grammaire)
 
 Le vocabulaire est repris (gammes, accords, tensions, conduite des voix). Ce qui manque, c'est **la grammaire de

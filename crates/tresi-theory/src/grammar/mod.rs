@@ -2,9 +2,16 @@
 //!
 //! - [`function`] : le rôle d'un accord dans la tonalité (tonique, sous-dominante, dominante) et son chiffrage romain ;
 //! - [`cadence`] : les façons de conclure une phrase ;
+//! - [`chromatic`] : les accords rares (napolitain, sixtes augmentées, médiantes chromatiques, tierce picarde) ;
 //! - [`secondary`] : les dominantes secondaires, les sensibles secondaires et le ii–V vers un accord ;
 //! - [`substitution`] : la substitution tritonique, les accords relatifs et l'échange modal ;
 //! - [`inversion`] : les renversements, l'accord sur une autre basse, la basse la plus conjointe ;
+//! - [`key`] : trouver la tonalité d'une mélodie (Krumhansl et Kessler) ;
+//! - [`modulation`] : les tonalités voisines, l'accord pivot, le chemin vers une autre tonalité ;
+//! - [`form`] : la forme d'un morceau entier (rap, pop, AABA, rondo, sonate, blues), l'énergie et la tonalité de
+//!   chaque section ;
+//! - [`phrase`] : la période et la phrase classiques, les marches harmoniques, la basse d'Alberti et la valse ;
+//! - [`nonchord`] : les notes étrangères (passage, broderie, retard, appoggiature, échappée, anticipation) ;
 //! - [`passing`] : les accords de passage ;
 //! - [`turnaround`] : la relance de fin de boucle ;
 //! - [`tension`] : la tension d'un accord, le rôle d'une note sur un accord, la courbe d'une phrase ;
@@ -14,10 +21,16 @@
 //! fiche du style, puis confirmé à l'écoute.
 
 pub mod cadence;
+pub mod chromatic;
 pub mod counterpoint;
+pub mod form;
 pub mod function;
 pub mod inversion;
+pub mod key;
+pub mod modulation;
+pub mod nonchord;
 pub mod passing;
+pub mod phrase;
 pub mod secondary;
 pub mod substitution;
 pub mod tension;
