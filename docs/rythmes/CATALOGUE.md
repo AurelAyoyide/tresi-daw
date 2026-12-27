@@ -95,7 +95,7 @@ mélodie. Pas un style de batterie à part.
 | 46 | Afro-pop ghanéenne, azonto | Ghana | — | ⬜ |
 | 47 | **Afroswing** (et le « bounce » nigérian) | Royaume-Uni, Nigeria | Chopstix (« Last Last »), Vesh Beats, Jay Cactus (J Hus), Seventh' Beats, SC Tuts | ✅ afroswing 3 |
 | 48 | Afro trap (MHD) | France | Edson Business (deux remakes de MHD), Seventh' Beats, Kamal | 🟡 afro trap 3, PAS FINI |
-| 49 | Coupé-décalé : l'ancien (La Jet Set, Douk Saga, années 2000) et le nouveau, mêlé au rap (« Mélo Décalé » de Tiakola, Jeune Morty) | Côte d'Ivoire, France | — | ⬜ peut-être un moteur à part |
+| 49 | Coupé-décalé : l'ancien (La Jet Set, Douk Saga, années 2000) et le nouveau, mêlé au rap (« Mélo Décalé » de Tiakola, Jeune Morty) | Côte d'Ivoire, France | deux projets lus (SKT KOSMO, Baris Beats « à la Elvis Second ») | 🟡 `coupedecale`, PAS FINI |
 | 50 | Zouglou, logobi | Côte d'Ivoire | — | ⬜ |
 | 51 | Ndombolo, rumba congolaise (seben) | Congo | — | ⬜ guitares surtout |
 | 52 | Bongo flava | Tanzanie | — | ⬜ |
@@ -314,7 +314,7 @@ brega funk, déjà dans le moteur commun (`bregafunk`), n'avait pas sa ligne.
 - **dembow** : reggaeton classique (`reggaeton`), rich (`reggaetonrich`), old school (`reggaetonoldschool`), moderne
   (`reggaetonmoderne`), neoperreo (`neoperreo`), dembow dominicain (`dembow`), moombahton (`moombahton`).
 - **dancehall** : dancehall (`dancehall`), dancehall trap (`dancehalltrap`), shatta (`shatta`), afro-dancehall (`afrodancehall`), gengetone (`gengetone`), reggae one drop (`reggae`).
-- **afro** : afrobeats (`afrobeats`), afrobeats classique (`afrobeatsclassique`), afroswing (`afroswing`), azonto (`azonto`), afro trap (`afrotrap`), afro-pop française (`afropop`), bongo flava (`bongoflava`), champeta (`champeta`).
+- **afro** : afrobeats (`afrobeats`), afrobeats classique (`afrobeatsclassique`), afroswing (`afroswing`), azonto (`azonto`), afro trap (`afrotrap`), afro-pop française (`afropop`), coupé-décalé (`coupedecale`), bongo flava (`bongoflava`), champeta (`champeta`).
 - **afrique du sud** : amapiano (`amapiano`), private school (`privateschool`), bacardi (`bacardi`), 3-step (`threestep`), gqom (`gqom`), kwaito (`kwaito`).
 - **house** : house (`house`), deep house (`deephouse`), afro house (`afrohouse`), tech house (`techhouse`), techno (`techno`), disco (`disco`).
 - **royaume-uni** : UK garage (2-step) (`ukgarage`), grime (`grime`), dubstep (`dubstep`), drum and bass (`dnb`), jungle (`jungle`), UK funky (`ukfunky`).
