@@ -92,9 +92,46 @@ besoin. **La prochaine étape est le compositeur**, qui se sert de tout cela pou
 Tests : `crates/tresi-theory/tests/specialties.rs`, `traditions.rs`.
 
 **Où en est la théorie, pour de bon.** Les spécialités notées plus bas comme « au-delà de la base » sont faites. Les
-valeurs des traditions orales (ragas, maqamat, pelog) sont celles de l'usage courant : les écoles varient. Aucun
-moteur ne s'en sert encore. **Le compositeur reste la prochaine grande étape de la mélodie**, mis de côté par
+valeurs « d'usage » des traditions orales (ragas, maqamat, pelog) restent dans `raga` et `maqam` ; leurs écoles
+sont maintenant modélisées à part, chacune sourcée (`school`, section suivante). Aucun moteur ne s'en sert encore. **Le compositeur reste la prochaine grande étape de la mélodie**, mis de côté par
 l'utilisateur le 2026-12-27 pour finir d'abord la batterie.
+
+## Fait le 2026-12-27, cinquième partie : les écoles (`school`)
+
+L'utilisateur a refusé « les écoles varient » comme fin de la théorie. Chaque école devient une donnée nommée, avec
+sa source ; ce qu'aucune source lue ne fixe reste vide et le dit. Les valeurs d'usage de `raga` et `maqam` ne
+changent pas, aucun moteur ne bouge. Tests : `crates/tresi-theory/tests/schools.rs`.
+
+| Savoir | Où | Source lue |
+| --- | --- | --- |
+| Système turc d'Arel-Ezgi-Uzdilek : comma de Holder (1200/53 = 22,64 cents), intervalles nommés (koma 1, eksik bakiye 3, bakiye 4, küçük mücenneb 5, büyük mücenneb 8, tanini 9, artık ikili 12), altérations de 1, 4, 5 et 8 commas | `school::turkish` | Wikipédia (en), « Turkish makam » ; « 53 equal temperament » |
+| Six tétracordes (Çârgâh 9-9-4, Bûselik 9-4-9, Kürdî 4-9-9, Uşşak 8-5-9, Hicaz 5-12-5, Rast 9-8-5) et leurs pentacordes (+ un ton) | `school::turkish` | Wikipédia (en), pages « … pitch class set » (Uşşak, Hicaz, Kürdî, Buselik, Çârgâh) |
+| Sept makams pas à pas : Rast (eviç en montant, acem en descendant), Uşşak, Hüseynî, Kürdî, Hicaz, Uzzal, Bûselik ; leur güçlü quand la page le donne | `school::turkish` | Wikipédia (en), « Rast (Turkish makam) », « Uşşak (Turkish makam) » et les pages des çeşni |
+| Théorie arabe à 24 quarts de ton : les 15 maqamat de `maqam` lus en quarts | `school::arabic` | Wikipédia (en), « Cairo Congress of Arab Music » (proposition présentée en 1932 ; la page ne dit pas qu'elle fut adoptée), « Arabic maqam » (convention de notation) |
+| Tierces neutres médiévales : Zalzal selon al-Farabi 27:22 (354,5 cents), Avicenne 39:32 (342,5 cents) | `school::arabic` | Wikipédia (en), « Neutral third », d'après Manik 1969 |
+| Tierce du rast par région, de la plus basse à la plus haute : Égypte, Syrie, Turquie (AEU : 17 commas, 384,9 cents) ; les douze « mi » du jeu égyptien rangés ; la tierce égyptienne descendue au vingtième siècle | `school::arabic` | Sami Abu Shumays, « The Fuzzy Boundaries of Intonation in Maqam », Society for Ethnomusicology, 2009 |
+| 22 shrutis : répartition de Bharata (4-3-2-4-4-3-2), places de la vina (sa 4, re 7, ga 9, ma 13, pa 17, dha 20, ni 22), rapports de la lecture moderne (poorna 256/243, nyuna 25/24, pramana 81/80, refaits jusqu'à l'octave exacte), noms de la table de Konar | `school::shruti` | Wikipédia (en), « Swara », « Shruti (music) » (Ramanathan 1992) ; S. Konar, arXiv 1910.06375 (2019) |
+| Règles des 14 ragas : notes interdites, notes faibles, pakad, ornements (andolan, meend, kan, oscillation, notes effleurées), montées et descentes de chaque source avec leur auteur (Bhatkhande, Patwardhan, Bor, Kaufmann, Tembe…) | `school::raga_rules` | Wikipédia (en), la page de chaque raga (champ `source`) |
+
+**Ce qu'aucune source lue ne fixe (pas deviné, pas dans le code) :**
+
+- **Les écarts régionaux en cents.** Abu Shumays (2009) donne l'ordre, pas l'écart. Les chiffres trouvés ailleurs
+  (tierce du rast : Égypte 342, Syrie 356 cents, page tonalics.com) ne citent aucune mesure. L'article de Scott
+  Marcus (« The Interface between Theory and Practice: Intonation in Arab Music », *Asian Music* 24-2, 1993) n'a pas
+  pu être lu (accès payant) ; ses chiffres ne sont connus que de seconde main. La phrase de Wikipédia « le quart de
+  ton du beyati turc est un peu moins bas que celui de l'uşşak » n'a pas de source.
+- **Le jeu turc réel.** L'AEU est une codification ; une page dit que Signell a mesuré des joueurs turcs plus bas que
+  la théorie sur la seconde de l'uşşak, sans chiffre ni référence complète.
+- **Les variantes par gharana.** Aucune source lue n'attribue une montée ou une descente à une gharana ; les pages
+  nomment des auteurs. Arun Kashalkar (Agra gharana, entretien Yale-NUS) : l'identité d'un raga est dans son
+  *chalan*. Les variantes sont rangées par auteur ; une gharana ne sera ajoutée qu'avec une source qui la nomme.
+- **Les rapports des shrutis comme vérité du jeu.** Ils sont disputés (Wikipédia, « Controversy » ; Krishnaswamy
+  2003 ; une page de Stanford CCRMA les dit « absurdes ») : ils restent un repère de théorie.
+- **Les ornements absents des pages** : Bhairav, Yaman, Khamaj, Kafi, Bageshri n'ont aucun ornement donné ; le pakad de
+  Darbari n'est pas donné. Les écarts de justesse décrits sans chiffre (Todi : re, ga, dha un peu bas) restent en
+  remarque.
+- **Les désaccords entre sources** sont gardés, pas tranchés : samvadi de Kafi (Sa dans `raga`, Re chez Wikipédia),
+  vadi de Marwa (Patwardhan : Dha), Pa de la Todi en montant.
 
 ## Le bilan en une phrase (avant la grammaire)
 

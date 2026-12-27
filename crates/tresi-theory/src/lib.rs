@@ -12,6 +12,8 @@
 //! - [`instrument`] : les tessitures des instruments et des voix, la transposition d'écriture ;
 //! - [`maqam`] : les maqamat, leurs familles et leurs quarts de ton, le pitch bend MIDI ;
 //! - [`raga`] : les thaat, des ragas (montée, descente, notes maîtresses, heure), les 72 melakarta ;
+//! - [`school`] : les écoles, chacune sourcée : le système turc en 53 commas, la théorie arabe en 24 quarts de ton
+//!   et ses écarts régionaux, les 22 shrutis, les règles de chaque raga (notes interdites, pakad, ornements) ;
 //! - [`tuning`] : les accordages (Pythagore, mésotonique, juste, gamelan) ;
 //! - [`spectral`] : la série harmonique et les accords spectraux ;
 //! - [`orchestration`] : les limites des intervalles graves, l'instrument de chaque ligne et de chaque voix ;
@@ -33,6 +35,7 @@ pub mod pitch;
 pub mod raga;
 pub mod rhythm;
 pub mod scale;
+pub mod school;
 pub mod spectral;
 pub mod tuning;
 pub mod voicing;

@@ -16,6 +16,12 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- Les écoles de la théorie dans `tresi-theory::school`, chaque valeur avec sa source : le système turc
+  d'Arel-Ezgi-Uzdilek (53 commas, tétracordes, 7 makams pas à pas), la théorie arabe en 24 quarts de ton, les
+  tierces neutres médiévales et l'ordre régional de la tierce du rast (Égypte, Syrie, Turquie), les 22 shrutis, et
+  pour les 14 ragas les notes interdites, les pakad, les ornements et les variantes de chaque auteur. Ce qu'aucune
+  source ne fixe est écrit dans `docs/THEORIE-AUDIT.md`. Aucun moteur ne s'en sert : la sortie des boucles ne change
+  pas.
 - Les spécialités de la théorie dans `tresi-theory` : basse chiffrée lue et réalisée à quatre voix
   (`grammar::figured`), analyse de Schenker (réduction, ligne fondamentale, arpège de la basse, `grammar::schenker`),
   ragas (thaat, 14 ragas, 72 melakarta, `raga`), 15 maqamat en 9 familles, accordages (Pythagore, mésotonique, juste,
