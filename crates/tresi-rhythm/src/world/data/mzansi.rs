@@ -69,7 +69,8 @@ const AMAPIANO: Spec = Spec {
 pub const AMAPIANO_META: Meta = Meta {
     id: "amapiano",
     label: "amapiano",
-    specs: &[&AMAPIANO],
+    specs: &[&AMAPIANO, &crate::world::data::mzansi2::AMAPIANO2],
+    missing: "écoute de l'utilisateur ; version 2 : deux projets lus et Kooldrink ; le log drum n'est pas lu",
     ..BASE
 };
 

@@ -16,6 +16,8 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- Amapiano 2 : kick doux à chaque temps, percussion grave sur 12, rims 4, 7, 10, roulement de fin de mesure
+  (Kooldrink, SC Tuts, un projet lu).
 - Zouglou (bêta, source maigre) : kick à chaque temps, rim et caisse claire sur la clave doublée, percussion sur la
   clave, 109 BPM.
 - Coupé-décalé (bêta) : kick à chaque temps, rim et caisse claire sur la clave doublée 0, 3, 6, 7, 10, 12, conga et
