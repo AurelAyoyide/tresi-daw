@@ -151,7 +151,7 @@ Ce qu'il entend : la UK drill glisse beaucoup, a des percussions syncopées, une
 ambiance froide ; la drill française a plus de mélodie, l'influence trap et parfois afro, une ambiance orchestrale ou
 agressive, et mise sur le flow plutôt que sur le groove.
 
-### Le style `drillfr` (bêta)
+### Le style `drillfr` (validé à l'écoute le 2026-12-27)
 
 Ce qui, dans ce qu'il dit, touche la batterie, croisé avec les sources :
 
