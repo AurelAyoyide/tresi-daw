@@ -22,7 +22,7 @@ Légende de l'état : ✅ validé à l'écoute · 🟡 bêta (fait ou sources en
 | # | Style | Où | Sources en main | État |
 | --- | --- | --- | --- | --- |
 | 1 | Trap d'Atlanta | États-Unis | Proof, JRHITMAKER, Billboard | ✅ trap 7 |
-| 2 | Hood trap | États-Unis | JSewell, JayStacks | ✅ hood trap 6 |
+| 2 | Hood trap | États-Unis, Royaume-Uni (Nemzzz) | JSewell, JayStacks | ✅ hood trap 6 ; « ça ressemble vraiment » à Nemzzz (2026-12-27) |
 | 3 | Rage | États-Unis | che, Uzi (1 192 MIDI), 2093 de Yeat (179) | ✅ rage 2 |
 | 4 | Super trap | États-Unis | DEMON DRUMS | ✅ super trap 4 |
 | 5 | Jerk (le jerk récent, 2023-2026) | États-Unis, Royaume-Uni | LEGION « JERK » (8), JayStacks « HOODTRAP JERK », album « Rebel » (262) | 🟡 |
