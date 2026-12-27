@@ -127,7 +127,7 @@ pub const COMPTON_META: Meta = Meta {
     label: "West Coast des années 2000",
     tempo: bpm(90, 97, 104),
     missing: "écoute de l'utilisateur ; poids mesurés sur un kit, à confirmer à l'oreille",
-    specs: &[&COMPTON],
+    specs: &[&COMPTON, &crate::world::data::hiphop2::COMPTON2],
     bass_name: "808",
     validated_on: None,
     ..BASE

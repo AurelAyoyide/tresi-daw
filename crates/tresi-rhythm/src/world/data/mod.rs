@@ -26,6 +26,7 @@ pub mod drillvar2;
 pub mod edm;
 pub mod grid;
 pub mod hiphop;
+pub mod hiphop2;
 pub mod house;
 pub mod latin;
 pub mod mzansi;
