@@ -1,5 +1,9 @@
 # Les drills hors du Royaume-Uni (PAS FINIES)
 
+> **2026-12-27** : les quatre styles ont une version 2, refaite d'après des projets de producteurs lus sur YouTube.
+> Relevés, mesures et traits mélodiques : `docs/rythmes/DRILL.md`, section « Les drills hors du Royaume-Uni,
+> version 2 ». Ce document garde les mesures de kits de la version 1.
+
 Moteur commun, fiches dans `crates/tresi-rhythm/src/world/data/drillvar.rs`. La UK drill garde son moteur (`drill`).
 
 | Style | Code | Tempo | Ce qui le distingue |

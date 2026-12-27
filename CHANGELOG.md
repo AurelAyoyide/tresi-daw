@@ -16,6 +16,11 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- Nouvelles versions des drills hors du Royaume-Uni, d'après des projets de producteurs lus sur YouTube :
+  `nydrill` 2 (charleston 3-3-2, contre-snares moins serrées), `sexydrill` 2 (stomp rare à la place du kick, clap
+  et son accent, « spins », basse longue, 150 BPM), `chicagodrill` 2 (caisse claire sur le 3 de chaque mesure et
+  snare d'appel, charleston en croches qui roule, crash tous les 12 pas, 808 longue, 135 BPM), `afrodrill` 2
+  (bongos et congas emboîtés, peu de charleston, sans swing). Les codes en version 1 rejouent leur boucle.
 - Validée à l'écoute : la drill française (`drillfr`).
 - Nouveau style `drillfr` (bêta) : la drill française, à part de la UK drill à la demande de l'utilisateur ; 808 qui
   suit les accords et glisse peu, seconde caisse claire sur le « et » du 4, charleston 3-3-2 avec petits coups à
