@@ -66,7 +66,8 @@ mélodie. Pas un style de batterie à part.
 | 28 | **West Coast des années 2000** (son Dr. Dre, The Game, 50 Cent ; code `compton-`) | Los Angeles | IMPERIUM II « COMPTON 2000s » (20 batteries et 808), Jay Cactus | ✅ validée le 2026-12-27 (`compton-2`) |
 | 29 | West Coast d'aujourd'hui (Larry June, Shoreline Mafia) | Californie | Fxel « West Coast » (5, 87-122 BPM) | 🟡 |
 | 30 | G-funk des années 90 | Californie | guides écrits, puis trois tutos YouTube (`BroBeatzTV`, Servida, `IIInfinite`) | ✅ validé le 2026-12-27 (`gfunk-2`) |
-| 30b | **Ratchet** : le son de YG et DJ Mustard, 2010-2015 (« Rack City », « My Nigga », « Who Do You Love ») | Los Angeles | trois tutos YouTube (Busy Works Beats, `ListenUpJames`, refait de « Rack City ») et quatre tempos mesurés sur les instrumentales, voir `RAP-2000.md` | 🟡 `ratchet`, bêta, en attente d'écoute |
+| 30b | **West Coast club** : le son de DJ Mustard, 2011-2014 (« Rack City », « My Nigga », « Who Do You Love ») ; code `ratchet-` | Los Angeles | trois tutos YouTube (Busy Works Beats, `ListenUpJames`, refait de « Rack City ») et quatre tempos mesurés sur les instrumentales, voir `RAP-2000.md` | 🟡 `ratchet`, bêta : « ressemble mais pas totalement » (l'utilisateur pensait au son de « Still Brazy », 30c) |
+| 30c | **West Coast bounce** : le son de YG sur « Still Brazy » (2016 : « FDT », « Twist My Fingaz ») | Los Angeles | trois tutos YouTube (Busy Works Beats « YG California », Jay Cactus, Servida) et trois tempos mesurés, voir `RAP-2000.md` | 🟡 `westbounce`, bêta, en attente d'écoute |
 | 31 | Hyphy (Bay Area) | Californie | guides écrits, voir la fiche | 🟡 `hyphy`, PAS FINI (fait d'après des guides écrits) |
 | 32 | Lo-fi | monde | guides écrits, voir la fiche | 🟡 `lofi`, PAS FINI (fait d'après des guides écrits) |
 | 33 | Jazz rap, new jazz | monde | mayze « newjazz » (accords) | 🟡 accords seulement |
@@ -313,7 +314,7 @@ brega funk, déjà dans le moteur commun (`bregafunk`), n'avait pas sa ligne.
 
 - **drill** : drill de New York (`nydrill`), sexy drill (`sexydrill`), drill de Chicago (`chicagodrill`), afro-drill (Asakaa) (`afrodrill`), drill française (`drillfr`).
 - **trap** : jerk (`jerk`), pluggnb (`pluggnb`), plugg (`plugg`), phonk de Memphis (`phonk`), drift phonk (`driftphonk`), phonk brésilien (`brphonk`), rap UK underground (`ukunder`).
-- **rap 2000** : rap des années 2000 (Neptunes) (`neptunes`), swag (snap, 2007-2011) (`swag`), West Coast des années 2000 (`compton`), West Coast d'aujourd'hui (`westcoast`), G-funk (`gfunk`), ratchet (YG, DJ Mustard) (`ratchet`).
+- **rap 2000** : rap des années 2000 (Neptunes) (`neptunes`), swag (snap, 2007-2011) (`swag`), West Coast des années 2000 (`compton`), West Coast d'aujourd'hui (`westcoast`), G-funk (`gfunk`), West Coast club (DJ Mustard) (`ratchet`), West Coast bounce (YG « Still Brazy ») (`westbounce`).
 - **dembow** : reggaeton classique (`reggaeton`), rich (`reggaetonrich`), old school (`reggaetonoldschool`), moderne
   (`reggaetonmoderne`), neoperreo (`neoperreo`), dembow dominicain (`dembow`), moombahton (`moombahton`).
 - **dancehall** : dancehall (`dancehall`), dancehall trap (`dancehalltrap`), shatta (`shatta`), afro-dancehall (`afrodancehall`), gengetone (`gengetone`), reggae one drop (`reggae`).

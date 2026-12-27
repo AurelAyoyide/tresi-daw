@@ -3,7 +3,7 @@
 use crate::world::data::{
     afro, afro2, afro6, afro8, afro9, asie, band, brasil, breaks, club, dancehall, dancehall2, dancehalltrap, dembow,
     divers, drillfr, drillvar, edm, hiphop, house, latin, mzansi, orient, ratchet, reggaeton, rnbdrill, soca, south,
-    trapvar, uk, winnersdrill, zouk,
+    trapvar, uk, westbounce, winnersdrill, zouk,
 };
 use crate::world::meta::Meta;
 
@@ -29,6 +29,7 @@ pub const TABLE: &[&Meta] = &[
     &hiphop::WESTCOAST_META,
     &hiphop::GFUNK_META,
     &ratchet::RATCHET_META,
+    &westbounce::WESTBOUNCE_META,
     &reggaeton::REGGAETON_META,
     &reggaeton::RICH_META,
     &reggaeton::OLD_META,

@@ -71,7 +71,7 @@ pub const RATCHET: Spec = Spec {
 /// Le ratchet (YG, DJ Mustard, 2010-2015).
 pub const RATCHET_META: Meta = Meta {
     id: "ratchet",
-    label: "Ratchet (son de YG et DJ Mustard, 2010-2015)",
+    label: "West Coast club (son DJ Mustard, 2011-2014)",
     family: "rap 2000",
     tempo: bpm(86, 98, 104),
     feel: Feel::Normal,
