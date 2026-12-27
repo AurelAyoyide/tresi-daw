@@ -14,8 +14,10 @@
 //! - 808 : une note longue à 0, une reprise sur 10 ou 13, en mesure paire 8 et 12 ; la fondamentale, la quinte et
 //!   la sixte mineure (notes du kit) ;
 //! - droit : les MIDI du kit sont sur la grille (swing 50).
+//!
+//! Le fichier tient aussi le G-funk des années 90, version 2 (voir [`GFUNK2`]).
 
-use crate::note::TrackKey::{Bass808, Clap, Hat, Kick, Shaker};
+use crate::note::TrackKey::{Bass808, Clap, Cowbell, Hat, Kick, OpenHat, Shaker};
 use crate::world::data::grid::{EIGHTHS, GHOST, LOUD, MID, SOFT, at, plus};
 use crate::world::spec::{Bass, Part, Spec, cell, part, two};
 
@@ -67,4 +69,60 @@ pub const COMPTON2: Spec = Spec {
     },
     swing: 50,
     degrees: &[0, 0, 0, 7, 8],
+};
+
+/// Le G-funk des années 90, version 2, d'après trois tutos (2026-12-27) :
+///
+/// - `BroBeatzTV`, « Smooth G-funk melodies » (`Ur6brlxs4AA`, 86 k, 95 BPM), grille lue au canvas : kick 0, 6, 8 ;
+///   claps et caisse claire 4, 12 ; charleston « une case sur deux », une sur deux baissée, avec du groove ; une
+///   charleston forte 0, 8, 12 ; ouvertes sur 2 et 8 ; caisse claire inversée juste avant le clap (3, 11) ;
+/// - Servida, « West Coast beats are in » (`DSF-3BLoHpQ`, 135 k, « 90 à 95 ») : kick 0, 6, 8 lu dans la playlist ;
+///   « de gros claps vivants sur le 2 et le 4 » ; charleston en croches, beaucoup de swing ; quelques percussions ;
+/// - Prod. by `IIInfinite`, « Ultimate guide to G-funk » (`S7u9yvhc6_4`, 43 k) : charleston en croches poussée en
+///   retard, la deuxième plus que la première ; clap un peu en avance ; kick sur la grille ; une cymbale tout du
+///   long ; cloche et tambourin en ornement ; une basse de synthé « en trois coups espacés », qui glisse.
+///
+/// Laissés de côté : la caisse claire inversée (le moteur ne joue pas de son à l'envers), la cymbale (pas de piste),
+/// le clap en avance (une seule source, et le plus petit décalage permis, un quart de pas, est déjà grand).
+pub const GFUNK2: Spec = Spec {
+    tracks: &[Kick, Clap, Hat, OpenHat, Cowbell, Bass808],
+    parts: &[
+        Part {
+            vary: 60,
+            ..cell(
+                Kick,
+                two(
+                    plus(plus(plus(at(&[0], 100), &[8], 80), &[6], 70), &[10], 20),
+                    plus(plus(at(&[0], 100), &[6, 8], 70), &[10], 25),
+                ),
+                LOUD,
+                MID,
+            )
+        },
+        part(Clap, at(&[4, 12], 100), LOUD, MID),
+        part(
+            Hat,
+            [100, 0, 99, 0, 100, 0, 99, 0, 100, 0, 99, 0, 100, 0, 99, 0],
+            MID,
+            SOFT,
+        ),
+        Part {
+            presence: 60,
+            ..cell(OpenHat, two(at(&[2], 25), at(&[8], 35)), MID, SOFT)
+        },
+        Part {
+            presence: 50,
+            ..cell(Cowbell, two(at(&[14], 20), plus(at(&[14], 40), &[10], 20)), SOFT, SOFT)
+        },
+    ],
+    bass: Bass::Own {
+        steps: two(
+            plus(plus(plus(at(&[0], 100), &[8], 55), &[6, 14], 40), &[3, 11], 25),
+            plus(plus(at(&[0], 100), &[6, 8], 60), &[3, 10, 14], 35),
+        ),
+        len: 2,
+        glide: 35,
+    },
+    swing: 58,
+    degrees: &[0, 0, 7, 10, 5, 3, 12],
 };

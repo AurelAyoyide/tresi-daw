@@ -16,6 +16,12 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **West Coast des années 2000 validée à l'écoute** (`compton-2`, 2026-12-27) et renommée à l'affichage « West Coast
+  des années 2000 (son Dr. Dre, The Game, 50 Cent) » : « Compton » était le nom du dossier du kit, pas un genre. Le
+  préfixe de code `compton-` ne change pas, les codes donnés rejouent leur boucle.
+- **G-funk des années 90, version 2** (`gfunk-2`) d'après trois tutos YouTube qui s'accordent : kick 0, 6, 8 ;
+  gros clap 2 et 4 ; croches de charleston, une sur deux plus douce ; ouvertes et cloche rares ; basse de synthé
+  qui glisse. En attente d'écoute.
 - **West Coast des années 2000, version 2** (`compton-2-…`) : poids lus pas par pas dans les 20 MIDI du kit
   « COMPTON 2000s » (kick 0, 10, 3 ; clap 2, 4 et le « a » du 2 ; shaker en grappes ; 808 longue) ; croches de
   charleston douces dans 4 boucles sur 10. Les codes `compton-1-…` rejouent leur boucle.
