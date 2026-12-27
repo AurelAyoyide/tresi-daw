@@ -77,8 +77,8 @@ pub const RNBDRILL_META: Meta = Meta {
     tempo: bpm(70, 80, 92),
     feel: Feel::HalfTime,
     specs: &[&RNBDRILL],
-    missing: "écoute de l'utilisateur (la version lente lui a plu) ; aucune source propre : le motif de la drill de Brooklyn à moitié vitesse",
+    missing: "validée à l'écoute ; aucune source propre : le motif de la drill de Brooklyn à moitié vitesse",
     doc: "docs/rythmes/DRILL.md",
     bass_name: "808",
-    validated_on: None,
+    validated_on: Some("2026-12-27"),
 };

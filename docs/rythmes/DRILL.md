@@ -253,7 +253,10 @@ afro-drill kick 10, perc 20, congas 15, charleston 19 (186), 808 7. Mesures rép
 - **Afro-drill** : mélodie simple et accrocheuse (cuivres de mellotron, mallets, guitare électrique claire, flûte,
   cordes ethniques), voix africaines en nappe ; autour du mi, couleur « arabe » ou diminuée.
 
-## La Winners Circle drill et la R&B drill (2026-12-27, bêta)
+## La Winners Circle drill et la R&B drill (2026-12-27)
+
+**Validées à l'écoute le 2026-12-27** (« je pense que c'est bon »). Pour Nemzzz, l'utilisateur pense à la hood
+trap (déjà validée) ; deux boucles lui ont été données à comparer.
 
 Le son de Sleepy Hallow et Sheff G (leur label : Winners Circle), produit le plus souvent par Great John (New
 Jersey). Les articles disent de son son qu'il est « ouvert » et laisse la place aux mélodies des rappeurs.

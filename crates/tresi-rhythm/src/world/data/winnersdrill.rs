@@ -76,8 +76,8 @@ pub const WINNERS_META: Meta = Meta {
     tempo: bpm(138, 150, 162),
     feel: Feel::HalfTime,
     specs: &[&WINNERS],
-    missing: "écoute de l'utilisateur ; tempo et caisse claire mesurés sur deux instrumentales, kick et charleston moins sûrs",
+    missing: "validée à l'écoute ; tempo et caisse claire mesurés sur deux instrumentales, kick et charleston moins sûrs",
     doc: "docs/rythmes/DRILL.md",
     bass_name: "808",
-    validated_on: None,
+    validated_on: Some("2026-12-27"),
 };
