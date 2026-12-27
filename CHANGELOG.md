@@ -16,6 +16,9 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- Correctif : une 808 qui glissait vers un accord dont aucune note n'était à une octave du glissé faisait échouer
+  la session (« Note invalide », graine de trap trouvée par la couverture de tests) ; la note se joue maintenant sans
+  glisser. Les boucles qui marchaient ne changent pas.
 - La grammaire de l'harmonie dans `tresi-theory` (module `grammar`) : fonction des accords et chiffrage romain,
   cadences (parfaite, plagale, modale, rompue, demi-cadence), dominantes et sensibles secondaires, ii–V vers un
   accord, substitution tritonique, accords relatifs, échange modal, renversements et basse la plus conjointe,
