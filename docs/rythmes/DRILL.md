@@ -253,23 +253,30 @@ afro-drill kick 10, perc 20, congas 15, charleston 19 (186), 808 7. Mesures rép
 - **Afro-drill** : mélodie simple et accrocheuse (cuivres de mellotron, mallets, guitare électrique claire, flûte,
   cordes ethniques), voix africaines en nappe ; autour du mi, couleur « arabe » ou diminuée.
 
-## La drill mélodique de Brooklyn (2026-12-27, bêta)
+## La drill planante de Brooklyn (2026-12-27, bêta)
 
 Le son de Sleepy Hallow et Sheff G, souvent produit par Great John (New Jersey) : une drill de New York avec peu
 d'éléments, qui laisse la place à une mélodie triste. L'utilisateur l'aime ; il ne veut pas d'un style au nom du
-producteur, d'où `drillmelodique`. La « Brooklyn drill » au sens large reste `nydrill`.
+producteur, ni du nom « drill mélodique » ; il la décrit « planante », une prod qui « respire » entre chaque caisse
+claire, d'où `drillplanante`. La « Brooklyn drill » au sens large reste `nydrill`. Les articles disent du son de
+Great John qu'il est « ouvert » et laisse la place aux mélodies des rappeurs.
 
 | Source | Ce qui est lu |
 | --- | --- |
 | Music Nick, « comment Great John fait ses instrus pour Sleepy Hallow » (21 k) | snare sur le 3 de chaque mesure, une fois le « et » du 4 en quatre mesures ; kick 0, 2 puis 0, 3 puis 0, 1 puis 0, 3, 6 ; charleston 0, 2, 6, 12, 13, 14 puis 0, 3, 8, 9, 12, 13, 14 ; une charleston ouverte au début ; guitare en boucle, piano par-dessus, sections qui gagnent des effets |
 | Ayy Walker, « pour Sheff G et Sleepy Hallow » (8,4 k, 134 BPM) | « le rebond classique de New York » : kick 0 puis 8, clap 8 puis 12 ; aucune charleston ; la sub copie le kick, glissés ajoutés ; un sample accéléré puis baissé |
 | Jay Cactus, « Sheff G, drill de Brooklyn » (29 k, 144 BPM) | « la seconde snare plus retardée » : 8 puis 14 ; kick 0 puis 10 ou 12 ; charleston par paires ; cymbale 0 et 8 coupée par la snare ; 808 sur la fondamentale avec glissés ; « un ou deux instruments » |
-| « 2055 » (Sleepy Hallow, Great John), mesuré sur l'audio | une caisse claire toutes les 1,49 s : 161 BPM (SongBPM : 81 ou 161) ; Sheff G de 146 à 158 |
+| « Everything Lit » (Sheff G), mesuré sur l'audio | la phrase de batterie revient toutes les 3,43 s, la plus forte périodicité du bruit de caisse claire : 70 BPM en mesures de drill |
+| « 2055 » (Sleepy Hallow, Great John), mesuré sur l'audio | le grave revient toutes les 2,98 s : 81 BPM (SongBPM : 81 ou 161) ; SongBPM donne 73 à 79 pour plusieurs titres de Sheff G |
 
 Version 1 : kick au début de la mesure, doublé juste après (2 ou 3), un coup décalé (10 ou 12) dans la seconde ;
 caisse claire 8 puis 14 (parfois 8 comme la première) ; charleston clairsemée, absente d'une boucle sur sept, avec
-trois doubles croches avant le temps ; cymbale au début de la phrase ; 808 sur les kicks. 134 à 162 BPM, 150 par
+trois doubles croches avant le temps ; cymbale au début de la phrase ; 808 sur les kicks. 70 à 92 BPM, 80 par
 défaut. Certitude : ~80 % (la seconde caisse claire varie d'une source à l'autre : 8, 12 ou 14).
+
+Première écoute (2026-12-27, code `drillmelodique`, 142 à 158 BPM) : « c'est bien ça », mais trop rapide, « comme
+la drill standard ». La mesure audio le confirme : ces morceaux comptent une caisse claire toutes les 3 s environ,
+pas toutes les 1,6 s. Le motif ne change pas ; le tempo passe à 70-92 et le nom à `drillplanante`.
 
 Sur 300 boucles : aucun défaut du contrôleur ; kick 12, caisse claire 10, charleston 38 (présente dans 258), cymbale
 2 (189), 808 12 par boucle de 8 mesures ; aucune mesure identique à la précédente, 20 % identiques à une antérieure.
