@@ -1,0 +1,57 @@
+# Audit de la théorie musicale : le moteur 47 (JavaScript) et Tresi (Rust)
+
+Audit du 2026-12-27, demandé par l'utilisateur avant le moteur de mélodie général : « le moteur musical doit
+connaître la théorie musicale de fond en comble ». On compare, fichier par fichier, `melodymind/src/theory` (16
+fichiers, 2 147 lignes) à `tresi-theory`, `tresi-harmony`, `tresi-melody` et `tresi-style`. Le suivi plus large de la
+mélodie reste `docs/MELODIE-ECARTS-47.md`.
+
+## Le bilan en une phrase
+
+Le vocabulaire est repris (gammes, accords, tensions, conduite des voix). Ce qui manque, c'est **la grammaire de
+l'harmonie** : les accords qu'un musicien ajoute (dominantes secondaires, accords de passage, relance de boucle),
+les renversements, et les **fiches de style** : 6 en Rust contre 136 en JavaScript.
+
+## Fichier par fichier
+
+| Fichier JS | Lignes | Ce qu'il sait | En Rust | État |
+| --- | --- | --- | --- | --- |
+| `scales.js` | 107 | 52 gammes et modes, noms, degrés, ramener une note dans la gamme | `tresi-theory::scale` (catalogue, degrés, classes) | ✅ repris |
+| `chords.js` | 579 | dictionnaire d'accords, suites par genre, voicings, conduite des voix | `tresi-theory::chord` (dictionnaire, sortes), suites dans `tresi-style` | 🟡 le dictionnaire oui ; les suites seulement pour 6 styles |
+| `scale-harmony.js` | 42 | les accords diatoniques d'une gamme | `tresi-theory::chord::diatonic` | ✅ repris |
+| `tensions.js` | 65 | 9e, 11e, 13e permises, notes à éviter, altérations de la dominante | `tresi-theory::chord::tensions`, `lead::tension` | ✅ repris |
+| `voice-leading.js` | 90 | mouvement minimal, résolution de la septième, registre entre basse et mélodie | `tresi-theory::voicing` (`leading`, `seventh`, `register`) | ✅ repris |
+| `harmonic-colour.js` | 63 | couleur d'accord par genre, refus d'un accord qui frotte (seconde tenue, triton) | couleur 7e/9e des fiches (`tresi-melody::chords`) ; le contrôle de frottement : en partie (`scale/mod.rs`) | 🟡 partiel |
+| `progression-scale.js` | 84 | la gamme « parente » d'une suite, les gammes de mélodie compatibles, emprunts marqués | `tresi-harmony::choose::melody_scale`, `borrowed` | ✅ repris (sous une autre forme) |
+| `harmony-policy.js` | 54 | mode strict (que la gamme) ou emprunts déclarés | les emprunts sont permis, pas de mode strict | 🟡 partiel |
+| `harmonic-enrichment.js` | 219 | dominante secondaire avant l'accord suivant, iv mineur emprunté, accord de passage renversé (I – I/3 – IV), relance de boucle par V7, voicings drop 2 et « shell » par genre | rien | ❌ manque |
+| `chord-performance.js` | 90 | formes d'accord (shell, drop), arpèges bornés | `tresi-melody::arp`, `chords` | 🟡 arpèges et accords à 2 ou 3 voix (les « shells » de UK drill) ; le drop 2 non |
+| `harmonic-timeline.js` | 186 | la frise d'accords d'un morceau, sections, accord pivot, accords hors 4/4 | `tresi-session::harmony` (la boucle seule) | 🟡 la boucle oui ; sections et pivot non |
+| `rhythm.js` | 387 | rythmes d'accompagnement et de basse par genre et par mesure | motifs des fiches (`tresi-style`), basse partagée avec la batterie | 🟡 pour les 6 styles seulement |
+| `meter.js` | 26 | 3/4, 6/8, 7/8, groupes de temps | `tresi-session::groove::Meter` existe ; la mélodie pense en 4/4 | 🟡 partiel |
+| `note-time.js` | 93 | ticks, durées | `tresi-session` (pas, ticks) | ✅ repris |
+| `key-signature.js` | 12 | dièses ou bémols pour nommer les notes | `tresi-theory::scale::catalog` | ✅ repris |
+| `microtones.js` | 50 | quarts de ton par pitch bend (styles orientaux) | rien | ❌ manque (aucun style actuel n'en a besoin) |
+
+Hors de `theory/`, déjà noté dans `docs/MELODIE-ECARTS-47.md` : la structure d'un morceau, la modulation, l'import
+d'une mélodie avec la tonalité trouvée (Krumhansl et Kessler), le guide vocal.
+
+## Ce que ni le moteur 47 ni Tresi ne savent (pour aller « de fond en comble »)
+
+- **La fonction des accords** : tonique, sous-dominante, dominante, et les **cadences** (parfaite, plagale, rompue,
+  demi-cadence). Le moteur tire des suites écrites ; il ne sait pas pourquoi elles marchent.
+- **Les substitutions** : le triton (sous-V), l'accord relatif, l'échange modal au-delà du iv mineur.
+- **Les règles de conduite des voix classiques** : quintes et octaves parallèles, sensible qui monte.
+- **La courbe de tension d'une phrase** et d'un morceau (monter, se poser).
+- **La mélodie hors 4/4** (6/8, 12/8 des musiques africaines et latines).
+
+## Ordre proposé
+
+1. **Les fiches de style** (130 manquent) : c'est le plus gros écart et le savoir le plus cher ; à remesurer sur les
+   kits, genre par genre, comme pour la batterie.
+2. **La grammaire de l'harmonie** : reprendre `harmonic-enrichment.js` (dominantes secondaires, accords de passage,
+   relance de boucle, renversements, drop 2 et shells), puis la fonction des accords et les cadences. Chaque règle
+   gardée seulement si un kit la montre (règle de `docs/MELODIE-DECISION.md`).
+3. **Le morceau** : sections, frise d'accords, pivot et modulation.
+4. **Les mesures impaires et les quarts de ton**, quand un genre les demande.
+
+Rien de cette liste n'est encore commencé.

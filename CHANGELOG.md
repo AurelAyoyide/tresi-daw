@@ -16,6 +16,9 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- Drills de New York, sexy, de Chicago et afro-drill validées à l'écoute le 2026-12-27 (version 2). L'oreille
+  trouve la New York et la sexy pauvres en éléments, la Chicago proche de la trap, l'afro-drill africaine par ses
+  percussions.
 - Nouvelles versions des drills hors du Royaume-Uni, d'après des projets de producteurs lus sur YouTube :
   `nydrill` 2 (charleston 3-3-2, contre-snares moins serrées), `sexydrill` 2 (stomp rare à la place du kick, clap
   et son accent, « spins », basse longue, 150 BPM), `chicagodrill` 2 (caisse claire sur le 3 de chaque mesure et

@@ -47,12 +47,12 @@ mélodie. Pas un style de batterie à part.
 | # | Style | Où | Sources en main | État |
 | --- | --- | --- | --- | --- |
 | 18 | UK drill | Royaume-Uni | Falcone, `uk-drill-grime-collection` (317), madenka (501) | ✅ drill 4 |
-| 19 | Drill de New York (Brooklyn, Bronx) | États-Unis | HELLSCAPE « DRILL » (21), LEGION « DRILL » (6), OBSIDIAN « Kay Flock », Pop Smoke (Billboard) ; 3 projets YouTube (Jay Cactus, Prod. JG, JSewell), voir `DRILL.md` | 🟡 `nydrill` 2, en attente d'écoute |
-| 20 | Sexy drill | New York | HELLSCAPE « SEXY DRILL » (5) ; 3 projets YouTube (Jay Cactus × Lifestyle, SlipperyHaze, Jay Cactus), voir `DRILL.md` | 🟡 `sexydrill` 2, en attente d'écoute |
-| 21 | Drill de Chicago (la première, 2012) | États-Unis | Young Chop (deux projets), Jay Cactus, voir `DRILL.md` | 🟡 `chicagodrill` 2, en attente d'écoute |
+| 19 | Drill de New York (Brooklyn, Bronx) | États-Unis | HELLSCAPE « DRILL » (21), LEGION « DRILL » (6), OBSIDIAN « Kay Flock », Pop Smoke (Billboard) ; 3 projets YouTube (Jay Cactus, Prod. JG, JSewell), voir `DRILL.md` | ✅ `nydrill` 2, validée à l'écoute le 2026-12-27 : l'oreille la trouve pauvre en éléments, à enrichir par la mélodie |
+| 20 | Sexy drill | New York | HELLSCAPE « SEXY DRILL » (5) ; 3 projets YouTube (Jay Cactus × Lifestyle, SlipperyHaze, Jay Cactus), voir `DRILL.md` | ✅ `sexydrill` 2, validée à l'écoute le 2026-12-27 : proche de la New York, avec moins d'éléments |
+| 21 | Drill de Chicago (la première, 2012) | États-Unis | Young Chop (deux projets), Jay Cactus, voir `DRILL.md` | ✅ `chicagodrill` 2, validée à l'écoute le 2026-12-27 : proche de la trap, comme le disent les sources |
 | 22 | Drill française | France | 4 tutos YouTube (Flem, Quasar, Ysos, fallafel), voir `DRILL.md` | ✅ `drillfr`, validée à l'écoute le 2026-12-27 : squelette de la UK drill, 808 qui glisse peu, seconde caisse claire sur le « et » du 4, charleston plus régulière |
 | 23 | Drill irlandaise, australienne, néerlandaise, canadienne | monde | — | ⬜ probablement des réglages de la UK drill |
-| 24 | Drill ghanéenne (Asakaa) et afro-drill | Ghana, Nigeria | deux projets de Jay Cactus, voir `DRILL.md` ; aucun tuto ghanéen assez vu | 🟡 `afrodrill` 2, en attente d'écoute (sources minces) |
+| 24 | Drill ghanéenne (Asakaa) et afro-drill | Ghana, Nigeria | deux projets de Jay Cactus, voir `DRILL.md` ; aucun tuto ghanéen assez vu | ✅ `afrodrill` 2, validée à l'écoute le 2026-12-27 : de la drill avec une couleur africaine (percussions) |
 | 25 | Grime | Royaume-Uni | `uk-drill-grime-collection` | 🟡 contrôle |
 
 ### A3. Boom bap et rap à swing, 85 à 105 BPM

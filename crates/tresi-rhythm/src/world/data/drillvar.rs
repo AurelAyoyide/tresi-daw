@@ -73,7 +73,8 @@ pub const NY_META: Meta = Meta {
     id: "nydrill",
     label: "drill de New York",
     specs: &[&NY, &crate::world::data::drillvar2::NY2],
-    missing: "écoute de l'utilisateur ; trois projets lus, kits mesurés ; la 808 qui glisse, lue dans deux",
+    missing: "validée à l'écoute ; l'oreille la trouve pauvre en éléments, à enrichir par la mélodie et les couches",
+    validated_on: Some("2026-12-27"),
     ..BASE
 };
 
@@ -107,7 +108,8 @@ pub const SEXY_META: Meta = Meta {
     label: "sexy drill",
     tempo: bpm(138, 150, 160),
     specs: &[&SEXY, &crate::world::data::drillvar2::SEXY2],
-    missing: "écoute de l'utilisateur ; trois projets lus, le tempo varie (150 à 158) ; « spins » sur la piste perc",
+    missing: "validée à l'écoute ; proche de la New York avec moins d'éléments, c'est le style ; tempo 150 à 158",
+    validated_on: Some("2026-12-27"),
     ..BASE
 };
 
@@ -141,7 +143,8 @@ pub const CHICAGO_META: Meta = Meta {
     label: "drill de Chicago",
     tempo: bpm(120, 135, 160),
     specs: &[&CHICAGO, &crate::world::data::drillvar2::CHICAGO2],
-    missing: "écoute de l'utilisateur ; trois projets lus (Young Chop deux fois, Jay Cactus), la 808 lue dans un seul",
+    missing: "validée à l'écoute ; proche de la trap à l'oreille, ce que disent aussi les sources ; 808 lue dans un seul projet",
+    validated_on: Some("2026-12-27"),
     ..BASE
 };
 
@@ -179,6 +182,7 @@ pub const AFRODRILL_META: Meta = Meta {
     label: "afro-drill (Asakaa)",
     tempo: bpm(138, 144, 150),
     specs: &[&AFRODRILL, &crate::world::data::drillvar2::AFRODRILL2],
-    missing: "écoute de l'utilisateur ; deux projets lus (Jay Cactus), aucun tuto ghanéen assez vu ; la caisse claire reste celle de la drill",
+    missing: "validée à l'écoute ; deux projets lus (Jay Cactus), aucun tuto ghanéen assez vu",
+    validated_on: Some("2026-12-27"),
     ..BASE
 };
