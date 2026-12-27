@@ -16,6 +16,10 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Ratchet** (`ratchet-1`), le son de YG et DJ Mustard (2010-2015) : kick 0 toujours, 6 et 10 souvent ; clap 2 et
+  4 avec un roulement en fin de phrase ; charleston en croches et roulements en triples croches ; ouverte rare sur
+  le « et » du 2 ; le « hey » sur les contretemps (piste perc, une boucle sur deux) ; 86 à 104 BPM d'après quatre
+  instrumentales mesurées. Bêta, en attente d'écoute.
 - **G-funk des années 90 validé à l'écoute** (`gfunk-2`, 2026-12-27).
 - **West Coast des années 2000 validée à l'écoute** (`compton-2`, 2026-12-27) et renommée à l'affichage « West Coast
   des années 2000 (son Dr. Dre, The Game, 50 Cent) » : « Compton » était le nom du dossier du kit, pas un genre. Le
