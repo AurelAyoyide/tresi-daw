@@ -195,7 +195,8 @@ pub const GFUNK_META: Meta = Meta {
     id: "gfunk",
     tempo: bpm(85, 92, 100),
     label: "G-funk des années 90",
-    missing: "écoute de l'utilisateur ; version 2 d'après trois tutos YouTube, aucune batterie MIDI d'époque",
+    missing: "validée à l'écoute le 2026-12-27 (version 2, trois tutos) ; variantes = basse et claviers",
     specs: &[&GFUNK, &crate::world::data::hiphop2::GFUNK2],
+    validated_on: Some("2026-12-27"),
     ..BASE
 };
