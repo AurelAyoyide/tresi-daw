@@ -21,7 +21,7 @@ const BASE: Meta = Meta {
     feel: Feel::HalfTime,
     specs: &[],
     missing: "écoute de l'utilisateur ; poids mesurés sur des kits, à confirmer à l'oreille",
-    doc: "docs/rythmes/DRILL-MONDE.md",
+    doc: "docs/rythmes/DRILL.md",
     bass_name: "808",
     validated_on: None,
 };
@@ -72,7 +72,8 @@ const NY: Spec = Spec {
 pub const NY_META: Meta = Meta {
     id: "nydrill",
     label: "drill de New York",
-    specs: &[&NY],
+    specs: &[&NY, &crate::world::data::drillvar2::NY2],
+    missing: "écoute de l'utilisateur ; trois projets lus, kits mesurés ; la 808 qui glisse, lue dans deux",
     ..BASE
 };
 
@@ -104,8 +105,9 @@ const SEXY: Spec = Spec {
 pub const SEXY_META: Meta = Meta {
     id: "sexydrill",
     label: "sexy drill",
-    tempo: bpm(138, 145, 152),
-    specs: &[&SEXY],
+    tempo: bpm(138, 150, 160),
+    specs: &[&SEXY, &crate::world::data::drillvar2::SEXY2],
+    missing: "écoute de l'utilisateur ; trois projets lus, le tempo varie (150 à 158) ; « spins » sur la piste perc",
     ..BASE
 };
 
@@ -137,9 +139,9 @@ const CHICAGO: Spec = Spec {
 pub const CHICAGO_META: Meta = Meta {
     id: "chicagodrill",
     label: "drill de Chicago",
-    tempo: bpm(124, 132, 145),
-    specs: &[&CHICAGO],
-    missing: "écoute de l'utilisateur ; aucune source MIDI, les poids viennent de guides croisés",
+    tempo: bpm(120, 135, 160),
+    specs: &[&CHICAGO, &crate::world::data::drillvar2::CHICAGO2],
+    missing: "écoute de l'utilisateur ; trois projets lus (Young Chop deux fois, Jay Cactus), la 808 lue dans un seul",
     ..BASE
 };
 
@@ -176,7 +178,7 @@ pub const AFRODRILL_META: Meta = Meta {
     id: "afrodrill",
     label: "afro-drill (Asakaa)",
     tempo: bpm(138, 144, 150),
-    specs: &[&AFRODRILL],
-    missing: "écoute de l'utilisateur ; la drill de New York mesurée, les percussions afro de guides croisés",
+    specs: &[&AFRODRILL, &crate::world::data::drillvar2::AFRODRILL2],
+    missing: "écoute de l'utilisateur ; deux projets lus (Jay Cactus), aucun tuto ghanéen assez vu ; la caisse claire reste celle de la drill",
     ..BASE
 };

@@ -22,6 +22,7 @@ pub mod dembow2;
 pub mod divers;
 pub mod drillfr;
 pub mod drillvar;
+pub mod drillvar2;
 pub mod edm;
 pub mod grid;
 pub mod hiphop;
