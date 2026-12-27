@@ -16,6 +16,9 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **West Coast bounce, version 2** (`westbounce-2`) : à l'écoute, la v1 était « trop chargée, ça ne respire pas ».
+  La charleston ne joue plus que ses grappes 1, 3, 4 et 9, 11, 12, sans croches tirées ni roulement ; plus de
+  shaker ni d'ouverte ; kick 0, 6, 8 avec de rares coups ajoutés.
 - **West Coast bounce** (`westbounce-1`), le son de YG sur « Still Brazy » (2016) : kick 0, 6, 8 et le 9 collé ;
   clap 2 et 4 ; charleston en grappes 1, 3, 4 et 9, 11, 12 qui rebondit vers le clap ; shaker, ouverte et
   percussion rares ; 92 à 110 BPM d'après trois instrumentales mesurées. Bêta, en attente d'écoute.
