@@ -29,15 +29,15 @@ Légende de l'état : ✅ validé à l'écoute · 🟡 bêta (fait ou sources en
 | 6 | Pluggnb | États-Unis | Fxel « 90s Pluggnb » (9), mayze (accords), Smash29k (99) | 🟡 |
 | 7 | Plugg | États-Unis | Smash29k (probable) | 🟡 à confirmer |
 | 8 | Phonk de Memphis | États-Unis | `raw-phonk` (221, « $UICIDEBOY$ ») | 🟡 |
-| 9 | Drift phonk (cloche, 808) | Russie, monde | — | ⬜ YouTube |
+| 9 | Drift phonk (cloche, 808) | Russie, monde | guides écrits, voir la fiche | 🟡 `driftphonk`, PAS FINI (fait d'après des guides écrits ; YouTube) |
 | 10 | Rap UK underground (cloud, trap, jerk) | Royaume-Uni | album « Rebel » d'EsDeeKid (262) | 🟡 |
 | 11 | Trap mélodique | États-Unis | Billboard (par titre) | 🟡 contrôle |
 | 12 | Trap « jeune » (mist, pxnk0r) | États-Unis | 600+ mélodies, peu de batterie | 🟡 mélodie surtout |
 | 13 | Detroit / Flint | États-Unis | Proof « Flint Type » (2) | 🟡 maigre |
-| 14 | Crunk (années 2000) | Sud des États-Unis | — | ⬜ YouTube |
-| 15 | Snap (années 2000) | Atlanta | — | ⬜ YouTube |
+| 14 | Crunk (années 2000) | Sud des États-Unis | guides écrits, voir la fiche | 🟡 `crunk`, PAS FINI (fait d'après des guides écrits ; YouTube) |
+| 15 | Snap (années 2000) | Atlanta | guides écrits, voir la fiche | 🟡 `swag`, PAS FINI (fait d'après des guides écrits ; YouTube) |
 | 16 | Trap expérimentale (Utopia) | États-Unis | Travis Scott, piste par piste | 🟡 contrôle |
-| 17 | Dubstep et riddim (half-time 140) | Royaume-Uni, monde | — | ⬜ |
+| 17 | Dubstep et riddim (half-time 140) | Royaume-Uni, monde | guides écrits, voir la fiche | 🟡 `dubstep`, PAS FINI (fait d'après des guides écrits) |
 
 Trap française, latine, allemande, coréenne : même rythme que la trap d'Atlanta, ce qui change est la voix et la
 mélodie. Pas un style de batterie à part.
@@ -49,10 +49,10 @@ mélodie. Pas un style de batterie à part.
 | 18 | UK drill | Royaume-Uni | Falcone, `uk-drill-grime-collection` (317), madenka (501) | ✅ drill 4 |
 | 19 | Drill de New York (Brooklyn, Bronx) | États-Unis | HELLSCAPE « DRILL » (21), LEGION « DRILL » (6), OBSIDIAN « Kay Flock », Pop Smoke (Billboard) | 🟡 le plus fourni |
 | 20 | Sexy drill | New York | HELLSCAPE « SEXY DRILL » (5) | 🟡 |
-| 21 | Drill de Chicago (la première, 2012) | États-Unis | — | ⬜ YouTube |
+| 21 | Drill de Chicago (la première, 2012) | États-Unis | guides écrits, voir la fiche | 🟡 `chicagodrill`, PAS FINI (fait d'après des guides écrits ; YouTube) |
 | 22 | Drill française | France | — | ⬜ YouTube |
 | 23 | Drill irlandaise, australienne, néerlandaise, canadienne | monde | — | ⬜ probablement des réglages de la UK drill |
-| 24 | Drill ghanéenne (Asakaa) et afro-drill | Ghana, Nigeria | — | ⬜ |
+| 24 | Drill ghanéenne (Asakaa) et afro-drill | Ghana, Nigeria | guides écrits, voir la fiche | 🟡 `afrodrill`, PAS FINI (fait d'après des guides écrits) |
 | 25 | Grime | Royaume-Uni | `uk-drill-grime-collection` | 🟡 contrôle |
 
 ### A3. Boom bap et rap à swing, 85 à 105 BPM
@@ -63,9 +63,9 @@ mélodie. Pas un style de batterie à part.
 | 27 | **Rap des années 2000** (à la Pharrell, Neptunes) | États-Unis | Fxel « 2000s » (5, 88-105 BPM), OBSIDIAN « 2000s » (53 mélodies : guitare, cordes) | 🟡 |
 | 28 | **West Coast des années 2000** (Compton) | Los Angeles | IMPERIUM II « COMPTON 2000s » (20 batteries et 808) | 🟡 |
 | 29 | West Coast d'aujourd'hui (Larry June, Shoreline Mafia) | Californie | Fxel « West Coast » (5, 87-122 BPM) | 🟡 |
-| 30 | G-funk des années 90 | Californie | — | ⬜ YouTube |
-| 31 | Hyphy (Bay Area) | Californie | — | ⬜ |
-| 32 | Lo-fi | monde | — | ⬜ |
+| 30 | G-funk des années 90 | Californie | guides écrits, voir la fiche | 🟡 `gfunk`, PAS FINI (fait d'après des guides écrits ; YouTube) |
+| 31 | Hyphy (Bay Area) | Californie | guides écrits, voir la fiche | 🟡 `hyphy`, PAS FINI (fait d'après des guides écrits) |
+| 32 | Lo-fi | monde | guides écrits, voir la fiche | 🟡 `lofi`, PAS FINI (fait d'après des guides écrits) |
 | 33 | Jazz rap, new jazz | monde | mayze « newjazz » (accords) | 🟡 accords seulement |
 | 34 | R&B des années 2000 | États-Unis | Fxel « 2000s » (à trancher avec le 27) | 🟡 |
 
@@ -82,9 +82,9 @@ mélodie. Pas un style de batterie à part.
 | 39 | **Shatta** | Martinique | `YouTube` | ✅ shatta |
 | 40 | Afro-dancehall | Nigeria, Ghana | « BADMAN GANGSTA » (DJ Toka) | ✅ afro-dancehall 2 |
 | 41 | Moombahton (96-118) | États-Unis, Pays-Bas | Veguzzi, Retrohandz | ✅ moombahton 2 |
-| 42 | Gengetone | Kenya | — | ⬜ |
+| 42 | Gengetone | Kenya | guides écrits, voir la fiche | 🟡 `gengetone`, PAS FINI (fait d'après des guides écrits) |
 | 43 | Dembow dominicain (plus rapide, 120-130) | Rép. dominicaine | Veguzzi (El Alfa), Las2k, boucles WAV | ✅ dembow 2 |
-| 44 | Reggae one drop (70-80) | Jamaïque | — | ⬜ variante lointaine |
+| 44 | Reggae one drop (70-80) | Jamaïque | guides écrits, voir la fiche | 🟡 `reggae`, PAS FINI (fait d'après des guides écrits ; variante lointaine) |
 
 ### B2. Afro (shaker à swing, kick hors des temps), 95 à 118 BPM
 
@@ -92,44 +92,44 @@ mélodie. Pas un style de batterie à part.
 | --- | --- | --- | --- | --- |
 | 45 | Afrobeats (récent, « Calm Down ») | Nigeria | sept projets FL Studio sur YouTube (« Calm Down » refait, SC Tuts, ZUZLAND, Vesh Beats…) et trois vidéos de basse | 🟡 afrobeats 4, PAS FINI (versions 1 et 2 refusées à l'écoute, 3 trop proche du compas) |
 | 45 b | Afrobeats classique (2014-2018 : « Fall », « Ojuelegba », « Pana ») | Nigeria | trois remakes lus (Carlos A. Denkey, iafrobeatz, Emerald Pinot) | 🟡 `afrobeatsclassique`, PAS FINI |
-| 46 | Afro-pop ghanéenne, azonto | Ghana | — | ⬜ |
+| 46 | Afro-pop ghanéenne, azonto | Ghana | guides écrits, voir la fiche | 🟡 `azonto`, PAS FINI (fait d'après des guides écrits) |
 | 47 | **Afroswing** (et le « bounce » nigérian) | Royaume-Uni, Nigeria | Chopstix (« Last Last »), Vesh Beats, Jay Cactus (J Hus), Seventh' Beats, SC Tuts | ✅ afroswing 3 |
 | 48 | Afro trap (MHD) | France | Edson Business (deux remakes de MHD), Seventh' Beats, Kamal | 🟡 afro trap 3, PAS FINI |
 | 49 | Coupé-décalé : l'ancien (La Jet Set, Douk Saga, années 2000) et le nouveau, mêlé au rap (« Mélo Décalé » de Tiakola, Jeune Morty) | Côte d'Ivoire, France | deux projets lus (SKT KOSMO, Baris Beats « à la Elvis Second ») | 🟡 `coupedecale`, PAS FINI |
 | 50 | Zouglou, logobi | Côte d'Ivoire | un projet lu (Mister Janoh), maigre ; le logobi n'est pas fait | 🟡 `zouglou`, PAS FINI |
 | 51 | Ndombolo, rumba congolaise (seben) | Congo | — | ⬜ guitares surtout |
-| 52 | Bongo flava | Tanzanie | — | ⬜ |
-| 53 | Champeta | Colombie | — | ⬜ |
+| 52 | Bongo flava | Tanzanie | guides écrits, voir la fiche | 🟡 `bongoflava`, PAS FINI (fait d'après des guides écrits) |
+| 53 | Champeta | Colombie | guides écrits, voir la fiche | 🟡 `champeta`, PAS FINI (fait d'après des guides écrits) |
 | 54 | Alté, afro-fusion | Nigeria | — | ⬜ |
 
 ### B3. Amapiano (log drum), 108 à 118 BPM
 
 | # | Style | Où | Sources | État |
 | --- | --- | --- | --- | --- |
-| 55 | Amapiano | Afrique du Sud | — | ⬜ YouTube ; il faut un son de log drum |
-| 56 | Private school piano | Afrique du Sud | — | ⬜ |
-| 57 | Bacardi | Pretoria | — | ⬜ |
-| 58 | 3-step | Afrique du Sud | — | ⬜ |
+| 55 | Amapiano | Afrique du Sud | guides écrits, voir la fiche | 🟡 `amapiano`, PAS FINI (fait d'après des guides écrits ; YouTube ; il faut un son de log drum) |
+| 56 | Private school piano | Afrique du Sud | guides écrits, voir la fiche | 🟡 `privateschool`, PAS FINI (fait d'après des guides écrits) |
+| 57 | Bacardi | Pretoria | guides écrits, voir la fiche | 🟡 `bacardi`, PAS FINI (fait d'après des guides écrits) |
+| 58 | 3-step | Afrique du Sud | guides écrits, voir la fiche | 🟡 `threestep`, PAS FINI (fait d'après des guides écrits) |
 
 ### B4. Four-on-the-floor (house), 118 à 130 BPM
 
 | # | Style | Où | Sources | État |
 | --- | --- | --- | --- | --- |
-| 59 | House, deep house | monde | — | ⬜ |
-| 60 | Afro house | Afrique du Sud, monde | — | ⬜ |
-| 61 | Tech house | monde | — | ⬜ |
-| 62 | Techno, techno mélodique | Europe | — | ⬜ |
-| 63 | EDM, big room | monde | — | ⬜ |
-| 64 | Disco, nu disco, French touch | monde | — | ⬜ |
-| 65 | Eurodance | Europe | — | ⬜ |
-| 66 | Trance (138) | Europe | — | ⬜ |
-| 67 | Hardstyle (150) | Pays-Bas | — | ⬜ peut-être un moteur à part |
-| 68 | Kwaito (plus lent) | Afrique du Sud | — | ⬜ |
-| 69 | Gqom (cassé, 120-128) | Durban | — | ⬜ |
-| 70 | Guaracha, aleteo | Colombie | — | ⬜ |
-| 71 | Budots | Philippines | — | ⬜ |
-| 72 | Funkot (160-200) | Indonésie | — | ⬜ |
-| 73 | K-pop dansante | Corée | — | ⬜ mélange de house, de trap et de pop |
+| 59 | House, deep house | monde | guides écrits, voir la fiche | 🟡 `house`, `deephouse`, PAS FINI (fait d'après des guides écrits) |
+| 60 | Afro house | Afrique du Sud, monde | guides écrits, voir la fiche | 🟡 `afrohouse`, PAS FINI (fait d'après des guides écrits) |
+| 61 | Tech house | monde | guides écrits, voir la fiche | 🟡 `techhouse`, PAS FINI (fait d'après des guides écrits) |
+| 62 | Techno, techno mélodique | Europe | guides écrits, voir la fiche | 🟡 `techno`, PAS FINI (fait d'après des guides écrits) |
+| 63 | EDM, big room | monde | guides écrits, voir la fiche | 🟡 `bigroom`, PAS FINI (fait d'après des guides écrits) |
+| 64 | Disco, nu disco, French touch | monde | guides écrits, voir la fiche | 🟡 `disco`, PAS FINI (fait d'après des guides écrits) |
+| 65 | Eurodance | Europe | guides écrits, voir la fiche | 🟡 `eurodance`, PAS FINI (fait d'après des guides écrits) |
+| 66 | Trance (138) | Europe | guides écrits, voir la fiche | 🟡 `trance`, PAS FINI (fait d'après des guides écrits) |
+| 67 | Hardstyle (150) | Pays-Bas | guides écrits, voir la fiche | 🟡 `hardstyle`, PAS FINI (fait d'après des guides écrits ; peut-être un moteur à part) |
+| 68 | Kwaito (plus lent) | Afrique du Sud | guides écrits, voir la fiche | 🟡 `kwaito`, PAS FINI (fait d'après des guides écrits) |
+| 69 | Gqom (cassé, 120-128) | Durban | guides écrits, voir la fiche | 🟡 `gqom`, PAS FINI (fait d'après des guides écrits) |
+| 70 | Guaracha, aleteo | Colombie | guides écrits, voir la fiche | 🟡 `guaracha`, PAS FINI (fait d'après des guides écrits) |
+| 71 | Budots | Philippines | guides écrits, voir la fiche | 🟡 `budots`, PAS FINI (fait d'après des guides écrits) |
+| 72 | Funkot (160-200) | Indonésie | guides écrits, voir la fiche | 🟡 `funkot`, PAS FINI (fait d'après des guides écrits) |
+| 73 | K-pop dansante | Corée | guides écrits, voir la fiche | 🟡 `kpop`, PAS FINI (fait d'après des guides écrits ; mélange de house, de trap et de pop) |
 
 ### B5. Club (le kick à cinq coups), 130 à 140 BPM
 
@@ -137,88 +137,88 @@ mélodie. Pas un style de batterie à part.
 | --- | --- | --- | --- | --- |
 | 74 | Jersey club | New Jersey | HELLSCAPE « JERSEY » (8 : 808, percussions) | 🟡 |
 | 75 | Jersey drill | New Jersey, New York | HELLSCAPE « JERSEY » | 🟡 |
-| 76 | Baltimore club | Baltimore | — | ⬜ |
-| 77 | Philly club | Philadelphie | — | ⬜ |
-| 78 | Miami bass | Floride | — | ⬜ |
-| 79 | Footwork, juke (160) | Chicago | — | ⬜ peut-être un moteur à part |
+| 76 | Baltimore club | Baltimore | guides écrits, voir la fiche | 🟡 `baltimore`, PAS FINI (fait d'après des guides écrits) |
+| 77 | Philly club | Philadelphie | guides écrits, voir la fiche | 🟡 `phillyclub`, PAS FINI (fait d'après des guides écrits) |
+| 78 | Miami bass | Floride | guides écrits, voir la fiche | 🟡 `miamibass`, PAS FINI (fait d'après des guides écrits) |
+| 79 | Footwork, juke (160) | Chicago | guides écrits, voir la fiche | 🟡 `footwork`, PAS FINI (fait d'après des guides écrits ; peut-être un moteur à part) |
 
 ### B6. UK garage (kicks sautés, shuffle), 130 à 140 BPM
 
 | # | Style | Où | Sources | État |
 | --- | --- | --- | --- | --- |
-| 80 | UK garage, 2-step | Royaume-Uni | MIDI DRUM KIT : une charleston « 2 STEP » | ⬜ maigre |
-| 81 | Speed garage, bassline | Royaume-Uni | — | ⬜ |
-| 82 | UK funky | Royaume-Uni | — | ⬜ |
+| 80 | UK garage, 2-step | Royaume-Uni | MIDI DRUM KIT : une charleston « 2 STEP » | 🟡 `ukgarage`, PAS FINI (fait d'après des guides écrits ; maigre) |
+| 81 | Speed garage, bassline | Royaume-Uni | guides écrits, voir la fiche | 🟡 `speedgarage`, PAS FINI (fait d'après des guides écrits) |
+| 82 | UK funky | Royaume-Uni | guides écrits, voir la fiche | 🟡 `ukfunky`, PAS FINI (fait d'après des guides écrits) |
 
 ### B7. Breakbeat rapide, 160 à 175 BPM
 
 | # | Style | Où | Sources | État |
 | --- | --- | --- | --- | --- |
-| 83 | Drum & bass | Royaume-Uni | — | ⬜ |
-| 84 | Jungle | Royaume-Uni | — | ⬜ |
-| 85 | Breakbeat, big beat (130) | Royaume-Uni | — | ⬜ |
-| 86 | Breakcore | monde | — | ⬜ |
+| 83 | Drum & bass | Royaume-Uni | guides écrits, voir la fiche | 🟡 `dnb`, PAS FINI (fait d'après des guides écrits) |
+| 84 | Jungle | Royaume-Uni | guides écrits, voir la fiche | 🟡 `jungle`, PAS FINI (fait d'après des guides écrits) |
+| 85 | Breakbeat, big beat (130) | Royaume-Uni | guides écrits, voir la fiche | 🟡 `breakbeat`, PAS FINI (fait d'après des guides écrits) |
+| 86 | Breakcore | monde | guides écrits, voir la fiche | 🟡 `breakcore`, PAS FINI (fait d'après des guides écrits) |
 
 ### B8. Funk brésilien, 130 à 150 BPM
 
 | # | Style | Où | Sources | État |
 | --- | --- | --- | --- | --- |
-| 87 | Funk carioca (tamborzão) | Rio | — | ⬜ YouTube |
-| 88 | Funk 150 BPM | Rio | — | ⬜ |
-| 89 | Mandelão, automotivo | São Paulo | — | ⬜ |
-| 90 | Phonk brésilien | Brésil | — | ⬜ |
+| 87 | Funk carioca (tamborzão) | Rio | guides écrits, voir la fiche | 🟡 `funkcarioca`, PAS FINI (fait d'après des guides écrits ; YouTube) |
+| 88 | Funk 150 BPM | Rio | guides écrits, voir la fiche | 🟡 `funkcent`, PAS FINI (fait d'après des guides écrits) |
+| 89 | Mandelão, automotivo | São Paulo | guides écrits, voir la fiche | 🟡 `mandelao`, PAS FINI (fait d'après des guides écrits) |
+| 90 | Phonk brésilien | Brésil | guides écrits, voir la fiche | 🟡 `brphonk`, PAS FINI (fait d'après des guides écrits) |
 
 ### B9. Soca et bouyon (rapide, cloche, contretemps), 115 à 160 BPM
 
 | # | Style | Où | Sources | État |
 | --- | --- | --- | --- | --- |
 | 91 | **Bouyon** (jump-up) | Dominique, Guadeloupe, Martinique | MIDI de l'utilisateur, `YouTube` | ✅ bouyon |
-| 92 | Soca, power soca | Trinité-et-Tobago | — | ⬜ |
-| 93 | Groovy soca, afro soca (110-135) | Trinité-et-Tobago | — | ⬜ |
-| 94 | Kuduro (128-140) | Angola | — | ⬜ peut-être un moteur à part |
+| 92 | Soca, power soca | Trinité-et-Tobago | guides écrits, voir la fiche | 🟡 `soca`, PAS FINI (fait d'après des guides écrits) |
+| 93 | Groovy soca, afro soca (110-135) | Trinité-et-Tobago | guides écrits, voir la fiche | 🟡 `groovysoca`, PAS FINI (fait d'après des guides écrits) |
+| 94 | Kuduro (128-140) | Angola | guides écrits, voir la fiche | 🟡 `kuduro`, PAS FINI (fait d'après des guides écrits ; peut-être un moteur à part) |
 
 ### B10. Zouk et kompa (lent, roulé), 86 à 120 BPM
 
 | # | Style | Où | Sources | État |
 | --- | --- | --- | --- | --- |
-| 95 | Kompa | Haïti | — | ⬜ YouTube |
-| 96 | Zouk, zouk love | Guadeloupe, Martinique | — | ⬜ |
-| 97 | Kizomba, ghetto zouk | Angola, Portugal | — | ⬜ |
-| 98 | Kadans | Antilles | — | ⬜ |
+| 95 | Kompa | Haïti | guides écrits, voir la fiche | 🟡 `kompa`, PAS FINI (fait d'après des guides écrits ; YouTube) |
+| 96 | Zouk, zouk love | Guadeloupe, Martinique | guides écrits, voir la fiche | 🟡 `zouk`, PAS FINI (fait d'après des guides écrits) |
+| 97 | Kizomba, ghetto zouk | Angola, Portugal | guides écrits, voir la fiche | 🟡 `kizomba`, PAS FINI (fait d'après des guides écrits) |
+| 98 | Kadans | Antilles | guides écrits, voir la fiche | 🟡 `kadans`, PAS FINI (fait d'après des guides écrits) |
 
 ### B11. Maqsum et rythmes arabes
 
 | # | Style | Où | Sources | État |
 | --- | --- | --- | --- | --- |
-| 99 | Raï | Algérie | — | ⬜ |
-| 100 | Chaabi | Maroc, Algérie | — | ⬜ |
-| 101 | Mahraganat | Égypte | — | ⬜ |
-| 102 | Pop arabe, khaleeji | Moyen-Orient, Golfe | — | ⬜ |
-| 103 | Pop turque | Turquie | — | ⬜ |
+| 99 | Raï | Algérie | guides écrits, voir la fiche | 🟡 `rai`, PAS FINI (fait d'après des guides écrits) |
+| 100 | Chaabi | Maroc, Algérie | guides écrits, voir la fiche | 🟡 `chaabi`, PAS FINI (fait d'après des guides écrits) |
+| 101 | Mahraganat | Égypte | guides écrits, voir la fiche | 🟡 `mahraganat`, PAS FINI (fait d'après des guides écrits) |
+| 102 | Pop arabe, khaleeji | Moyen-Orient, Golfe | guides écrits, voir la fiche | 🟡 `khaleeji`, PAS FINI (fait d'après des guides écrits) |
+| 103 | Pop turque | Turquie | guides écrits, voir la fiche | 🟡 `popturque`, PAS FINI (fait d'après des guides écrits) |
 
 ### B12. Dhol (bhangra)
 
 | # | Style | Où | Sources | État |
 | --- | --- | --- | --- | --- |
-| 104 | Bhangra | Pendjab, Royaume-Uni | — | ⬜ |
-| 105 | Bollywood dansant | Inde | — | ⬜ |
-| 106 | Pop punjabi | Inde | — | ⬜ |
+| 104 | Bhangra | Pendjab, Royaume-Uni | guides écrits, voir la fiche | 🟡 `bhangra`, PAS FINI (fait d'après des guides écrits) |
+| 105 | Bollywood dansant | Inde | guides écrits, voir la fiche | 🟡 `bollywood`, PAS FINI (fait d'après des guides écrits) |
+| 106 | Pop punjabi | Inde | guides écrits, voir la fiche | 🟡 `punjabi`, PAS FINI (fait d'après des guides écrits) |
 
 ### B13. Cumbia (2 temps, güira)
 
 | # | Style | Où | Sources | État |
 | --- | --- | --- | --- | --- |
-| 107 | Cumbia colombienne | Colombie | — | ⬜ |
-| 108 | Cumbia villera, sonidera, rebajada | Argentine, Mexique | — | ⬜ |
+| 107 | Cumbia colombienne | Colombie | guides écrits, voir la fiche | 🟡 `cumbia`, PAS FINI (fait d'après des guides écrits) |
+| 108 | Cumbia villera, sonidera, rebajada | Argentine, Mexique | guides écrits, voir la fiche | 🟡 `villera`, PAS FINI (fait d'après des guides écrits) |
 
 ### B14. Autres moteurs régionaux
 
 | # | Style | Où | Sources | État |
 | --- | --- | --- | --- | --- |
-| 109 | Singeli (160-200) | Tanzanie | — | ⬜ |
-| 110 | Dangdut, dangdut koplo | Indonésie | — | ⬜ |
+| 109 | Singeli (160-200) | Tanzanie | guides écrits, voir la fiche | 🟡 `singeli`, PAS FINI (fait d'après des guides écrits) |
+| 110 | Dangdut, dangdut koplo | Indonésie | guides écrits, voir la fiche | 🟡 `dangdut`, PAS FINI (fait d'après des guides écrits) |
 | 111 | Lagu timur | Est de l'Indonésie | — | ⬜ |
-| 112 | Pop générale, pop-rock (backbeat droit) | monde | — | ⬜ |
+| 112 | Pop générale, pop-rock (backbeat droit) | monde | guides écrits, voir la fiche | 🟡 `pop`, PAS FINI (fait d'après des guides écrits) |
 
 ## C. Musiques jouées par un groupe (percussions réelles)
 
@@ -246,7 +246,7 @@ suite pour ne pas changer les numéros déjà cités. Tempos approximatifs, à m
 
 | # | Style | Où | Sources | État |
 | --- | --- | --- | --- | --- |
-| 123 | Bounce (le « Triggerman », 95-105) | La Nouvelle-Orléans | — | ⬜ |
+| 123 | Bounce (le « Triggerman », 95-105) | La Nouvelle-Orléans | guides écrits, voir la fiche | 🟡 `bounce`, PAS FINI (fait d'après des guides écrits) |
 | 124 | Chopped & screwed (ralenti, 60-75) | Houston | — | ⬜ |
 | 125 | Cloud rap (half-time, nappes) | États-Unis | — | ⬜ |
 | 126 | Emo rap (SoundCloud, half-time, guitare) | États-Unis | — | ⬜ |
