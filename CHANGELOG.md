@@ -25,10 +25,12 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
   accords de passage (I – I/3 – IV, I – ♯I°7 – ii), relance de fin de boucle, tension d'un accord et rôle d'une note,
   courbe de tension d'une phrase, quintes et octaves parallèles, sensible qui monte ; drop 2, drop 3 et accords
   « shell » dans `voicing`. Aucun moteur ne s'en sert encore : la sortie des boucles ne change pas.
-- Nouveau style de batterie, la drill planante de Brooklyn (`drillplanante`, bêta) : le son de Sleepy Hallow et
-  Sheff G (Great John), peu d'éléments, seconde caisse claire retardée, charleston clairsemée, 808 sur les kicks,
-  lent et aéré (70 à 92 BPM). Il remplace `drillmelodique`, publié plus tôt le même jour en bêta : le nom ne plaisait pas à
-  l'utilisateur et le tempo (134 à 162) était trop rapide ; les codes `drillmelodique-…` ne se lisent plus.
+- Deux nouveaux styles de batterie (bêta) tirés du son de Sleepy Hallow et Sheff G (Great John). **Winners Circle
+  drill** (`winnersdrill`, 138 à 162 BPM) : le tempo de la drill de New York, mesuré sur les instrumentales, mais
+  une batterie vide qui respire (caisse claire devant, kick rare, charleston très clairsemée, 808 longue). **R&B
+  drill** (`rnbdrill`, 70 à 92 BPM) : le même motif à moitié vitesse, lent et suave, gardé parce que l'utilisateur
+  l'a aimé. Ils remplacent `drillmelodique` puis `drillplanante`, publiés le même jour en bêta : les codes de ces
+  deux noms ne se lisent plus.
 - Drills de New York, sexy, de Chicago et afro-drill validées à l'écoute le 2026-12-27 (version 2). L'oreille
   trouve la New York et la sexy pauvres en éléments, la Chicago proche de la trap, l'afro-drill africaine par ses
   percussions.
