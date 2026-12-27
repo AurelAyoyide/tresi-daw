@@ -90,7 +90,8 @@ mélodie. Pas un style de batterie à part.
 
 | # | Style | Où | Sources | État |
 | --- | --- | --- | --- | --- |
-| 45 | Afrobeats | Nigeria | sept projets FL Studio sur YouTube (« Calm Down » refait, SC Tuts, ZUZLAND, Vesh Beats…) et trois vidéos de basse | 🟡 afrobeats 4, PAS FINI (versions 1 et 2 refusées à l'écoute, 3 trop proche du compas) |
+| 45 | Afrobeats (récent, « Calm Down ») | Nigeria | sept projets FL Studio sur YouTube (« Calm Down » refait, SC Tuts, ZUZLAND, Vesh Beats…) et trois vidéos de basse | 🟡 afrobeats 4, PAS FINI (versions 1 et 2 refusées à l'écoute, 3 trop proche du compas) |
+| 45 b | Afrobeats classique (2014-2018 : « Fall », « Ojuelegba », « Pana ») | Nigeria | trois remakes lus (Carlos A. Denkey, iafrobeatz, Emerald Pinot) | 🟡 `afrobeatsclassique`, PAS FINI |
 | 46 | Afro-pop ghanéenne, azonto | Ghana | — | ⬜ |
 | 47 | **Afroswing** (et le « bounce » nigérian) | Royaume-Uni, Nigeria | Chopstix (« Last Last »), Vesh Beats, Jay Cactus (J Hus), Seventh' Beats, SC Tuts | ✅ afroswing 3 |
 | 48 | Afro trap (MHD) | France | Edson Business (deux remakes de MHD), Seventh' Beats, Kamal | 🟡 afro trap 3, PAS FINI |
@@ -313,7 +314,7 @@ brega funk, déjà dans le moteur commun (`bregafunk`), n'avait pas sa ligne.
 - **dembow** : reggaeton classique (`reggaeton`), rich (`reggaetonrich`), old school (`reggaetonoldschool`), moderne
   (`reggaetonmoderne`), neoperreo (`neoperreo`), dembow dominicain (`dembow`), moombahton (`moombahton`).
 - **dancehall** : dancehall (`dancehall`), dancehall trap (`dancehalltrap`), shatta (`shatta`), afro-dancehall (`afrodancehall`), gengetone (`gengetone`), reggae one drop (`reggae`).
-- **afro** : afrobeats (`afrobeats`), afroswing (`afroswing`), azonto (`azonto`), afro trap (`afrotrap`), afro-pop française (`afropop`), bongo flava (`bongoflava`), champeta (`champeta`).
+- **afro** : afrobeats (`afrobeats`), afrobeats classique (`afrobeatsclassique`), afroswing (`afroswing`), azonto (`azonto`), afro trap (`afrotrap`), afro-pop française (`afropop`), bongo flava (`bongoflava`), champeta (`champeta`).
 - **afrique du sud** : amapiano (`amapiano`), private school (`privateschool`), bacardi (`bacardi`), 3-step (`threestep`), gqom (`gqom`), kwaito (`kwaito`).
 - **house** : house (`house`), deep house (`deephouse`), afro house (`afrohouse`), tech house (`techhouse`), techno (`techno`), disco (`disco`).
 - **royaume-uni** : UK garage (2-step) (`ukgarage`), grime (`grime`), dubstep (`dubstep`), drum and bass (`dnb`), jungle (`jungle`), UK funky (`ukfunky`).

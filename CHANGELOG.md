@@ -16,6 +16,8 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- Nouveau style `afrobeatsclassique` : l'afrobeats de 2014-2018 (« Fall », « Ojuelegba », « Pana »), clap empilé sur
+  la clave 0, 3, 6, 10, 12, kick 0 et 12 (6 et 10 souvent), shaker serré, basse tenue par demi-mesure.
 - Badge « bêta » : chaque genre pas encore validé à l'écoute le porte (`Maturity::badge`, `Style::display_name`,
   tableau de `docs/ARCHITECTURE.md`, légende du catalogue).
 - Afro trap 3 : refait sur quatre projets (deux remakes de MHD, Seventh' Beats, Kamal) ; shaker toujours présent
