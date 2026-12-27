@@ -16,39 +16,41 @@ pub struct Maqam {
     pub name: &'static str,
     /// Ses degrés, en cents depuis la tonique, croissants.
     pub cents: &'static [u16],
+    /// Sa famille : le *jins* (le tétracorde ou trichorde) du bas, qui lui donne sa couleur.
+    pub family: &'static str,
 }
 
-/// Les maqamat d'usage.
-pub const MAQAMAT: [Maqam; 7] = [
-    Maqam {
-        name: "Rast",
-        cents: &[0, 200, 350, 500, 700, 900, 1050],
-    },
-    Maqam {
-        name: "Bayati",
-        cents: &[0, 150, 300, 500, 700, 800, 1000],
-    },
-    Maqam {
-        name: "Saba",
-        cents: &[0, 150, 300, 400, 700, 800, 1000],
-    },
-    Maqam {
-        name: "Hijaz",
-        cents: &[0, 100, 400, 500, 700, 800, 1000],
-    },
-    Maqam {
-        name: "Nahawand",
-        cents: &[0, 200, 300, 500, 700, 800, 1100],
-    },
-    Maqam {
-        name: "Kurd",
-        cents: &[0, 100, 300, 500, 700, 800, 1000],
-    },
-    Maqam {
-        name: "Ajam",
-        cents: &[0, 200, 400, 500, 700, 900, 1100],
-    },
+/// Les maqamat d'usage, rangés par famille.
+pub const MAQAMAT: [Maqam; 15] = [
+    m("Rast", &[0, 200, 350, 500, 700, 900, 1050], "Rast"),
+    m("Suznak", &[0, 200, 350, 500, 700, 800, 1100], "Rast"),
+    m("Bayati", &[0, 150, 300, 500, 700, 800, 1000], "Bayati"),
+    m("Husseini", &[0, 150, 300, 500, 700, 850, 1000], "Bayati"),
+    m("Saba", &[0, 150, 300, 400, 700, 800, 1000], "Saba"),
+    m("Hijaz", &[0, 100, 400, 500, 700, 800, 1000], "Hijaz"),
+    m("Hijazkar", &[0, 100, 400, 500, 700, 800, 1100], "Hijaz"),
+    m("Nahawand", &[0, 200, 300, 500, 700, 800, 1100], "Nahawand"),
+    m("Kurd", &[0, 100, 300, 500, 700, 800, 1000], "Kurd"),
+    m("Ajam", &[0, 200, 400, 500, 700, 900, 1100], "Ajam"),
+    m("Jiharkah", &[0, 200, 400, 500, 700, 900, 1050], "Ajam"),
+    m("Sikah", &[0, 150, 350, 550, 700, 850, 1050], "Sikah"),
+    m("Huzam", &[0, 150, 350, 450, 750, 850, 1050], "Sikah"),
+    m("Nikriz", &[0, 200, 300, 600, 700, 900, 1000], "Nikriz"),
+    m("Nawa Athar", &[0, 200, 300, 600, 700, 800, 1100], "Nikriz"),
 ];
+
+const fn m(name: &'static str, cents: &'static [u16], family: &'static str) -> Maqam {
+    Maqam { name, cents, family }
+}
+
+/// Les maqamat de la famille `family` (le jins du bas), la casse ignorée.
+#[must_use]
+pub fn family(family: &str) -> Vec<&'static Maqam> {
+    MAQAMAT
+        .iter()
+        .filter(|m| m.family.eq_ignore_ascii_case(family))
+        .collect()
+}
 
 /// Le maqam nommé `name`, la casse ignorée.
 #[must_use]

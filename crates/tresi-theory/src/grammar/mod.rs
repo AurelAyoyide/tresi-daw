@@ -21,6 +21,8 @@
 //! - [`jazz`] : l'accord et sa gamme, les accords en quartes, les structures supérieures, le cycle de Coltrane ;
 //! - [`negative`] : l'harmonie négative ;
 //! - [`ornament`] : trille, mordant, gruppetto, appoggiature brève ;
+//! - [`figured`] : la basse chiffrée, lue et réalisée à quatre voix ;
+//! - [`schenker`] : la réduction des ornements, la ligne fondamentale, l'arpège de la basse ;
 //! - [`satb`] : l'harmonie à quatre voix (tessitures, écart, croisements, sensible doublée, parallèles) ;
 //! - [`serial`] : la série de douze sons, ses formes et son carré ;
 //! - [`counterpoint`] : les quintes et octaves parallèles, la sensible qui monte.
@@ -31,6 +33,7 @@
 pub mod cadence;
 pub mod chromatic;
 pub mod counterpoint;
+pub mod figured;
 pub mod form;
 pub mod fugue;
 pub mod function;
@@ -45,6 +48,7 @@ pub mod ornament;
 pub mod passing;
 pub mod phrase;
 pub mod satb;
+pub mod schenker;
 pub mod secondary;
 pub mod serial;
 pub mod species;

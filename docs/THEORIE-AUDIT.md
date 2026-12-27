@@ -77,6 +77,25 @@ réalisée note à note, la musique spectrale, les ragas complets (leurs mouveme
 maqam, l'orchestration fine (doublures, timbres mêlés). Chacun s'ajoutera quand un style ou le compositeur en aura
 besoin. **La prochaine étape est le compositeur**, qui se sert de tout cela pour écrire un morceau.
 
+## Fait le 2026-12-27, quatrième partie : les spécialités
+
+| Savoir | Où |
+| --- | --- |
+| Basse chiffrée : lecture des chiffres et de leurs abréviations (6, 6/4, 7, 6/5, 4/3, 4/2, altérations), notes dans la tonalité, réalisation à quatre voix sans faute (règles de `satb`), la plus conjointe | `grammar::figured` |
+| Analyse de Schenker : réduction des notes de passage et des broderies légères, ligne fondamentale ^3, ^5 ou ^8 vers ^1, arpège de la basse I–V–I | `grammar::schenker` |
+| Ragas : les dix thaat de Bhatkhande, 14 ragas (aroha, avaroha, vadi, samvadi, heure), une ligne qui suit son raga, les 72 melakarta de l'Inde du Sud par leur règle | `raga` |
+| Maqamat : 15, en 9 familles (rast, bayati, saba, hijaz, nahawand, kurd, ajam, sikah, nikriz) | `maqam` |
+| Accordages : Pythagore, mésotonique au quart de comma, intonation juste, slendro et pelog du gamelan | `tuning` |
+| Série harmonique : partiels et leur écart au tempéré, accords spectraux | `spectral` |
+| Orchestration : limites des intervalles graves, instruments d'une ligne, un instrument par voix | `orchestration` |
+
+Tests : `crates/tresi-theory/tests/specialties.rs`, `traditions.rs`.
+
+**Où en est la théorie, pour de bon.** Les spécialités notées plus bas comme « au-delà de la base » sont faites. Les
+valeurs des traditions orales (ragas, maqamat, pelog) sont celles de l'usage courant : les écoles varient. Aucun
+moteur ne s'en sert encore. **Le compositeur reste la prochaine grande étape de la mélodie**, mis de côté par
+l'utilisateur le 2026-12-27 pour finir d'abord la batterie.
+
 ## Le bilan en une phrase (avant la grammaire)
 
 Le vocabulaire est repris (gammes, accords, tensions, conduite des voix). Ce qui manque, c'est **la grammaire de
