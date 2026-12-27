@@ -16,6 +16,8 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- Afro-pop française 2 : droite (le swing de 53 retardait les croches), basse à elle au lieu d'une 808 sous chaque
+  kick ; kick à chaque temps, clap 3, 6 (11, 14), seconde caisse claire sur 10, shaker serré (beatmakers de « Djadja »).
 - Nouveau style `afrobeatsclassique` : l'afrobeats de 2014-2018 (« Fall », « Ojuelegba », « Pana »), clap empilé sur
   la clave 0, 3, 6, 10, 12, kick 0 et 12 (6 et 10 souvent), shaker serré, basse tenue par demi-mesure.
 - Badge « bêta » : chaque genre pas encore validé à l'écoute le porte (`Maturity::badge`, `Style::display_name`,
