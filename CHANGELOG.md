@@ -19,6 +19,14 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 - Correctif : une 808 qui glissait vers un accord dont aucune note n'était à une octave du glissé faisait échouer
   la session (« Note invalide », graine de trap trouvée par la couverture de tests) ; la note se joue maintenant sans
   glisser. Les boucles qui marchaient ne changent pas.
+- La théorie du morceau entier dans `tresi-theory` : les mesures autres que 4/4 (`meter` : 3/4, 5/4, 6/8, 7/8,
+  12/8, groupements comme 2 + 2 + 3, appuis, place des changements d'accord), les accords rares (napolitain, sixtes
+  augmentées italienne, française et allemande, médiantes chromatiques, ♭VII7, tierce picarde), la tonalité d'une
+  mélodie (Krumhansl et Kessler), les tonalités voisines, l'accord pivot et la modulation, les formes (rap, pop, AABA,
+  binaire, ternaire, rondo, sonate, blues) avec l'énergie et la tonalité de chaque section, la période et la phrase
+  classiques, les marches harmoniques, la basse d'Alberti et la valse, les notes étrangères (passage, broderie,
+  retard, appoggiature, échappée, anticipation). Aucun moteur ne s'en sert encore : la sortie des boucles ne change
+  pas.
 - La grammaire de l'harmonie dans `tresi-theory` (module `grammar`) : fonction des accords et chiffrage romain,
   cadences (parfaite, plagale, modale, rompue, demi-cadence), dominantes et sensibles secondaires, ii–V vers un
   accord, substitution tritonique, accords relatifs, échange modal, renversements et basse la plus conjointe,

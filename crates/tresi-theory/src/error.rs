@@ -13,6 +13,8 @@ pub enum TheoryError {
     InvalidVoiceCount,
     /// L'accord ne tient pas dans le registre demandé.
     ChordDoesNotFit,
+    /// Une mesure impossible, ou des groupes de temps qui ne la remplissent pas.
+    InvalidMeter,
 }
 
 impl fmt::Display for TheoryError {
@@ -22,6 +24,7 @@ impl fmt::Display for TheoryError {
             Self::InvalidRange => "Registre invalide.",
             Self::InvalidVoiceCount => "Nombre de voix invalide.",
             Self::ChordDoesNotFit => "L'accord ne tient pas dans ce registre.",
+            Self::InvalidMeter => "Mesure invalide.",
         })
     }
 }
