@@ -13,7 +13,7 @@ mesurés sur de vraies sources avant d'écrire le moteur. « ? » : rien de sûr
 **Sources en main** : MIDI déjà extraits dans `tresi-sources` (voir `docs/mesures/STYLES-DES-KITS.md`). « YouTube » :
 aucune source en main, à apprendre sur des vidéos longues de producteurs.
 
-Légende de l'état : ✅ validé · 🟡 sources en main, pas commencé · ⬜ aucune source
+Légende de l'état : ✅ validé à l'écoute · 🟡 bêta (fait ou sources en main, pas encore validé à l'écoute) · ⬜ aucune source
 
 ## A. Moteurs qui existent déjà
 
