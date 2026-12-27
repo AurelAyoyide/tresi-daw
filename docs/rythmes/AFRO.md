@@ -1,18 +1,48 @@
 # Famille afro (PAS FINIE)
 
 Un shaker qui balance, un rim ou une charleston sur le tresillo, des congas dans les trous. Moteur commun, fiches
-dans `crates/tresi-rhythm/src/world/data/afro.rs` (versions 1), `afro2.rs` (versions 2 et afro-pop française) et
-`afro3.rs` (afrobeats 3 et 4).
+dans `crates/tresi-rhythm/src/world/data/afro.rs` (versions 1), `afro2.rs` (versions 2 et afro-pop française),
+`afro3.rs` (afrobeats 3 et 4) et `afro4.rs` (afroswing 3).
 
 | Style | Code | Tempo | Ce qui le distingue |
 | --- | --- | --- | --- |
 | Afrobeats | `afrobeats-4-…` | 95 à 118 (100) | kick à chaque temps, rim sur 0, 3, 6, 8, 11, 14, congas sur 6 et 14, percs sur 2 et 10 qui esquivent le kick, shaker dense (trois doubles croches par temps) dont la croche du milieu part en avance ; ni clap, ni caisse claire, ni charleston ; une 808 aérée |
-| Afroswing | `afroswing-2-…` | 95 à 112 (103) | kick 0 et 6 (10 souvent), rim sur 3 et 12, clap sur le 4, charlestons rares et un ou deux roulements, charleston ouverte rare, 808 qui glisse |
+| Afroswing (et le « bounce » nigérian) | `afroswing-3-…` | 88 à 112 (100) | kick 0 et 6 (10 parfois, 14 dans la seconde mesure), rim sur 3 et 12, clap sur le 4 dans 6 boucles sur 10, charleston rare (0, 6, 10, 14) et un ou deux roulements, charleston ouverte sur le 10 de la seconde mesure, shaker 10 et 11, percs 1, 7, 8, 14 ; droit ; basse longue au 1, reprises au 6 et au 14 |
 | Afro trap | `afrotrap-2-…` | 95 à 130 (122) | plus rapide (MHD), kick à chaque temps, clap sur la clave 3, 6, 10, 12, charleston en croches et roulements, wood block sur les contretemps |
 | Afro-pop française | `afropop-1-…` | 85 à 100 (92) | plus lente, kick à chaque temps, charleston sur le tresillo (3 et 6 sûrs), clap sur le 4, rimshot doux ; moins sûre |
 | Azonto | `azonto-1-…` | 110 à 128 (120) | afro-pop ghanéen : snare sur le 2 et le 4, toms qui répondent (pas encore relevé) |
 | Bongo flava | `bongoflava-1-…` | 90 à 108 (98) | plus lent et plus doux, rim syncopé (pas encore relevé) |
 | Champeta | `champeta-1-…` | 105 à 125 (115) | soukous de Carthagène : kick 1 et 3, snare 2 et 4, toms en contretemps (pas encore relevé) |
+
+## L'afroswing 3 : le « bounce » (2026-12-27)
+
+L'afroswing 2 a été refusé à l'écoute. En imprimant une de ses boucles :
+
+- le swing du moteur (55) retarde la croche du milieu de chaque temps, donc le kick du 6, celui qui fait le rebond,
+  et le rim du 3 avec lui ; les projets sont droits ou presque (Jay Cactus : 15 % de swing dans FL, qui ne touche
+  que les doubles croches impaires) ;
+- la 808 joue sous chaque kick, 20 notes, presque toujours la même ;
+- le clap manque dans deux boucles sur trois, le shaker est épars et tiré au hasard.
+
+Le « bounce » nigérian et l'afroswing de Londres ont le même squelette : une seule fiche pour les deux. Sources, lues
+image par image (pas 0 = le 1) :
+
+| Source | Vues | Ce qu'elle montre |
+| --- | --- | --- |
+| Chopstix, producteur de « Last Last » (Burna Boy), `CbbPNTrKyW4`, 88 BPM | 418 k | kick 0, 6 ; caisse (« BIGHEAD… ») 3, 12 ; une boucle de percussions et une de charleston lancées à chaque mesure ; une note de 808 en quatre mesures |
+| Vesh Beats, motif « bounce » (Omah Lay), `ElV3AlcgYFw` | 143 k | « kick sur le premier et le septième pas », rim 3, 12, clap 12 (10 et 12 dans la seconde mesure) ; charleston ouverte sur le 10 de la seconde mesure ; 808 sur 0 et 6, une reprise au 14, des notes qui changent ; charleston rare (0, 6, 10 ; 0, 3, 6, 14) et un roulement |
+| Jay Cactus, « Afro-Swing Beats for J Hus », `De3kOqSfQSc`, 100 BPM | 65 k | Rim 1 et Rim 2 sur 3 et 12 ; kick 0, 6, 10 (14 une fois) ; charleston « avec parcimonie pour le rebond » (0, 1, 4, 5, 10, 14), notes douces, roulements vers 10 et 11 ; Shaker 10, 11 ; Open Hat sur le 10 de la seconde mesure ; Perc 1 sur 7 et 14, Perc 2 sur le 1, Perc 3 sur 8 ; basse électrique : une note longue au 1, une reprise au 14, un changement au 6, une course rare |
+| Seventh' Beats, `GRUGV0Q0zws`, 103 BPM | 24 k | kick 0, 6 puis 0, 6, 11, 12, 14 ; charleston 0, 3, 6, 8, 10, 11, 14 et petits roulements montants ; 808 longue sur 0 et 6, qui suit les accords |
+| SC Tuts, motif 5 « afroswing », `QzuavrpQkz8`, 100 à 108 BPM | 103 k | rim 3, 12 (doublé) ; kick 0, 6, 10, « un kick dur » ; perc 8 ; charleston en croches et roulements « comme en trap » |
+| JAE5, producteur de « Did You See » (J Hus), `gCue9SIYmN8` | 90 k | pistes Kick, Snap, Extra snap, quatre charlestons ; notes illisibles à l'image (Logic, vue d'ensemble) |
+
+Contrôle de 300 boucles à 100 BPM (graines 1 à 100, énergies 15, 50 et 85) :
+
+- aucun défaut ;
+- seuls les roulements de charleston sont hors de la grille ;
+- 14 notes de basse par boucle (20 dans la version 2) ;
+- 17 % de mesures répétées (l'afrobeats 4, compté pareil : 29 %) ;
+- 4 boucles identiques à celle de la même graine à une autre énergie.
 
 ## L'afrobeats 4 : le shaker et la croche avancée (2026-12-27)
 

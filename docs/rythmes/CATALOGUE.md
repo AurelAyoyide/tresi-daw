@@ -92,7 +92,7 @@ mélodie. Pas un style de batterie à part.
 | --- | --- | --- | --- | --- |
 | 45 | Afrobeats | Nigeria | sept projets FL Studio sur YouTube (« Calm Down » refait, SC Tuts, ZUZLAND, Vesh Beats…) et trois vidéos de basse | 🟡 afrobeats 4, PAS FINI (versions 1 et 2 refusées à l'écoute, 3 trop proche du compas) |
 | 46 | Afro-pop ghanéenne, azonto | Ghana | — | ⬜ |
-| 47 | Afroswing | Royaume-Uni | Jay Cactus (J Hus), Seventh' Beats, Vesh Beats | 🟡 afroswing 2, PAS FINI |
+| 47 | Afroswing (et le « bounce » nigérian) | Royaume-Uni, Nigeria | Chopstix (« Last Last »), Vesh Beats, Jay Cactus (J Hus), Seventh' Beats, SC Tuts | 🟡 afroswing 3, PAS FINI |
 | 48 | Afro trap (MHD) | France | deux remakes de MHD (Edson Business), Seventh' Beats | 🟡 afro trap 2, PAS FINI |
 | 49 | Coupé-décalé : l'ancien (La Jet Set, Douk Saga, années 2000) et le nouveau, mêlé au rap (« Mélo Décalé » de Tiakola, Jeune Morty) | Côte d'Ivoire, France | — | ⬜ peut-être un moteur à part |
 | 50 | Zouglou, logobi | Côte d'Ivoire | — | ⬜ |

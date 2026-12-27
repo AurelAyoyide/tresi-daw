@@ -108,9 +108,14 @@ const AFROSWING: Spec = Spec {
 pub const AFROSWING_META: Meta = Meta {
     id: "afroswing",
     label: "afroswing",
-    tempo: bpm(95, 103, 112),
-    specs: &[&AFROSWING, &crate::world::data::afro2::AFROSWING2],
-    missing: "écoute de l'utilisateur (version 2 : deux projets YouTube et le motif « bounce » de Vesh Beats)",
+    tempo: bpm(88, 100, 112),
+    specs: &[
+        &AFROSWING,
+        &crate::world::data::afro2::AFROSWING2,
+        &crate::world::data::afro4::AFROSWING3,
+    ],
+    missing: "écoute de l'utilisateur (version 3 : le « bounce », cinq projets lus, basse comprise ; versions 1 et 2 \
+              refusées ou mises de côté à l'écoute)",
     ..BASE
 };
 
