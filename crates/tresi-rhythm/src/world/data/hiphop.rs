@@ -65,7 +65,7 @@ const NEPTUNES: Spec = Spec {
 /// Le rap des années 2000 à la Pharrell (les Neptunes).
 pub const NEPTUNES_META: Meta = Meta {
     id: "neptunes",
-    label: "rap des années 2000 (« 2000s », « Y2K » ; son Neptunes : Clipse, Nelly, Jay-Z)",
+    label: "boom bap des années 2000, léger et futuriste (son Neptunes : Clipse, Nelly, Jay-Z)",
     tempo: bpm(88, 98, 108),
     specs: &[
         &NEPTUNES,
