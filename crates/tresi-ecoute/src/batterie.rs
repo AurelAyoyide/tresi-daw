@@ -15,12 +15,25 @@ const ENERGIES: [u32; 3] = [30, 50, 80];
 
 /// La boucle numéro `index` du style, au tempo donné (celui du style sinon) : son code et sa batterie.
 fn loop_of(style: Style, index: u64, tempo: Option<u32>) -> Result<(String, Rhythm), String> {
+    let (text, code) = code_of(style, index, tempo)?;
+    Ok((text, generate(&code)))
+}
+
+/// Le code de la boucle numéro `index`, en texte et lu.
+fn code_of(style: Style, index: u64, tempo: Option<u32>) -> Result<(String, tresi_rhythm::RhythmCode), String> {
     let energy = ENERGIES[usize::try_from(index % 3).map_err(|e| e.to_string())?];
     let tempo = tempo.unwrap_or(style.tempo().default);
     let (seed, key) = (1_000 + index * 7_919, (index * 5) % 12);
     let text = format!("{}-{}-{seed}-{tempo}-{energy}-{key}", style.id(), style.version());
     let code = parse_code(&text).map_err(|e| format!("{text} : {e}"))?;
-    Ok((text, generate(&code)))
+    Ok((text, code))
+}
+
+/// Le modèle que tire la boucle numéro `index` (`tresi_rhythm::model_of`), s'il y en a.
+pub fn model(style: Style, index: u64, tempo: Option<u32>) -> Option<usize> {
+    code_of(style, index, tempo)
+        .ok()
+        .and_then(|(_, code)| tresi_rhythm::model_of(&code))
 }
 
 /// Ce que risque la boucle numéro `index` à l'oreille, et ses erreurs connues.

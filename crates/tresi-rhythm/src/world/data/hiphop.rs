@@ -71,8 +71,9 @@ pub const NEPTUNES_META: Meta = Meta {
         &NEPTUNES,
         &crate::world::data::neptunes::NEPTUNES2,
         &crate::world::data::neptunes::NEPTUNES3,
+        &crate::world::data::neptunes_models::GRINDIN,
     ],
-    missing: "écoute de l'utilisateur ; version 3 : trois tutos, quatre morceaux et dix boucles de batterie audio (Joshhh Y2K)",
+    missing: "écoute de l'utilisateur ; version 4 : sept modèles, un par morceau ou boucle lus (Grindin', I Just Wanna Love U, 00s, tooswaggy, neckbreaker, deux tutos)",
     ..BASE
 };
 

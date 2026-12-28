@@ -42,3 +42,12 @@ pub use style::Style;
 pub fn generate(code: &RhythmCode) -> Rhythm {
     styles::generate(code.style, &code.settings)
 }
+
+/// Le modèle que la boucle d'un code tire (`world::model`), s'il y en a pour sa version.
+#[must_use]
+pub fn model_of(code: &RhythmCode) -> Option<usize> {
+    match code.style {
+        Style::World(w) => world::model::index(w.meta(), &code.settings),
+        _ => None,
+    }
+}

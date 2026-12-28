@@ -64,7 +64,7 @@ fn main() -> ExitCode {
             (!tempos.is_empty()).then(|| tempos[usize::try_from(index).unwrap_or_default() % tempos.len()])
         };
         let risk = |index: u64| session::risk(id, index, tempo_of(index));
-        for index in riskiest(id.style().name, loops, &risk, only.as_deref()) {
+        for index in riskiest(id.style().name, loops, &risk, &|_| None, only.as_deref()) {
             match session::write(id, index, &folder, tempo_of(index)) {
                 Ok(path) => println!("{}", path.display()),
                 Err(error) => {
@@ -92,8 +92,9 @@ fn prepare(folder: &Path) -> Result<(), String> {
 /// Les `loops` boucles à écouter : parmi cinq fois plus de candidates, celles dont la batterie risque le plus à
 /// l'oreille (roulements, coups hors de la grille, ouvertes). Une candidate avec une erreur connue est signalée et
 /// passe devant les autres. Avec `only`, seules les boucles dont une erreur contient ce texte, parmi deux cents fois
-/// plus de candidates.
-fn riskiest(name: &str, loops: u64, risk: &Risk<'_>, only: Option<&str>) -> Vec<u64> {
+/// plus de candidates. Quand la version a des modèles (`tresi_rhythm::model_of`), la plus risquée de chaque modèle
+/// passe d'abord : un modèle droit et vide (« Grindin' ») ne risque rien et ne serait jamais écouté.
+fn riskiest(name: &str, loops: u64, risk: &Risk<'_>, model: &Model<'_>, only: Option<&str>) -> Vec<u64> {
     let pool = if only.is_some() { 200 * loops } else { 5 * loops };
     let mut scored: Vec<(u32, u64)> = (0..pool)
         .filter_map(|index| match risk(index) {
@@ -117,14 +118,35 @@ fn riskiest(name: &str, loops: u64, risk: &Risk<'_>, only: Option<&str>) -> Vec<
         })
         .collect();
     scored.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(&b.1)));
-    let mut picked: Vec<u64> = scored
-        .into_iter()
-        .take(usize::try_from(loops).unwrap_or(usize::MAX))
-        .map(|(_, i)| i)
-        .collect();
+    let mut picked = spread(&scored, usize::try_from(loops).unwrap_or(usize::MAX), model);
     picked.sort_unstable();
     picked
 }
+
+/// Les `n` premières candidates (déjà triées), la première de chaque modèle d'abord.
+fn spread(scored: &[(u32, u64)], n: usize, model: &Model<'_>) -> Vec<u64> {
+    let mut seen = Vec::new();
+    let mut picked: Vec<u64> = Vec::new();
+    for &(_, i) in scored {
+        if let Some(m) = model(i).filter(|m| !seen.contains(m)) {
+            seen.push(m);
+            picked.push(i);
+        }
+    }
+    picked.truncate(n);
+    for &(_, i) in scored {
+        if picked.len() >= n {
+            break;
+        }
+        if !picked.contains(&i) {
+            picked.push(i);
+        }
+    }
+    picked
+}
+
+/// Le modèle d'une boucle, s'il y en a.
+type Model<'a> = dyn Fn(u64) -> Option<usize> + 'a;
 
 /// Ce que risque une boucle à l'oreille, et ses erreurs connues.
 type Risk<'a> = dyn Fn(u64) -> Result<(u32, Vec<String>), String> + 'a;
@@ -152,7 +174,8 @@ fn drums_only(folder: &Path, loops: u64, name: Option<&str>, tempos: Option<Stri
             (!tempos.is_empty()).then(|| tempos[usize::try_from(index).unwrap_or_default() % tempos.len()])
         };
         let risk = |index: u64| batterie::risk(style, index, tempo_of(index));
-        for index in riskiest(style.id(), loops, &risk, only) {
+        let model = |index: u64| batterie::model(style, index, tempo_of(index));
+        for index in riskiest(style.id(), loops, &risk, &model, only) {
             match batterie::write(style, index, folder, tempo_of(index)) {
                 Ok(path) => println!("{}", path.display()),
                 Err(error) => {

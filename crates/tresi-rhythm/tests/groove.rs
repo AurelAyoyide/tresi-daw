@@ -60,8 +60,16 @@ fn the_groove_describes_the_loop() {
                     .nth(1)
                     .and_then(|v| v.parse().ok())
                     .unwrap_or(style.version());
-                let swing = w.meta().spec(version).swing;
-                assert_eq!(g.swing().percent(), swing, "{code} : le swing de la fiche");
+                let models = tresi_rhythm::world::model::of(w.meta(), version);
+                let swings: Vec<u32> = if models.is_empty() {
+                    vec![w.meta().spec(version).swing]
+                } else {
+                    models.iter().map(|m| m.swing).collect()
+                };
+                assert!(
+                    swings.contains(&g.swing().percent()),
+                    "{code} : le swing de la fiche ou d'un de ses modèles"
+                );
                 continue;
             }
             let straight = style != Style::BoomBap;
