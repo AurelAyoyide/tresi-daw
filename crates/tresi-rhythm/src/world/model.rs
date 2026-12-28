@@ -23,16 +23,19 @@ pub fn of(meta: &Meta, version: u32) -> &'static [&'static Spec] {
         .map_or(&[], |(_, _, list)| list)
 }
 
+/// Le numéro du modèle qu'une boucle tire sur sa graine, s'il y a des modèles.
+#[must_use]
+pub fn index(meta: &Meta, settings: &Settings) -> Option<usize> {
+    let n = u32::try_from(of(meta, settings.version).len())
+        .ok()
+        .filter(|&n| n > 0)?;
+    usize::try_from(stream(settings, 0x57d0).next_u32() % n).ok()
+}
+
 /// La fiche d'une boucle : un modèle tiré sur la graine, ou la fiche de la version.
 #[must_use]
 pub fn pick(meta: &Meta, settings: &Settings) -> &'static Spec {
-    let list = of(meta, settings.version);
-    if list.is_empty() {
-        return meta.spec(settings.version);
-    }
-    let n = u32::try_from(list.len()).unwrap_or(1);
-    let i = stream(settings, 0x57d0).next_u32() % n;
-    list[usize::try_from(i).unwrap_or_default()]
+    index(meta, settings).map_or_else(|| meta.spec(settings.version), |i| of(meta, settings.version)[i])
 }
 
 #[cfg(test)]

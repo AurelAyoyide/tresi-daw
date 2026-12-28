@@ -19,6 +19,8 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 - **Des modèles dans le moteur commun** (`world/model.rs`) : une version peut tenir plusieurs fiches, chacune calée sur
   un vrai morceau ; chaque boucle en tire une. **Rap des années 2000, version 4** (`neptunes-4`) : sept modèles
   (« Grindin' », « I Just Wanna Love U », trois boucles Joshhh Y2K, deux tutos), au lieu d'une grille moyenne.
+- `tresi-ecoute` fait écouter la boucle la plus risquée **de chaque modèle** d'abord : les modèles droits et vides
+  (« Grindin' ») ne risquent rien et n'étaient jamais choisis.
 - **Rap des années 2000, version 3** (`neptunes-3`) : le kick suit les boucles de batterie audio du kit « Joshhh Y2K
   MultiKit » (0 toujours, 3 et 10 souvent, 6 et 9 parfois). Affiché « rap des années 2000 (« 2000s », « Y2K » ; son
   Neptunes) » : « Neptunes » est un duo de producteurs, pas un genre. Dix kits classés dans `STYLES-DES-KITS.md`.
