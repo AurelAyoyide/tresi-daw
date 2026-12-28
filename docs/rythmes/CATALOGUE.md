@@ -62,7 +62,7 @@ mélodie. Pas un style de batterie à part.
 | # | Style | Où | Sources en main | État |
 | --- | --- | --- | --- | --- |
 | 26 | Boom bap | New York | Clark Audio, dopesonix (100 classiques) | ✅ boom bap 2 |
-| 27 | **Boom bap des années 2000, léger et futuriste** (son Neptunes : Clipse, Nelly, Jay-Z ; « 2000s », « Y2K ») | États-Unis | Fxel « 2000s » (5, 88-105 BPM), OBSIDIAN « 2000s » (53 mélodies) ; trois tutos YouTube (Hix Dan, Servida, Snapp Makes Beats) et la grille lue dans le son de quatre morceaux, voir `RAP-2000.md` | 🟡 `neptunes-4`, bêta : sept modèles, un par morceau ou boucle lus (« Grindin' », « I Just Wanna Love U »…), en attente d'écoute |
+| 27 | **Neptunes** (boom bap léger et futuriste des années 2000 : Clipse, Nelly, Jay-Z ; « 2000s », « Y2K ») | États-Unis | Fxel « 2000s » (5, 88-105 BPM), OBSIDIAN « 2000s » (53 mélodies) ; trois tutos YouTube (Hix Dan, Servida, Snapp Makes Beats) et la grille lue dans le son de quatre morceaux, voir `RAP-2000.md` | 🟡 `neptunes-4`, bêta : sept modèles, un par morceau ou boucle lus (« Grindin' », « I Just Wanna Love U »…), en attente d'écoute |
 | 28 | **West Coast des années 2000** (son Dr. Dre, The Game, 50 Cent ; code `compton-`) | Los Angeles | IMPERIUM II « COMPTON 2000s » (20 batteries et 808), Jay Cactus | ✅ validée le 2026-12-27 (`compton-2`) |
 | 29 | West Coast d'aujourd'hui (Larry June, Shoreline Mafia) | Californie | Fxel « West Coast » (5, 87-122 BPM) | 🟡 |
 | 30 | G-funk des années 90 | Californie | guides écrits, puis trois tutos YouTube (`BroBeatzTV`, Servida, `IIInfinite`) | ✅ validé le 2026-12-27 (`gfunk-2`) |
@@ -314,7 +314,7 @@ brega funk, déjà dans le moteur commun (`bregafunk`), n'avait pas sa ligne.
 
 - **drill** : drill de New York (`nydrill`), sexy drill (`sexydrill`), drill de Chicago (`chicagodrill`), afro-drill (Asakaa) (`afrodrill`), drill française (`drillfr`).
 - **trap** : jerk (`jerk`), pluggnb (`pluggnb`), plugg (`plugg`), phonk de Memphis (`phonk`), drift phonk (`driftphonk`), phonk brésilien (`brphonk`), rap UK underground (`ukunder`).
-- **rap 2000** : boom bap des années 2000, léger et futuriste (son Neptunes) (`neptunes`), swag (snap, 2007-2011) (`swag`), West Coast des années 2000 (`compton`), West Coast d'aujourd'hui (`westcoast`), G-funk (`gfunk`), West Coast club (DJ Mustard) (`ratchet`), West Coast bounce (YG « Still Brazy ») (`westbounce`).
+- **rap 2000** : Neptunes (boom bap léger et futuriste des années 2000) (`neptunes`), swag (snap, 2007-2011) (`swag`), West Coast des années 2000 (`compton`), West Coast d'aujourd'hui (`westcoast`), G-funk (`gfunk`), West Coast club (DJ Mustard) (`ratchet`), West Coast bounce (YG « Still Brazy ») (`westbounce`).
 - **dembow** : reggaeton classique (`reggaeton`), rich (`reggaetonrich`), old school (`reggaetonoldschool`), moderne
   (`reggaetonmoderne`), neoperreo (`neoperreo`), dembow dominicain (`dembow`), moombahton (`moombahton`).
 - **dancehall** : dancehall (`dancehall`), dancehall trap (`dancehalltrap`), shatta (`shatta`), afro-dancehall (`afrodancehall`), gengetone (`gengetone`), reggae one drop (`reggae`).
