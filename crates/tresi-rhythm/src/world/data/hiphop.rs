@@ -96,10 +96,10 @@ const SWAG: Spec = Spec {
 /// Le « swag » (2007-2011) : la snap music et le rap des sonneries, des claquements de doigts sur un kick rare.
 pub const SWAG_META: Meta = Meta {
     id: "swag",
-    label: "swag (snap, 2007-2011)",
-    tempo: bpm(70, 76, 84),
-    missing: "écoute de l'utilisateur ; le mot « swag » est à confirmer avec l'utilisateur (Soulja Boy ou Neptunes ?)",
-    specs: &[&SWAG],
+    label: "swag (snap, 2007-2011 : Soulja Boy, Cali Swag District)",
+    tempo: bpm(68, 75, 88),
+    missing: "écoute de l'utilisateur ; version 2 : cinq modèles (Crank That, Turn My Swag On, Dougie, deux tutos)",
+    specs: &[&SWAG, &crate::world::data::swag_models::CRANK],
     bass_name: "808",
     validated_on: None,
     ..BASE

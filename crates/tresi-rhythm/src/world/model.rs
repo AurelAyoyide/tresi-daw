@@ -5,13 +5,16 @@
 
 use crate::settings::Settings;
 use crate::styles::common::stream;
-use crate::world::data::neptunes_models;
+use crate::world::data::{neptunes_models, swag_models};
 use crate::world::meta::Meta;
 use crate::world::spec::Spec;
 
 /// Les modèles de chaque version qui en a : (style, version, fiches). La fiche de la version dans `Meta::specs`
 /// est la première des fiches : elle donne les pistes exportées, les mêmes pour toutes (vérifié par un test).
-pub const MODELS: &[(&str, u32, &[&Spec])] = &[("neptunes", 4, neptunes_models::MODELS)];
+pub const MODELS: &[(&str, u32, &[&Spec])] = &[
+    ("neptunes", 4, neptunes_models::MODELS),
+    ("swag", 2, swag_models::MODELS),
+];
 
 /// Les modèles d'une version, vides s'il n'y en a pas.
 #[must_use]

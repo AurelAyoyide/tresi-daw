@@ -35,7 +35,7 @@ Légende de l'état : ✅ validé à l'écoute · 🟡 bêta (fait ou sources en
 | 12 | Trap « jeune » (mist, pxnk0r) | États-Unis | 600+ mélodies, peu de batterie | 🟡 mélodie surtout |
 | 13 | Detroit / Flint | États-Unis | Proof « Flint Type » (2) | 🟡 maigre |
 | 14 | Crunk (années 2000) | Sud des États-Unis | guides écrits, voir la fiche | 🟡 `crunk`, PAS FINI (fait d'après des guides écrits ; YouTube) |
-| 15 | Snap (années 2000) | Atlanta | guides écrits, voir la fiche | 🟡 `swag`, PAS FINI (fait d'après des guides écrits ; YouTube) |
+| 15 | **Snap et swag** (2005-2011 : Soulja Boy, Cali Swag District) | Atlanta, Californie | trois tutos YouTube (Dylan Tallchief, blackt0m, jeanpoint22) et la grille lue dans le son de « Crank That », « Turn My Swag On », « Teach Me How To Dougie », voir `RAP-2000.md` | 🟡 `swag-2`, bêta : cinq modèles, en attente d'écoute |
 | 16 | Trap expérimentale (Utopia) | États-Unis | Travis Scott, piste par piste | 🟡 contrôle |
 | 17 | Dubstep et riddim (half-time 140) | Royaume-Uni, monde | guides écrits, voir la fiche | 🟡 `dubstep`, PAS FINI (fait d'après des guides écrits) |
 
@@ -314,7 +314,7 @@ brega funk, déjà dans le moteur commun (`bregafunk`), n'avait pas sa ligne.
 
 - **drill** : drill de New York (`nydrill`), sexy drill (`sexydrill`), drill de Chicago (`chicagodrill`), afro-drill (Asakaa) (`afrodrill`), drill française (`drillfr`).
 - **trap** : jerk (`jerk`), pluggnb (`pluggnb`), plugg (`plugg`), phonk de Memphis (`phonk`), drift phonk (`driftphonk`), phonk brésilien (`brphonk`), rap UK underground (`ukunder`).
-- **rap 2000** : Neptunes (boom bap léger et futuriste des années 2000) (`neptunes`), swag (snap, 2007-2011) (`swag`), West Coast des années 2000 (`compton`), West Coast d'aujourd'hui (`westcoast`), G-funk (`gfunk`), West Coast club (DJ Mustard) (`ratchet`), West Coast bounce (YG « Still Brazy ») (`westbounce`).
+- **rap 2000** : Neptunes (boom bap léger et futuriste des années 2000) (`neptunes`), swag (snap, 2007-2011 : Soulja Boy, Cali Swag District) (`swag`), West Coast des années 2000 (`compton`), West Coast d'aujourd'hui (`westcoast`), G-funk (`gfunk`), West Coast club (DJ Mustard) (`ratchet`), West Coast bounce (YG « Still Brazy ») (`westbounce`).
 - **dembow** : reggaeton classique (`reggaeton`), rich (`reggaetonrich`), old school (`reggaetonoldschool`), moderne
   (`reggaetonmoderne`), neoperreo (`neoperreo`), dembow dominicain (`dembow`), moombahton (`moombahton`).
 - **dancehall** : dancehall (`dancehall`), dancehall trap (`dancehalltrap`), shatta (`shatta`), afro-dancehall (`afrodancehall`), gengetone (`gengetone`), reggae one drop (`reggae`).

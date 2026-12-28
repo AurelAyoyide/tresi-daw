@@ -40,6 +40,7 @@ pub mod reggaeton2;
 pub mod rnbdrill;
 pub mod soca;
 pub mod south;
+pub mod swag_models;
 pub mod trapvar;
 pub mod uk;
 pub mod westbounce;

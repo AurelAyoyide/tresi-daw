@@ -16,6 +16,8 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Swag, version 2** (`swag-2`) : cinq modèles de l'ère swag de 2007-2011 (« Crank That » 70 BPM, « Turn My Swag On » 75,
+  « Teach Me How To Dougie » 85, le tuto de blackt0m, la boucle « Dougie »), d'après trois tutos et le son des morceaux.
 - Le style `neptunes` s'affiche « Neptunes (boom bap léger et futuriste des années 2000) » : le squelette du boom
   bap, moins dur que celui de New York ; le nom des producteurs, que l'utilisateur préfère garder (2026-12-29).
   Code inchangé.
