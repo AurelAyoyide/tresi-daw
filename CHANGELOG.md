@@ -16,6 +16,10 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Rap des années 2000, son Neptunes, version 2** (`neptunes-2`) : trois tutos YouTube et la grille lue dans le son
+  de « Grindin' », « I Just Wanna Love U » et « Hot in Herre ». Kick 0 et 10, snare sèche 2 et 4, rim sur 7, cloche
+  décalée, charleston rare ; 88 à 108 BPM, 98 par défaut. Affiché « rap des années 2000 (son Neptunes : Clipse,
+  Nelly, Jay-Z) ». Bêta, en attente d'écoute.
 - **West Coast bounce validé à l'écoute** (`westbounce-3`, 2026-12-28).
 - **West Coast bounce, version 3** (`westbounce-3`) : la grille est lue dans le son de « FDT », « Still Brazy »
   et « Twist My Fingaz » (repli de l'énergie sur 32 pas). Kick 0, 6, 8 puis 2, 6, 8 ; charleston sur la grille des
