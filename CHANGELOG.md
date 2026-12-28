@@ -16,8 +16,9 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
-- Le style `neptunes` s'affiche « boom bap des années 2000, léger et futuriste (son Neptunes) » : c'est le
-  squelette du boom bap, moins dur que celui de New York (l'utilisateur, 2026-12-29). Code inchangé.
+- Le style `neptunes` s'affiche « Neptunes (boom bap léger et futuriste des années 2000) » : le squelette du boom
+  bap, moins dur que celui de New York ; le nom des producteurs, que l'utilisateur préfère garder (2026-12-29).
+  Code inchangé.
 - **Des modèles dans le moteur commun** (`world/model.rs`) : une version peut tenir plusieurs fiches, chacune calée sur
   un vrai morceau ; chaque boucle en tire une. **Rap des années 2000, version 4** (`neptunes-4`) : sept modèles
   (« Grindin' », « I Just Wanna Love U », trois boucles Joshhh Y2K, deux tutos), au lieu d'une grille moyenne.
