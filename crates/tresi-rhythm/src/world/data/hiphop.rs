@@ -164,9 +164,10 @@ const WESTCOAST: Spec = Spec {
 /// La West Coast d'aujourd'hui (Larry June, Shoreline Mafia).
 pub const WESTCOAST_META: Meta = Meta {
     id: "westcoast",
-    label: "West Coast d'aujourd'hui",
+    label: "West Coast d'aujourd'hui (Shoreline Mafia, Fenix Flexin, Larry June)",
     tempo: bpm(88, 98, 120),
-    specs: &[&WESTCOAST],
+    missing: "écoute de l'utilisateur ; version 2 : quatre modèles (Bands, Smoothies in 1991, deux tutos)",
+    specs: &[&WESTCOAST, &crate::world::data::westcoast_models::BANDS],
     bass_name: "808",
     validated_on: None,
     ..BASE
