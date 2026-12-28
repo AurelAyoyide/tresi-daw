@@ -11,7 +11,12 @@
 //!   charleston clairsemée avec un roulement ; shaker « juste deux coups » ; stomp, ride, percussion en ornement ;
 //! - Servida, « West Coast beats are in » (`DSF-3BLoHpQ`, 135 k) : kick 0, 6, 8 ; gros claps sur 2 et 4 ;
 //! - tempo MESURÉ sur les instrumentales (autocorrélation, `WebAudio`) : « Still Brazy » 107, « Twist My Fingaz »
-//!   100, « FDT » 98.
+//!   100, « FDT » 98 ;
+//! - version 3 : grille LUE DANS LE SON des trois morceaux (repli de l'énergie sur 32 pas, trois bandes, chaque
+//!   tampon daté par `playbackTime`, clap calé sur 4, 12, 20, 28) : « FDT » 97 BPM, charleston en croches, accent
+//!   sur le 3 ; « Still Brazy » (refait de Reggie Beatz, `Io7NR1gS0Z8`) 106 BPM, kick 0, 6, 8 puis 2, 6, 8,
+//!   charleston sur 2 et 10, puis par paires collées 6-7 et 14-15 ; « Twist My Fingaz » 99 BPM, charleston sur les
+//!   noires et croches légères. Aucun des trois n'a les grappes de doubles croches 1, 3, 4 du tuto.
 
 use tresi_session::groove::Feel;
 
@@ -98,15 +103,53 @@ pub const WESTBOUNCE2: Spec = Spec {
     degrees: &[0, 0, 7, 10, 5, 3],
 };
 
+/// Version 3, d'après les trois morceaux eux-mêmes : kick 0, 6, 8 puis 2, 6, 8 (« Still Brazy ») ; charleston sur la
+/// grille des croches, clairsemée : 2 et 10 en première mesure, paires collées 6-7 et 14-15 en seconde, noires
+/// légères (« FDT », « Twist My Fingaz ») ; pas de roulement, pas de shaker ni d'ouverte.
+const KICK3: [u8; 32] = two(
+    plus(at(&[0, 6, 8], 100), &[9, 14], 15),
+    plus(plus(plus(at(&[6], 100), &[8], 75), &[0, 2], 55), &[11, 14], 15),
+);
+
+/// La charleston de la version 3.
+const HAT3: [u8; 32] = two(
+    plus(plus(at(&[2, 10], 99), &[0, 8], 35), &[6, 14], 12),
+    plus(plus(plus(at(&[6, 14], 99), &[7, 15], 80), &[2], 40), &[0, 8], 25),
+);
+
+/// Le West Coast bounce, version 3 : la grille des morceaux.
+pub const WESTBOUNCE3: Spec = Spec {
+    tracks: &[Kick, Clap, Hat, Perc, Bass808],
+    parts: &[
+        Part {
+            vary: 30,
+            ..cell(Kick, KICK3, LOUD, MID)
+        },
+        part(Clap, at(&[4, 12], 100), LOUD, MID),
+        Part {
+            vary: 35,
+            ..cell(Hat, HAT3, MID, SOFT)
+        },
+        Part {
+            presence: 35,
+            vary: 60,
+            ..cell(Perc, two(at(&[7], 10), at(&[15], 30)), MID, SOFT)
+        },
+    ],
+    bass: Bass::OnKicks { most: 3, glide: 25 },
+    swing: 50,
+    degrees: &[0, 0, 7, 10, 5, 3],
+};
+
 /// Le West Coast bounce (YG, « Still Brazy », 2016).
 pub const WESTBOUNCE_META: Meta = Meta {
     id: "westbounce",
     label: "West Coast bounce (son YG « Still Brazy », 2016)",
     family: "rap 2000",
-    tempo: bpm(92, 100, 110),
+    tempo: bpm(92, 99, 110),
     feel: Feel::Normal,
-    specs: &[&WESTBOUNCE, &WESTBOUNCE2],
-    missing: "écoute de l'utilisateur ; version 2 aérée après la première écoute (« trop chargé »)",
+    specs: &[&WESTBOUNCE, &WESTBOUNCE2, &WESTBOUNCE3],
+    missing: "écoute de l'utilisateur ; version 3 calée sur la grille lue dans le son des trois morceaux",
     doc: "docs/rythmes/RAP-2000.md",
     bass_name: "Bass",
     validated_on: None,
