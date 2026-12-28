@@ -44,5 +44,6 @@ pub mod swag_models;
 pub mod trapvar;
 pub mod uk;
 pub mod westbounce;
+pub mod westcoast_models;
 pub mod winnersdrill;
 pub mod zouk;
