@@ -1,0 +1,68 @@
+//! Les modèles : pour certaines versions, le style n'a pas une seule fiche mais plusieurs, chacune calée sur un
+//! vrai morceau ; chaque boucle en tire une sur sa graine, puis la fait varier comme d'habitude. Sans modèle, une
+//! seule grille de départ donne des boucles cousines (l'écoute des Neptunes, 2026-12-28 : « ils se ressemblent
+//! tous »).
+
+use crate::settings::Settings;
+use crate::styles::common::stream;
+use crate::world::data::neptunes_models;
+use crate::world::meta::Meta;
+use crate::world::spec::Spec;
+
+/// Les modèles de chaque version qui en a : (style, version, fiches). La fiche de la version dans `Meta::specs`
+/// est la première des fiches : elle donne les pistes exportées, les mêmes pour toutes (vérifié par un test).
+pub const MODELS: &[(&str, u32, &[&Spec])] = &[("neptunes", 4, neptunes_models::MODELS)];
+
+/// Les modèles d'une version, vides s'il n'y en a pas.
+#[must_use]
+pub fn of(meta: &Meta, version: u32) -> &'static [&'static Spec] {
+    let version = version.clamp(1, meta.version());
+    MODELS
+        .iter()
+        .find(|(id, v, _)| *id == meta.id && *v == version)
+        .map_or(&[], |(_, _, list)| list)
+}
+
+/// La fiche d'une boucle : un modèle tiré sur la graine, ou la fiche de la version.
+#[must_use]
+pub fn pick(meta: &Meta, settings: &Settings) -> &'static Spec {
+    let list = of(meta, settings.version);
+    if list.is_empty() {
+        return meta.spec(settings.version);
+    }
+    let n = u32::try_from(list.len()).unwrap_or(1);
+    let i = stream(settings, 0x57d0).next_u32() % n;
+    list[usize::try_from(i).unwrap_or_default()]
+}
+
+#[cfg(test)]
+mod tests {
+    use super::MODELS;
+    use crate::world::World;
+    use crate::world::spec::Spec;
+
+    #[test]
+    fn models_export_the_tracks_of_their_version() {
+        for (id, version, list) in MODELS {
+            let world = (0..World::COUNT).map(World::nth).find(|w| w.meta().id == *id);
+            let meta = world.expect("style des modèles dans la table").meta();
+            assert!(*version <= meta.version(), "{id} : version {version} absente");
+            let first = meta.spec(*version);
+            let same =
+                |a: &Spec, b: &Spec| a.swing == b.swing && a.parts.iter().zip(b.parts).all(|(x, y)| x.steps == y.steps);
+            assert!(
+                same(first, list[0]),
+                "{id} : la fiche de la version est le premier modèle"
+            );
+            for spec in *list {
+                assert_eq!(spec.tracks, first.tracks, "{id} : mêmes pistes pour tous les modèles");
+                let keys: Vec<_> = spec.parts.iter().map(|p| p.key).collect();
+                assert_eq!(
+                    &keys[..],
+                    &spec.tracks[..spec.parts.len()],
+                    "{id} : pistes dans l'ordre"
+                );
+            }
+        }
+    }
+}

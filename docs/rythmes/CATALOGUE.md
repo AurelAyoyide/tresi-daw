@@ -62,7 +62,7 @@ mélodie. Pas un style de batterie à part.
 | # | Style | Où | Sources en main | État |
 | --- | --- | --- | --- | --- |
 | 26 | Boom bap | New York | Clark Audio, dopesonix (100 classiques) | ✅ boom bap 2 |
-| 27 | **Rap des années 2000** (« 2000s », « Y2K » ; son Neptunes : Clipse, Nelly, Jay-Z) | États-Unis | Fxel « 2000s » (5, 88-105 BPM), OBSIDIAN « 2000s » (53 mélodies) ; trois tutos YouTube (Hix Dan, Servida, Snapp Makes Beats) et la grille lue dans le son de quatre morceaux, voir `RAP-2000.md` | 🟡 `neptunes-3`, bêta, en attente d'écoute (kick réglé sur les boucles audio du kit Joshhh Y2K) |
+| 27 | **Rap des années 2000** (« 2000s », « Y2K » ; son Neptunes : Clipse, Nelly, Jay-Z) | États-Unis | Fxel « 2000s » (5, 88-105 BPM), OBSIDIAN « 2000s » (53 mélodies) ; trois tutos YouTube (Hix Dan, Servida, Snapp Makes Beats) et la grille lue dans le son de quatre morceaux, voir `RAP-2000.md` | 🟡 `neptunes-4`, bêta : sept modèles, un par morceau ou boucle lus (« Grindin' », « I Just Wanna Love U »…), en attente d'écoute |
 | 28 | **West Coast des années 2000** (son Dr. Dre, The Game, 50 Cent ; code `compton-`) | Los Angeles | IMPERIUM II « COMPTON 2000s » (20 batteries et 808), Jay Cactus | ✅ validée le 2026-12-27 (`compton-2`) |
 | 29 | West Coast d'aujourd'hui (Larry June, Shoreline Mafia) | Californie | Fxel « West Coast » (5, 87-122 BPM) | 🟡 |
 | 30 | G-funk des années 90 | Californie | guides écrits, puis trois tutos YouTube (`BroBeatzTV`, Servida, `IIInfinite`) | ✅ validé le 2026-12-27 (`gfunk-2`) |

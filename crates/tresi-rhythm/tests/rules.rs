@@ -92,7 +92,7 @@ fn every_note_falls_on_a_subdivision_of_the_beat() {
     for (code, r) in all_loops()
         .into_iter()
         .filter(|(_, r)| r.style != Style::BoomBap && r.engine_version == r.style.version())
-        .filter(|(_, r)| spec(r).is_none_or(|s| s.swing == 50))
+        .filter(|(_, r)| r.groove.swing().percent() == 50)
     {
         for (key, track) in &r.tracks {
             for n in track {

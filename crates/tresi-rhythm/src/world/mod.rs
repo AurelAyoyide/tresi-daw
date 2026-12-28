@@ -1,6 +1,7 @@
 //! Le moteur commun des styles du catalogue (`docs/rythmes/CATALOGUE.md`) : chaque style est une fiche (`Spec`) de
 //! poids par double croche, de remplissages et de basse, jouée par le même moteur. Un style s'ajoute en écrivant sa
-//! fiche et sa ligne dans `TABLE`, sans toucher aux six premiers moteurs.
+//! fiche et sa ligne dans `TABLE`, sans toucher aux six premiers moteurs. Une version peut tenir plusieurs modèles
+//! (`model.rs`), chacun calé sur un vrai morceau ; chaque boucle en tire un.
 //!
 //! Un style est PAS FINI tant que l'utilisateur ne l'a pas validé à l'écoute (`Meta::validated_on`) ; le bouyon, le shatta et les dancehalls écoutés le sont.
 
@@ -8,6 +9,7 @@ mod bass;
 mod data;
 mod fill;
 mod meta;
+pub mod model;
 mod play;
 pub mod spec;
 mod table;
@@ -106,7 +108,7 @@ fn drafts(spec: &spec::Spec, settings: &Settings) -> Vec<(TrackKey, Vec<Draft>)>
 #[must_use]
 pub fn generate(world: World, settings: &Settings) -> Rhythm {
     let meta = world.meta();
-    let spec = meta.spec(settings.version);
+    let spec = model::pick(meta, settings);
     let swing = Swing::new(spec.swing).expect("swing de la fiche entre 50 et 75");
     let tempo = Tempo::new(settings.tempo).expect("tempo validé");
     let bars = tresi_core::convert::narrow(BARS);
