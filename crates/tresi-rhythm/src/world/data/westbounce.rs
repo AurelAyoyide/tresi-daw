@@ -149,8 +149,8 @@ pub const WESTBOUNCE_META: Meta = Meta {
     tempo: bpm(92, 99, 110),
     feel: Feel::Normal,
     specs: &[&WESTBOUNCE, &WESTBOUNCE2, &WESTBOUNCE3],
-    missing: "écoute de l'utilisateur ; version 3 calée sur la grille lue dans le son des trois morceaux",
+    missing: "validée à l'écoute le 2026-12-28 (version 3, grille lue dans le son des morceaux) ; sons et basse funk à faire",
     doc: "docs/rythmes/RAP-2000.md",
     bass_name: "Bass",
-    validated_on: None,
+    validated_on: Some("2026-12-28"),
 };
