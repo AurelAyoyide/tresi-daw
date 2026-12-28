@@ -16,6 +16,7 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **West Coast bounce validé à l'écoute** (`westbounce-3`, 2026-12-28).
 - **West Coast bounce, version 3** (`westbounce-3`) : la grille est lue dans le son de « FDT », « Still Brazy »
   et « Twist My Fingaz » (repli de l'énergie sur 32 pas). Kick 0, 6, 8 puis 2, 6, 8 ; charleston sur la grille des
   croches (2 et 10, puis paires collées 6-7 et 14-15) ; 92 à 110 BPM, 99 par défaut.

@@ -27,7 +27,7 @@ fn loop_of(style: Style, seed: u64, energy: u32) -> Rhythm {
 
 /// Les styles validés à l'écoute : le bouyon, le shatta, les dancehalls, la famille dembow et la famille afro (sauf le
 /// zouglou et l'azonto).
-const VALIDATED: [&str; 30] = [
+const VALIDATED: [&str; 31] = [
     "bouyon",
     "shatta",
     "dancehall",
@@ -58,6 +58,7 @@ const VALIDATED: [&str; 30] = [
     "rnbdrill",
     "compton",
     "gfunk",
+    "westbounce",
 ];
 
 #[test]
