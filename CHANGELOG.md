@@ -16,6 +16,9 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Rap des années 2000, version 3** (`neptunes-3`) : le kick suit les boucles de batterie audio du kit « Joshhh Y2K
+  MultiKit » (0 toujours, 3 et 10 souvent, 6 et 9 parfois). Affiché « rap des années 2000 (« 2000s », « Y2K » ; son
+  Neptunes) » : « Neptunes » est un duo de producteurs, pas un genre. Dix kits classés dans `STYLES-DES-KITS.md`.
 - **Rap des années 2000, son Neptunes, version 2** (`neptunes-2`) : trois tutos YouTube et la grille lue dans le son
   de « Grindin' », « I Just Wanna Love U » et « Hot in Herre ». Kick 0 et 10, snare sèche 2 et 4, rim sur 7, cloche
   décalée, charleston rare ; 88 à 108 BPM, 98 par défaut. Affiché « rap des années 2000 (son Neptunes : Clipse,

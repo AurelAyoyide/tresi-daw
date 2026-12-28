@@ -71,3 +71,53 @@ pub const NEPTUNES2: Spec = Spec {
     swing: 54,
     degrees: &[0, 0, 7, 3, 10],
 };
+
+/// Le kick de la version 3, d'après les boucles de batterie du kit « Joshhh Y2K `MultiKit` » (audio, tempo dans le
+/// nom, début sur le temps ; attaques lues pas par pas, grave contre bruit) : « 00s » 96 BPM kick 0, 3, puis 6 et 10
+/// de temps en temps ; « tooswaggy » 97 et « 2019 Pharrell » 110 kick sur le 1 seul ; « neckbreaker » 98 kick 0, 2,
+/// 6, 9. Le 3 revient plus souvent, le 10 n'est plus sûr, le 9 s'y substitue parfois.
+const KICK3: [u8; 32] = two(
+    plus(plus(plus(plus(at(&[0], 100), &[10], 75), &[3], 55), &[6], 30), &[9], 20),
+    plus(
+        plus(plus(plus(at(&[0], 100), &[3], 50), &[10], 45), &[6, 9], 25),
+        &[2, 14, 15],
+        15,
+    ),
+);
+
+/// Les Neptunes, version 3 : le kick d'après les boucles audio, le reste comme la version 2.
+pub const NEPTUNES3: Spec = Spec {
+    parts: &[
+        Part {
+            vary: 40,
+            ..cell(Kick, KICK3, LOUD, MID)
+        },
+        Part {
+            push: [6, 0, 0, 0],
+            ..part(Snare, BACKBEAT, LOUD, MID)
+        },
+        Part {
+            vary: 50,
+            push: [0, 0, 0, 12],
+            ..part(Rim, plus(at(&[7], 60), &[15], 25), MID, GHOST)
+        },
+        Part {
+            presence: 65,
+            vary: 40,
+            ..part(Hat, plus(at(&[0, 8], 70), &[4, 12, 14], 25), SOFT, GHOST)
+        },
+        Part {
+            presence: 60,
+            vary: 50,
+            push: [0, 0, 8, 8],
+            ..cell(Perc, BELL, MID, SOFT)
+        },
+        Part {
+            presence: 40,
+            vary: 60,
+            push: [0, 0, 10, 0],
+            ..part(Shaker, at(&[2, 6, 10, 14], 35), SOFT, GHOST)
+        },
+    ],
+    ..NEPTUNES2
+};
