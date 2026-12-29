@@ -69,7 +69,7 @@ mélodie. Pas un style de batterie à part.
 | 30b | **West Coast club (ratchet)** : le son de DJ Mustard, 2011-2014 (« Rack City », « My Nigga », « Who Do You Love », « I'm Different ») ; code `ratchet-` | Los Angeles | trois tutos YouTube (Busy Works Beats, `ListenUpJames`, refait de « Rack City ») et le son de sept instrumentales, enregistré puis replié sur 16 et 32 pas, voir `RAP-2000.md` | ✅ validé le 2026-12-29 (`ratchet-2`, sept modèles d'après les morceaux ; sur les mesures, sans écoute) |
 | 30c | **West Coast bounce** : le son de YG sur « Still Brazy » (2016 : « FDT », « Twist My Fingaz ») | Los Angeles | trois tutos YouTube (Busy Works Beats « YG California », Jay Cactus, Servida) et trois tempos mesurés, voir `RAP-2000.md` | ✅ validé le 2026-12-28 (`westbounce-3`, grille lue dans le son des morceaux) |
 | 30d | **West Coast trap (new west)** : le son de PayGotti (« GTA », « Watch It Burn », « Uber Eats », « Stranger », 2024-2026) ; un sample haché sur une batterie clairsemée, sans charleston | Los Angeles | le son de six morceaux de PayGotti et de cinq type beats de 60 à 270 k vues, enregistré puis replié sur 16 et 32 pas ; le tuto `IIInfinite` (6 k), voir `RAP-2000.md` | ✅ validé le 2026-12-29 (`newwest-2`, douze modèles d'après les morceaux ; sur les mesures, sans écoute) |
-| 31 | Hyphy (Bay Area) | Californie | guides écrits, voir la fiche | 🟡 `hyphy`, PAS FINI (fait d'après des guides écrits) |
+| 31 | **West Coast hyphy (Bay Area)** : E-40, Keak da Sneak, Mac Dre, The Federation, 2004-2008 | Californie (baie de San Francisco) | le son de six morceaux (« Hyphy », « Tell Me When to Go », « Super Hyphy », « U and Dat », « Vans », « Super Sic wit It »), enregistré puis replié sur 16 et 32 pas ; aucun tuto de batterie hyphy ne passe 30 k vues, voir `RAP-2000.md` | ✅ validé le 2026-12-29 (`hyphy-2`, six modèles d'après les morceaux ; sur les mesures, sans écoute) |
 | 32 | Lo-fi | monde | guides écrits, voir la fiche | 🟡 `lofi`, PAS FINI (fait d'après des guides écrits) |
 | 33 | Jazz rap, new jazz | monde | mayze « newjazz » (accords) | 🟡 accords seulement |
 | 34 | R&B des années 2000 | États-Unis | Fxel « 2000s » (à trancher avec le 27) | 🟡 |
@@ -329,7 +329,7 @@ une grosse caisse d'orchestre, un souffle de voix haletant. Nom provisoire, à c
 
 - **drill** : drill de New York (`nydrill`), sexy drill (`sexydrill`), drill de Chicago (`chicagodrill`), afro-drill (Asakaa) (`afrodrill`), drill française (`drillfr`).
 - **trap** : jerk (`jerk`), pluggnb (`pluggnb`), plugg (`plugg`), phonk de Memphis (`phonk`), drift phonk (`driftphonk`), phonk brésilien (`brphonk`), rap UK underground (`ukunder`).
-- **rap 2000** : Neptunes (boom bap léger et futuriste des années 2000) (`neptunes`), 2000s swag (son prodbycircus, Lil Tecca) (`swag`), 2000s West Coast (`compton`), West Coast d'aujourd'hui (Shoreline Mafia, Larry June) (`westcoast`), G-funk (`gfunk`), West Coast club (ratchet) (`ratchet`), West Coast bounce (`westbounce`), West Coast trap (new west) (`newwest`).
+- **rap 2000** : Neptunes (boom bap léger et futuriste des années 2000) (`neptunes`), 2000s swag (son prodbycircus, Lil Tecca) (`swag`), 2000s West Coast (`compton`), West Coast d'aujourd'hui (Shoreline Mafia, Larry June) (`westcoast`), G-funk (`gfunk`), West Coast club (ratchet) (`ratchet`), West Coast bounce (`westbounce`), West Coast trap (new west) (`newwest`), West Coast hyphy (Bay Area) (`hyphy`).
 - **dembow** : reggaeton classique (`reggaeton`), rich (`reggaetonrich`), old school (`reggaetonoldschool`), moderne
   (`reggaetonmoderne`), neoperreo (`neoperreo`), dembow dominicain (`dembow`), moombahton (`moombahton`).
 - **dancehall** : dancehall (`dancehall`), dancehall trap (`dancehalltrap`), shatta (`shatta`), afro-dancehall (`afrodancehall`), gengetone (`gengetone`), reggae one drop (`reggae`).
@@ -346,7 +346,7 @@ une grosse caisse d'orchestre, un souffle de voix haletant. Nom provisoire, à c
 - **asie** : bhangra (`bhangra`), pop pendjabie (`punjabi`), Bollywood dansant (`bollywood`), dangdut, koplo (`dangdut`), budots (`budots`).
 - **divers** : cumbia (`cumbia`), cumbia villera, sonidera (`villera`), singeli (`singeli`), pop (`pop`), K-pop dansante (`kpop`), Miami bass (`miamibass`).
 - **breaks** : breakbeat, big beat (`breakbeat`), breakcore (`breakcore`), speed garage, bassline (`speedgarage`), Philly club (`phillyclub`).
-- **rap** : crunk (`crunk`), hyphy (`hyphy`), Detroit, Flint (`detroit`), lo-fi (`lofi`), R&B des années 2000 (`rnb`).
+- **rap** : crunk (`crunk`), Detroit, Flint (`detroit`), lo-fi (`lofi`), R&B des années 2000 (`rnb`).
 - **latin** : salsa, son (`salsa`), bachata (`bachata`), merengue (`merengue`), corridos tumbados (`corridos`).
 - **groupe** : samba, pagode (`samba`), forró, piseiro (`forro`), sertanejo (`sertanejo`), mbalax (`mbalax`), gwoka, bèlè (`gwoka`).
 

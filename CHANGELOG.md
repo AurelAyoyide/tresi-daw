@@ -16,6 +16,10 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **West Coast hyphy (Bay Area) version 2, validée** le 2026-12-29 sur les mesures (`hyphy-2`, certitude ~80 %) : six
+  modèles, un par morceau (The Federation « Hyphy » 99, « Tell Me When to Go » 105, « Super Hyphy » 103, « U and Dat »
+  100, « Vans » 102, « Super Sic wit It » 100), grille lue dans le son ; presque plus de charleston ; rangé avec la
+  West Coast (famille rap 2000), affiché « West Coast hyphy (Bay Area) » ; défaut 101 BPM.
 - **West Coast club (ratchet) version 2, validée** le 2026-12-29 sur les mesures (`ratchet-2`, certitude ~85 %) : sept
   modèles, un par morceau de DJ Mustard (« Rack City » 99, « Who Do You Love » 96,5, « Toot It and Boot It » 95,
   « My Nigga » 85,5, « I'm Different » 98, « Bitches Ain't Shit » 92,5, « Show Me » 98), grille lue dans le son ;
