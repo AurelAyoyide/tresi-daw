@@ -19,15 +19,15 @@ use crate::{midi, tracks};
 /// Les Énergies essayées, l'une après l'autre.
 const ENERGIES: [u32; 3] = [30, 50, 80];
 
-fn rhythm_style(id: StyleId) -> RhythmStyle {
-    match id {
-        StyleId::UkDrill => RhythmStyle::UkDrill,
-        StyleId::BoomBap => RhythmStyle::BoomBap,
-        StyleId::Trap => RhythmStyle::Trap,
-        StyleId::HoodTrap => RhythmStyle::HoodTrap,
-        StyleId::SuperTrap => RhythmStyle::SuperTrap,
-        StyleId::Rage => RhythmStyle::Rage,
-    }
+/// La rythmique du style `id` : celle de même préfixe de code (`drill` pour la UK drill, le préfixe d'avant les
+/// sous-genres).
+fn rhythm_style(id: StyleId) -> Result<RhythmStyle, String> {
+    let prefix = if id == StyleId::UkDrill {
+        "drill"
+    } else {
+        id.style().name
+    };
+    RhythmStyle::from_prefix(prefix).ok_or_else(|| format!("{prefix} : aucune rythmique"))
 }
 
 /// La demande d'une boucle d'écoute, dans l'ordre `start` : accords automatiques, ambiance moyenne.
@@ -46,7 +46,7 @@ fn request(style: &str, seed: u64, key: u64, energy: u32, start: StartFrom) -> R
 /// Le code de rythme du style `id`, pour la version actuelle de son moteur : c'est elle qu'on écoute (les
 /// anciennes sont gardées par les tests).
 fn code(id: StyleId, seed: u64, tempo: u32, energy: u32, key: u64) -> Result<RhythmCode, String> {
-    let rhythm_style = rhythm_style(id);
+    let rhythm_style = rhythm_style(id)?;
     let text = format!(
         "{}-{}-{seed}-{tempo}-{energy}-{key}",
         rhythm_style.id(),

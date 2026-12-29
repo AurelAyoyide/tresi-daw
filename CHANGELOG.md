@@ -16,6 +16,10 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **2000s swag, beat complet** : le swag a sa fiche de mélodie (`StyleId::Swag`, nouvelle famille « Rap 2000 ») :
+  accords mineurs en stabs qui suivent le kick (do dièse mineur, fa dièse mineur, ré majeur du tuto Circus ; la quinte
+  qui monte de shonci), lead court en pentatonique mineure, contre-mélodie une octave plus haut, rhodes, 808 courte.
+  `tresi-ecoute <dossier> <n> swag` écrit désormais des boucles complètes (batterie swag-3 et mélodies).
 - **West Coast sample** (`westsample-1`, nouveau style) : le son de PayGotti (« GTA » 80,5 BPM, « Watch It Burn » 93,
   « Uber Eats » 98, « My Evil Thoughts » 89, le tuto de `IIInfinite`) : batterie clairsemée sans charleston, percussions
   à la place, 808 longue ; cinq modèles lus dans le son des instrumentales.

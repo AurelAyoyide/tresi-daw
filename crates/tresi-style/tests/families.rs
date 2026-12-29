@@ -47,4 +47,5 @@ fn hood_trap_super_trap_plugg_and_rage_belong_to_the_trap_family() {
     assert_eq!(StyleId::HoodTrap.family(), Family::Trap);
     assert_eq!(StyleId::Trap.family(), Family::Trap);
     assert_eq!(StyleId::BoomBap.family(), Family::BoomBap);
+    assert_eq!(StyleId::Swag.family(), Family::Rap2000);
 }
