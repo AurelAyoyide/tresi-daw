@@ -16,6 +16,9 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Mélodies du 2000s swag validées** le 2026-12-29 (« pas nulles, mais pas incroyables ») : on les reprendra avec le
+  compositeur. **Le rythme « Black Skinhead » s'appellera « glam stomp »** (code , ligne 147 du
+  catalogue). Le compte du catalogue est mis à jour : 37 lignes validées sur 147.
 - **West Coast hyphy (Bay Area) version 2, validée** le 2026-12-29 sur les mesures (`hyphy-2`, certitude ~80 %) : six
   modèles, un par morceau (The Federation « Hyphy » 99, « Tell Me When to Go » 105, « Super Hyphy » 103, « U and Dat »
   100, « Vans » 102, « Super Sic wit It » 100), grille lue dans le son ; presque plus de charleston ; rangé avec la
