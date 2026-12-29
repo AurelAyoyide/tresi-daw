@@ -138,7 +138,7 @@ const COMPTON: Spec = Spec {
 /// du dossier du kit) pour que les codes déjà donnés rejouent leur boucle ; le nom affiché est le vrai nom du son.
 pub const COMPTON_META: Meta = Meta {
     id: "compton",
-    label: "West Coast des années 2000 (son Dr. Dre, The Game, 50 Cent)",
+    label: "2000s West Coast",
     tempo: bpm(90, 97, 104),
     missing: "validée à l'écoute le 2026-12-27 sur la foi des sources (un seul kit) ; charleston en croches à trancher",
     specs: &[&COMPTON, &crate::world::data::hiphop2::COMPTON2],

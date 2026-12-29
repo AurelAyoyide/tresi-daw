@@ -144,7 +144,7 @@ pub const WESTBOUNCE3: Spec = Spec {
 /// Le West Coast bounce (YG, « Still Brazy », 2016).
 pub const WESTBOUNCE_META: Meta = Meta {
     id: "westbounce",
-    label: "West Coast bounce (son YG « Still Brazy », 2016)",
+    label: "West Coast bounce",
     family: "rap 2000",
     tempo: bpm(92, 99, 110),
     feel: Feel::Normal,
