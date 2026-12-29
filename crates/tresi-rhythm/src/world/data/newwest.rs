@@ -1,5 +1,5 @@
-//! Le West Coast sample : le son de `PayGotti` (Los Angeles, 2024-2026 : « GTA », « Watch It Burn », « Uber Eats »,
-//! « My Evil Thoughts »), un sample de soul ou de chœur haché sur une batterie clairsemée, en demi-temps (80 à 98
+//! La West Coast trap (new west) : le son de `PayGotti` (Los Angeles, 2024-2026 : « GTA », « Watch It Burn »,
+//! « Uber Eats », « My Evil Thoughts »), un sample de soul ou de chœur haché sur une batterie clairsemée, en demi-temps (80 à 98
 //! BPM). À part de la West Coast d'aujourd'hui (`westcoast`, Shoreline Mafia, que l'utilisateur garde) : ici pas de
 //! charleston régulière (`IIInfinite` : « in these new `PayGotti` styled beats, there isn't really high hats in
 //! there, it's just usually filled with other percussions »), des percussions et des effets à sa place, un clap
@@ -131,10 +131,10 @@ const IIINFINITE: Spec = model(&[
 /// Les modèles de la version 1 ; le premier est la fiche de la version.
 pub const MODELS: &[&Spec] = &[&GTA, &BURN, &UBER, &EVIL, &IIINFINITE];
 
-/// Le West Coast sample, le son de `PayGotti`.
-pub const WESTSAMPLE_META: Meta = Meta {
-    id: "westsample",
-    label: "West Coast sample (son PayGotti : « GTA », « Watch It Burn », « Uber Eats »)",
+/// La West Coast trap (new west), le son de `PayGotti`.
+pub const NEWWEST_META: Meta = Meta {
+    id: "newwest",
+    label: "West Coast trap (new west)",
     family: "rap 2000",
     tempo: bpm(68, 89, 100),
     feel: Feel::Normal,
