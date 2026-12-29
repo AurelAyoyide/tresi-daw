@@ -68,6 +68,7 @@ mélodie. Pas un style de batterie à part.
 | 30 | G-funk des années 90 | Californie | guides écrits, puis trois tutos YouTube (`BroBeatzTV`, Servida, `IIInfinite`) | ✅ validé le 2026-12-27 (`gfunk-2`) |
 | 30b | **West Coast club** : le son de DJ Mustard, 2011-2014 (« Rack City », « My Nigga », « Who Do You Love ») ; code `ratchet-` | Los Angeles | trois tutos YouTube (Busy Works Beats, `ListenUpJames`, refait de « Rack City ») et quatre tempos mesurés sur les instrumentales, voir `RAP-2000.md` | 🟡 `ratchet`, bêta : « ressemble mais pas totalement » (l'utilisateur pensait au son de « Still Brazy », 30c) |
 | 30c | **West Coast bounce** : le son de YG sur « Still Brazy » (2016 : « FDT », « Twist My Fingaz ») | Los Angeles | trois tutos YouTube (Busy Works Beats « YG California », Jay Cactus, Servida) et trois tempos mesurés, voir `RAP-2000.md` | ✅ validé le 2026-12-28 (`westbounce-3`, grille lue dans le son des morceaux) |
+| 30d | **West Coast sample** : le son de PayGotti (« GTA », « Watch It Burn », « Uber Eats », 2024-2026) ; un sample haché sur une batterie clairsemée, sans charleston | Los Angeles | le son de quatre instrumentales (repli sur 32 pas) et le tuto `IIInfinite` (le seul sur ce son, 6 k), voir `RAP-2000.md` | 🟡 `westsample`, bêta : cinq modèles, en attente d'écoute |
 | 31 | Hyphy (Bay Area) | Californie | guides écrits, voir la fiche | 🟡 `hyphy`, PAS FINI (fait d'après des guides écrits) |
 | 32 | Lo-fi | monde | guides écrits, voir la fiche | 🟡 `lofi`, PAS FINI (fait d'après des guides écrits) |
 | 33 | Jazz rap, new jazz | monde | mayze « newjazz » (accords) | 🟡 accords seulement |
@@ -314,7 +315,7 @@ brega funk, déjà dans le moteur commun (`bregafunk`), n'avait pas sa ligne.
 
 - **drill** : drill de New York (`nydrill`), sexy drill (`sexydrill`), drill de Chicago (`chicagodrill`), afro-drill (Asakaa) (`afrodrill`), drill française (`drillfr`).
 - **trap** : jerk (`jerk`), pluggnb (`pluggnb`), plugg (`plugg`), phonk de Memphis (`phonk`), drift phonk (`driftphonk`), phonk brésilien (`brphonk`), rap UK underground (`ukunder`).
-- **rap 2000** : Neptunes (boom bap léger et futuriste des années 2000) (`neptunes`), 2000s swag (son prodbycircus, Lil Tecca) (`swag`), West Coast des années 2000 (`compton`), West Coast d'aujourd'hui (Shoreline Mafia, Larry June) (`westcoast`), G-funk (`gfunk`), West Coast club (DJ Mustard) (`ratchet`), West Coast bounce (YG « Still Brazy ») (`westbounce`).
+- **rap 2000** : Neptunes (boom bap léger et futuriste des années 2000) (`neptunes`), 2000s swag (son prodbycircus, Lil Tecca) (`swag`), West Coast des années 2000 (`compton`), West Coast d'aujourd'hui (Shoreline Mafia, Larry June) (`westcoast`), G-funk (`gfunk`), West Coast club (DJ Mustard) (`ratchet`), West Coast bounce (YG « Still Brazy ») (`westbounce`), West Coast sample (son PayGotti) (`westsample`).
 - **dembow** : reggaeton classique (`reggaeton`), rich (`reggaetonrich`), old school (`reggaetonoldschool`), moderne
   (`reggaetonmoderne`), neoperreo (`neoperreo`), dembow dominicain (`dembow`), moombahton (`moombahton`).
 - **dancehall** : dancehall (`dancehall`), dancehall trap (`dancehalltrap`), shatta (`shatta`), afro-dancehall (`afrodancehall`), gengetone (`gengetone`), reggae one drop (`reggae`).

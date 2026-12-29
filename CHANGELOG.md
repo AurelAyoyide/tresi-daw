@@ -16,6 +16,9 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **West Coast sample** (`westsample-1`, nouveau style) : le son de PayGotti (« GTA » 80,5 BPM, « Watch It Burn » 93,
+  « Uber Eats » 98, « My Evil Thoughts » 89, le tuto de `IIInfinite`) : batterie clairsemée sans charleston, percussions
+  à la place, 808 longue ; cinq modèles lus dans le son des instrumentales.
 - **2000s swag, version 3** (`swag-3`) : le « swag » voulu est celui de prodbycircus et des beats à la Lil Tecca
   (90-110 BPM), pas la snap de 2007 ; six modèles, un par tuto (Circus 2000s 105 BPM, futuristic 109, 8-bit 99, 90s 93,
   chinese 106, shonci et Mayze 96), grilles lues dans FL Studio ou dans le son.
