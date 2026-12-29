@@ -19,6 +19,7 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 - **2000s swag, version 3** (`swag-3`) : le « swag » voulu est celui de prodbycircus et des beats à la Lil Tecca
   (90-110 BPM), pas la snap de 2007 ; six modèles, un par tuto (Circus 2000s 105 BPM, futuristic 109, 8-bit 99, 90s 93,
   chinese 106, shonci et Mayze 96), grilles lues dans FL Studio ou dans le son.
+- **Neptunes validé** (`neptunes-4`, 2026-12-29), sur la foi des sources : l'utilisateur a laissé trancher.
 - **West Coast d'aujourd'hui, version 2** (`westcoast-2`) : quatre modèles (« Bands » de Shoreline Mafia 100 BPM, « Smoothies
   in 1991 » de Larry June 92 BPM, les tutos de `IIInfinite` et de Jay Cactus), d'après le son des morceaux.
 - **Swag, version 2** (`swag-2`) : cinq modèles de l'ère swag de 2007-2011 (« Crank That » 70 BPM, « Turn My Swag On » 75,

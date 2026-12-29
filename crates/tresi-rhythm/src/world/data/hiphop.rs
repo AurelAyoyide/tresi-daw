@@ -73,7 +73,8 @@ pub const NEPTUNES_META: Meta = Meta {
         &crate::world::data::neptunes::NEPTUNES3,
         &crate::world::data::neptunes_models::GRINDIN,
     ],
-    missing: "écoute de l'utilisateur ; version 4 : sept modèles, un par morceau ou boucle lus (Grindin', I Just Wanna Love U, 00s, tooswaggy, neckbreaker, deux tutos)",
+    missing: "validée le 2026-12-29 (version 4, sept modèles d'après les morceaux) ; l'utilisateur a laissé trancher, sur la foi des sources ; sons à faire",
+    validated_on: Some("2026-12-29"),
     ..BASE
 };
 
