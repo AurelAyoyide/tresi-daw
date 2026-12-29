@@ -35,7 +35,7 @@ Légende de l'état : ✅ validé à l'écoute · 🟡 bêta (fait ou sources en
 | 12 | Trap « jeune » (mist, pxnk0r) | États-Unis | 600+ mélodies, peu de batterie | 🟡 mélodie surtout |
 | 13 | Detroit / Flint | États-Unis | Proof « Flint Type » (2) | 🟡 maigre |
 | 14 | Crunk (années 2000) | Sud des États-Unis | guides écrits, voir la fiche | 🟡 `crunk`, PAS FINI (fait d'après des guides écrits ; YouTube) |
-| 15 | **2000s swag** (son prodbycircus, Lil Tecca ; avant : la snap de 2007-2011) | États-Unis, TikTok | six tutos YouTube (prodbycircus : 2000s, futuristic, 8-bit, 90s, chinese ; shonci et Mayze), grilles lues dans FL ou dans le son, voir `RAP-2000.md` | ✅ batterie validée le 2026-12-29 (`swag-3`, six modèles d'après les tutos) ; mélodies en attente d'écoute |
+| 15 | **2000s swag** (son prodbycircus, Lil Tecca ; avant : la snap de 2007-2011) | États-Unis, TikTok | six tutos YouTube (prodbycircus : 2000s, futuristic, 8-bit, 90s, chinese ; shonci et Mayze), grilles lues dans FL ou dans le son, voir `RAP-2000.md` | ✅ batterie validée le 2026-12-29 (`swag-3`, six modèles d'après les tutos) ; mélodies validées le 2026-12-29 (« pas nulles, mais pas incroyables » : on y reviendra avec le compositeur) |
 | 16 | Trap expérimentale (Utopia) | États-Unis | Travis Scott, piste par piste | 🟡 contrôle |
 | 17 | Dubstep et riddim (half-time 140) | Royaume-Uni, monde | guides écrits, voir la fiche | 🟡 `dubstep`, PAS FINI (fait d'après des guides écrits) |
 
@@ -308,20 +308,26 @@ Un rythme plus qu'un genre : il n'a pas de nom établi. Ellis Lost (« The Most 
 « Bury a Friend » de Billie Eilish, « Circus Maximus » de Travis Scott (*Utopia*, 2023) et « All the Love » de Kanye
 (*Bully*, 2026). Dans le tuto : environ 124 BPM, kick sur les temps (deux par mesure), un second kick plus doux en
 triolets qui « remplit les trous », clap en double temps, des toms superposés (panoramique gauche-droite en triolets),
-une grosse caisse d'orchestre, un souffle de voix haletant. Nom provisoire, à choisir par l'utilisateur.
+une grosse caisse d'orchestre, un souffle de voix haletant.
+
+**Nom choisi le 2026-12-29 : « glam stomp »**, code `glamstomp-`. « Glam » pour sa source (le glam rock de Gary
+Glitter), « stomp » pour ce qu'on entend (des coups de pied qui martèlent, des tambours de guerre) ; court, facile à
+taper, et distinct du simple « stomp », le bruit de pas qu'on pose ailleurs comme percussion.
 
 | # | Style | Où | Sources | État |
 | --- | --- | --- | --- | --- |
-| 147 | Le rythme « Black Skinhead » (stomp glam rock et rap : Kanye, Travis Scott, Billie Eilish) | États-Unis | un tuto (Ellis Lost, 174 k) ; morceaux à mesurer | ⬜ |
+| 147 | **Glam stomp** : le rythme de « Black Skinhead » (glam rock et rap : Kanye, Travis Scott, Billie Eilish) ; code `glamstomp-` | États-Unis | un tuto (Ellis Lost, 174 k) ; morceaux à mesurer | ⬜ |
 
 ## Le compte
 
 - **147 styles** dans cette liste (122, puis 13 du rap et de la pop des États-Unis, 6 du rock, l'afro-pop
-  française, 4 du Brésil et le rythme « Black Skinhead »). Elle n'est pas exhaustive au sens strict : Spotify compte des milliers de genres.
+  française, 4 du Brésil et le glam stomp, le rythme de « Black Skinhead »). Elle n'est pas exhaustive au sens strict : Spotify compte des milliers de genres.
   Mais les autres sont des cousins de ceux-ci (une langue ou une scène de plus, le même rythme).
 - **Environ 20 moteurs** de batterie électronique (3 qui existent, 14 nouveaux de B1 à B14, plus 3 qui pourraient
   devenir des moteurs à part : dembow dominicain, hardstyle, footwork), et **environ 10 moteurs de groupe** (partie C).
-- Fait : **15 lignes sur 147** validées à l'écoute, et **99 styles PAS FINIS** dans le moteur commun (ci-dessous).
+- Fait (au 2026-12-29) : **37 lignes sur 147** validées (certaines lignes en couvrent plusieurs : 4 reggaeton, 4
+  dancehall), 80 en bêta (dont la plupart écrits PAS FINIS dans le moteur commun, ci-dessous), 30 sans rien (surtout la
+  pop, le rock et les musiques de groupe).
 
 ## Où en est chaque style (nuit du 26 décembre 2026)
 
