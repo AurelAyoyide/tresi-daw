@@ -16,6 +16,8 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **2000s swag (batterie, `swag-3`) et West Coast d'aujourd'hui (`westcoast-2`) validés** le 2026-12-29 par
+  l'utilisateur, sur l'avis donné (certitude ~80 % chacun) ; les mélodies du swag restent à écouter.
 - Noms affichés de la West Coast, choisis par l'utilisateur : « 2000s West Coast » (`compton`), « West Coast club
   (ratchet) » (`ratchet`), « West Coast bounce » (`westbounce`), « West Coast trap (new west) » ; ce dernier style,
   né le jour même, change aussi de code : `westsample-1` devient `newwest-1` (aucune boucle donnée avant).
