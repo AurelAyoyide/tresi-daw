@@ -16,6 +16,10 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **West Coast club (ratchet) version 2, validée** le 2026-12-29 sur les mesures (`ratchet-2`, certitude ~85 %) : sept
+  modèles, un par morceau de DJ Mustard (« Rack City » 99, « Who Do You Love » 96,5, « Toot It and Boot It » 95,
+  « My Nigga » 85,5, « I'm Different » 98, « Bitches Ain't Shit » 92,5, « Show Me » 98), grille lue dans le son ;
+  plage élargie à 84-104 BPM, 97 par défaut.
 - **West Coast trap (new west) version 2, validée** le 2026-12-29 sur les mesures (`newwest-2`, certitude ~80 %) :
   douze modèles, un par morceau, lus dans le son de six morceaux de PayGotti (« Stranger » 98 et « Little Do You
   Know » 93 en plus) et de cinq type beats de 66 à 270 k vues ; mesure refaite par enregistrement exact du son ;
