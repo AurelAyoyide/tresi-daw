@@ -4,8 +4,8 @@ Moteur commun, fiches dans `crates/tresi-rhythm/src/world/data/club.rs`.
 
 | Style | Code | Tempo | Ce qui le distingue |
 | --- | --- | --- | --- |
-| Jersey club | `jerseyclub-3-…` (à écouter) | 125 à 165 (140) | kick 0, 4, 8, 11, 14 à chaque mesure, clap 10 et 12 une mesure sur deux, grincement sur les temps |
-| Jersey drill | `jerseydrill-3-…` (à écouter) | 124 à 150 (145) | partie jersey ou partie drill (kick 0, 3, 6, 8, 11, 14), charleston serrée, 808 qui glisse |
+| Jersey club | `jerseyclub-3-…`, validé le 2026-12-29 | 125 à 165 (140) | kick 0, 4, 8, 11, 14 à chaque mesure, clap 10 et 12 une mesure sur deux, grincement sur les temps |
+| Jersey drill | `jerseydrill-3-…`, validé le 2026-12-29 | 124 à 150 (145) | partie jersey ou partie drill (kick 0, 3, 6, 8, 11, 14), charleston serrée, 808 qui glisse |
 | Baltimore club | `baltimore-1-…` | 125 à 136 (130) | kick 1, 2, 3 puis 3 doubles croches syncopées |
 | Footwork | `footwork-1-…` | 155 à 165 (160) | kick en triolets de croches, clap sur le 3, mi-vitesse |
 | Bounce (Nouvelle-Orléans) | `bounce-1-…` | 95 à 106 (100) | le rythme Triggerman : kick 1, « et » du 2, 3 ; snare 2 et 4 |
@@ -44,7 +44,7 @@ dans quatre tutos (dans les pixels de la vidéo, pas par pas) et un tempo dans l
   du son de « Heartbroken », « Real Hips » et « Copy and Paste » n'ont rien donné de net (morceaux trop chargés).
   Les chops de voix et le grincement réel restent à faire côté sons.
 
-## Version 3 (2026-12-29, à écouter)
+## Version 3 (2026-12-29, VALIDÉE à l'écoute : « ça sonne comme ça devrait sonner »)
 
 Les modèles de la version 2, plus deux (fiches : `data/jersey3.rs`) et des tempos mesurés dans le son :
 
