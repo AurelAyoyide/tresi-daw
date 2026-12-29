@@ -22,6 +22,7 @@ use tresi_session::groove::Feel;
 
 use crate::note::TrackKey::{Bass808, Clap, Hat, Kick, OpenHat, Perc};
 use crate::world::data::grid::{EIGHTHS, LOUD, MID, SOFT, at, plus};
+use crate::world::data::ratchet2;
 use crate::world::meta::{Meta, bpm};
 use crate::world::spec::{Bass, Fill, Part, Spec, cell, part, two};
 
@@ -73,11 +74,11 @@ pub const RATCHET_META: Meta = Meta {
     id: "ratchet",
     label: "West Coast club (ratchet)",
     family: "rap 2000",
-    tempo: bpm(86, 98, 104),
+    tempo: bpm(84, 97, 104),
     feel: Feel::Normal,
-    specs: &[&RATCHET],
-    missing: "écoute de l'utilisateur ; trois tutos et quatre tempos mesurés, kick tiré entre deux grilles",
+    specs: &[&RATCHET, &ratchet2::RACK],
+    missing: "version 2 : sept modèles, un par morceau de DJ Mustard, grille lue dans le son",
     doc: "docs/rythmes/RAP-2000.md",
     bass_name: "808",
-    validated_on: None,
+    validated_on: Some("2026-12-29"),
 };

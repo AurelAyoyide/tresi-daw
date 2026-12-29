@@ -37,6 +37,7 @@ pub mod newwest;
 pub mod newwest2;
 pub mod orient;
 pub mod ratchet;
+pub mod ratchet2;
 pub mod reggaeton;
 pub mod reggaeton2;
 pub mod rnbdrill;
