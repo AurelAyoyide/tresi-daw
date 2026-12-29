@@ -300,14 +300,28 @@ brega funk, déjà dans le moteur commun (`bregafunk`), n'avait pas sa ligne.
 | 145 | Pagodão baiano (pagode de Bahia, plus rapide que celui de Rio) | Bahia | — | ⬜ |
 | 146 | Arrocha | Nord-Est du Brésil | — | ⬜ |
 
+## H. Trouvé par l'utilisateur (ajouté le 2026-12-29)
+
+Un rythme plus qu'un genre : il n'a pas de nom établi. Ellis Lost (« The Most Famous Drum Beat Nobody Knows About »,
+`83oBjzVcRhk`, 174 k vues) le fait remonter au glam rock des années 70 (« Rock and Roll Part 2 » de Gary Glitter), puis
+« The Beautiful People » de Marilyn Manson, « Black Skinhead » de Kanye West (*Yeezus*, 2013, batterie de Daft Punk),
+« Bury a Friend » de Billie Eilish, « Circus Maximus » de Travis Scott (*Utopia*, 2023) et « All the Love » de Kanye
+(*Bully*, 2026). Dans le tuto : environ 124 BPM, kick sur les temps (deux par mesure), un second kick plus doux en
+triolets qui « remplit les trous », clap en double temps, des toms superposés (panoramique gauche-droite en triolets),
+une grosse caisse d'orchestre, un souffle de voix haletant. Nom provisoire, à choisir par l'utilisateur.
+
+| # | Style | Où | Sources | État |
+| --- | --- | --- | --- | --- |
+| 147 | Le rythme « Black Skinhead » (stomp glam rock et rap : Kanye, Travis Scott, Billie Eilish) | États-Unis | un tuto (Ellis Lost, 174 k) ; morceaux à mesurer | ⬜ |
+
 ## Le compte
 
-- **146 styles** dans cette liste (122, puis 13 du rap et de la pop des États-Unis, 6 du rock, l'afro-pop
-  française et 4 du Brésil). Elle n'est pas exhaustive au sens strict : Spotify compte des milliers de genres.
+- **147 styles** dans cette liste (122, puis 13 du rap et de la pop des États-Unis, 6 du rock, l'afro-pop
+  française, 4 du Brésil et le rythme « Black Skinhead »). Elle n'est pas exhaustive au sens strict : Spotify compte des milliers de genres.
   Mais les autres sont des cousins de ceux-ci (une langue ou une scène de plus, le même rythme).
 - **Environ 20 moteurs** de batterie électronique (3 qui existent, 14 nouveaux de B1 à B14, plus 3 qui pourraient
   devenir des moteurs à part : dembow dominicain, hardstyle, footwork), et **environ 10 moteurs de groupe** (partie C).
-- Fait : **15 lignes sur 146** validées à l'écoute, et **99 styles PAS FINIS** dans le moteur commun (ci-dessous).
+- Fait : **15 lignes sur 147** validées à l'écoute, et **99 styles PAS FINIS** dans le moteur commun (ci-dessous).
 
 ## Où en est chaque style (nuit du 26 décembre 2026)
 
