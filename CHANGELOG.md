@@ -16,6 +16,10 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **West Coast trap (new west) version 2, validée** le 2026-12-29 sur les mesures (`newwest-2`, certitude ~80 %) :
+  douze modèles, un par morceau, lus dans le son de six morceaux de PayGotti (« Stranger » 98 et « Little Do You
+  Know » 93 en plus) et de cinq type beats de 66 à 270 k vues ; mesure refaite par enregistrement exact du son ;
+  tempo par défaut 93 (plage 68-100 inchangée).
 - **2000s swag (batterie, `swag-3`) et West Coast d'aujourd'hui (`westcoast-2`) validés** le 2026-12-29 par
   l'utilisateur, sur l'avis donné (certitude ~80 % chacun) ; les mélodies du swag restent à écouter.
 - Noms affichés de la West Coast, choisis par l'utilisateur : « 2000s West Coast » (`compton`), « West Coast club
