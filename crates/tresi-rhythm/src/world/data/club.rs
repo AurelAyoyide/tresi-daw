@@ -59,9 +59,9 @@ const JERSEY: Spec = Spec {
 pub const JERSEY_META: Meta = Meta {
     id: "jerseyclub",
     label: "jersey club",
-    tempo: bpm(135, 150, 165),
-    specs: &[&JERSEY, &jersey2::COLDFISH],
-    missing: "version 2 : trois modèles lus dans les tutos (ColdF1sh, Jay Cactus, Native Instruments), kick du jersey à chaque mesure ; écoute de l'utilisateur",
+    tempo: bpm(125, 140, 165),
+    specs: &[&JERSEY, &jersey2::COLDFISH, &jersey2::COLDFISH],
+    missing: "version 3 : quatre modèles (tutos ColdF1sh, Jay Cactus, Native Instruments ; Lay Bankz lu dans le son), kick du jersey à chaque mesure, tempos mesurés ; écoute de l'utilisateur",
     ..BASE
 };
 
@@ -89,10 +89,10 @@ const JDRILL: Spec = Spec {
 pub const JDRILL_META: Meta = Meta {
     id: "jerseydrill",
     label: "jersey drill",
-    tempo: bpm(135, 142, 150),
+    tempo: bpm(124, 145, 150),
     feel: Feel::HalfTime,
-    specs: &[&JDRILL, &jersey2::JAYJERSEY],
-    missing: "version 2 : trois modèles lus dans les tutos de Jay Cactus (partie jersey, partie drill, Bandmanrill), 808 qui glisse, « Notti Bop » mesuré à 142 ; écoute de l'utilisateur",
+    specs: &[&JDRILL, &jersey2::JAYJERSEY, &jersey2::JAYJERSEY],
+    missing: "version 3 : quatre modèles des tutos de Jay Cactus (partie jersey, partie drill, Bandmanrill, Sdot), 808 qui glisse, six tempos mesurés (124 à 145) ; écoute de l'utilisateur",
     ..BASE
 };
 

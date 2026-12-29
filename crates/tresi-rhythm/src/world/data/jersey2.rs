@@ -24,7 +24,7 @@ use crate::world::spec::{Bass, Fill, Part, Spec, cell, part, two};
 const JERSEY_BAR: [u8; 16] = [100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 100, 0, 0, 100, 0];
 
 /// Le kick du jersey sur deux mesures, presque fixe : c'est lui qui fait le style.
-const fn bounce() -> Part {
+pub(super) const fn bounce() -> Part {
     Part {
         vary: 10,
         ..cell(Kick, two(JERSEY_BAR, JERSEY_BAR), LOUD, MID)
@@ -32,7 +32,7 @@ const fn bounce() -> Part {
 }
 
 /// Une piste de deux mesures, présente dans `presence` % des boucles.
-const fn light(key: TrackKey, steps: [u8; 32], presence: u8) -> Part {
+pub(super) const fn light(key: TrackKey, steps: [u8; 32], presence: u8) -> Part {
     Part {
         presence,
         vary: 40,
@@ -41,7 +41,7 @@ const fn light(key: TrackKey, steps: [u8; 32], presence: u8) -> Part {
 }
 
 /// Une piste qui ne joue pas dans ce modèle.
-const fn off(key: TrackKey) -> Part {
+pub(super) const fn off(key: TrackKey) -> Part {
     Part {
         presence: 0,
         ..part(key, [0; 16], SOFT, GHOST)
@@ -52,7 +52,7 @@ const fn off(key: TrackKey) -> Part {
 const CLUB_TRACKS: &[TrackKey] = &[Kick, Clap, Hat, OpenHat, Perc, Bass808];
 
 /// Un modèle de jersey club : la 808 courte sur les kicks, sans glisse ; droit.
-const fn club(parts: &'static [Part]) -> Spec {
+pub(super) const fn club(parts: &'static [Part]) -> Spec {
     Spec {
         tracks: CLUB_TRACKS,
         parts,
@@ -83,7 +83,7 @@ pub const COLDFISH: Spec = club(&[
 /// Jay Cactus, la partie jersey de « Sampled Jersey Drill » (`bvh_1aNzLiQ`, 98 k, grille lue dans le séquenceur) :
 /// kick du jersey ; snap 10 et 12 dans la deuxième mesure ; charleston ouverte sur 0 et 8 ; pas de charleston
 /// fermée. Quelques coups rares en plus (snap 14, ouverte 12) pour que les huit mesures ne se copient pas.
-const JAYCLUB: Spec = club(&[
+pub(super) const JAYCLUB: Spec = club(&[
     bounce(),
     light(Clap, two(at(&[14], 25), at(&[10, 12], 100)), 100),
     off(Hat),
@@ -93,7 +93,7 @@ const JAYCLUB: Spec = club(&[
 
 /// Native Instruments, « Jersey club » (le guide déjà lu pour la version 1) : kick du jersey ; la caisse claire suit
 /// le kick sur 8 et 11, avec un 10 une mesure sur deux ; charleston fermée sur 4 et 12 ; ornements sur 2 et 6.
-const GUIDE: Spec = club(&[
+pub(super) const GUIDE: Spec = club(&[
     bounce(),
     light(Clap, two(at(&[8, 11], 100), plus(at(&[8, 11], 100), &[10], 70)), 100),
     light(Hat, two(at(&[4, 12], 100), at(&[4, 12], 100)), 100),
@@ -108,7 +108,7 @@ pub const CLUB_MODELS: &[&Spec] = &[&COLDFISH, &JAYCLUB, &GUIDE];
 const DRILL_TRACKS: &[TrackKey] = &[Kick, Snare, Hat, OpenHat, Perc, Bass808];
 
 /// Un modèle de jersey drill : la 808 longue sur les kicks, qui glisse souvent ; droit.
-const fn drill(parts: &'static [Part]) -> Spec {
+pub(super) const fn drill(parts: &'static [Part]) -> Spec {
     Spec {
         tracks: DRILL_TRACKS,
         parts,
@@ -118,7 +118,8 @@ const fn drill(parts: &'static [Part]) -> Spec {
     }
 }
 
-/// La charleston serrée de la drill : 3-3-2 et des roulements en triolets.
+/// La charleston serrée de la drill : 3-3-2 et des roulements en triolets (le 0, 3, 6, 8, 11, 14 se lit aussi dans
+/// le son de « Breaking The Code » de Kyle Richh, 145 BPM).
 const fn drill_hat(presence: u8) -> Part {
     Part {
         presence,
@@ -148,7 +149,7 @@ pub const JAYJERSEY: Spec = drill(&[
 
 /// Jay Cactus, la partie drill du même tuto (lue dans le rouleau de notes) : kick 0, 3, 6, 8, 11, 14 ; charleston
 /// serrée avec des roulements ; caisse claire sur le 3 (celle de la drill, comme la version 1).
-const JAYDRILL: Spec = drill(&[
+pub(super) const JAYDRILL: Spec = drill(&[
     Part {
         vary: 20,
         ..cell(
@@ -166,7 +167,7 @@ const JAYDRILL: Spec = drill(&[
 
 /// Jay Cactus, « Sampled Jersey Club » fait pour Bandmanrill (`i3JJNeBdmRM`, 241 k) : le kick du jersey sous la
 /// charleston serrée de la drill et une 808 qui glisse ; la caisse claire de la drill, rare.
-const BANDMAN: Spec = drill(&[
+pub(super) const BANDMAN: Spec = drill(&[
     bounce(),
     light(Snare, two(at(&[8], 100), at(&[8], 100)), 60),
     drill_hat(100),
