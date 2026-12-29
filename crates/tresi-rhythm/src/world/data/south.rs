@@ -10,6 +10,7 @@ use tresi_session::groove::Feel;
 
 use crate::note::TrackKey::{Bass808, Clap, Hat, Kick, OpenHat, Perc, Rim, Shaker, Snare};
 use crate::world::data::grid::{BACKBEAT, EIGHTHS, GHOST, LOUD, MID, SHAKER, SOFT, THREE, at, plus};
+use crate::world::data::hyphy2;
 use crate::world::meta::{Meta, bpm};
 use crate::world::spec::{Bass, Fill, Part, Spec, cell, part, two};
 
@@ -72,12 +73,16 @@ const HYPHY: Spec = Spec {
     degrees: &[0, 0, 7, 5, 10],
 };
 
-/// Le hyphy (Bay Area).
+/// Le hyphy (Bay Area, 2004-2008), rangé avec la West Coast.
 pub const HYPHY_META: Meta = Meta {
     id: "hyphy",
-    label: "hyphy",
-    tempo: bpm(95, 100, 108),
-    specs: &[&HYPHY],
+    label: "West Coast hyphy (Bay Area)",
+    family: "rap 2000",
+    tempo: bpm(95, 101, 108),
+    specs: &[&HYPHY, &hyphy2::FEDERATION],
+    missing: "version 2 : six modèles, un par morceau (The Federation, E-40, Keak da Sneak, The Pack, Mistah F.A.B.), grille lue dans le son",
+    doc: "docs/rythmes/RAP-2000.md",
+    validated_on: Some("2026-12-29"),
     ..BASE
 };
 

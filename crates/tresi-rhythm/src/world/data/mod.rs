@@ -28,6 +28,7 @@ pub mod grid;
 pub mod hiphop;
 pub mod hiphop2;
 pub mod house;
+pub mod hyphy2;
 pub mod latin;
 pub mod mzansi;
 pub mod mzansi2;

@@ -5,7 +5,9 @@
 
 use crate::settings::Settings;
 use crate::styles::common::stream;
-use crate::world::data::{neptunes_models, newwest, newwest2, ratchet2, swag_models, swag3_models, westcoast_models};
+use crate::world::data::{
+    hyphy2, neptunes_models, newwest, newwest2, ratchet2, swag_models, swag3_models, westcoast_models,
+};
 use crate::world::meta::Meta;
 use crate::world::spec::Spec;
 
@@ -19,6 +21,7 @@ pub const MODELS: &[(&str, u32, &[&Spec])] = &[
     ("newwest", 1, newwest::MODELS),
     ("newwest", 2, newwest2::MODELS),
     ("ratchet", 2, ratchet2::MODELS),
+    ("hyphy", 2, hyphy2::MODELS),
 ];
 
 /// Les modèles d'une version, vides s'il n'y en a pas.
