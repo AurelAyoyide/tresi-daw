@@ -16,6 +16,11 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Jersey club et jersey drill, version 2** (à écouter) : trois modèles chacun, lus dans quatre tutos de producteurs
+  (`ColdF1sh` 740 k, « How to ACTUALLY make Jersey Club » 453 k, deux tutos de Jay Cactus). Le kick du jersey (0, 4,
+  8, 11, 14) joue à chaque mesure ; le jersey club garde son clap 10 et 12 et son grincement sur les temps (135 à 165
+  BPM, 150 par défaut) ; le jersey drill prend une 808 qui glisse et une partie drill (kick 0, 3, 6, 8, 11, 14), à
+  142 BPM comme « Notti Bop ». Les codes de la version 1 rejouent toujours leurs boucles.
 - **Mélodies du 2000s swag validées** le 2026-12-29 (« pas nulles, mais pas incroyables ») : on les reprendra avec le
   compositeur. **Le rythme « Black Skinhead » s'appellera « glam stomp »** (code , ligne 147 du
   catalogue). Le compte du catalogue est mis à jour : 37 lignes validées sur 147.

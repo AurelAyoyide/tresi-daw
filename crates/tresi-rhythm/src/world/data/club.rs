@@ -9,6 +9,7 @@ use tresi_session::groove::Feel;
 
 use crate::note::TrackKey::{Bass808, Clap, Hat, Kick, OpenHat, Perc, Rim, Snare, Tom};
 use crate::world::data::grid::{BACKBEAT, EIGHTHS, GHOST, LOUD, MID, SOFT, at, plus};
+use crate::world::data::jersey2;
 use crate::world::meta::{Meta, bpm};
 use crate::world::spec::{Bass, Fill, Part, Spec, cell, part, two};
 
@@ -58,7 +59,9 @@ const JERSEY: Spec = Spec {
 pub const JERSEY_META: Meta = Meta {
     id: "jerseyclub",
     label: "jersey club",
-    specs: &[&JERSEY],
+    tempo: bpm(135, 150, 165),
+    specs: &[&JERSEY, &jersey2::COLDFISH],
+    missing: "version 2 : trois modèles lus dans les tutos (ColdF1sh, Jay Cactus, Native Instruments), kick du jersey à chaque mesure ; écoute de l'utilisateur",
     ..BASE
 };
 
@@ -86,9 +89,10 @@ const JDRILL: Spec = Spec {
 pub const JDRILL_META: Meta = Meta {
     id: "jerseydrill",
     label: "jersey drill",
-    tempo: bpm(138, 144, 150),
+    tempo: bpm(135, 142, 150),
     feel: Feel::HalfTime,
-    specs: &[&JDRILL],
+    specs: &[&JDRILL, &jersey2::JAYJERSEY],
+    missing: "version 2 : trois modèles lus dans les tutos de Jay Cactus (partie jersey, partie drill, Bandmanrill), 808 qui glisse, « Notti Bop » mesuré à 142 ; écoute de l'utilisateur",
     ..BASE
 };
 
