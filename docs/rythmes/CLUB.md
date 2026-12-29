@@ -4,8 +4,8 @@ Moteur commun, fiches dans `crates/tresi-rhythm/src/world/data/club.rs`.
 
 | Style | Code | Tempo | Ce qui le distingue |
 | --- | --- | --- | --- |
-| Jersey club | `jerseyclub-2-…` (à écouter) | 135 à 165 (150) | kick 0, 4, 8, 11, 14 à chaque mesure, clap 10 et 12 une mesure sur deux, grincement sur les temps |
-| Jersey drill | `jerseydrill-2-…` (à écouter) | 135 à 150 (142) | partie jersey ou partie drill (kick 0, 3, 6, 8, 11, 14), charleston serrée, 808 qui glisse |
+| Jersey club | `jerseyclub-3-…` (à écouter) | 125 à 165 (140) | kick 0, 4, 8, 11, 14 à chaque mesure, clap 10 et 12 une mesure sur deux, grincement sur les temps |
+| Jersey drill | `jerseydrill-3-…` (à écouter) | 124 à 150 (145) | partie jersey ou partie drill (kick 0, 3, 6, 8, 11, 14), charleston serrée, 808 qui glisse |
 | Baltimore club | `baltimore-1-…` | 125 à 136 (130) | kick 1, 2, 3 puis 3 doubles croches syncopées |
 | Footwork | `footwork-1-…` | 155 à 165 (160) | kick en triolets de croches, clap sur le 3, mi-vitesse |
 | Bounce (Nouvelle-Orléans) | `bounce-1-…` | 95 à 106 (100) | le rythme Triggerman : kick 1, « et » du 2, 3 ; snare 2 et 4 |
@@ -43,6 +43,23 @@ dans quatre tutos (dans les pixels de la vidéo, pas par pas) et un tempo dans l
 - Limites : la caisse claire de la partie drill vient de la drill (le tuto ne la montrait pas assez net) ; les mesures
   du son de « Heartbroken », « Real Hips » et « Copy and Paste » n'ont rien donné de net (morceaux trop chargés).
   Les chops de voix et le grincement réel restent à faire côté sons.
+
+## Version 3 (2026-12-29, à écouter)
+
+Les modèles de la version 2, plus deux (fiches : `data/jersey3.rs`) et des tempos mesurés dans le son :
+
+- **Jersey club** : Lay Bankz, « Tell Ur Girlfriend » (instrumentale `nlidC8KY6gk`, 135 BPM, très net) : kick du
+  jersey, clap clair sur 12, un coup sur 6, peu de charleston. Tempos mesurés : 135 (Lay Bankz), 128 (DJ Sliink,
+  « Break From Jersey »), vers 150 (« Football Anthem », « Just Wanna Rock », peu nets) ; tutos à 165. Défaut 140.
+- **Jersey drill** : Jay Cactus pour Sdot Go (`6_Oa2fiCfD4`, 101 k, 145 BPM) : kick 0, 3, 6, 8, 12, qui est le rebond du
+  jersey (4-4-3-3-2) commencé à la moitié de la mesure ; « No More Excuses » (Kyle Richh, Sdot Go) montre le même
+  cycle dans le son. Charleston très serrée (doubles croches et triolets). « Breaking The Code » (Kyle Richh, 145)
+  montre la charleston 0, 3, 6, 8, 11, 14 des autres modèles. Tempos mesurés : 145 (« Breaking The Code », « Throw A
+  Few »), 142 (« Notti Bop »), 140 (« No More Excuses »), 124 (« Bent ») ; défaut 145.
+- Piège de la mesure : 140,62, 148,02, 152,02, 156,24, 160,72, 165,44, 170,46 et 175,78 sortent pour tous les
+  morceaux ; ce sont des échos de la méthode, pas des tempos.
+- Reste incertain : la caisse claire de la partie drill (celle de la drill, sur le 3) ; les chops de voix et le
+  grincement réel (côté sons).
 
 ## Les positions des producteurs (2026-12-26)
 

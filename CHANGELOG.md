@@ -16,6 +16,10 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Jersey club et jersey drill, version 3** (à écouter) : un modèle de plus chacun (Lay Bankz « Tell Ur Girlfriend »
+  lu dans le son ; le tuto de Jay Cactus pour Sdot Go, kick 0, 3, 6, 8, 12) et des tempos mesurés sur six morceaux :
+  jersey club 140 par défaut (125 à 165), jersey drill 145 (124 à 150). Les codes des versions 1 et 2 rejouent
+  toujours leurs boucles.
 - **Jersey club et jersey drill, version 2** (à écouter) : trois modèles chacun, lus dans quatre tutos de producteurs
   (`ColdF1sh` 740 k, « How to ACTUALLY make Jersey Club » 453 k, deux tutos de Jay Cactus). Le kick du jersey (0, 4,
   8, 11, 14) joue à chaque mesure ; le jersey club garde son clap 10 et 12 et son grincement sur les temps (135 à 165

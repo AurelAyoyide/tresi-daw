@@ -140,8 +140,8 @@ mélodie. Pas un style de batterie à part.
 
 | # | Style | Où | Sources | État |
 | --- | --- | --- | --- | --- |
-| 74 | Jersey club | New Jersey | HELLSCAPE « JERSEY » (8 : 808, percussions) ; quatre tutos (`ColdF1sh` 740 k, 453 k, Jay Cactus) | 🟡 `jerseyclub-2` à écouter (v1 trop proche du jersey drill à l'écoute du 2026-12-29) |
-| 75 | Jersey drill | New Jersey, New York | HELLSCAPE « JERSEY » ; tutos de Jay Cactus (98 k, 241 k), « Notti Bop » mesuré | 🟡 `jerseydrill-2` à écouter |
+| 74 | Jersey club | New Jersey | HELLSCAPE « JERSEY » (8 : 808, percussions) ; quatre tutos (`ColdF1sh` 740 k, 453 k, Jay Cactus) | 🟡 `jerseyclub-3` à écouter (v1 trop proche du jersey drill à l'écoute du 2026-12-29) ; ~80 % |
+| 75 | Jersey drill | New Jersey, New York | HELLSCAPE « JERSEY » ; tutos de Jay Cactus (98 k, 241 k), « Notti Bop » mesuré | 🟡 `jerseydrill-3` à écouter ; ~75 % |
 | 76 | Baltimore club | Baltimore | guides écrits, voir la fiche | 🟡 `baltimore`, PAS FINI (fait d'après des guides écrits) |
 | 77 | Philly club | Philadelphie | guides écrits, voir la fiche | 🟡 `phillyclub`, PAS FINI (fait d'après des guides écrits) |
 | 78 | Miami bass | Floride | guides écrits, voir la fiche | 🟡 `miamibass`, PAS FINI (fait d'après des guides écrits) |
