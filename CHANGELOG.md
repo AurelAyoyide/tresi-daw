@@ -16,6 +16,7 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Neptunes validé** (`neptunes-4`, 2026-12-29), sur la foi des sources : l'utilisateur a laissé trancher.
 - **West Coast d'aujourd'hui, version 2** (`westcoast-2`) : quatre modèles (« Bands » de Shoreline Mafia 100 BPM, « Smoothies
   in 1991 » de Larry June 92 BPM, les tutos de `IIInfinite` et de Jay Cactus), d'après le son des morceaux.
 - **Swag, version 2** (`swag-2`) : cinq modèles de l'ère swag de 2007-2011 (« Crank That » 70 BPM, « Turn My Swag On » 75,
