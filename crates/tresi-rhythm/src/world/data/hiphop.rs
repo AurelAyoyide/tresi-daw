@@ -93,13 +93,18 @@ const SWAG: Spec = Spec {
     degrees: &[0, 0, 3, 7],
 };
 
-/// Le « swag » (2007-2011) : la snap music et le rap des sonneries, des claquements de doigts sur un kick rare.
+/// Le « swag » : depuis la version 3, le « 2000s swag » d'aujourd'hui (prodbycircus, beats à la Lil Tecca, 90 à 110
+/// BPM) ; les versions 1 et 2 visaient la snap music de 2007 (mauvaise cible, gardées pour leurs codes).
 pub const SWAG_META: Meta = Meta {
     id: "swag",
-    label: "swag (snap, 2007-2011 : Soulja Boy, Cali Swag District)",
-    tempo: bpm(68, 75, 88),
-    missing: "écoute de l'utilisateur ; version 2 : cinq modèles (Crank That, Turn My Swag On, Dougie, deux tutos)",
-    specs: &[&SWAG, &crate::world::data::swag_models::CRANK],
+    label: "2000s swag (son prodbycircus, Lil Tecca : stabs, shakers qui rebondissent, 90-110 BPM)",
+    tempo: bpm(68, 104, 112),
+    missing: "écoute de l'utilisateur ; version 3 : six modèles, un par tuto (Circus 2000s, futuristic, 8-bit, 90s, chinese ; shonci et Mayze)",
+    specs: &[
+        &SWAG,
+        &crate::world::data::swag_models::CRANK,
+        &crate::world::data::swag3_models::CIRCUS,
+    ],
     bass_name: "808",
     validated_on: None,
     ..BASE
