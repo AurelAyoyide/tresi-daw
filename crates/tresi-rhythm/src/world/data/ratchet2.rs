@@ -148,3 +148,25 @@ const SHOW: Spec = model(&[
 
 /// Les modèles de la version 2 ; le premier est la fiche de la version.
 pub const MODELS: &[&Spec] = &[&RACK, &LOVE, &TOOT, &MYN, &DIFFERENT, &BAS, &SHOW];
+
+#[cfg(test)]
+mod tests {
+    use super::{RACK, hat, hey, kick, model, open};
+    use crate::world::data::grid::{EIGHTHS, at};
+
+    #[test]
+    fn the_builders_give_the_first_model() {
+        let parts = [
+            kick(RACK.parts[0].steps),
+            RACK.parts[1],
+            hat(EIGHTHS, 2),
+            open(30),
+            hey(at(&[6, 10, 14], 100), 70),
+        ];
+        assert_eq!(parts[0].steps, RACK.parts[0].steps);
+        assert_eq!(open(30).presence, RACK.parts[3].presence);
+        assert_eq!(hey(at(&[6, 10, 14], 100), 70).presence, 70);
+        let leaked: &'static [_] = Box::leak(Box::new(parts));
+        assert_eq!(model(leaked).tracks, RACK.tracks);
+    }
+}
