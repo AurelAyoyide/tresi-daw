@@ -16,6 +16,7 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Jersey club et jersey drill validés** le 2026-12-29 à l'écoute (version 3 : « ça sonne comme ça devrait sonner »).
 - **Jersey club et jersey drill, version 3** (à écouter) : un modèle de plus chacun (Lay Bankz « Tell Ur Girlfriend »
   lu dans le son ; le tuto de Jay Cactus pour Sdot Go, kick 0, 3, 6, 8, 12) et des tempos mesurés sur six morceaux :
   jersey club 140 par défaut (125 à 165), jersey drill 145 (124 à 150). Les codes des versions 1 et 2 rejouent

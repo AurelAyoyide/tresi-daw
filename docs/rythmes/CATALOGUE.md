@@ -140,8 +140,8 @@ mélodie. Pas un style de batterie à part.
 
 | # | Style | Où | Sources | État |
 | --- | --- | --- | --- | --- |
-| 74 | Jersey club | New Jersey | HELLSCAPE « JERSEY » (8 : 808, percussions) ; quatre tutos (`ColdF1sh` 740 k, 453 k, Jay Cactus) | 🟡 `jerseyclub-3` à écouter (v1 trop proche du jersey drill à l'écoute du 2026-12-29) ; ~80 % |
-| 75 | Jersey drill | New Jersey, New York | HELLSCAPE « JERSEY » ; tutos de Jay Cactus (98 k, 241 k), « Notti Bop » mesuré | 🟡 `jerseydrill-3` à écouter ; ~75 % |
+| 74 | Jersey club | New Jersey | HELLSCAPE « JERSEY » (8 : 808, percussions) ; quatre tutos (`ColdF1sh` 740 k, 453 k, Jay Cactus) | ✅ validé le 2026-12-29 (`jerseyclub-3`, quatre modèles, « ça sonne comme ça devrait sonner ») ; ~80 % |
+| 75 | Jersey drill | New Jersey, New York | HELLSCAPE « JERSEY » ; tutos de Jay Cactus (98 k, 241 k), « Notti Bop » mesuré | ✅ validé le 2026-12-29 (`jerseydrill-3`, quatre modèles, 808 qui glisse) ; ~75 % |
 | 76 | Baltimore club | Baltimore | guides écrits, voir la fiche | 🟡 `baltimore`, PAS FINI (fait d'après des guides écrits) |
 | 77 | Philly club | Philadelphie | guides écrits, voir la fiche | 🟡 `phillyclub`, PAS FINI (fait d'après des guides écrits) |
 | 78 | Miami bass | Floride | guides écrits, voir la fiche | 🟡 `miamibass`, PAS FINI (fait d'après des guides écrits) |
@@ -325,8 +325,8 @@ taper, et distinct du simple « stomp », le bruit de pas qu'on pose ailleurs co
   Mais les autres sont des cousins de ceux-ci (une langue ou une scène de plus, le même rythme).
 - **Environ 20 moteurs** de batterie électronique (3 qui existent, 14 nouveaux de B1 à B14, plus 3 qui pourraient
   devenir des moteurs à part : dembow dominicain, hardstyle, footwork), et **environ 10 moteurs de groupe** (partie C).
-- Fait (au 2026-12-29) : **37 lignes sur 147** validées (certaines lignes en couvrent plusieurs : 4 reggaeton, 4
-  dancehall), 80 en bêta (dont la plupart écrits PAS FINIS dans le moteur commun, ci-dessous), 30 sans rien (surtout la
+- Fait (au 2026-12-29) : **39 lignes sur 147** validées (certaines lignes en couvrent plusieurs : 4 reggaeton, 4
+  dancehall), 78 en bêta (dont la plupart écrits PAS FINIS dans le moteur commun, ci-dessous), 30 sans rien (surtout la
   pop, le rock et les musiques de groupe).
 
 ## Où en est chaque style (nuit du 26 décembre 2026)
