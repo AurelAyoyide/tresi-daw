@@ -27,7 +27,7 @@ struct Draw {
 }
 
 /// Le moteur de rythme du style.
-const fn rhythm_style(id: StyleId) -> RhythmStyle {
+fn rhythm_style(id: StyleId) -> RhythmStyle {
     match id {
         StyleId::UkDrill => RhythmStyle::UkDrill,
         StyleId::BoomBap => RhythmStyle::BoomBap,
@@ -35,6 +35,7 @@ const fn rhythm_style(id: StyleId) -> RhythmStyle {
         StyleId::HoodTrap => RhythmStyle::HoodTrap,
         StyleId::SuperTrap => RhythmStyle::SuperTrap,
         StyleId::Rage => RhythmStyle::Rage,
+        StyleId::Swag => RhythmStyle::from_prefix("swag").expect("la rythmique swag"),
     }
 }
 

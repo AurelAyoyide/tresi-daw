@@ -59,7 +59,8 @@ tresi-daw/                (ce dépôt ; à l'origine melodymind/rust/)
     tresi-ecoute/         l'outil d'écoute : des boucles complètes en fichiers MIDI
     tresi-lecteur/        la fenêtre d'écoute : joue ces boucles avec les sons de FL Studio, recueille les avis
     tresi-session/        le modèle commun : groove, harmonie, couches et rôles
-    tresi-style/          les fiches de style et leurs familles : UK drill, boom bap, trap, hood trap, rage, super trap
+    tresi-style/          les fiches de style et leurs familles : UK drill, boom bap, trap, hood trap, rage, super trap,
+                          2000s swag
     tresi-theory/         la théorie musicale : gammes, accords, mesures, instruments, maqamat, ragas, accordages, série
                           harmonique, orchestration, grammaire de l'harmonie, du contrepoint, de la basse chiffrée, de
                           Schenker et du morceau, les écoles sourcées (makams turcs en 53 commas, quarts de ton

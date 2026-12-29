@@ -38,11 +38,13 @@ pub enum Family {
     BoomBap,
     /// Trap et ses descendants (hood trap, super trap, plugg, rage).
     Trap,
+    /// Rap des années 2000 (2000s swag ; les autres styles du rap 2000 n'ont encore que leur batterie).
+    Rap2000,
 }
 
 impl Family {
     /// Toutes les familles, dans l'ordre d'affichage.
-    pub const ALL: [Self; 3] = [Self::Drill, Self::BoomBap, Self::Trap];
+    pub const ALL: [Self; 4] = [Self::Drill, Self::BoomBap, Self::Trap, Self::Rap2000];
 
     /// Son nom affiché.
     #[must_use]
@@ -51,6 +53,7 @@ impl Family {
             Self::Drill => "Drill",
             Self::BoomBap => "Boom bap",
             Self::Trap => "Trap",
+            Self::Rap2000 => "Rap 2000",
         }
     }
 }

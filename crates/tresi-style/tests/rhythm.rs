@@ -11,6 +11,7 @@ fn rhythm_of(id: StyleId) -> Rhythm {
         StyleId::HoodTrap => Rhythm::HoodTrap,
         StyleId::SuperTrap => Rhythm::SuperTrap,
         StyleId::Rage => Rhythm::Rage,
+        StyleId::Swag => Rhythm::from_prefix("swag").expect("la rythmique swag"),
     }
 }
 
