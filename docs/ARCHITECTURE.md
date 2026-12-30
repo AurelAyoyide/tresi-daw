@@ -386,4 +386,5 @@ l'utilisateur le 2026-12-23.
 ## 10. Plus tard : le DAW complet
 
 Tout ce que le DAW doit savoir faire (théorie, production, sound design, mixage, mastering ; 45 éléments, le recording
-excepté) est listé dans `docs/FEATURES.md`. À ne pas oublier : on y passe après les batteries.
+excepté) est listé dans `docs/FEATURES.md`. À ne pas oublier : on y passe après les batteries. Le brief de l'interface,
+à donner à une IA de design, est dans `docs/PROMPT-DESIGN.md`.
