@@ -1,4 +1,4 @@
-# Le funk brésilien (PAS FINI ; version 2 mesurée, en écoute)
+# Le funk brésilien (funk carioca, funk 150 et mandelão VALIDÉS le 2026-12-30 ; brega funk PAS FINI)
 
 Moteur commun, fiches dans `crates/tresi-rhythm/src/world/data/brasil.rs`.
 
@@ -85,3 +85,10 @@ Ce qui en sort :
 **Limites connues** : les « microritmos » de PMM (les deux premières frappes un peu en avance, à São Paulo) ne sont
 pas mesurés ni joués ; le timbre (un échantillon de tamborzão d'un seul tenant) est remplacé par des coups séparés
 (kick, clap, tom) : le choix des sons reste au producteur. Brega funk et phonk brésilien : pas encore repris.
+
+## Validation (2026-12-30)
+
+L'utilisateur a écouté la version 2 : « c'est ce que je voulais entendre », validée pour les trois styles. Pistes :
+kick, clap (les frappes), tom ou snare (les frappes douces), percussion, 808. Rien d'oublié côté batterie d'après les
+mesures (aucune charleston ni shaker régulier dans les 13 sources) ; ce qui reste hors batterie : voix découpées,
+sirènes, berimbau et synthés de l'automotivo (arrangement et sons, plus tard).

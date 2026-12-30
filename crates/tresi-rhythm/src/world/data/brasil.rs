@@ -62,6 +62,7 @@ pub const TAMBORZAO_META: Meta = Meta {
     id: "funkcarioca",
     label: "funk carioca (tamborzão)",
     specs: &[&TAMBORZAO, &brasil2::TAMBORZINHO],
+    validated_on: Some("2026-12-30"),
     ..BASE
 };
 
@@ -88,6 +89,7 @@ pub const FUNK150_META: Meta = Meta {
     label: "funk 150",
     tempo: bpm(145, 150, 155),
     specs: &[&FUNK150, &brasil2::GAIOLA],
+    validated_on: Some("2026-12-30"),
     ..BASE
 };
 
@@ -113,6 +115,7 @@ pub const MANDELAO_META: Meta = Meta {
     label: "mandelão, automotivo",
     tempo: bpm(125, 130, 140),
     specs: &[&MANDELAO, &mandelao2::MILTIM],
+    validated_on: Some("2026-12-30"),
     ..BASE
 };
 
