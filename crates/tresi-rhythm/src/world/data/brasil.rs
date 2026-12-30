@@ -9,6 +9,7 @@ use tresi_session::groove::Feel;
 
 use crate::note::TrackKey::{Bass808, Clap, Cowbell, Hat, Kick, Perc, Snare, Tom};
 use crate::world::data::grid::{BACKBEAT, CLAVE, EIGHTHS, GHOST, LOUD, MID, SOFT, TRESILLO, at, plus};
+use crate::world::data::{brasil2, mandelao2};
 use crate::world::meta::{Meta, bpm};
 use crate::world::spec::{Bass, Fill, Part, Spec, cell, part, two};
 
@@ -60,7 +61,7 @@ const TAMBORZAO: Spec = Spec {
 pub const TAMBORZAO_META: Meta = Meta {
     id: "funkcarioca",
     label: "funk carioca (tamborzão)",
-    specs: &[&TAMBORZAO],
+    specs: &[&TAMBORZAO, &brasil2::TAMBORZINHO],
     ..BASE
 };
 
@@ -86,7 +87,7 @@ pub const FUNK150_META: Meta = Meta {
     id: "funkcent",
     label: "funk 150",
     tempo: bpm(145, 150, 155),
-    specs: &[&FUNK150],
+    specs: &[&FUNK150, &brasil2::GAIOLA],
     ..BASE
 };
 
@@ -111,7 +112,7 @@ pub const MANDELAO_META: Meta = Meta {
     id: "mandelao",
     label: "mandelão, automotivo",
     tempo: bpm(125, 130, 140),
-    specs: &[&MANDELAO],
+    specs: &[&MANDELAO, &mandelao2::MILTIM],
     ..BASE
 };
 

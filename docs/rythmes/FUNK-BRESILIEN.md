@@ -1,4 +1,4 @@
-# Le funk brésilien (PAS FINI)
+# Le funk brésilien (PAS FINI ; version 2 mesurée, en écoute)
 
 Moteur commun, fiches dans `crates/tresi-rhythm/src/world/data/brasil.rs`.
 
@@ -44,3 +44,44 @@ dernière syllabe de la batida avec un delay pour les transitions. <https://www.
 
 Cela confirme le tempo de la fiche (145 à 155, défaut 150) et le tamborzão partagé avec le funk carioca. Les trous
 où seule la voix reste relèvent de l'arrangement, pas du motif de deux mesures.
+
+## Version 2 : la grille lue dans le son (2026-12-30)
+
+Fichier `crates/tresi-rhythm/src/world/data/brasil2.rs`, un modèle par base ou morceau (`world/model.rs`). Méthode :
+flux de la page YouTube enregistré à vitesse 2, daté à l'échantillon (`tm3.js`), énergie en trois bandes (grave sous
+100 Hz, médium vers 1 800 Hz, aigu au-dessus de 7 kHz) repliée sur 32 pas. « Très net » = repli plus de 4 fois plus
+pointu que le hasard. Les tempos 140,62 / 148,02 / 160,72 qui sortent partout sont des échos, écartés.
+
+| Style | Modèle | Source | Vues | Tempo | Grille |
+| --- | --- | --- | --- | --- | --- |
+| `funkcarioca-2` | tamborzinho | base `gvNttM2eIsQ` | 1,46 M | 130,00 | grave 0, 10 ; frappes 3, 6, 12 (la cellule de PMM) |
+| | seca | base `S0waggyiDpE` | 813 k | 130,00 | grave 0 ; frappes 3, 6, 12 |
+| | tamborzão plein | base `fZNvDz4p2sQ` | 2 M | 128 | grave 0, 4, 10 ; frappes 3, 6, douces 4, 8, 10, 12, 14 |
+| | raiz | base `yv9dXwWucc0` | 247 k | 130,00 | grave 0, 4, 6, 10 ; frappes 3, 6, douces 4, 8, 10, 12, 14 |
+| | « Tá OK » (Dennis, Kevin O Chris) | instrumentale `LQhOgfUQSdA` | 200 M (clip) | 130,00 | tamborzão plein sous la 808 |
+| `funkcent-2` | « Medley da Gaiola » (Kevin O Chris, Dennis DJ) | instrumentale `7xFW58YGz4Y` | 85 M (remix) | 152,02 | grave 0, 12 ; frappes 6, 12, douces 8, 10 |
+| | Rei dos Beats | base `dxqd2Ye3SSM` | 84 k | 150,00 | frappes 0, 3, 6, 8, 10, 12 ; grave 0, 3, 8, 12 |
+| | tamborzão puro RJ | base `c8KROlQ7h-0` | 37 k | 150,00 | frappes 0, 3, 6, 10, douces 8, 12, 14 ; grave 0, 4, 7, 12 |
+| `mandelao-2` | DJ Miltim, beat mandelão | base `IlKLiRRw3yg` | 5,7 M | 130,00 | grave 0, 8 (+10, 12) ; frappes 3, 6, 10, 12 |
+| | mandelão 2020-2021 | base `ksByu2ZbXjM` | 177 k | 132,00 | grave 0, 4, 10 ; frappe 12 ; coups 2, 6, 7, 8, 14 |
+| | « Automotivo Bibi Fogosa » | instrumentale `MW2r0fwDfMI` | 3,9 M | 135,00 | kick sur chaque temps sous une basse saturée ; frappes 3, 6, 10 |
+| | DJ Miltim, berimbau automotivo | base `TsWaVDoLTlk` | 345 k | 130,00 | kick sur chaque temps ; frappes 3, 6, 10 |
+| | « Baile de Favela » (MC João) | instrumentale `jNqpMv5wBG8` | 370 k | 130,00 | grave 0 et levée 15 ; frappes 3, 6, 10, 12 |
+
+Écartés : « Tubarão Te Amo » (`fkcXVt-pXkE`, 130 BPM mais grille brouillée), DJ Pedro Beat 150 (`8-rJKHKxKHY`, 150
+BPM, le 1 introuvable), « Batida de funk » (`BVP2dwkq1xI`, tempo flou), une base 150 avec atabaque (`XN8xsk7rqy4`,
+trop chargée).
+
+Ce qui en sort :
+- La cellule de PMM se retrouve partout : un grave sur le 1, des frappes sur 3, 6 et 12 (souvent aussi 10). À 150, le
+  1 est pris au début de la figure « x..x..x » (deux bases sur trois le demandent ; la Gaiola l'a déjà).
+- Le tamborzão « plein » ajoute des frappes douces sur 4, 8, 10, 14 : elles vont sur la piste Tom (carioca) ou Snare
+  (funk 150).
+- L'automotivo met bien le kick sur chaque temps (deux sources sur deux, comme le dit PMM) ; la version 1 (tresillo,
+  cloche en clave) était fausse : aucune source ne montre de cloche en clave, la piste Cowbell se tait en version 2.
+- Aucune charleston régulière nulle part : la piste Hat se tait.
+- Des morceaux célèbres de Rio sont à 130 et non à 150 (« Tá OK ») ; la Gaiola est à 152.
+
+**Limites connues** : les « microritmos » de PMM (les deux premières frappes un peu en avance, à São Paulo) ne sont
+pas mesurés ni joués ; le timbre (un échantillon de tamborzão d'un seul tenant) est remplacé par des coups séparés
+(kick, clap, tom) : le choix des sons reste au producteur. Brega funk et phonk brésilien : pas encore repris.

@@ -6,7 +6,8 @@
 use crate::settings::Settings;
 use crate::styles::common::stream;
 use crate::world::data::{
-    hyphy2, jersey2, jersey3, neptunes_models, newwest, newwest2, ratchet2, swag_models, swag3_models, westcoast_models,
+    brasil2, hyphy2, jersey2, jersey3, mandelao2, neptunes_models, newwest, newwest2, ratchet2, swag_models,
+    swag3_models, westcoast_models,
 };
 use crate::world::meta::Meta;
 use crate::world::spec::Spec;
@@ -26,6 +27,9 @@ pub const MODELS: &[(&str, u32, &[&Spec])] = &[
     ("jerseydrill", 2, jersey2::DRILL_MODELS),
     ("jerseyclub", 3, jersey3::CLUB_MODELS_3),
     ("jerseydrill", 3, jersey3::DRILL_MODELS_3),
+    ("funkcarioca", 2, brasil2::CARIOCA_MODELS),
+    ("funkcent", 2, brasil2::CENT_MODELS),
+    ("mandelao", 2, mandelao2::MANDELAO_MODELS),
 ];
 
 /// Les modèles d'une version, vides s'il n'y en a pas.
