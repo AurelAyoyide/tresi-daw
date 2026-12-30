@@ -101,7 +101,7 @@ mélodie. Pas un style de batterie à part.
 | 47 | **Afroswing** (et le « bounce » nigérian) | Royaume-Uni, Nigeria | Chopstix (« Last Last »), Vesh Beats, Jay Cactus (J Hus), Seventh' Beats, SC Tuts | ✅ afroswing 3 |
 | 48 | **Afro trap** (MHD) | France | Edson Business (deux remakes de MHD), Seventh' Beats, Kamal | ✅ afro trap 3 |
 | 49 | **Coupé-décalé** : l'ancien (La Jet Set, Douk Saga, années 2000) et le nouveau, mêlé au rap (« Mélo Décalé » de Tiakola, Jeune Morty) | Côte d'Ivoire, France | deux projets lus (SKT KOSMO, Baris Beats « à la Elvis Second ») | ✅ `coupedecale` |
-| 50 | Zouglou, logobi | Côte d'Ivoire | un projet lu (Mister Janoh), maigre ; le logobi n'est pas fait | 🟡 `zouglou`, PAS FINI |
+| 50 | Zouglou | Côte d'Ivoire | un projet lu (Mister Janoh), maigre ; le logobi a sa propre ligne (149) | 🟡 `zouglou`, PAS FINI |
 | 51 | Ndombolo, rumba congolaise (seben) | Congo | — | ⬜ guitares surtout |
 | 52 | Bongo flava | Tanzanie | guides écrits, voir la fiche | 🟡 `bongoflava`, PAS FINI (fait d'après des guides écrits) |
 | 53 | Champeta | Colombie | guides écrits, voir la fiche | 🟡 `champeta`, PAS FINI (fait d'après des guides écrits) |
@@ -300,7 +300,7 @@ brega funk, déjà dans le moteur commun (`bregafunk`), n'avait pas sa ligne.
 | 145 | Pagodão baiano (pagode de Bahia, plus rapide que celui de Rio) | Bahia | — | ⬜ |
 | 146 | Arrocha | Nord-Est du Brésil | — | ⬜ |
 
-## H. Trouvé par l'utilisateur (ajouté le 2026-12-29)
+## H. Trouvé par l'utilisateur (ajouté le 2026-12-29 ; tektonik et logobi le 2026-12-30)
 
 Un rythme plus qu'un genre : il n'a pas de nom établi. Ellis Lost (« The Most Famous Drum Beat Nobody Knows About »,
 `83oBjzVcRhk`, 174 k vues) le fait remonter au glam rock des années 70 (« Rock and Roll Part 2 » de Gary Glitter), puis
@@ -317,16 +317,18 @@ taper, et distinct du simple « stomp », le bruit de pas qu'on pose ailleurs co
 | # | Style | Où | Sources | État |
 | --- | --- | --- | --- | --- |
 | 147 | **Glam stomp** : le rythme de « Black Skinhead » (glam rock et rap : Kanye, Travis Scott, Billie Eilish) ; code `glamstomp-` | États-Unis | un tuto (Ellis Lost, 174 k) ; morceaux à mesurer | ⬜ |
+| 148 | **Tektonik** : l'electro dansante française de la fin des années 2000 (la danse de la Tecktonik, l'electro house de l'époque) | France, Belgique | à chercher ; demander à l'utilisateur 2 ou 3 morceaux de référence | ⬜ |
+| 149 | **Logobi** : la danse et le rythme d'Abidjan, cousin du coupé-décalé (ligne 49) et du zouglou (ligne 50) | Côte d'Ivoire | à chercher ; demander à l'utilisateur 2 ou 3 morceaux de référence | ⬜ |
 
 ## Le compte
 
-- **147 styles** dans cette liste (122, puis 13 du rap et de la pop des États-Unis, 6 du rock, l'afro-pop
-  française, 4 du Brésil et le glam stomp, le rythme de « Black Skinhead »). Elle n'est pas exhaustive au sens strict : Spotify compte des milliers de genres.
+- **149 styles** dans cette liste (122, puis 13 du rap et de la pop des États-Unis, 6 du rock, l'afro-pop
+  française, 4 du Brésil, le glam stomp, le rythme de « Black Skinhead », la tektonik et le logobi). Elle n'est pas exhaustive au sens strict : Spotify compte des milliers de genres.
   Mais les autres sont des cousins de ceux-ci (une langue ou une scène de plus, le même rythme).
 - **Environ 20 moteurs** de batterie électronique (3 qui existent, 14 nouveaux de B1 à B14, plus 3 qui pourraient
   devenir des moteurs à part : dembow dominicain, hardstyle, footwork), et **environ 10 moteurs de groupe** (partie C).
-- Fait (au 2026-12-29) : **39 lignes sur 147** validées (certaines lignes en couvrent plusieurs : 4 reggaeton, 4
-  dancehall), 78 en bêta (dont la plupart écrits PAS FINIS dans le moteur commun, ci-dessous), 30 sans rien (surtout la
+- Fait (au 2026-12-29) : **39 lignes sur 149** validées (certaines lignes en couvrent plusieurs : 4 reggaeton, 4
+  dancehall), 78 en bêta (dont la plupart écrits PAS FINIS dans le moteur commun, ci-dessous), 32 sans rien (surtout la
   pop, le rock et les musiques de groupe).
 
 ## Où en est chaque style (nuit du 26 décembre 2026)
