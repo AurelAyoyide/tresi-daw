@@ -26,7 +26,7 @@ de passer à la suivante.
   (style, version, graine, tempo, énergie, tonalité). Le même code redonne toujours exactement le même beat. On peut
   donc le copier, l'envoyer à un ami, le coller et retrouver le beat. Ce code est un objet central de l'interface :
   visible, copiable en un geste, partageable, collable.
-- **147 styles** de rythme, du monde entier : trap, UK drill, boom bap, rage, jersey club, jersey drill, reggaeton,
+- **149 styles** de rythme, du monde entier : trap, UK drill, boom bap, rage, jersey club, jersey drill, reggaeton,
   afro (afrobeats, amapiano…), West Coast, funk brésilien, gwoka, et beaucoup d'autres. Certains sont validés,
   d'autres en bêta : l'interface doit pouvoir montrer cet état (par exemple un badge « bêta »).
 - **Le producteur décide toujours.** Tout ce qui est généré reste modifiable note par note. Rien ne s'applique au

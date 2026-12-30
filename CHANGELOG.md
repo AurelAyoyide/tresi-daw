@@ -16,6 +16,7 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Catalogue** : la tektonik (148) et le logobi (149, séparé du zouglou) ajoutés ; 149 styles.
 - **`docs/PROMPT-DESIGN.md`** : le brief à donner à une IA de design pour toute l'interface (modes simple et expert, ordinateur, tablette, téléphone, coloré et ludique, français et anglais).
 - **`docs/FEATURES.md`** : les 45 fonctions que le DAW doit avoir un jour (recording exclu), à faire après les batteries.
 - **Jersey club et jersey drill validés** le 2026-12-29 à l'écoute (version 3 : « ça sonne comme ça devrait sonner »).
