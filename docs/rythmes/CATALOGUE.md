@@ -168,9 +168,9 @@ mélodie. Pas un style de batterie à part.
 
 | # | Style | Où | Sources | État |
 | --- | --- | --- | --- | --- |
-| 87 | Funk carioca (tamborzão) | Rio | guides écrits, voir la fiche | 🟡 `funkcarioca`, PAS FINI (fait d'après des guides écrits ; YouTube) |
-| 88 | Funk 150 BPM | Rio | guides écrits, voir la fiche | 🟡 `funkcent`, PAS FINI (fait d'après des guides écrits) |
-| 89 | Mandelão, automotivo | São Paulo | guides écrits, voir la fiche | 🟡 `mandelao`, PAS FINI (fait d'après des guides écrits) |
+| 87 | Funk carioca (tamborzão) | Rio | 5 bases et morceaux mesurés (« Tá OK », tamborzão, tamborzinho), PMM | 🟡 `funkcarioca-2`, en écoute |
+| 88 | Funk 150 BPM | Rio | 3 bases et morceaux mesurés (« Medley da Gaiola »), PMM | 🟡 `funkcent-2`, en écoute |
+| 89 | Mandelão, automotivo | São Paulo | 5 bases et morceaux mesurés (« Bibi Fogosa », « Baile de Favela », DJ Miltim) | 🟡 `mandelao-2`, en écoute |
 | 90 | Phonk brésilien | Brésil | guides écrits, voir la fiche | 🟡 `brphonk`, PAS FINI (fait d'après des guides écrits) |
 
 ### B9. Soca et bouyon (rapide, cloche, contretemps), 115 à 160 BPM
