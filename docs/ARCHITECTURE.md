@@ -382,3 +382,8 @@ La mélodie ne suit pas la méthode du rythme : pas de parité octet par octet, 
 savoir du moteur 47 (fiches de style, règles, mesures). Le moteur produit une session (groove commun, harmonie,
 batterie, basse partagée, couches avec un rôle). Tout est décrit dans `docs/MELODIE-DECISION.md`, validé par
 l'utilisateur le 2026-12-23.
+
+## 10. Plus tard : le DAW complet
+
+Tout ce que le DAW doit savoir faire (théorie, production, sound design, mixage, mastering ; 45 éléments, le recording
+excepté) est listé dans `docs/FEATURES.md`. À ne pas oublier : on y passe après les batteries.
