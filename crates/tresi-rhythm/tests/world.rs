@@ -70,6 +70,7 @@ const VALIDATED: [&str; 42] = [
     "funkcarioca",
     "funkcent",
     "mandelao",
+    "bregafunk",
 ];
 
 #[test]

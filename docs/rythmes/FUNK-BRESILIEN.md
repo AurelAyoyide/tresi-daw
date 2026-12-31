@@ -1,4 +1,4 @@
-# Le funk brésilien (funk carioca, funk 150 et mandelão VALIDÉS le 2026-12-30 ; brega funk version 2 mesurée, à écouter)
+# Le funk brésilien (funk carioca, funk 150 et mandelão VALIDÉS le 2026-12-30 ; brega funk VALIDÉ le 2026-12-31)
 
 Moteur commun, fiches dans `crates/tresi-rhythm/src/world/data/brasil.rs`.
 
@@ -126,3 +126,10 @@ Ce qui en sort :
 
 **Limites connues** : le « chicote » (fouet) et les voix découpées, très présents dans le genre, ne sont pas des
 pistes de la version 1 (hors batterie) ; le second tuto n'est pas lu. Ma note technique : 85.
+
+## Validation du brega funk (2026-12-31)
+
+L'utilisateur a écouté les trois boucles et validé : les boucles 01 (« Envolvimento ») et 02 (« Diferenciado »)
+« vont bien » ; la 03 (boucle de batteur) « sonne un peu reggaeton ». C'est dans les sources : la cellule « kick 0 et
+8, caisse 6 et 12 » à 170 est la cellule du dembow jouée deux fois plus vite (six sources sur neuf) ; le kick en plus
+sur 12 de la boucle de batteur la renforce. Gardé tel quel.

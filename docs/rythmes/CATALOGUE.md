@@ -295,7 +295,7 @@ brega funk, déjà dans le moteur commun (`bregafunk`), n'avait pas sa ligne.
 
 | # | Style | Où | Sources | État |
 | --- | --- | --- | --- | --- |
-| 143 | Brega funk (Recife) | Pernambouc | neuf sources mesurées : tuto `MaxPlay` (33 k), « Envolvimento » (305 M), « Tome na Pepeka » (71 M), « Me Separei », « Tome Empurradão », bases (723 k, 83 k, 68 k), boucle de batteur | 🟡 `bregafunk-2` (neuf modèles, 170 BPM), à écouter ; ~85 % |
+| 143 | Brega funk (Recife) | Pernambouc | neuf sources mesurées : tuto `MaxPlay` (33 k), « Envolvimento » (305 M), « Tome na Pepeka » (71 M), « Me Separei », « Tome Empurradão », bases (723 k, 83 k, 68 k), boucle de batteur | ✅ validé le 2026-12-31 (`bregafunk-2`, neuf modèles, 170 BPM) ; ~85 % |
 | 144 | Trap brasileiro (Matuê, Teto, L7nnon) | Brésil | — | ⬜ trap |
 | 145 | Pagodão baiano (pagode de Bahia, plus rapide que celui de Rio) | Bahia | — | ⬜ |
 | 146 | Arrocha | Nord-Est du Brésil | — | ⬜ |
@@ -327,8 +327,8 @@ taper, et distinct du simple « stomp », le bruit de pas qu'on pose ailleurs co
   Mais les autres sont des cousins de ceux-ci (une langue ou une scène de plus, le même rythme).
 - **Environ 20 moteurs** de batterie électronique (3 qui existent, 14 nouveaux de B1 à B14, plus 3 qui pourraient
   devenir des moteurs à part : dembow dominicain, hardstyle, footwork), et **environ 10 moteurs de groupe** (partie C).
-- Fait (au 2026-12-30) : **42 lignes sur 149** validées (certaines lignes en couvrent plusieurs : 4 reggaeton, 4
-  dancehall), 75 en bêta (dont la plupart écrits PAS FINIS dans le moteur commun, ci-dessous), 32 sans rien (surtout la
+- Fait (au 2026-12-31) : **43 lignes sur 149** validées (certaines lignes en couvrent plusieurs : 4 reggaeton, 4
+  dancehall), 74 en bêta (dont la plupart écrits PAS FINIS dans le moteur commun, ci-dessous), 32 sans rien (surtout la
   pop, le rock et les musiques de groupe).
 
 ## Où en est chaque style (nuit du 26 décembre 2026)
