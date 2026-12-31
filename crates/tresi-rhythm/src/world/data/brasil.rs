@@ -9,7 +9,7 @@ use tresi_session::groove::Feel;
 
 use crate::note::TrackKey::{Bass808, Clap, Cowbell, Hat, Kick, Perc, Snare, Tom};
 use crate::world::data::grid::{BACKBEAT, CLAVE, EIGHTHS, GHOST, LOUD, MID, SOFT, TRESILLO, at, plus};
-use crate::world::data::{brasil2, mandelao2};
+use crate::world::data::{brasil2, brega2, mandelao2};
 use crate::world::meta::{Meta, bpm};
 use crate::world::spec::{Bass, Fill, Part, Spec, cell, part, two};
 
@@ -135,11 +135,11 @@ const BREGA: Spec = Spec {
     degrees: &[0, 0, 7, 5, 3],
 };
 
-/// Le brega funk (Recife).
+/// Le brega funk (Recife) ; la version 2 vient de neuf sources mesurées (`brega2`).
 pub const BREGA_META: Meta = Meta {
     id: "bregafunk",
     label: "brega funk",
-    tempo: bpm(150, 160, 170),
-    specs: &[&BREGA],
+    tempo: bpm(160, 170, 188),
+    specs: &[&BREGA, &brega2::TUTO],
     ..BASE
 };

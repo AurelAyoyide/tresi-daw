@@ -1,4 +1,4 @@
-# Le funk brésilien (funk carioca, funk 150 et mandelão VALIDÉS le 2026-12-30 ; brega funk PAS FINI)
+# Le funk brésilien (funk carioca, funk 150 et mandelão VALIDÉS le 2026-12-30 ; brega funk version 2 mesurée, à écouter)
 
 Moteur commun, fiches dans `crates/tresi-rhythm/src/world/data/brasil.rs`.
 
@@ -7,7 +7,7 @@ Moteur commun, fiches dans `crates/tresi-rhythm/src/world/data/brasil.rs`.
 | Funk carioca (tamborzão) | `funkcarioca-1-…` | 125 à 136 (130) | kick 1, avant du 2, 3, avant du 4 ; clap entre (3, 10, 12) ; toms |
 | Funk 150 | `funkcent-1-…` | 145 à 155 (150) | le tamborzão accéléré, plus sec |
 | Mandelão, automotivo | `mandelao-1-…` | 125 à 140 (130) | kick en tresillo appuyé, cloche en clave, 808 qui glisse |
-| Brega funk | `bregafunk-1-…` | 150 à 170 (160) | kick en tresillo, snare 2 et 4 (Recife) |
+| Brega funk | `bregafunk-2-…` | 160 à 188 (170) | kick 0 et 8, caisse « 6 et 12 » ou « 4 et 8 », sur les croches (Recife) |
 
 ## Sources
 
@@ -84,7 +84,8 @@ Ce qui en sort :
 
 **Limites connues** : les « microritmos » de PMM (les deux premières frappes un peu en avance, à São Paulo) ne sont
 pas mesurés ni joués ; le timbre (un échantillon de tamborzão d'un seul tenant) est remplacé par des coups séparés
-(kick, clap, tom) : le choix des sons reste au producteur. Brega funk et phonk brésilien : pas encore repris.
+(kick, clap, tom) : le choix des sons reste au producteur. Phonk brésilien : pas encore repris ; brega funk : voir
+plus bas.
 
 ## Validation (2026-12-30)
 
@@ -92,3 +93,36 @@ L'utilisateur a écouté la version 2 : « c'est ce que je voulais entendre », 
 kick, clap (les frappes), tom ou snare (les frappes douces), percussion, 808. Rien d'oublié côté batterie d'après les
 mesures (aucune charleston ni shaker régulier dans les 13 sources) ; ce qui reste hors batterie : voix découpées,
 sirènes, berimbau et synthés de l'automotivo (arrangement et sons, plus tard).
+
+## Brega funk, version 2 : la grille lue dans le son (2026-12-30)
+
+Fichier `crates/tresi-rhythm/src/world/data/brega2.rs`, un modèle par source (`world/model.rs`), même méthode que
+la version 2 du funk de Rio. La version 1 (kick en tresillo, snare 2 et 4, 160 BPM) venait de guides écrits : aucune
+source ne la montre.
+
+| Modèle | Source | Vues | Tempo | Grille (mesure de 16 pas) |
+| --- | --- | --- | --- | --- |
+| tuto | `MaxPlay`, « Como fazer brega funk pelo celular » `60Wbsiluk2s` (séquenceur lu à l'image) | 33 k | 170 | kick 0, 8 puis 0, 8, 10, 12, 14 ; caisse 6, 12 puis 0, 2, 8, 10 |
+| batteur | boucle « Loop de brega funk » `YWPR--l_MSw` | 10,7 k | 87 = 174, très net | kick 0, 8, 12 ; caisse 6, 12 |
+| « Tome Empurradão » (Shevchenko e Elloco) | instrumentale officielle `9aBWrwmdb9Y` | 21 M (clip), 122 k | 170 | kick 0, 8 (+4) ; caisse 6, 12 doublée dans l'aigu |
+| diferenciado | base `d-mQmvZzG90` | 723 k | 170,00, très net | kick 0, 8 (+4, 6, 12) ; caisse 6, 12 (+4, 14) |
+| beat | base `JOPOJogebT4` | 83 k | 170,00 | kick 0, 8 (+12) ; caisse 6, 12 (+0) |
+| « Me Separei » (Shevchenko e Elloco) | clip `jhN8fgmJ7fU` | 33 M | 187 | kick 0, 8 ; caisse 6, 12 puis 2, 6, 8, 12 |
+| batida | batterie seule « Só batida bregafunk » `brgVrMlgoXM` | 68 k | 170 | kick 0, 8 (+14) ; caisse 4, 8, 14 ; un coup aigu sur 0 |
+| « Tome na Pepeka » (MC Lucy, Biel Xcamoso, Shevchenko e Elloco) | audio `VXJMq-eBrOY` | 71 M (clip) | 170,00 | kick 0, 8 (+14) ; caisse 4, 8, 10 puis 4, 8, 12 |
+| « Envolvimento » (MC Loma e as Gêmeas Lacração) | audio `DSoQFuUd0Qk` | 305 M (clip) | 165 | kick 0, 8 ; caisse 4, 12 (+2, 14) |
+
+Écartés (tempo flou, grille brouillée) : « Bota Bota » (`uRfFUCmY770`, 190 ?), « Surtada » remix (`vhPhZbO7OXE`,
+154 ?). Second tuto (« Comment créer du funk brésilien comme Brega do Love », 32 k) : pas lu.
+
+Ce qui en sort :
+- Le tempo : 170 dans six sources sur neuf (165 à 187 en tout) ; le tuto annonce « 150-170 » et règle 170. Toutes les
+  frappes tombent sur les croches : le brega funk se sent comme un 85 BPM.
+- Le kick sur 0 et 8 (les temps du 85) partout, avec une montée 10-12-14 ou un 14 en fin de cellule.
+- La caisse en deux familles : « 6 et 12 » (six sources, dont le tuto et la boucle de batteur) et « 4 et 8 » (trois
+  sources, dont la batterie seule). À 85 BPM, « 6 et 12 » donne 3 et 6 : la cellule de PMM du funk de Rio.
+- Aucune charleston régulière : la bande aiguë suit la caisse ; la piste Hat ne joue que dans le modèle « batida ».
+- Les chiffres des grilles sont des chances de jouer (100 = toujours), pas des forces.
+
+**Limites connues** : le « chicote » (fouet) et les voix découpées, très présents dans le genre, ne sont pas des
+pistes de la version 1 (hors batterie) ; le second tuto n'est pas lu. Ma note technique : 85.

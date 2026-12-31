@@ -295,7 +295,7 @@ brega funk, déjà dans le moteur commun (`bregafunk`), n'avait pas sa ligne.
 
 | # | Style | Où | Sources | État |
 | --- | --- | --- | --- | --- |
-| 143 | Brega funk (Recife) | Pernambouc | — | 🟡 dans le moteur commun, PAS FINI |
+| 143 | Brega funk (Recife) | Pernambouc | neuf sources mesurées : tuto `MaxPlay` (33 k), « Envolvimento » (305 M), « Tome na Pepeka » (71 M), « Me Separei », « Tome Empurradão », bases (723 k, 83 k, 68 k), boucle de batteur | 🟡 `bregafunk-2` (neuf modèles, 170 BPM), à écouter ; ~85 % |
 | 144 | Trap brasileiro (Matuê, Teto, L7nnon) | Brésil | — | ⬜ trap |
 | 145 | Pagodão baiano (pagode de Bahia, plus rapide que celui de Rio) | Bahia | — | ⬜ |
 | 146 | Arrocha | Nord-Est du Brésil | — | ⬜ |

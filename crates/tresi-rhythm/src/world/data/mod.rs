@@ -14,6 +14,7 @@ pub mod band;
 pub mod brasil;
 pub mod brasil2;
 pub mod breaks;
+pub mod brega2;
 pub mod club;
 pub mod dancehall;
 pub mod dancehall2;
