@@ -49,7 +49,6 @@ const JERK: Spec = Spec {
     degrees: &[0, 0, 7, 12, 3],
 };
 
-/// Le jerk récent (2023-2026).
 pub const JERK_META: Meta = Meta {
     id: "jerk",
     label: "jerk",
@@ -57,6 +56,7 @@ pub const JERK_META: Meta = Meta {
     feel: Feel::Normal,
     specs: &[&JERK, &super::jerk2::LEGION],
     doc: "docs/rythmes/JERK.md",
+    validated_on: Some("2026-12-31"),
     ..BASE
 };
 
