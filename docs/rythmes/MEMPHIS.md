@@ -4,10 +4,11 @@ Le nom « phonk de Memphis » couvre deux sons ; l'utilisateur a demandé les de
 
 | Style | Code | Tempo | Le son |
 | --- | --- | --- | --- |
-| Memphis rap (années 90) | `memphis-1-…` | 130 à 160 (144) | Three 6 Mafia, Tommy Wright III, DJ Squeeky |
-| Phonk de Memphis | `phonk-2-…` | 104 à 140 (112) | `$uicideboy$` |
+| Memphis rap (années 90) | `memphis-2-…` | 130 à 160 (144) | Three 6 Mafia, Tommy Wright III, DJ Squeeky |
+| Phonk sombre | `phonk-2-…` | 104 à 140 (112) | `$uicideboy$` |
 
-Dans les deux : mi-vitesse, clap seul sur le 3, charleston en croches avec des rafales, 808 sur la grosse caisse.
+Dans les deux : mi-vitesse, clap seul sur le 3, charleston en croches, 808 sur la grosse caisse. Des rafales seulement
+dans la phonk sombre.
 
 ## Memphis rap (années 90)
 
@@ -24,7 +25,16 @@ Tempos des instrumentales d'époque, mesurés au spectre (comptés droit) : « L
 « Ridin N Da Chevy » 67, « Sippin on Syrup » 68, « Meet Yo Maker » 70, « Drive By » 74, « Murda in the 1st Degree » 71
 (peu net).
 
-## Phonk de Memphis (`$uicideboy$`)
+## Version 2 des années 90 (`memphis-2`)
+
+À l'écoute (2026-12-31), la version 1 « sonnait trap ». Changements : plus de rafales de charleston, la cloche dans
+chaque boucle, une charleston ouverte dans une boucle sur deux (rack « DJ Squeeky », `0kCXV8Yo5W4`), 808 sans glissé.
+Les grosses caisses ne changent pas. Cloche : tous les trois pas pour les modèles 3 et 4 (leur source) ; pour les
+modèles 1 et 2, le MIDI « Shake It, Move It » du kit local (une phonk récente, pas une source d'époque). Ce que
+disent les guides (Splice, Output) : cloche et claves, charleston plus simple que la trap, boucle courte répétée.
+Le reste du son Memphis est dans les timbres (boîte à rythmes, cassette), qu'un MIDI ne porte pas.
+
+## Phonk sombre (`$uicideboy$`)
 
 | Modèle | Source | Grosse caisse (mesure 1, mesure 2) |
 | --- | --- | --- |

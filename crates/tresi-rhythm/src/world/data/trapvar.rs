@@ -145,7 +145,7 @@ const MEMPHIS: Spec = Spec {
 /// Le phonk de Memphis.
 pub const MEMPHIS_META: Meta = Meta {
     id: "phonk",
-    label: "phonk de Memphis",
+    label: "phonk sombre",
     tempo: bpm(104, 112, 140),
     specs: &[&MEMPHIS, &super::phonkus::LULLABY],
     doc: "docs/rythmes/MEMPHIS.md",

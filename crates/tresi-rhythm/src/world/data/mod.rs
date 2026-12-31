@@ -37,6 +37,7 @@ pub mod jersey3;
 pub mod latin;
 pub mod mandelao2;
 pub mod memphis;
+pub mod memphis2;
 pub mod mzansi;
 pub mod mzansi2;
 pub mod neptunes;
