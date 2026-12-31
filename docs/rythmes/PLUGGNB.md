@@ -1,4 +1,4 @@
-# Le pluggnb (BÊTA, PAS FINI)
+# Le pluggnb (validé le 2026-12-31)
 
 Fiche de la version 2 (2026-12-31), dans `crates/tresi-rhythm/src/world/data/pluggnb2.rs`. La version 1
 (`trapvar.rs`, guides écrits, aucune grille) reste pour les anciens codes. Références : l'utilisateur n'en
@@ -33,4 +33,5 @@ connaissait pas, je les ai choisies (le son de Summrs et Autumn!, produit par go
 - Les notes de la 808 (les accords) ne sont pas reprises : le moteur garde les siennes.
 - Aucune vraie chanson n'a été lue en grille : les instrumentales n'ont servi qu'au tempo.
 
-**Reste à faire** : l'écoute de l'utilisateur.
+**Validé** à l'écoute par l'utilisateur le 2026-12-31 (boucle préférée : la 01, grille silo et vvsmalibu). Reste hors
+batterie : arrangement et sons.

@@ -83,7 +83,7 @@ pub const PLUGGNB_META: Meta = Meta {
     id: "pluggnb",
     label: "pluggnb",
     tempo: bpm(127, 140, 160),
-    missing: "écoute de l'utilisateur",
+    validated_on: Some("2026-12-31"),
     specs: &[&PLUGGNB, &super::pluggnb2::YNGKANE],
     doc: "docs/rythmes/PLUGGNB.md",
     ..BASE
