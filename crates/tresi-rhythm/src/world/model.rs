@@ -6,8 +6,8 @@
 use crate::settings::Settings;
 use crate::styles::common::stream;
 use crate::world::data::{
-    brasil2, brega2, hyphy2, jersey2, jersey3, mandelao2, neptunes_models, newwest, newwest2, phonk2, phonk3, ratchet2,
-    swag_models, swag3_models, westcoast_models,
+    brasil2, brega2, hyphy2, jerk2, jersey2, jersey3, mandelao2, neptunes_models, newwest, newwest2, phonk2, phonk3,
+    ratchet2, swag_models, swag3_models, westcoast_models,
 };
 use crate::world::meta::Meta;
 use crate::world::spec::Spec;
@@ -34,6 +34,7 @@ pub const MODELS: &[(&str, u32, &[&Spec])] = &[
     ("brphonk", 2, phonk2::BR_MODELS),
     ("brphonk", 3, phonk3::BR_MODELS_3),
     ("driftphonk", 2, phonk2::DRIFT_MODELS),
+    ("jerk", 2, jerk2::JERK_MODELS),
 ];
 
 /// Les modèles d'une version, vides s'il n'y en a pas.

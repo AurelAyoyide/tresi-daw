@@ -31,6 +31,7 @@ pub mod hiphop;
 pub mod hiphop2;
 pub mod house;
 pub mod hyphy2;
+pub mod jerk2;
 pub mod jersey2;
 pub mod jersey3;
 pub mod latin;
