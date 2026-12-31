@@ -4,7 +4,7 @@ Moteur commun, fiches dans `crates/tresi-rhythm/src/world/data/trapvar.rs`.
 
 | Style | Code | Tempo | Ce qui le distingue |
 | --- | --- | --- | --- |
-| Jerk | `jerk-1-…` | 130 à 155 (150) | mesuré : 808 et kick sur 0 et 12, puis 2, 4, 10 ; snare qui suit le même dessin décalé |
+| Jerk | `jerk-2-…` | 130 à 155 (150) | v2 (`JERK.md`) : caisse claire 0, 6, 12 puis 2, 4, 10, clap, grave seul ; v1 : moyennes de kits |
 | Pluggnb | `pluggnb-1-…` | 140 à 160 (150) | 808 très longue, clap sur le 3, charleston en noires avec roulements |
 | Plugg | `plugg-1-…` | 140 à 165 (150) | charleston en croches douces, 808 longue |
 | Phonk de Memphis | `phonk-1-…` | 108 à 140 (125) | mesuré ($UICIDEBOY$) : 808 sur 0, 12 puis 4, 10 ; cloche ; charleston en doubles croches |

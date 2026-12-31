@@ -55,7 +55,8 @@ pub const JERK_META: Meta = Meta {
     label: "jerk",
     tempo: bpm(130, 150, 155),
     feel: Feel::Normal,
-    specs: &[&JERK],
+    specs: &[&JERK, &super::jerk2::LEGION],
+    doc: "docs/rythmes/JERK.md",
     ..BASE
 };
 
