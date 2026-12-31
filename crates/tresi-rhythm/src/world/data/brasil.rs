@@ -141,5 +141,6 @@ pub const BREGA_META: Meta = Meta {
     label: "brega funk",
     tempo: bpm(160, 170, 188),
     specs: &[&BREGA, &brega2::TUTO],
+    validated_on: Some("2026-12-31"),
     ..BASE
 };
