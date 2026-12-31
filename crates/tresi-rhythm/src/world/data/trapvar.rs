@@ -168,8 +168,8 @@ const DRIFT: Spec = Spec {
 pub const DRIFT_META: Meta = Meta {
     id: "driftphonk",
     label: "drift phonk",
-    tempo: bpm(115, 122, 132),
-    specs: &[&DRIFT],
+    tempo: bpm(105, 118, 132),
+    specs: &[&DRIFT, &super::phonk2::MURDER],
     ..BASE
 };
 
@@ -193,9 +193,9 @@ const BRAZIL: Spec = Spec {
 pub const BRAZIL_META: Meta = Meta {
     id: "brphonk",
     label: "phonk brésilien",
-    tempo: bpm(125, 130, 142),
+    tempo: bpm(110, 130, 142),
     feel: Feel::Normal,
-    specs: &[&BRAZIL],
+    specs: &[&BRAZIL, &super::phonk2::XONADA],
     ..BASE
 };
 

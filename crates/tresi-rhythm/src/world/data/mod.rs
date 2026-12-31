@@ -42,6 +42,7 @@ pub mod neptunes_models;
 pub mod newwest;
 pub mod newwest2;
 pub mod orient;
+pub mod phonk2;
 pub mod ratchet;
 pub mod ratchet2;
 pub mod reggaeton;
