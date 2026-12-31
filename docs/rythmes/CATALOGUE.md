@@ -171,7 +171,7 @@ mélodie. Pas un style de batterie à part.
 | 87 | Funk carioca (tamborzão) | Rio | 5 bases et morceaux mesurés (« Tá OK », tamborzão, tamborzinho), PMM | ✅ validé le 2026-12-30 (`funkcarioca-2`, cinq modèles mesurés) ; ~87 % |
 | 88 | Funk 150 BPM | Rio | 3 bases et morceaux mesurés (« Medley da Gaiola »), PMM | ✅ validé le 2026-12-30 (`funkcent-2`, trois modèles mesurés) ; ~85 % |
 | 89 | Mandelão, automotivo | São Paulo | 5 bases et morceaux mesurés (« Bibi Fogosa », « Baile de Favela », DJ Miltim) | ✅ validé le 2026-12-30 (`mandelao-2`, cinq modèles mesurés) ; ~85 % |
-| 90 | Phonk brésilien | Brésil | 9 montagens mesurées (MXZI, Dj Samir…), voir `PHONK-BRESILIEN.md` | 🟡 `brphonk-2`, PAS FINI (ma note 80) |
+| 90 | Phonk brésilien | Brésil | 9 montagens + 1 batterie seule mesurées (MXZI, Dj Samir…), voir `PHONK-BRESILIEN.md` | 🟡 `brphonk-3`, PAS FINI (ma note 85) |
 
 ### B9. Soca et bouyon (rapide, cloche, contretemps), 115 à 160 BPM
 

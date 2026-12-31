@@ -15,7 +15,7 @@ use crate::world::data::grid::{LOUD, MID, at, plus};
 use crate::world::spec::{Bass, Part, Spec, cell, two};
 
 /// La cloche de deux mesures d'une source, sûre.
-const fn bell(steps: [u8; 32]) -> Part {
+pub(crate) const fn bell(steps: [u8; 32]) -> Part {
     Part {
         vary: 30,
         ..cell(Cowbell, steps, LOUD, MID)
@@ -40,7 +40,7 @@ const BEATS: [u8; 16] = at(&[0, 4, 8, 12], 100);
 const BR_TRACKS: &[TrackKey] = &[Kick, Clap, Cowbell, Perc, Bass808];
 
 /// Un modèle du phonk brésilien : la 808 saturée sur les kicks, qui glisse, droit.
-const fn montagem(parts: &'static [Part]) -> Spec {
+pub(crate) const fn montagem(parts: &'static [Part]) -> Spec {
     Spec {
         tracks: BR_TRACKS,
         parts,
@@ -61,7 +61,7 @@ pub const XONADA: Spec = montagem(&[
 
 /// « Montagem Tomada » (MXZI ; `EYaP4h6njtI`, 21 M, 130,00 BPM) : une grosse 808 sur le 1, des graves doux sur 4 et 9 ;
 /// la cloche sur 2, 6, 10 et des croches plus douces ; une frappe médium sur 10.
-const TOMADA: Spec = montagem(&[
+pub(crate) const TOMADA: Spec = montagem(&[
     kick(same(plus(at(&[0], 100), &[4, 9], 40))),
     light(Clap, same(at(&[10], 80)), 80),
     bell(two(
@@ -73,7 +73,7 @@ const TOMADA: Spec = montagem(&[
 
 /// « Montagem Bailão » (`B9KFb_fmvV8`, 128 M, 130,04 BPM) : le grave sur les temps, des croches plus douces ; la cloche
 /// sur 0, 2, 4, 8 puis 0, 2, 4, 6, un 15 ou un 13 ; de petites frappes sur 11 et 15.
-const BAILAO: Spec = montagem(&[
+pub(crate) const BAILAO: Spec = montagem(&[
     kick(same(plus(BEATS, &[6, 14], 45))),
     light(Clap, same(at(&[11, 15], 60)), 60),
     bell(two(
@@ -85,7 +85,7 @@ const BAILAO: Spec = montagem(&[
 
 /// « Montagem Mysterious Game » (LXNGVX ; `dJM5DN1mMls`, 10 M, 130,06 BPM) : le grave sur chaque temps et un 3, des
 /// coups 10-11 dans la deuxième mesure ; la cloche sur les temps, doublée juste après.
-const MYSTERIOUS: Spec = montagem(&[
+pub(crate) const MYSTERIOUS: Spec = montagem(&[
     kick(two(plus(BEATS, &[3], 55), plus(BEATS, &[3, 10, 11], 45))),
     off(Clap),
     bell(same(plus(BEATS, &[1, 5, 9, 13], 45))),
@@ -94,7 +94,7 @@ const MYSTERIOUS: Spec = montagem(&[
 
 /// « Montagem Coma » (Andromeda ; `Sfv6OmOB1W4`, 69 M, 120,02 BPM) : une 808 sur le 1, des graves doux 3 et 6 ; la
 /// cloche en clave 0, 3, 6, 10, 12, 14, avec un 8 dans la deuxième mesure.
-const COMA: Spec = montagem(&[
+pub(crate) const COMA: Spec = montagem(&[
     kick(same(plus(at(&[0], 100), &[3, 6], 55))),
     off(Clap),
     bell(two(at(&[0, 3, 6, 10, 12, 14], 100), at(&[0, 3, 6, 8, 10, 12, 14], 100))),
@@ -103,7 +103,7 @@ const COMA: Spec = montagem(&[
 
 /// « Louca Encubada » (Dj Samir, Rodrecci ; `NWnFhu0JbU0`, 74 M, 130,02 BPM, très net) : le grave fort sur le 1, plus
 /// doux sur les autres temps et le 14 ; la cloche sur les croches, avec 5 et 13.
-const LOUCA: Spec = montagem(&[
+pub(crate) const LOUCA: Spec = montagem(&[
     kick(same(plus(at(&[0], 100), &[4, 8, 12, 14], 55))),
     off(Clap),
     bell(same(plus(at(&[0, 4, 6, 8, 10, 12], 100), &[5, 13], 60))),
@@ -112,7 +112,7 @@ const LOUCA: Spec = montagem(&[
 
 /// « Funk do Bounce » (Ariis ; `kWW-jZ6H_LE`, 56 M, 124,02 BPM) : le grave sur chaque temps ; la cloche en clave 0, 3,
 /// 6, 10, des coups plus doux sur 2, 8 et 14.
-const BOUNCE: Spec = montagem(&[
+pub(crate) const BOUNCE: Spec = montagem(&[
     kick(same(BEATS)),
     off(Clap),
     bell(same(plus(at(&[0, 3, 6, 10], 100), &[2, 8, 14], 70))),
@@ -121,7 +121,7 @@ const BOUNCE: Spec = montagem(&[
 
 /// « Montagem Alquimia » (clip `zHm8GFK0m-E`, 44 M, 110,04 BPM ; le tuto de N1KO `HMZWygADd9s`, 161 k, le refait à
 /// 130) : le grave sur chaque temps ; la cloche 0, 3, 6 puis 3, 6, 10, 12, des croches plus douces.
-const ALQUIMIA: Spec = montagem(&[
+pub(crate) const ALQUIMIA: Spec = montagem(&[
     kick(same(BEATS)),
     off(Clap),
     bell(two(
@@ -133,7 +133,7 @@ const ALQUIMIA: Spec = montagem(&[
 
 /// « Lua na Praça » (Dj Samir, Dj Zarek, Dj Duda, Lunxdie ; `iLfVnU23E34`, 32 M, 131,96 BPM) : une 808 tous les deux
 /// mesures ; la cloche 0, 10, 12 puis 0, 3, 6, 8, 10, 12.
-const LUA: Spec = montagem(&[
+pub(crate) const LUA: Spec = montagem(&[
     kick(two(at(&[0], 100), at(&[0], 50))),
     off(Clap),
     bell(two(at(&[0, 10, 12], 100), at(&[0, 3, 6, 8, 10, 12], 100))),

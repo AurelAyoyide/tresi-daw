@@ -195,7 +195,7 @@ pub const BRAZIL_META: Meta = Meta {
     label: "phonk brésilien",
     tempo: bpm(110, 130, 142),
     feel: Feel::Normal,
-    specs: &[&BRAZIL, &super::phonk2::XONADA],
+    specs: &[&BRAZIL, &super::phonk2::XONADA, &super::phonk2::XONADA],
     ..BASE
 };
 
