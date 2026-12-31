@@ -1,4 +1,4 @@
-# Le phonk brésilien (version 3) et le drift phonk (version 2) (PAS FINIS, 2026-12-31)
+# Le phonk brésilien (version 3, VALIDÉ le 2026-12-31) et le drift phonk (version 2, PAS FINI)
 
 Fichier `crates/tresi-rhythm/src/world/data/phonk2.rs`, un modèle par morceau (`world/model.rs`), même méthode que
 le funk brésilien (`FUNK-BRESILIEN.md`) : le son de la page YouTube enregistré (tm3.js), l'énergie en trois bandes
@@ -80,3 +80,12 @@ l'un de l'autre (120 / 160, 115 / 153, 105 / 140). Le bon est celui où la grill
   et « Close Eyes » restent flous. Le moteur pourrait jouer une cloche en triolets (pas 0, 1, 3 de chaque temps,
   `push` [0, 33, 0, −33]) mais aucune source nette ne la montre encore.
 - Règle : pas d'écoute sous 85. Les deux restent **BÊTA** (**PAS FINIS**).
+
+## Écoute du 2026-12-31
+
+- Phonk brésilien (`brphonk-3`) : **validé** sur les mesures ; l'utilisateur a écouté les trois boucles et suivi mon
+  avis (note 85, seul doute : le clap séparé de la cloche).
+- Drift phonk (`driftphonk-2`) : **pas validé**, reste PAS FINI. À l'oreille, la boucle 01 (`driftphonk-2-1000-118-30-0`)
+  « a des airs de West Coast » : kick qui rebondit à 118, clap sur 2 et 4, sans la cloche en triolets ni la 808
+  saturée qui font le drift. À reprendre : sources de drift funk nettes, cloche en triolets (`push` [0, 33, 0, −33]),
+  808 plus présente.

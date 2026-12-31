@@ -171,7 +171,7 @@ mélodie. Pas un style de batterie à part.
 | 87 | Funk carioca (tamborzão) | Rio | 5 bases et morceaux mesurés (« Tá OK », tamborzão, tamborzinho), PMM | ✅ validé le 2026-12-30 (`funkcarioca-2`, cinq modèles mesurés) ; ~87 % |
 | 88 | Funk 150 BPM | Rio | 3 bases et morceaux mesurés (« Medley da Gaiola »), PMM | ✅ validé le 2026-12-30 (`funkcent-2`, trois modèles mesurés) ; ~85 % |
 | 89 | Mandelão, automotivo | São Paulo | 5 bases et morceaux mesurés (« Bibi Fogosa », « Baile de Favela », DJ Miltim) | ✅ validé le 2026-12-30 (`mandelao-2`, cinq modèles mesurés) ; ~85 % |
-| 90 | Phonk brésilien | Brésil | 9 montagens + 1 batterie seule mesurées (MXZI, Dj Samir…), voir `PHONK-BRESILIEN.md` | 🟡 `brphonk-3`, PAS FINI (ma note 85) |
+| 90 | Phonk brésilien | Brésil | 9 montagens + 1 batterie seule mesurées (MXZI, Dj Samir…), voir `PHONK-BRESILIEN.md` | ✅ validé le 2026-12-31 (`brphonk-3`, dix modèles, 130 BPM) ; ma note 85 |
 
 ### B9. Soca et bouyon (rapide, cloche, contretemps), 115 à 160 BPM
 
@@ -327,7 +327,7 @@ taper, et distinct du simple « stomp », le bruit de pas qu'on pose ailleurs co
   Mais les autres sont des cousins de ceux-ci (une langue ou une scène de plus, le même rythme).
 - **Environ 20 moteurs** de batterie électronique (3 qui existent, 14 nouveaux de B1 à B14, plus 3 qui pourraient
   devenir des moteurs à part : dembow dominicain, hardstyle, footwork), et **environ 10 moteurs de groupe** (partie C).
-- Fait (au 2026-12-31) : **43 lignes sur 149** validées (certaines lignes en couvrent plusieurs : 4 reggaeton, 4
+- Fait (au 2026-12-31) : **44 lignes sur 149** validées (certaines lignes en couvrent plusieurs : 4 reggaeton, 4
   dancehall), 74 en bêta (dont la plupart écrits PAS FINIS dans le moteur commun, ci-dessous), 32 sans rien (surtout la
   pop, le rock et les musiques de groupe).
 
