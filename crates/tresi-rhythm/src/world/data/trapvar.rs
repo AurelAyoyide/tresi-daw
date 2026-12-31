@@ -1,9 +1,8 @@
 //! Les cousines de la trap : jerk, pluggnb, plugg, phonk de Memphis, drift phonk, phonk brésilien, rap UK
 //! underground.
-//!
 //! Sources : mesures des kits locaux « LEGION JERK » (130 à 152 BPM, la plupart vers 150), `raw-phonk` (221 MIDI,
 //! groupés par artiste : `$UICIDEBOY$` 108 à 135 BPM, drift 118 à 130, phonk brésilien 125 à 142), l'album « Rebel »
-//! d'`EsDeeKid` (262 MIDI) : des moyennes par pas, aucun motif recopié ; plugg et pluggnb v1 : guides. `TRAP-COUSINES.md`.
+//! d'`EsDeeKid` (262 MIDI) : moyennes par pas ; plugg et pluggnb v1 : guides. `TRAP-COUSINES.md`.
 
 use tresi_session::groove::Feel;
 
@@ -147,8 +146,9 @@ const MEMPHIS: Spec = Spec {
 pub const MEMPHIS_META: Meta = Meta {
     id: "phonk",
     label: "phonk de Memphis",
-    tempo: bpm(108, 125, 140),
-    specs: &[&MEMPHIS],
+    tempo: bpm(104, 112, 140),
+    specs: &[&MEMPHIS, &super::phonkus::LULLABY],
+    doc: "docs/rythmes/MEMPHIS.md",
     ..BASE
 };
 

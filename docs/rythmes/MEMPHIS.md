@@ -1,0 +1,44 @@
+# Memphis : deux styles
+
+Le nom « phonk de Memphis » couvre deux sons ; l'utilisateur a demandé les deux (2026-12-31).
+
+| Style | Code | Tempo | Le son |
+| --- | --- | --- | --- |
+| Memphis rap (années 90) | `memphis-1-…` | 130 à 160 (144) | Three 6 Mafia, Tommy Wright III, DJ Squeeky |
+| Phonk de Memphis | `phonk-2-…` | 104 à 140 (112) | `$uicideboy$` |
+
+Dans les deux : mi-vitesse, clap seul sur le 3, charleston en croches avec des rafales, 808 sur la grosse caisse.
+
+## Memphis rap (années 90)
+
+Grilles lues à l'image (piano roll ou channel rack), un modèle par grille. Pas sur 16 : le pas 0 est le 1.
+
+| Modèle | Source | Grosse caisse (mesure 1, mesure 2) | Cloche |
+| --- | --- | --- | --- |
+| 1 | `Pj2TSdcG8yc` (104 k, 144 BPM), « From Scratch: Memphis rap » | 0, 12, 14 · 2, 6, 12 | non |
+| 2 | `SmgGO_wgh6I` (50 k, 74 BPM droit), type Three 6 Mafia | 0, 6 · 2, 6 | non |
+| 3 | `m6lXfuxrU6E` (417 k, 69 BPM droit), première moitié | 0, 4, 14 · 6, 10, 14 | 0, 6, 12 · 2, 8 |
+| 4 | le même, seconde moitié | 0, 4, 6, 14 · 2, 4, 14 | 0, 6, 12 · 2, 8 |
+
+Tempos des instrumentales d'époque, mesurés au spectre (comptés droit) : « Lock Down » 72, « Break Da Law » 79,
+« Ridin N Da Chevy » 67, « Sippin on Syrup » 68, « Meet Yo Maker » 70, « Drive By » 74, « Murda in the 1st Degree » 71
+(peu net).
+
+## Phonk de Memphis (`$uicideboy$`)
+
+| Modèle | Source | Grosse caisse (mesure 1, mesure 2) |
+| --- | --- | --- |
+| 1 | MIDI « LULLABY » (kit local `raw-phonk`) | 0, 6, 12 · 4 |
+| 2 | MIDI « RUNNIN' THRU THE 7TH » | 0, 10, 12 · 4, 10, 12 |
+| 3 | MIDI « PARI$ » | 0, 2, 4, 6, 12 · 4, 12 |
+| 4 | tuto `EBiSHpqXMno` (30 k) | 0, 6, 12 · 0, 10, 14 |
+| 5 | tuto `D7F1EQ1jmK8` (75 k) | 0, 6, 12 · 2, 4 |
+
+Tempos mesurés au spectre : « Paris » 106, « Kill Yourself (Part III) » 106, « Antarctica » 106, « …And to Those I
+Love » 114 (les MIDI disent 108 à 115). La version 1 (`phonk-1-…`, moyennes de kits, cloche) reste rejouable.
+
+## Ce qui n'est pas vérifié
+
+- Les coups exacts des vraies chansons : le spectre confirme le tempo, pas la grille (voix et samples mêlés).
+- La charleston des modèles 2 à 4 des années 90 : écrite en croches, lue dans un seul projet et demi.
+- Rien n'est encore écouté.
