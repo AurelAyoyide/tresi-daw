@@ -45,6 +45,7 @@ pub mod newwest2;
 pub mod orient;
 pub mod phonk2;
 pub mod phonk3;
+pub mod pluggnb2;
 pub mod ratchet;
 pub mod ratchet2;
 pub mod reggaeton;
