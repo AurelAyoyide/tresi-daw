@@ -25,7 +25,7 @@ Légende de l'état : ✅ validé à l'écoute · 🟡 bêta (fait ou sources en
 | 2 | Hood trap | États-Unis, Royaume-Uni (Nemzzz) | JSewell, JayStacks | ✅ hood trap 6 ; « ça ressemble vraiment » à Nemzzz (2026-12-27) |
 | 3 | Rage | États-Unis | che, Uzi (1 192 MIDI), 2093 de Yeat (179) | ✅ rage 2 |
 | 4 | Super trap | États-Unis | DEMON DRUMS | ✅ super trap 4 |
-| 5 | Jerk (le jerk récent, 2023-2026) | États-Unis, Royaume-Uni | LEGION « JERK » (8), JayStacks « HOODTRAP JERK », album « Rebel » (262), 2 tutos (v2, `JERK.md`) | 🟡 |
+| 5 | Jerk (le jerk récent, 2023-2026) | États-Unis, Royaume-Uni | LEGION « JERK » (8), JayStacks « HOODTRAP JERK », album « Rebel » (262), 2 tutos (v2, `JERK.md`) | ✅ validé le 2026-12-31 (`jerk-2`, sept modèles, 150 BPM) ; ma note 85 |
 | 6 | Pluggnb | États-Unis | Fxel « 90s Pluggnb » (9), mayze (accords), Smash29k (99) | 🟡 |
 | 7 | Plugg | États-Unis | Smash29k (probable) | 🟡 à confirmer |
 | 8 | Phonk de Memphis | États-Unis | `raw-phonk` (221, « $UICIDEBOY$ ») | 🟡 |

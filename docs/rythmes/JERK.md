@@ -1,4 +1,4 @@
-# Le jerk récent (PAS FINI)
+# Le jerk récent (validé le 2026-12-31)
 
 Fiche de la version 2 (2026-12-31), dans `crates/tresi-rhythm/src/world/data/jerk2.rs`. La version 1
 (`trapvar.rs`, moyennes de kits) reste pour les anciens codes. Références choisies par l'utilisateur : LEGION
@@ -34,4 +34,4 @@ La version 1 n'avait ni clap ni cette figure nette : ses moyennes mélangeaient 
 - Les instrumentales mesurées dans le son donnent un tempo ambigu et aucune grille nette : elles n'ont servi qu'au
   tempo.
 
-**Reste à faire** : l'écoute.
+**Validé** à l'écoute par l'utilisateur le 2026-12-31. Reste hors batterie : arrangement et sons.
