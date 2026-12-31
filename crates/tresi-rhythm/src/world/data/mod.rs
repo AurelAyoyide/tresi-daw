@@ -51,6 +51,7 @@ pub mod ratchet2;
 pub mod reggaeton;
 pub mod reggaeton2;
 pub mod rnbdrill;
+pub mod rnbwest;
 pub mod soca;
 pub mod south;
 pub mod swag3_models;
