@@ -3,8 +3,7 @@
 //!
 //! Sources : mesures des kits locaux « LEGION JERK » (130 à 152 BPM, la plupart vers 150), `raw-phonk` (221 MIDI,
 //! groupés par artiste : `$UICIDEBOY$` 108 à 135 BPM, drift 118 à 130, phonk brésilien 125 à 142), l'album « Rebel »
-//! d'`EsDeeKid` (262 MIDI) : des moyennes par pas, aucun motif recopié ; pour le plugg et le pluggnb, guides croisés
-//! (808 longue, peu de charleston, clap sur le 3). Voir `docs/rythmes/TRAP-COUSINES.md`.
+//! d'`EsDeeKid` (262 MIDI) : des moyennes par pas, aucun motif recopié ; plugg et pluggnb v1 : guides. `TRAP-COUSINES.md`.
 
 use tresi_session::groove::Feel;
 
@@ -83,9 +82,10 @@ const PLUGGNB: Spec = Spec {
 pub const PLUGGNB_META: Meta = Meta {
     id: "pluggnb",
     label: "pluggnb",
-    tempo: bpm(140, 150, 160),
-    missing: "écoute de l'utilisateur ; aucune batterie MIDI en local (les « 90s Pluggnb » de Fxel sont des mélodies)",
-    specs: &[&PLUGGNB],
+    tempo: bpm(127, 140, 160),
+    missing: "écoute de l'utilisateur",
+    specs: &[&PLUGGNB, &super::pluggnb2::YNGKANE],
+    doc: "docs/rythmes/PLUGGNB.md",
     ..BASE
 };
 

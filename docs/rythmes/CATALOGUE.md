@@ -26,7 +26,7 @@ Légende de l'état : ✅ validé à l'écoute · 🟡 bêta (fait ou sources en
 | 3 | Rage | États-Unis | che, Uzi (1 192 MIDI), 2093 de Yeat (179) | ✅ rage 2 |
 | 4 | Super trap | États-Unis | DEMON DRUMS | ✅ super trap 4 |
 | 5 | Jerk (le jerk récent, 2023-2026) | États-Unis, Royaume-Uni | LEGION « JERK » (8), JayStacks « HOODTRAP JERK », album « Rebel » (262), 2 tutos (v2, `JERK.md`) | ✅ validé le 2026-12-31 (`jerk-2`, sept modèles, 150 BPM) ; ma note 85 |
-| 6 | Pluggnb | États-Unis | Fxel « 90s Pluggnb » (9), mayze (accords), Smash29k (99) | 🟡 |
+| 6 | Pluggnb | États-Unis | 4 tutos lus (yngkane, silo/vvsmalibu…), v2 à écouter ; Fxel « 90s Pluggnb » (9), mayze (accords), Smash29k (99) | 🟡 |
 | 7 | Plugg | États-Unis | Smash29k (probable) | 🟡 à confirmer |
 | 8 | Phonk de Memphis | États-Unis | `raw-phonk` (221, « $UICIDEBOY$ ») | 🟡 |
 | 9 | Drift phonk (cloche, 808) | Russie, monde | 3 morceaux mesurés (Kordhell, Interworld), voir `PHONK-BRESILIEN.md` | 🟡 `driftphonk-2`, PAS FINI (ma note 65) |
@@ -319,16 +319,17 @@ taper, et distinct du simple « stomp », le bruit de pas qu'on pose ailleurs co
 | 147 | **Glam stomp** : le rythme de « Black Skinhead » (glam rock et rap : Kanye, Travis Scott, Billie Eilish) ; code `glamstomp-` | États-Unis | un tuto (Ellis Lost, 174 k) ; morceaux à mesurer | ⬜ |
 | 148 | **Tektonik** : l'electro dansante française de la fin des années 2000 (la danse de la Tecktonik, l'electro house de l'époque) | France, Belgique | à chercher ; demander à l'utilisateur 2 ou 3 morceaux de référence | ⬜ |
 | 149 | **Logobi** : la danse et le rythme d'Abidjan, cousin du coupé-décalé (ligne 49) et du zouglou (ligne 50) | Côte d'Ivoire | à chercher ; demander à l'utilisateur 2 ou 3 morceaux de référence | ⬜ |
+| 150 | **R&B West Coast** : beat R&B californien d'aujourd'hui (façon Blxst, Kalan.FrFr) | États-Unis | à lire : `iiinfinite` (« prod by iiinfinite », donné par l'utilisateur, avec « rya » ; collab `jONTJ3WgWkY`), tutos `kr26qH1f6-k`, `FAzCSZb95dM`, `tM-wc1d4w_U` ; demander 2 ou 3 morceaux de référence | ⬜ |
 
 ## Le compte
 
-- **149 styles** dans cette liste (122, puis 13 du rap et de la pop des États-Unis, 6 du rock, l'afro-pop
-  française, 4 du Brésil, le glam stomp, le rythme de « Black Skinhead », la tektonik et le logobi). Elle n'est pas exhaustive au sens strict : Spotify compte des milliers de genres.
+- **150 styles** dans cette liste (122, puis 13 du rap et de la pop des États-Unis, 6 du rock, l'afro-pop
+  française, 4 du Brésil, le glam stomp, le rythme de « Black Skinhead », la tektonik, le logobi et le R&B West Coast). Elle n'est pas exhaustive au sens strict : Spotify compte des milliers de genres.
   Mais les autres sont des cousins de ceux-ci (une langue ou une scène de plus, le même rythme).
 - **Environ 20 moteurs** de batterie électronique (3 qui existent, 14 nouveaux de B1 à B14, plus 3 qui pourraient
   devenir des moteurs à part : dembow dominicain, hardstyle, footwork), et **environ 10 moteurs de groupe** (partie C).
-- Fait (au 2026-12-31) : **44 lignes sur 149** validées (certaines lignes en couvrent plusieurs : 4 reggaeton, 4
-  dancehall), 74 en bêta (dont la plupart écrits PAS FINIS dans le moteur commun, ci-dessous), 32 sans rien (surtout la
+- Fait (au 2026-12-31) : **44 lignes sur 150** validées (certaines lignes en couvrent plusieurs : 4 reggaeton, 4
+  dancehall), 74 en bêta (dont la plupart écrits PAS FINIS dans le moteur commun, ci-dessous), 33 sans rien (surtout la
   pop, le rock et les musiques de groupe).
 
 ## Où en est chaque style (nuit du 26 décembre 2026)
