@@ -1,4 +1,4 @@
-# Le phonk brésilien et le drift phonk, version 2 (PAS FINIS, 2026-12-31)
+# Le phonk brésilien (version 3) et le drift phonk (version 2) (PAS FINIS, 2026-12-31)
 
 Fichier `crates/tresi-rhythm/src/world/data/phonk2.rs`, un modèle par morceau (`world/model.rs`), même méthode que
 le funk brésilien (`FUNK-BRESILIEN.md`) : le son de la page YouTube enregistré (tm3.js), l'énergie en trois bandes
@@ -8,7 +8,7 @@ de moyennes de kits ; elle reste en `-1-`.
 
 | Style | Code | Tempo | Ce que disent les sources |
 | --- | --- | --- | --- |
-| Phonk brésilien (montagem, São Paulo) | `brphonk-2-…` | 110 à 142 (130) | grave sur chaque temps (+ un 3) ou grosse 808 sur le 1 ; cloche en clave 0, 3, 6, 10 (+ 12 ou 14), sinon sur les croches ; peu de clap |
+| Phonk brésilien (montagem, São Paulo) | `brphonk-3-…` | 110 à 142 (130) | grave sur chaque temps (+ un 3) ou grosse 808 sur le 1 ; cloche en clave 0, 3, 6, 10 (+ 12 ou 14), sinon sur les croches ; peu de clap |
 | Drift phonk | `driftphonk-2-…` | 105 à 132 (118) | kick sur 0 (+ 6, 8 ou 14) ; clap sur 4 et 12 ; cloche sur les croches |
 
 ## Phonk brésilien : les modèles
@@ -32,6 +32,23 @@ aucune grille lisible à l'image ; ils confirment le tempo de 130 et la structur
 
 Écarté : « Brazilian Dança Phonk » `D27Cvj1h_qk` (92 M, grille floue, tempo 126 incertain).
 
+## Phonk brésilien, version 3 : une batterie seule et deux confirmations
+
+Fichier `crates/tresi-rhythm/src/world/data/phonk3.rs` : les neuf modèles de la version 2, plus `KIT`.
+
+| Modèle | Source (vues) | Tempo mesuré (netteté) | Grille |
+| --- | --- | --- | --- |
+| `KIT` | démo « [FREE] Brazil Phonk Drum Kit » `W3R2ZCZjW1E` (263 k), batterie seule | 125,00 (5,0) | grave 0, 5, 7 (+ 2, 8) puis 5 (+ 0, 6) ; clap 2 et 12 ; cloche 2, 9, 12 (+ 0, 6, 14) |
+
+Confirmations (pas de modèle) :
+- « Montagem Xonada Drum Cover » `iTb2-JuMC8w` (batteur, 4,5 k) : 130,06, le grave sur chaque temps, comme le
+  morceau ; ses frappes aiguës sont à lui (2, 4, 11, 14), pas celles du disque.
+- Tuto « How to make phonk like Montagem Fearless » `fTojwPZdVaA` (298 k), 2:46 : la basse joue une note sur chaque
+  temps (D, D, F, F, A#, A#, A, A), le grave « sur chaque temps » des mesures.
+
+Écartées : démos « Brazilian Funk Drum Kit » `MTgKQFKc-OY` et « Forest Drum Kit » `VPlbRQ3VABc` (plusieurs boucles
+qui changent : tempo flou). Le tuto court « Montagem Tomada » `RT3_45EqboU` (145 k) pose des samples.
+
 ## Drift phonk : les modèles
 
 | Modèle | Source (vues) | Tempo mesuré (netteté) | Grille |
@@ -54,10 +71,12 @@ l'un de l'autre (120 / 160, 115 / 153, 105 / 140). Le bon est celui où la grill
 
 ## Limites et ma note technique
 
-- Phonk brésilien : **80 sur 100**. Tempo sûr (130 dans six morceaux sur neuf), clave de la cloche dans cinq ; mais
-  les grilles viennent de morceaux mixés (voix, 808 saturée qui couvre le grave), aucun tuto ne montre une grille, le
-  clap séparé de la cloche est incertain. Hors batterie : voix découpées, sample « montagem ».
+- Phonk brésilien : **85 sur 100** (version 3 ; 80 pour la version 2). Tempo sûr (130 dans six morceaux sur neuf,
+  confirmé par trois tutos et une reprise à la batterie), grave sur chaque temps (mesures, reprise, tuto Fearless),
+  clave de la cloche dans cinq morceaux, une batterie seule très nette. Reste incertain : le clap séparé de la cloche
+  dans les morceaux mixés. Hors batterie : voix découpées, sample « montagem ».
 - Drift phonk : **65 sur 100**. Trois grilles nettes seulement, le versant « à la brésilienne » (drift funk) n'est
-  pas mesuré (Scary Garry, Brodyaga Funk : grilles floues), la cloche en triolets n'est pas encore rendue (le moteur
-  joue des croches droites).
+  pas mesuré (Scary Garry, Brodyaga Funk : grilles floues). Remesurés en grille de triolets (2026-12-31) : « Sahara »
+  et « Close Eyes » restent flous. Le moteur pourrait jouer une cloche en triolets (pas 0, 1, 3 de chaque temps,
+  `push` [0, 33, 0, −33]) mais aucune source nette ne la montre encore.
 - Règle : pas d'écoute sous 85. Les deux restent **BÊTA** (**PAS FINIS**).
