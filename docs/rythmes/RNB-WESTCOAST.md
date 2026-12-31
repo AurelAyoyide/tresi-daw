@@ -1,4 +1,4 @@
-# Le R&B West Coast (BÊTA, PAS FINI)
+# Le R&B West Coast (validé)
 
 Fiche de la version 1 (2026-12-31), dans `crates/tresi-rhythm/src/world/data/rnbwest.rs`, code `rnbwest-`.
 Références données par l'utilisateur : « prod by iiinfinite » et « rya » (R&B façon Blxst). Aucun projet de `rya`
@@ -35,4 +35,4 @@ Instrumentales (tempo et claquement) : `uk7QBs6h4HE`, `UscfMLIZ_d4`, `mmi8rPQ2pu
 - La piste 808 des projets n'est pas reprise : le moteur la pose sur la grosse caisse.
 - Les chansons sont mesurées au spectre (grave, médium, aigu), pas lues coup par coup : la voix et la basse s'y mêlent.
 
-**Reste à faire** : l'écoute de l'utilisateur.
+**Validé à l'écoute** par l'utilisateur le 2026-12-31 (les trois boucles à 95 BPM).

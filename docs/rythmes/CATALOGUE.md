@@ -319,7 +319,7 @@ taper, et distinct du simple « stomp », le bruit de pas qu'on pose ailleurs co
 | 147 | **Glam stomp** : le rythme de « Black Skinhead » (glam rock et rap : Kanye, Travis Scott, Billie Eilish) ; code `glamstomp-` | États-Unis | un tuto (Ellis Lost, 174 k) ; morceaux à mesurer | ⬜ |
 | 148 | **Tektonik** : l'electro dansante française de la fin des années 2000 (la danse de la Tecktonik, l'electro house de l'époque) | France, Belgique | à chercher ; demander à l'utilisateur 2 ou 3 morceaux de référence | ⬜ |
 | 149 | **Logobi** : la danse et le rythme d'Abidjan, cousin du coupé-décalé (ligne 49) et du zouglou (ligne 50) | Côte d'Ivoire | à chercher ; demander à l'utilisateur 2 ou 3 morceaux de référence | ⬜ |
-| 150 | **R&B West Coast** : beat R&B californien d'aujourd'hui (façon Blxst, Kalan.FrFr) ; code `rnbwest-` | États-Unis | tuto `IIInfinite` (avec Lucid Beats), deux autres tutos, instrumentales et chansons mesurées (`RNB-WESTCOAST.md`) | 🟡 |
+| 150 | **R&B West Coast** : beat R&B californien d'aujourd'hui (façon Blxst, Kalan.FrFr) ; code `rnbwest-` | États-Unis | tuto `IIInfinite` (avec Lucid Beats), deux autres tutos, instrumentales et chansons mesurées (`RNB-WESTCOAST.md`) | ✅ |
 
 ## Le compte
 
@@ -328,8 +328,8 @@ taper, et distinct du simple « stomp », le bruit de pas qu'on pose ailleurs co
   Mais les autres sont des cousins de ceux-ci (une langue ou une scène de plus, le même rythme).
 - **Environ 20 moteurs** de batterie électronique (3 qui existent, 14 nouveaux de B1 à B14, plus 3 qui pourraient
   devenir des moteurs à part : dembow dominicain, hardstyle, footwork), et **environ 10 moteurs de groupe** (partie C).
-- Fait (au 2026-12-31) : **45 lignes sur 150** validées (certaines lignes en couvrent plusieurs : 4 reggaeton, 4
-  dancehall), 74 en bêta (dont la plupart écrits PAS FINIS dans le moteur commun, ci-dessous), 32 sans rien (surtout la
+- Fait (au 2026-12-31) : **46 lignes sur 150** validées (certaines lignes en couvrent plusieurs : 4 reggaeton, 4
+  dancehall), 73 en bêta (dont la plupart écrits PAS FINIS dans le moteur commun, ci-dessous), 32 sans rien (surtout la
   pop, le rock et les musiques de groupe).
 
 ## Où en est chaque style (nuit du 26 décembre 2026)

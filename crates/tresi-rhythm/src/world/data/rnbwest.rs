@@ -138,10 +138,10 @@ pub const RNBWEST_META: Meta = Meta {
     tempo: bpm(88, 95, 100),
     feel: Feel::Normal,
     specs: &[&INFINITE],
-    missing: "écoute de l'utilisateur ; chansons mesurées au spectre, pas lues coup par coup",
+    missing: "chansons mesurées au spectre, pas lues coup par coup",
     doc: "docs/rythmes/RNB-WESTCOAST.md",
     bass_name: "808",
-    validated_on: None,
+    validated_on: Some("2026-12-31"),
 };
 
 #[cfg(test)]
