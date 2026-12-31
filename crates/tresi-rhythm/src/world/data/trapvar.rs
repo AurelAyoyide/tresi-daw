@@ -196,6 +196,7 @@ pub const BRAZIL_META: Meta = Meta {
     tempo: bpm(110, 130, 142),
     feel: Feel::Normal,
     specs: &[&BRAZIL, &super::phonk2::XONADA, &super::phonk2::XONADA],
+    validated_on: Some("2026-12-31"),
     ..BASE
 };
 
