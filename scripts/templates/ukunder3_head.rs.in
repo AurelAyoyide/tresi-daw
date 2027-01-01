@@ -1,0 +1,37 @@
+//! Le rap UK underground, version 3 : chaque modèle rejoue la batterie d'un morceau de « Rebel » (`EsDeeKid`) sur ses
+//! huit mesures, percussions, voix rythmiques et roulements de fin compris. Fiches écrites par
+//! `scripts/gen_ukunder.py` depuis les MIDI du kit de retranscription. Voir `docs/rythmes/UK-UNDERGROUND.md`.
+
+use crate::note::TrackKey::{self, Bass808, Clap, Cowbell, Hat, Kick, OpenHat, Perc, Rim, Snare, Tom};
+use crate::world::data::brasil2::off;
+use crate::world::data::grid::{LOUD, MID};
+use crate::world::data::ukunder3b::{SECOND_FILE};
+use crate::world::spec::{Bass, Fill, Part, Spec, cell};
+
+/// La force des coups qui mènent.
+pub(super) const LOUDLY: (u8, u8) = LOUD;
+/// La force des charlestons et des petites percussions.
+pub(super) const SOFTLY: (u8, u8) = MID;
+
+/// Les pistes de la version 3.
+const TRACKS: &[TrackKey] = &[Kick, Clap, Snare, Hat, OpenHat, Tom, Perc, Rim, Cowbell, Bass808];
+
+/// Une piste écrite : ses places sur les huit mesures, en sixièmes de double croche ; `presence` en dessous de 100 pour les ornements.
+pub(super) const fn written(key: TrackKey, hits: &'static [u16], force: (u8, u8), presence: u8) -> Part {
+    Part {
+        fill: Fill::Written(hits),
+        presence,
+        ..cell(key, [0; 32], force, force)
+    }
+}
+
+/// Un modèle : la ligne de 808 du morceau (place, longueur, demi-tons), droit.
+pub(super) const fn model(parts: &'static [Part], low: &'static [(u16, u16, i8)]) -> Spec {
+    Spec {
+        tracks: TRACKS,
+        parts,
+        bass: Bass::Written { notes: low },
+        swing: 50,
+        degrees: &[0],
+    }
+}

@@ -50,8 +50,8 @@ const BIBI: Spec = mandela(&[
     light(Perc, same(at(&[8], 45)), 100),
 ]);
 
-/// « Base de funk berimbau automotivo » (DJ Miltim, `TsWaVDoLTlk`, 345 k, 130,00 BPM, net) : kick sur chaque temps ;
-/// frappes 3, 6, 10 ; un 9 dans la deuxième mesure, de petits 12 et 14.
+/// « Base de funk berimbau automotivo » (DJ Miltim, `TsWaVDoLTlk`, 345 k, 130,00 BPM, net) : kick sur chaque temps et un 7 doux
+/// dans la deuxième mesure ; frappes 3, 6, 10 ; un 9 dans la deuxième mesure, de petits 12 et 14.
 const BERIMBAU: Spec = mandela(&[
     kick(two(FOUR, plus(FOUR, &[7], 35))),
     slap(same(at(&[3, 6, 10], 100))),

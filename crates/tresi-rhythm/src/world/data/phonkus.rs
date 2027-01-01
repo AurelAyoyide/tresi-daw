@@ -6,17 +6,11 @@
 
 use crate::note::TrackKey::{self, Bass808, Clap, Cowbell, Hat, Kick};
 use crate::world::data::brasil2::{kick, off, same};
-use crate::world::data::grid::{EIGHTHS, LOUD, MID, SOFT, at, plus};
+use crate::world::data::grid::{CLAP_ON_THREE, EIGHTHS, MID, SOFT, at, plus};
 use crate::world::spec::{Bass, Fill, Part, Spec, cell, two};
 
 /// Les pistes de la phonk de Memphis, celles de la version 1.
 const TRACKS: &[TrackKey] = &[Kick, Clap, Hat, Cowbell, Bass808];
-
-/// Le clap sur le 3 de chaque mesure.
-const CLAP: Part = Part {
-    vary: 0,
-    ..cell(Clap, same(at(&[8], 100)), LOUD, MID)
-};
 
 /// La charleston de deux mesures, avec des rafales.
 const fn hats(steps: [u8; 32]) -> Part {
@@ -44,7 +38,7 @@ const fn model(parts: &'static [Part]) -> Spec {
 /// MIDI « LULLABY » (109 BPM) du kit local.
 pub const LULLABY: Spec = model(&[
     kick(two(at(&[0, 6, 12], 100), at(&[4], 100))),
-    CLAP,
+    CLAP_ON_THREE,
     hats(two(plus(EIGHTHS, &[13, 15], 90), plus(EIGHTHS, &[5, 7, 13, 15], 90))),
     off(Cowbell),
 ]);
@@ -52,7 +46,7 @@ pub const LULLABY: Spec = model(&[
 /// MIDI « RUNNIN' THRU THE 7TH » (112 BPM).
 const RUNNIN: Spec = model(&[
     kick(two(at(&[0, 10, 12], 100), at(&[4, 10, 12], 100))),
-    CLAP,
+    CLAP_ON_THREE,
     hats(same(EIGHTHS)),
     off(Cowbell),
 ]);
@@ -60,7 +54,7 @@ const RUNNIN: Spec = model(&[
 /// MIDI « PARI$ » (108 BPM).
 const PARIS: Spec = model(&[
     kick(two(at(&[0, 2, 4, 6, 12], 100), at(&[4, 12], 100))),
-    CLAP,
+    CLAP_ON_THREE,
     hats(two(EIGHTHS, plus(EIGHTHS, &[13], 80))),
     off(Cowbell),
 ]);
@@ -68,7 +62,7 @@ const PARIS: Spec = model(&[
 /// « Making a `$uicideboy$` Type Beat From Scratch » (`EBiSHpqXMno`, 30 k) : piano roll du kick et rack.
 const DYLAN: Spec = model(&[
     kick(two(at(&[0, 6, 12], 100), at(&[0, 10, 14], 100))),
-    CLAP,
+    CLAP_ON_THREE,
     hats(same(EIGHTHS)),
     off(Cowbell),
 ]);
@@ -76,7 +70,7 @@ const DYLAN: Spec = model(&[
 /// « Dark Phonk for `$uicideboy$` » (`D7F1EQ1jmK8`, 75 k, 122 BPM) : grosse caisse lue dans le rack.
 const DARK: Spec = model(&[
     kick(two(at(&[0, 6, 12], 100), at(&[2, 4], 100))),
-    CLAP,
+    CLAP_ON_THREE,
     hats(same(EIGHTHS)),
     off(Cowbell),
 ]);

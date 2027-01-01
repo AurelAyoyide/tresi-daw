@@ -154,7 +154,7 @@ pub const GAIOLA: Spec = cent(&[
 ]);
 
 /// « Base de funk 150 BPM » (Rei dos Beats, `dxqd2Ye3SSM`, 84 k, 150,00 BPM, net ; le 1 pris au début de la figure
-/// « x..x..x ») : frappes 0, 3, 6, 8, 10, 12 ; grave 0, puis 3, 8 et 12.
+/// « x..x..x ») : frappes 3, 6, 8, 10, 12 ; grave 0, puis 3, 8 et 12.
 const REI: Spec = cent(&[
     kick(same(plus(at(&[0], 100), &[3, 8, 12], 60))),
     slap(same(at(&[3, 6, 12], 100))),
@@ -164,7 +164,7 @@ const REI: Spec = cent(&[
 
 /// « Base tamborzão puro, beat funk RJ 150 BPM » (`c8KROlQ7h-0`, 37 k, 150,00 BPM, très net ; le 1 pris au début de
 /// la figure « x..x..x ») : grave 0 et 4, un 7,
-/// un 12 ; frappes fortes 0, 3, 6, 10, plus douces 12, 8 et 14.
+/// un 12 ; frappes fortes 3, 6, 10, plus douces 12, 8 et 14.
 const PURO: Spec = cent(&[
     kick(same(plus(at(&[0, 4], 100), &[7, 12], 60))),
     slap(same(at(&[3, 6, 10], 100))),

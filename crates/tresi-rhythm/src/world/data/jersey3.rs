@@ -1,5 +1,5 @@
 //! Le jersey club et le jersey drill, version 3 : les modèles de la version 2 (`jersey2`), plus un modèle lu dans le
-//! son d'un morceau (Lay Bankz) et un tuto de plus (Sdot) ; les tempos par défaut viennent de six morceaux mesurés
+//! son d'un morceau (Lay Bankz) et un tuto de plus (Sdot) ; les tempos par défaut viennent de huit mesures de tempo
 //! (jersey club : 128, 135, 150 ; jersey drill : 124, 140, 142, 145, 145). Voir `docs/rythmes/CLUB.md`.
 
 use crate::note::TrackKey::{Clap, Hat, Kick, OpenHat, Perc, Snare};

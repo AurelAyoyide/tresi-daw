@@ -1,6 +1,9 @@
 //! Les mesures et les forces que les fiches partagent. Une mesure compte 16 doubles croches : le pas 0 est le 1, le
 //! pas 4 le 2, le pas 8 le 3, le pas 12 le 4.
 
+use crate::note::TrackKey::Clap;
+use crate::world::spec::{Part, cell, twice};
+
 /// Un coup appuyé.
 pub const LOUD: (u8, u8) = (105, 122);
 /// Un coup moyen.
@@ -16,6 +19,11 @@ pub const FOUR: [u8; 16] = [100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0,
 pub const BACKBEAT: [u8; 16] = [0, 0, 0, 0, 100, 0, 0, 0, 0, 0, 0, 0, 100, 0, 0, 0];
 /// Le contretemps sur le 3 (mi-vitesse).
 pub const THREE: [u8; 16] = [0, 0, 0, 0, 0, 0, 0, 0, 100, 0, 0, 0, 0, 0, 0, 0];
+/// Le clap sur le 3 de chaque mesure, dans chaque boucle et sans tirage (les styles de la famille trap à mi-vitesse).
+pub const CLAP_ON_THREE: Part = Part {
+    vary: 0,
+    ..cell(Clap, twice(THREE), LOUD, MID)
+};
 /// Les croches, sûres.
 pub const EIGHTHS: [u8; 16] = [100, 0, 100, 0, 100, 0, 100, 0, 100, 0, 100, 0, 100, 0, 100, 0];
 /// Les croches entre les temps (la charleston ouverte de la house).

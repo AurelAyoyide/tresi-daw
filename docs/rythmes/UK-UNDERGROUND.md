@@ -1,9 +1,9 @@
-# Le rap UK underground (BÊTA)
+# Le rap UK underground (validé le 2027-01-01)
 
 Validé à l'écoute par l'utilisateur le 2027-01-01. Les boucles sans kick sont fidèles à la partition du kit : la 808 y tient le grave.
 
 Code `ukunder-3-…`, 135 à 195 BPM (140 par défaut), famille trap. Fiches dans
-`crates/tresi-rhythm/src/world/data/ukunder3.rs` et `ukunder3b.rs`.
+`crates/tresi-rhythm/src/world/data/ukunder3.rs` et `ukunder3b.rs`, écrites par `scripts/gen_ukunder.py`.
 
 Le son visé : EsDeeKid, album « Rebel » (2025). Le reste de la scène (Fakemink, par exemple) n'est pas étudié.
 

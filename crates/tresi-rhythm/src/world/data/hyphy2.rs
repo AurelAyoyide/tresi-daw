@@ -9,39 +9,15 @@
 //! vues : les morceaux sont la source. Voir `docs/rythmes/RAP-2000.md`.
 
 use crate::note::TrackKey::{self, Bass808, Clap, Hat, Kick, Perc, Snare};
-use crate::world::data::grid::{BACKBEAT, GHOST, LOUD, MID, SOFT, at, plus};
-use crate::world::spec::{Bass, Part, Spec, cell, part, two};
+use crate::world::data::brasil2::{kick, light, off};
+use crate::world::data::grid::{BACKBEAT, LOUD, MID, at, plus};
+use crate::world::spec::{Bass, Part, Spec, part, two};
 
 /// Les pistes, celles de la version 1.
 const TRACKS: &[TrackKey] = &[Kick, Clap, Snare, Hat, Perc, Bass808];
 
-/// Le kick de deux mesures d'un morceau.
-const fn kick(steps: [u8; 32]) -> Part {
-    Part {
-        vary: 40,
-        ..cell(Kick, steps, LOUD, MID)
-    }
-}
-
 /// Le clap sur 2 et 4.
 const CLAP: Part = part(Clap, BACKBEAT, LOUD, MID);
-
-/// Une piste de deux mesures, présente dans `presence` % des boucles.
-const fn light(key: TrackKey, steps: [u8; 32], presence: u8) -> Part {
-    Part {
-        presence,
-        vary: 50,
-        ..cell(key, steps, MID, SOFT)
-    }
-}
-
-/// Une piste qui ne joue pas dans ce modèle.
-const fn off(key: TrackKey) -> Part {
-    Part {
-        presence: 0,
-        ..part(key, [0; 16], SOFT, GHOST)
-    }
-}
 
 /// Un modèle : la 808 sur les kicks, qui glisse un peu ; droit.
 const fn model(parts: &'static [Part]) -> Spec {

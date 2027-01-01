@@ -1,0 +1,7 @@
+//! La suite des modèles de `ukunder3.rs`.
+
+use crate::note::TrackKey::{Clap, Cowbell, Hat, Kick, OpenHat, Perc, Rim, Snare, Tom};
+use crate::world::data::brasil2::off;
+use crate::world::data::ukunder3::{LOUDLY, SOFTLY, model, written};
+use crate::world::spec::Spec;
+
