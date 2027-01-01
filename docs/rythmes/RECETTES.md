@@ -15,7 +15,7 @@ restent ensemble, les deux charlestons aussi ; le kick apporte sa basse, son swi
 inventé : tout vient des sources déjà lues du style ; seules les combinaisons sont nouvelles.
 
 Les 18 versions ci-dessous passent les mêmes contrôles automatiques que les autres. **Validées à l'écoute le 2027-01-01 : Memphis
-(`memphis-3`), phonk sombre (`phonk-3`).** Les 16 autres ne sont pas encore écoutées : leurs styles sont en bêta. La version d'avant, validée à l'écoute, reste jouable avec son code.
+(`memphis-3`), phonk sombre (`phonk-3`), jerk (`jerk-3`).** Les 15 autres ne sont pas encore écoutées : leurs styles sont en bêta. La version d'avant, validée à l'écoute, reste jouable avec son code.
 
 | Style | Recette | Version d'avant, validée |
 | --- | --- | --- |
