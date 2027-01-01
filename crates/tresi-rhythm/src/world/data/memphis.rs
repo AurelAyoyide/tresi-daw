@@ -83,10 +83,10 @@ pub const MEMPHIS90_META: Meta = Meta {
         &super::memphis2::FROM_SCRATCH,
         &super::memphis2::FROM_SCRATCH,
     ],
-    missing: "écoute de la recette mélangée (la version d'avant est validée)",
+    missing: "chansons d'époque mesurées au spectre, pas lues coup par coup",
     doc: "docs/rythmes/MEMPHIS.md",
     bass_name: "808",
-    validated_on: None,
+    validated_on: Some("2027-01-01"),
 };
 
 #[cfg(test)]
