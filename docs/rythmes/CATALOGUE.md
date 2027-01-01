@@ -30,7 +30,7 @@ Légende de l'état : ✅ validé à l'écoute · 🟡 bêta (fait ou sources en
 | 7 | Plugg | États-Unis | Smash29k (probable) | 🟡 à confirmer |
 | 8 | Phonk sombre (de Memphis, son `$uicideboy$`) | États-Unis | 3 MIDI du kit `raw-phonk`, 2 tutos, 4 instrumentales mesurées (`MEMPHIS.md`) | ✅ |
 | 9 | Drift phonk (cloche, 808) | Russie, monde | 3 morceaux mesurés (Kordhell, Interworld), voir `PHONK-BRESILIEN.md` | 🟡 `driftphonk-2`, PAS FINI (ma note 65) |
-| 10 | Rap UK underground (cloud, trap, jerk) | Royaume-Uni | album « Rebel » d'EsDeeKid (262), 2 tutos EsDeeKid, 2 tutos Fakemink | 🟡 `ukunder-4` (recette) à écouter ; `ukunder-3` validé le 2027-01-01 |
+| 10 | Rap UK underground (cloud, trap, jerk) | Royaume-Uni | album « Rebel » d'EsDeeKid (262), 2 tutos EsDeeKid, 2 tutos Fakemink | ✅ `ukunder-4` (recette) validé le 2027-01-01 |
 | 11 | Trap mélodique | États-Unis | Billboard (par titre) | 🟡 contrôle |
 | 12 | Trap « jeune » (mist, pxnk0r) | États-Unis | 600+ mélodies, peu de batterie | 🟡 mélodie surtout |
 | 13 | Detroit / Flint | États-Unis | Proof « Flint Type » (2) | 🟡 maigre |
