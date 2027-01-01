@@ -6,7 +6,7 @@
 //! ne garde que les boucles qui ont ce défaut ; `tempos` peut alors valoir `-`.
 //!
 //! Pour un style du catalogue (`reggaeton`…), ou `catalogue` pour tous, seule la batterie s'écrit (avec sa basse) :
-//! ces styles n'ont pas de fiche de mélodie.
+//! ces styles n'ont pas de fiche de mélodie. `batterie:swag` fait de même pour un style du catalogue qui en a une.
 
 mod batterie;
 mod midi;
@@ -48,8 +48,10 @@ fn main() -> ExitCode {
         print!("{}", batterie::rows());
         return ExitCode::SUCCESS;
     }
-    let Some(styles) = styles(name.as_deref()) else {
-        return drums_only(&folder, loops, name.as_deref(), args.next(), args.next().as_deref());
+    let drums = name.as_deref().and_then(|n| n.strip_prefix("batterie:"));
+    let Some(styles) = styles(name.as_deref()).filter(|_| drums.is_none()) else {
+        let name = drums.or(name.as_deref());
+        return drums_only(&folder, loops, name, args.next(), args.next().as_deref());
     };
     let tempos: Vec<u32> = args.next().map_or_else(Vec::new, |t| {
         t.split(',').filter_map(|x| x.trim().parse().ok()).collect()
