@@ -29,6 +29,7 @@ pub const MIXED: &[(&str, u32)] = &[
     ("funkcarioca", 3),
     ("funkcent", 3),
     ("mandelao", 3),
+    ("bregafunk", 3),
 ];
 
 /// Les pistes qui viennent de la même source : elles se répondent (clap et caisse claire) ou s'étouffent (les deux
