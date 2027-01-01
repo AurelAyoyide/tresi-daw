@@ -1,8 +1,32 @@
-# Le rap UK underground (validé le 2027-01-01)
+# Le rap UK underground (version 4 en BÊTA)
 
-Validé à l'écoute par l'utilisateur le 2027-01-01. Les boucles sans kick sont fidèles à la partition du kit : la 808 y tient le grave.
+Code `ukunder-4-…`, 135 à 195 BPM (140 par défaut), famille trap.
 
-Code `ukunder-3-…`, 135 à 195 BPM (140 par défaut), famille trap. Fiches dans
+## Version 4 : la recette (2027-01-01, pas encore écoutée)
+
+La batterie n'est plus une fiche toute faite : `world/recipe.rs` l'assemble ingrédient par ingrédient, chacun tiré à
+part sur la graine (fiche : `data/ukunder4.rs`). Aucun morceau n'est rejoué.
+
+| Ingrédient | Façons de faire | D'où |
+| --- | --- | --- |
+| Socle (clap sur le 3 et caisse claire) | 9, le 3+3+2 en tête (30 sur 94) | 11 partitions, 2 tutos EsDeeKid, 2 tutos Fakemink |
+| Kick | absent (55 %), sinon 5 motifs | 7 morceaux sur 11 sans kick ; tuto `8SZaUx8fNKE` |
+| Charleston | absente (50 %), croches, doubles, grappes trouées | « Dirty », « Tartan », tuto `8SZaUx8fNKE` |
+| Ouverte, tom, triangle, cloche | présents de 10 à 25 % des boucles | les partitions |
+| Voix (`perc`) | présente dans 60 % des boucles | les partitions |
+| 808 | 6 lignes tenues, levée de temps en temps | les partitions |
+| Fin de phrase | rien (60 %), roulement de caisse claire ou de charleston | « 4 Raws », « Prague » |
+
+Sources Fakemink (lues image par image dans le piano roll) : `8SZaUx8fNKE` (prodhayd, 70 k vues, 160 BPM : clap sur
+le 3 plus un sur le pas 14 des mesures 4 et 8, kick `0, 12 | 2, 10`, caisse claire sur le pas 2, charleston en grappes
+avec roulements) et `dxTHPjtier4` (pakzz, 41 k vues : caisse claire `2, 3, 6, 10, 13`).
+
+Ce qui n'est pas vérifié : les poids sont des jugements tirés de peu de sources, pas des statistiques ; le clap sur le
+3 du tuto `dxTHPjtier4` n'a pas été lu ; rien n'est écouté.
+
+## Version 3 : les morceaux rejoués (validée à l'écoute le 2027-01-01)
+
+Code `ukunder-3-…`. Les boucles sans kick sont fidèles à la partition du kit : la 808 y tient le grave. Fiches dans
 `crates/tresi-rhythm/src/world/data/ukunder3.rs` et `ukunder3b.rs`, écrites par `scripts/gen_ukunder.py`.
 
 Le son visé : EsDeeKid, album « Rebel » (2025). Le reste de la scène (Fakemink, par exemple) n'est pas étudié.
