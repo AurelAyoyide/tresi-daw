@@ -23,6 +23,9 @@ pub enum Fill {
     /// Des rafales de trois ou quatre doubles croches collées, une ou deux par mesure, à une place tirée (la
     /// charleston du dancehall trap).
     Bursts,
+    /// La piste d'un vrai morceau, jouée telle quelle : ses places sur les huit mesures, en sixièmes de double
+    /// croche (triolets et triples croches compris). Le poids des pas ne compte pas.
+    Written(&'static [u16]),
 }
 
 /// Une piste de batterie.
@@ -59,6 +62,11 @@ pub enum Bass {
         most: u8,
         /// Part des glissés, en %.
         glide: u8,
+    },
+    /// La ligne d'un vrai morceau, jouée telle quelle.
+    Written {
+        /// Les notes des huit mesures, dans l'ordre : place et longueur en sixièmes de double croche, demi-tons.
+        notes: &'static [(u16, u16, i8)],
     },
     /// Une ligne à elle (log drum de l'amapiano, basse du reggaeton) : ses pas et la longueur de ses notes.
     Own {

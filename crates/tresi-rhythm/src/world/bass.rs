@@ -53,6 +53,13 @@ pub fn line(rng: &mut Rng, spec: &Spec, kicks: &[Draft], root: i32, e: f64, orde
             starts.dedup();
             held(rng, &starts, spec, root, f64::from(most), glide)
         }
+        Bass::Written { notes } => notes
+            .iter()
+            .map(|&(at, len, semi)| {
+                let (step, len) = (f64::from(at) / 6.0, f64::from(len) / 6.0);
+                Draft::held(step, len, root + i32::from(semi), vel(rng, 100, 118))
+            })
+            .collect(),
         Bass::Own { steps, len, glide } => {
             let own = Part {
                 key: crate::note::TrackKey::Bass808,

@@ -7,7 +7,11 @@ use tresi_rhythm::{Style, generate, parse_code};
 
 /// Ce que le contrôleur signale mais que l'oreille de l'utilisateur a validé dans un genre : le style, le début du
 /// message, et pourquoi.
-const ACCEPTED: [(&str, &str, &str); 4] = [
+const ACCEPTED: [(&str, &str, &str); 6] = [
+    // Le rap UK underground 3 rejoue la batterie de vrais morceaux : « Prague » roule dix fois sur sa charleston,
+    // et « Cali Man » garde les deux mêmes mesures de bout en bout.
+    ("ukunder", "hat : ", "charleston de « Prague »"),
+    ("ukunder", "les quatre cellules", "morceaux en boucle de deux mesures"),
     // La drill place ses kicks en triolets, hors des croches : c'est son rebond (validée à l'écoute). Ses roulements
     // de snare, eux, partent d'une croche depuis la drill 4 (« un peu en retard ou en avance » à l'écoute).
     (
