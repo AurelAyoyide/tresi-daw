@@ -15,6 +15,9 @@ aucune source en main, à apprendre sur des vidéos longues de producteurs.
 
 Légende de l'état : ✅ validé à l'écoute · 🟡 bêta (fait ou sources en main, pas encore validé à l'écoute) · ⬜ aucune source
 
+Depuis le 2027-01-01, la dernière version de 18 styles est une recette pas encore écoutée (`RECETTES.md`) : leur ✅
+vaut pour la version d'avant.
+
 ## A. Moteurs qui existent déjà
 
 ### A1. Trap (half-time, 808), 130 à 170 BPM
