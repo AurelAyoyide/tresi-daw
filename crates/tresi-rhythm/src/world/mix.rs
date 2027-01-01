@@ -12,7 +12,9 @@ use crate::world::model;
 use crate::world::spec::{Part, Spec};
 
 /// Les versions mélangées : (style, version). Leurs ingrédients sont les modèles de la version d'avant.
-pub const MIXED: &[(&str, u32)] = &[];
+pub const MIXED: &[(&str, u32)] = &[
+    ("jerk", 3),
+];
 
 /// Les pistes qui viennent de la même source : elles se répondent (clap et caisse claire) ou s'étouffent (les deux
 /// charlestons).
