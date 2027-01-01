@@ -112,10 +112,10 @@ const MANDELAO: Spec = Spec {
 /// Le funk mandelão et l'automotivo (São Paulo).
 pub const MANDELAO_META: Meta = Meta {
     id: "mandelao",
+    missing: "écoute de la recette mélangée (la version d'avant est validée)",
     label: "mandelão, automotivo",
     tempo: bpm(125, 130, 140),
-    specs: &[&MANDELAO, &mandelao2::MILTIM],
-    validated_on: Some("2026-12-30"),
+    specs: &[&MANDELAO, &mandelao2::MILTIM, &mandelao2::MILTIM],
     ..BASE
 };
 
