@@ -79,7 +79,7 @@ l'un de l'autre (120 / 160, 115 / 153, 105 / 140). Le bon est celui où la grill
   pas mesuré (Scary Garry, Brodyaga Funk : grilles floues). Remesurés en grille de triolets (2026-12-31) : « Sahara »
   et « Close Eyes » restent flous. Le moteur pourrait jouer une cloche en triolets (pas 0, 1, 3 de chaque temps,
   `push` [0, 33, 0, −33]) mais aucune source nette ne la montre encore.
-- Règle : pas d'écoute sous 85. Les deux restent **BÊTA** (**PAS FINIS**).
+- Règle : pas d'écoute sous 85. Le drift phonk reste **BÊTA** (**PAS FINI**).
 
 ## Écoute du 2026-12-31
 
