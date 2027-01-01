@@ -5,7 +5,7 @@
 use crate::note::TrackKey::{self, Bass808, Clap, Cowbell, Hat, Kick, OpenHat, Snare};
 use crate::world::data::brasil2::{kick, light, off, same};
 use crate::world::data::grid::{EIGHTHS, LOUD, MID, SOFT, at, plus};
-use crate::world::data::trapvar;
+use crate::world::data::{trapvar, ukunder3};
 use crate::world::meta::{Meta, bpm};
 use crate::world::spec::{Bass, Fill, Part, Spec, cell, two};
 
@@ -14,7 +14,7 @@ pub const REBEL_META: Meta = Meta {
     id: "ukunder",
     label: "rap UK underground",
     tempo: bpm(135, 140, 195),
-    specs: &[&trapvar::REBEL, &CALI],
+    specs: &[&trapvar::REBEL, &CALI, &ukunder3::CALI],
     doc: "docs/rythmes/UK-UNDERGROUND.md",
     ..trapvar::BASE
 };

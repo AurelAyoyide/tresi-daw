@@ -1,48 +1,56 @@
 # Le rap UK underground (BÊTA)
 
-Code `ukunder-2-…`, 135 à 195 BPM (140 par défaut), famille trap. Fiches dans
-`crates/tresi-rhythm/src/world/data/ukunder2.rs`. La version 1 (`trapvar.rs`) était la moyenne de l'album.
+Code `ukunder-3-…`, 135 à 195 BPM (140 par défaut), famille trap. Fiches dans
+`crates/tresi-rhythm/src/world/data/ukunder3.rs` et `ukunder3b.rs`.
 
 Le son visé : EsDeeKid, album « Rebel » (2025). Le reste de la scène (Fakemink, par exemple) n'est pas étudié.
 
 ## Ce qui le fait
 
-- Le clap sur le 3 de chaque mesure.
+- Le clap ou un coup sec au milieu de la mesure.
 - Souvent aucune grosse caisse : c'est la 808, tenue, qui porte le grave.
-- Une caisse claire grave en 3+3+2 (pas 0, 6, 12) puis sa réponse (pas 2, 4, 10).
-- Charleston absente ou simple, selon le morceau.
+- Une caisse claire grave en 3+3+2 puis sa réponse, dans plusieurs morceaux.
+- Des voix courtes jouées comme des percussions, des toms sourds, des rafales en triolets en fin de boucle.
 
-## Les modèles (un par morceau)
+## Version 3 : les onze morceaux rejoués
 
-| Morceau | BPM du kit | Particularité |
+Chaque modèle joue la batterie d'un morceau sur ses huit mesures (`Fill::Written`, `Bass::Written`), triolets
+compris. Les graines ne changent que la tonalité, les forces et les ornements : à Énergie basse, certains petits
+éléments (ouverte, tom, voix, triangle, cloche) se taisent.
+
+| Morceau | BPM | Vérifié dans le vrai morceau |
 | --- | --- | --- |
-| « Cali Man », « LV Sandals » | 195, 190 | 3+3+2, 808 tenue deux mesures |
-| « Mist » | 195 | 3+3+2, 808 sur 0 puis 4 |
-| « Phantom » | 140 | réponse en 4, 8, 10, grappe de charleston, une ouverte |
-| « 4 Raws » | 144 | caisse claire seule sur le 3, 808 en 3+3+2 |
-| « Dirty » | 145 | second coup sur le 4, charleston en croches |
-| « Rottweiler » | 140 | kick rare, cloche |
-| « Tartan » | 140 | charleston en doubles croches |
-| « Prague » | 140 | kick fourni |
-| « Panic » | 170 | un kick toutes les deux mesures |
+| « Cali Man » | 195 | audio (sa grille arrive en tête), tuto Pede |
+| « LV Sandals » | 190 | tuto Pede ; audio : 3e, derrière des grilles jumelles |
+| « Mist » | 195 | tuto Pede ; audio : à égalité en tête |
+| « Phantom » | 140 | audio en partie (4e sur 11) |
+| « 4 Raws » | 144 | remake filmé `ybTiweYA67E` (même 808, même rafale) |
+| « Dirty » | 145 | audio (en tête) |
+| « Rottweiler » | 140 | audio (en tête) |
+| « Tartan » | 140 | audio (en tête, de peu) |
+| « Prague » | 140 | audio (en tête, nettement) |
+| « Panic » | 170 | audio en partie (2e) |
+| « 5AM » | 160 | **non confirmé** (audio : 4e à 6e) |
+
+Méthode audio : les attaques de l'instrumentale, en trois bandes, repliées sur huit mesures, comparées aux onze
+partitions à tous les décalages.
 
 ## Sources
 
 - Les MIDI de batterie de « Rebel » d'un kit de retranscription local (`rebel-midi`). Ce ne sont pas les fichiers
   du producteur (Wraith9).
-- Tutos : Jay Cactus `VkqQ-LnzuH4` (caisse claire 0, 6, 12 et clap sur le 3) et Pede `UmQP6uH7kRU` (0, 6, 12 puis
-  2, 4, 10, clap sur le 3). Les deux sont des imitations, pas les morceaux.
-- Tempos mesurés sur les instrumentales en ligne : « 4 Raws » 144,1, « Phantom » 140,0, « LV Sandals » 190,0,
-  « Mist » 194,8, « Rottweiler » 140,0, « Tartan » 140,0 (repli peu net). Ils confirment ceux du kit.
+- Tutos : Jay Cactus `VkqQ-LnzuH4` et Pede `UmQP6uH7kRU`.
+- Tempos mesurés : « 4 Raws » 144,1, « Phantom » 140,0, « LV Sandals » 190,0, « Mist » 194,8, « Rottweiler » et
+  « Tartan » 140,0.
 
 ## Choix faits
 
-- La relance de 808 sur le pas 14 de la seconde mesure, dans certaines cellules, est ajoutée : sans elle les
-  morceaux sans charleston répètent quatre fois les deux mêmes mesures.
-- « Rottweiler » garde sa cloche ; les autres percussions, voix et effets du kit ne sont pas joués.
-- « 5AM » est écarté : le kit n'a ni clap ni contretemps sur le 3, la retranscription semble incomplète.
+- Les effets de transition (impacts, « FX ») ne sont pas joués : ils relèvent de l'arrangement.
+- Les voix rythmiques vont sur la piste `perc`, les « stomps » sur `tom`, le triangle et les petits coups sur `rim`.
+- Certains morceaux gardent les deux mêmes mesures de bout en bout, et « Prague » roule beaucoup sa charleston : le
+  contrôleur l'accepte pour ce style seulement, parce que le vrai morceau le fait.
+- Les forces ne sont pas celles des MIDI (elles y sont presque uniformes).
 
-## Pas vérifié
+## Versions d'avant
 
-- La place exacte de chaque coup dans les morceaux : l'instrumentale mixée ne permet pas de la lire.
-- L'écoute de l'utilisateur.
+La 1 était la moyenne de l'album ; la 2, neuf modèles simplifiés sur deux mesures. Les deux restent rejouables.

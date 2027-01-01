@@ -98,12 +98,24 @@ fn body(rng: &mut Rng, part: &Part, e: f64, order: Order) -> Vec<Draft> {
 
 /// La piste sur 8 mesures, ses cellules dans l'ordre `order` (vide dans les boucles où elle ne joue pas).
 pub fn track(rng: &mut Rng, part: &Part, e: f64, order: Order) -> Vec<Draft> {
-    if !chance(rng, f64::from(part.presence) / 100.0) {
+    // Dans un morceau écrit, l'Énergie décide des ornements (présence sous 100) ; le squelette ne bouge pas.
+    let mut share = f64::from(part.presence) / 100.0;
+    if matches!(part.fill, Fill::Written(_)) && part.presence < 100 {
+        share = (share * (0.5 + e)).min(1.0);
+    }
+    if !chance(rng, share) {
         return Vec::new();
+    }
+    if let Fill::Written(places) = part.fill {
+        let (lo, hi) = part.strong;
+        return places
+            .iter()
+            .map(|&p| Draft::hit(f64::from(p) / 6.0, vel(rng, i32::from(lo), i32::from(hi))))
+            .collect();
     }
     let mut notes = body(rng, part, e, order);
     match part.fill {
-        Fill::None => {}
+        Fill::None | Fill::Written(_) => {}
         Fill::Rolls { most, triplet } => crate::world::fill::rolls(rng, &mut notes, part, most, triplet),
         Fill::PhraseEnd => crate::world::fill::phrase_end(rng, &mut notes, part),
         Fill::Bursts => crate::world::fill::bursts(rng, &mut notes, part),

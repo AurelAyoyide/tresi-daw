@@ -10,7 +10,7 @@ Moteur commun, fiches dans `crates/tresi-rhythm/src/world/data/trapvar.rs`.
 | Phonk sombre | `phonk-2-…` | 104 à 140 (112) | v2 (`MEMPHIS.md`) : cinq modèles, clap sur le 3, charleston en croches ; v1 : moyennes de kits |
 | Drift phonk | `driftphonk-2-…` | 105 à 132 (118) | v2 (`PHONK-BRESILIEN.md`) : trois morceaux mesurés, kick 0, clap 4 et 12, cloche sur les croches ; v1 : moyennes de kits |
 | Phonk brésilien | `brphonk-3-…` | 110 à 142 (130) | v3 (`PHONK-BRESILIEN.md`) : neuf morceaux et une batterie seule mesurés, grave sur les temps, cloche en clave 0, 3, 6, 10 ; v1 : moyennes de kits |
-| Rap UK underground | `ukunder-2-…` | 135 à 195 (140) | v2 (`UK-UNDERGROUND.md`) : neuf morceaux de « Rebel », clap sur le 3, souvent sans kick ; v1 : moyenne de l'album |
+| Rap UK underground | `ukunder-3-…` | 135 à 195 (140) | v3 (`UK-UNDERGROUND.md`) : onze morceaux de « Rebel » rejoués ; v2 : neuf modèles sur deux mesures ; v1 : moyenne de l'album |
 
 ## Sources
 
