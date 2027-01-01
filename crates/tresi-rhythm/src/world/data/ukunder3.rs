@@ -1,6 +1,6 @@
 //! Le rap UK underground, version 3 : chaque modèle rejoue la batterie d'un morceau de « Rebel » (`EsDeeKid`) sur ses
-//! huit mesures, percussions, voix rythmiques et roulements de fin compris. Fiches écrites par un script depuis les
-//! MIDI du kit de retranscription. Voir `docs/rythmes/UK-UNDERGROUND.md`.
+//! huit mesures, percussions, voix rythmiques et roulements de fin compris. Fiches écrites par
+//! `scripts/gen_ukunder.py` depuis les MIDI du kit de retranscription. Voir `docs/rythmes/UK-UNDERGROUND.md`.
 
 use crate::note::TrackKey::{self, Bass808, Clap, Cowbell, Hat, Kick, OpenHat, Perc, Rim, Snare, Tom};
 use crate::world::data::brasil2::off;
