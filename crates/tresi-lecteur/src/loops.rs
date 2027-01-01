@@ -15,18 +15,42 @@ pub fn find_ecoute() -> Option<PathBuf> {
         .find(|p| p.is_dir())
 }
 
-/// Les boucles d'un dossier, triées par nom : chaque sous-dossier qui contient un `complet.mid`.
+/// Les boucles d'un dossier, triées par nom : chaque sous-dossier qui contient un `complet.mid`, et ceux d'un
+/// dossier de style (`style/boucle`).
 pub fn list(dir: &Path) -> Vec<String> {
+    let mut out = Vec::new();
+    for name in folders(dir) {
+        let path = dir.join(&name);
+        if is_loop(&path) {
+            out.push(name);
+        } else {
+            let inside = folders(&path).into_iter().filter(|n| is_loop(&path.join(n)));
+            out.extend(inside.map(|n| format!("{name}/{n}")));
+        }
+    }
+    out.sort();
+    out
+}
+
+/// Le dossier de style d'une boucle de [`list`] ; vide pour une boucle posée directement dans `ecoute/`.
+pub fn style(name: &str) -> &str {
+    name.split_once('/').map_or("", |(style, _)| style)
+}
+
+fn is_loop(dir: &Path) -> bool {
+    dir.join("complet.mid").is_file()
+}
+
+/// Les noms des sous-dossiers ; aucun si `dir` ne se lit pas.
+fn folders(dir: &Path) -> Vec<String> {
     let Ok(entries) = std::fs::read_dir(dir) else {
         return Vec::new();
     };
-    let mut out: Vec<String> = entries
+    entries
         .filter_map(Result::ok)
-        .filter(|e| e.path().join("complet.mid").is_file())
+        .filter(|e| e.path().is_dir())
         .map(|e| e.file_name().to_string_lossy().into_owned())
-        .collect();
-    out.sort();
-    out
+        .collect()
 }
 
 /// Ajoute un avis à `AVIS.md` dans `dir` : la date, la boucle, le verdict et la note libre.
@@ -72,7 +96,7 @@ fn civil(days: i64) -> (i64, i64, i64) {
 
 #[cfg(test)]
 mod tests {
-    use super::{civil, list, review};
+    use super::{civil, list, review, style};
 
     #[test]
     fn days_become_dates() {
@@ -85,13 +109,20 @@ mod tests {
     fn only_folders_with_a_complete_file_are_loops_and_reviews_add_up() {
         let dir = std::env::temp_dir().join("tresi-lecteur-test");
         let _ = std::fs::remove_dir_all(&dir);
-        for (name, complete) in [("trap-01", true), ("vide", false), ("drill-02", true)] {
+        let made = [
+            ("trap-01", true),
+            ("vide", false),
+            ("drill-02", true),
+            ("jerk/jerk-01", true),
+        ];
+        for (name, complete) in made {
             std::fs::create_dir_all(dir.join(name)).expect("dossier");
             if complete {
                 std::fs::write(dir.join(name).join("complet.mid"), b"MThd").expect("fichier");
             }
         }
-        assert_eq!(list(&dir), ["drill-02", "trap-01"]);
+        assert_eq!(list(&dir), ["drill-02", "jerk/jerk-01", "trap-01"]);
+        assert_eq!((style("jerk/jerk-01"), style("trap-01")), ("jerk", ""));
         review(&dir, "trap-01", true, "la 808 tape", "kick A").expect("avis");
         let path = review(&dir, "drill-02", false, "trop chargé\nla snare", "kick B").expect("avis");
         let text = std::fs::read_to_string(path).expect("lecture");

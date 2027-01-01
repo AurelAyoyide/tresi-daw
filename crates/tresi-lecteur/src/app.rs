@@ -165,7 +165,10 @@ impl App {
 
     /// Vrai si la boucle ouverte est du boom bap : elle prend alors le kit boom bap.
     fn boom_bap(&self) -> bool {
-        self.opening.starts_with("boombap")
+        self.opening
+            .rsplit('/')
+            .next()
+            .is_some_and(|n| n.starts_with("boombap"))
     }
 
     fn sample(&mut self, kind: Kind, pick: usize) -> Option<Arc<Sample>> {
