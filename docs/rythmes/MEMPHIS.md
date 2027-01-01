@@ -51,7 +51,6 @@ Love » 114 (les MIDI disent 108 à 115). La version 1 (`phonk-1-…`, moyennes 
 
 - Les coups exacts des vraies chansons : le spectre confirme le tempo, pas la grille (voix et samples mêlés).
 - La charleston des modèles 2 à 4 des années 90 : écrite en croches, lue dans un seul projet et demi.
-- Rien n'est encore écouté.
 
 ## Validation (2027-01-01)
 
