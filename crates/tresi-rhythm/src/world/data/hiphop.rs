@@ -72,9 +72,9 @@ pub const NEPTUNES_META: Meta = Meta {
         &crate::world::data::neptunes::NEPTUNES2,
         &crate::world::data::neptunes::NEPTUNES3,
         &crate::world::data::neptunes_models::GRINDIN,
+        &crate::world::data::neptunes_models::GRINDIN,
     ],
-    missing: "validée le 2026-12-29 (version 4, sept modèles d'après les morceaux) ; l'utilisateur a laissé trancher, sur la foi des sources ; sons à faire",
-    validated_on: Some("2026-12-29"),
+    missing: "écoute de la recette mélangée (la version d'avant est validée)",
     ..BASE
 };
 
