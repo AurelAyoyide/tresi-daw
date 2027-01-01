@@ -86,10 +86,10 @@ const FUNK150: Spec = Spec {
 /// Le funk 150 BPM (Rio).
 pub const FUNK150_META: Meta = Meta {
     id: "funkcent",
+    missing: "écoute de la recette mélangée (la version d'avant est validée)",
     label: "funk 150",
     tempo: bpm(145, 150, 155),
-    specs: &[&FUNK150, &brasil2::GAIOLA],
-    validated_on: Some("2026-12-30"),
+    specs: &[&FUNK150, &brasil2::GAIOLA, &brasil2::GAIOLA],
     ..BASE
 };
 
