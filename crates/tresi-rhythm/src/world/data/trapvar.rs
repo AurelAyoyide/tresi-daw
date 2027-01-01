@@ -79,10 +79,10 @@ const PLUGGNB: Spec = Spec {
 /// Le pluggnb (Atlanta, années 2010-2020).
 pub const PLUGGNB_META: Meta = Meta {
     id: "pluggnb",
+    missing: "écoute de la recette mélangée (la version d'avant est validée)",
     label: "pluggnb",
     tempo: bpm(127, 140, 160),
-    validated_on: Some("2026-12-31"),
-    specs: &[&PLUGGNB, &super::pluggnb2::YNGKANE],
+    specs: &[&PLUGGNB, &super::pluggnb2::YNGKANE, &super::pluggnb2::YNGKANE],
     doc: "docs/rythmes/PLUGGNB.md",
     ..BASE
 };
