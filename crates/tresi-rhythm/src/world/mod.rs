@@ -109,11 +109,11 @@ fn drafts(spec: &spec::Spec, parts: &[spec::Part], settings: &Settings) -> Vec<(
 #[must_use]
 pub fn generate(world: World, settings: &Settings) -> Rhythm {
     let meta = world.meta();
-    let base = model::pick(meta, settings);
+    let picked = model::pick(meta, settings);
     // Une recette compose ses pistes et sa basse ; sinon ce sont celles de la fiche.
-    let (parts, bass) =
-        recipe::of(meta, settings.version).map_or_else(|| (base.parts.to_vec(), base.bass), |r| r.compose(settings));
-    let spec = spec::Spec { bass, ..*base };
+    let (parts, low) = recipe::of(meta, settings.version)
+        .map_or_else(|| (picked.parts.to_vec(), picked.bass), |r| r.compose(settings));
+    let spec = spec::Spec { bass: low, ..*picked };
     let swing = Swing::new(spec.swing).expect("swing de la fiche entre 50 et 75");
     let tempo = Tempo::new(settings.tempo).expect("tempo validé");
     let bars = tresi_core::convert::narrow(BARS);
