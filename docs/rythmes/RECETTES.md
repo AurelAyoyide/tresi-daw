@@ -14,10 +14,10 @@ Pour les styles bâtis sur un modèle par source : chaque rôle vient d'un modè
 restent ensemble, les deux charlestons aussi ; le kick apporte sa basse, son swing et le micro-placement. Rien n'est
 inventé : tout vient des sources déjà lues du style ; seules les combinaisons sont nouvelles.
 
-Les 18 versions ci-dessous passent les mêmes contrôles automatiques que les autres, mais **aucune n'a été écoutée** :
-les styles sont en bêta. La version d'avant, validée à l'écoute, reste jouable avec son code.
+Les 18 versions ci-dessous passent les mêmes contrôles automatiques que les autres. **Validée à l'écoute : Memphis**
+(`memphis-3`, 2027-01-01). Les 17 autres ne sont pas encore écoutées : leurs styles sont en bêta. La version d'avant, validée à l'écoute, reste jouable avec son code.
 
-| Style | Recette (à écouter) | Version validée |
+| Style | Recette | Version d'avant, validée |
 | --- | --- | --- |
 | jerk | `jerk-3` | `jerk-2` |
 | pluggnb | `pluggnb-3` | `pluggnb-2` |
