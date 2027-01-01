@@ -52,3 +52,8 @@ Love » 114 (les MIDI disent 108 à 115). La version 1 (`phonk-1-…`, moyennes 
 - Les coups exacts des vraies chansons : le spectre confirme le tempo, pas la grille (voix et samples mêlés).
 - La charleston des modèles 2 à 4 des années 90 : écrite en croches, lue dans un seul projet et demi.
 - Rien n'est encore écouté.
+
+## Validation (2027-01-01)
+
+`memphis-2` est validé à l'écoute : l'utilisateur, après avoir comparé avec des « type beats » sur YouTube, le juge
+« très proche, sinon c'est ça ». La phonk sombre (`phonk-2`) reste en bêta.
