@@ -1,0 +1,135 @@
+//! Les recettes : pour certaines versions, la batterie n'est pas une fiche toute faite mais se compose ingrédient par
+//! ingrédient (le socle, le kick, la charleston, chaque petit son, la 808, la fin de phrase), chacun tiré à part sur
+//! la graine. Le moteur connaît ainsi les façons de faire d'un genre et les assemble, au lieu de rejouer des morceaux.
+
+use tresi_core::rng::Rng;
+use tresi_core::weights::pick_index;
+
+use crate::note::TrackKey;
+use crate::settings::Settings;
+use crate::styles::common::stream;
+use crate::world::data::brasil2::off;
+use crate::world::meta::Meta;
+use crate::world::spec::{Bass, Fill, Part};
+
+/// Une façon de faire un ingrédient : son poids au tirage et les pistes qu'elle joue (aucune : l'ingrédient est
+/// absent de la boucle).
+#[derive(Debug)]
+pub struct Choice {
+    /// Poids au tirage.
+    pub weight: u8,
+    /// Les pistes jouées.
+    pub parts: &'static [Part],
+}
+
+/// Une fin de phrase : le remplissage posé sur une piste du socle.
+#[derive(Debug)]
+pub struct Ending {
+    /// Poids au tirage.
+    pub weight: u8,
+    /// La piste remplie.
+    pub key: TrackKey,
+    /// Le remplissage (`Fill::None` : la phrase finit sans).
+    pub fill: Fill,
+}
+
+/// La recette d'une version. Une piste n'appartient qu'à un ingrédient (test).
+#[derive(Debug)]
+pub struct Recipe {
+    /// Les pistes exportées, dans l'ordre, la basse en dernier.
+    pub tracks: &'static [TrackKey],
+    /// Les ingrédients, chacun avec ses façons de faire.
+    pub ingredients: &'static [&'static [Choice]],
+    /// Les lignes de basse et leurs poids.
+    pub basses: &'static [(u8, Bass)],
+    /// Les fins de phrase.
+    pub endings: &'static [Ending],
+}
+
+/// Les recettes : (style, version, recette).
+pub const RECIPES: &[(&str, u32, &Recipe)] = &[];
+
+/// La recette d'une version, s'il y en a une.
+#[must_use]
+pub fn of(meta: &Meta, version: u32) -> Option<&'static Recipe> {
+    let version = version.clamp(1, meta.version());
+    RECIPES
+        .iter()
+        .find(|(id, v, _)| *id == meta.id && *v == version)
+        .map(|(_, _, recipe)| *recipe)
+}
+
+/// Le numéro tiré parmi des poids.
+fn draw(rng: &mut Rng, weights: impl Iterator<Item = u8>) -> usize {
+    let weights: Vec<f64> = weights.map(f64::from).collect();
+    pick_index(rng, &weights).unwrap_or_default()
+}
+
+impl Recipe {
+    /// Les pistes de batterie et la basse d'une boucle, tirées sur sa graine.
+    #[must_use]
+    pub fn compose(&self, settings: &Settings) -> (Vec<Part>, Bass) {
+        let mut rng = stream(settings, 0x57e0);
+        let chosen: Vec<&Part> = self
+            .ingredients
+            .iter()
+            .flat_map(|choices| {
+                let i = draw(&mut rng, choices.iter().map(|c| c.weight));
+                choices.get(i).map_or(&[] as &[Part], |c| c.parts)
+            })
+            .collect();
+        let mut parts: Vec<Part> = self
+            .tracks
+            .iter()
+            .filter(|&&key| key != TrackKey::Bass808)
+            .map(|&key| chosen.iter().find(|p| p.key == key).map_or_else(|| off(key), |&&p| p))
+            .collect();
+        let i = draw(&mut rng, self.basses.iter().map(|(w, _)| *w));
+        let bass = self.basses.get(i).map_or(Bass::None, |(_, bass)| *bass);
+        let i = draw(&mut rng, self.endings.iter().map(|e| e.weight));
+        if let Some(ending) = self.endings.get(i)
+            && let Some(part) = parts.iter_mut().find(|p| p.key == ending.key && p.presence > 0)
+        {
+            part.fill = ending.fill;
+        }
+        (parts, bass)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::RECIPES;
+    use crate::note::TrackKey;
+    use crate::world::World;
+
+    #[test]
+    fn every_recipe_matches_the_spec_of_its_version() {
+        for (id, version, recipe) in RECIPES {
+            let world = (0..World::COUNT).map(World::nth).find(|w| w.meta().id == *id);
+            let meta = world.expect("style des recettes dans la table").meta();
+            assert!(*version <= meta.version(), "{id} : version {version} absente");
+            let spec = meta.spec(*version);
+            assert_eq!(spec.tracks, recipe.tracks, "{id}");
+            assert!(recipe.basses.iter().any(|(_, bass)| *bass == spec.bass), "{id} : basse");
+        }
+    }
+
+    #[test]
+    fn a_track_belongs_to_one_ingredient_only() {
+        for (id, _, recipe) in RECIPES {
+            let mut taken: Vec<TrackKey> = Vec::new();
+            for choices in recipe.ingredients {
+                assert!(choices.iter().any(|c| c.weight > 0), "{id}");
+                let mut own: Vec<TrackKey> = choices.iter().flat_map(|c| c.parts.iter().map(|p| p.key)).collect();
+                own.sort_by_key(|k| recipe.tracks.iter().position(|t| t == k));
+                own.dedup();
+                assert!(own.iter().all(|k| recipe.tracks.contains(k)), "{id} : piste inconnue");
+                assert!(
+                    own.iter().all(|k| !taken.contains(k)),
+                    "{id} : piste dans deux ingrédients"
+                );
+                taken.extend(own);
+            }
+        }
+    }
+}
