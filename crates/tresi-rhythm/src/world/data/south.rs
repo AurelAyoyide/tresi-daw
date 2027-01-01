@@ -79,10 +79,9 @@ pub const HYPHY_META: Meta = Meta {
     label: "West Coast hyphy (Bay Area)",
     family: "rap 2000",
     tempo: bpm(95, 101, 108),
-    specs: &[&HYPHY, &hyphy2::FEDERATION],
-    missing: "version 2 : six modèles, un par morceau (The Federation, E-40, Keak da Sneak, The Pack, Mistah F.A.B.), grille lue dans le son",
+    specs: &[&HYPHY, &hyphy2::FEDERATION, &hyphy2::FEDERATION],
+    missing: "écoute de la recette mélangée (la version d'avant est validée)",
     doc: "docs/rythmes/RAP-2000.md",
-    validated_on: Some("2026-12-29"),
     ..BASE
 };
 
