@@ -74,7 +74,7 @@ pub fn pick(meta: &Meta, settings: &Settings) -> &'static Spec {
 mod tests {
     use super::MODELS;
     use crate::world::World;
-    use crate::world::spec::Spec;
+    use crate::world::spec::{Bass, Spec};
 
     #[test]
     fn models_export_the_tracks_of_their_version() {
@@ -83,8 +83,14 @@ mod tests {
             let meta = world.expect("style des modèles dans la table").meta();
             assert!(*version <= meta.version(), "{id} : version {version} absente");
             let first = meta.spec(*version);
-            let same =
-                |a: &Spec, b: &Spec| a.swing == b.swing && a.parts.iter().zip(b.parts).all(|(x, y)| x.steps == y.steps);
+            let same = |a: &Spec, b: &Spec| {
+                a.swing == b.swing
+                    && a.bass == b.bass
+                    && a.parts
+                        .iter()
+                        .zip(b.parts)
+                        .all(|(x, y)| x.steps == y.steps && x.fill == y.fill)
+            };
             assert!(
                 same(first, list[0]),
                 "{id} : la fiche de la version est le premier modèle"
@@ -98,6 +104,28 @@ mod tests {
                     "{id} : pistes dans l'ordre"
                 );
             }
+        }
+    }
+
+    #[test]
+    fn every_written_bass_is_in_order_and_fits_in_eight_bars() {
+        /// Huit mesures, en sixièmes de double croche.
+        const END: u16 = 8 * 16 * 6;
+        let written: Vec<_> = MODELS
+            .iter()
+            .flat_map(|(id, _, list)| list.iter().map(move |spec| (id, spec.bass)))
+            .filter_map(|(id, bass)| match bass {
+                Bass::Written { notes } => Some((id, notes)),
+                _ => None,
+            })
+            .collect();
+        assert!(!written.is_empty());
+        for (id, notes) in written {
+            assert!(notes.iter().all(|&(at, len, _)| len > 0 && at + len <= END), "{id}");
+            assert!(
+                notes.windows(2).all(|n| n[0].0 + n[0].1 <= n[1].0),
+                "{id} : notes qui se chevauchent"
+            );
         }
     }
 }
