@@ -78,11 +78,15 @@ pub const MEMPHIS90_META: Meta = Meta {
     family: "trap",
     tempo: bpm(130, 144, 160),
     feel: Feel::HalfTime,
-    specs: &[&FROM_SCRATCH, &super::memphis2::FROM_SCRATCH],
-    missing: "chansons d'époque mesurées au spectre, pas lues coup par coup",
+    specs: &[
+        &FROM_SCRATCH,
+        &super::memphis2::FROM_SCRATCH,
+        &super::memphis2::FROM_SCRATCH,
+    ],
+    missing: "écoute de la recette mélangée (la version d'avant est validée)",
     doc: "docs/rythmes/MEMPHIS.md",
     bass_name: "808",
-    validated_on: Some("2027-01-01"),
+    validated_on: None,
 };
 
 #[cfg(test)]
