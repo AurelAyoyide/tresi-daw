@@ -23,6 +23,7 @@ pub const MIXED: &[(&str, u32)] = &[
     ("westcoast", 3),
     ("ratchet", 3),
     ("newwest", 3),
+    ("rnbwest", 2),
 ];
 
 /// Les pistes qui viennent de la même source : elles se répondent (clap et caisse claire) ou s'étouffent (les deux
