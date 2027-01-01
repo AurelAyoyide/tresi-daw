@@ -60,9 +60,9 @@ const TAMBORZAO: Spec = Spec {
 /// Le funk carioca (Rio de Janeiro).
 pub const TAMBORZAO_META: Meta = Meta {
     id: "funkcarioca",
-    missing: "écoute de la recette mélangée (la version d'avant est validée)",
     label: "funk carioca (tamborzão)",
     specs: &[&TAMBORZAO, &brasil2::TAMBORZINHO, &brasil2::TAMBORZINHO],
+    validated_on: Some("2027-01-02"),
     ..BASE
 };
 
