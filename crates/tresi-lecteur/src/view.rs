@@ -3,6 +3,7 @@
 use eframe::egui::{self, Color32, CornerRadius, Key, Panel, RichText, ScrollArea, Sense, Slider, Ui, Vec2};
 
 use crate::app::App;
+use crate::loops;
 use crate::song::Song;
 
 /// La largeur du nom du son d'une piste, et d'une flèche qui le change.
@@ -42,17 +43,42 @@ impl App {
             return;
         };
         ui.small(dir.display().to_string());
-        let mut chosen = None;
-        ScrollArea::vertical().show(ui, |ui| {
-            for (i, name) in self.loops.iter().enumerate() {
-                if ui.selectable_label(self.current == Some(i), name).clicked() {
-                    chosen = Some(i);
-                }
-            }
-        });
+        let chosen = ScrollArea::vertical().show(ui, |ui| self.groups(ui)).inner;
         if let Some(i) = chosen {
             self.open(i);
         }
+    }
+
+    /// La liste des boucles, un volet par dossier de style ; rend celle qu'on vient de cliquer.
+    fn groups(&self, ui: &mut Ui) -> Option<usize> {
+        let mut chosen = None;
+        let mut start = 0;
+        for group in self.loops.chunk_by(|a, b| loops::style(a) == loops::style(b)) {
+            let style = loops::style(&group[0]);
+            let clicked = if style.is_empty() {
+                self.rows(ui, start, group)
+            } else {
+                egui::CollapsingHeader::new(format!("{style} ({})", group.len()))
+                    .id_salt(style)
+                    .show(ui, |ui| self.rows(ui, start, group))
+                    .body_returned
+                    .flatten()
+            };
+            chosen = chosen.or(clicked);
+            start += group.len();
+        }
+        chosen
+    }
+
+    fn rows(&self, ui: &mut Ui, start: usize, group: &[String]) -> Option<usize> {
+        let mut chosen = None;
+        for (i, name) in (start..).zip(group) {
+            let short = name.rsplit('/').next().unwrap_or(name);
+            if ui.selectable_label(self.current == Some(i), short).clicked() {
+                chosen = Some(i);
+            }
+        }
+        chosen
     }
 
     fn sequencer(&mut self, ui: &mut Ui) {
