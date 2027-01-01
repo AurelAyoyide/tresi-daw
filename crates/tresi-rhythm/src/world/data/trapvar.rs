@@ -48,12 +48,12 @@ const JERK: Spec = Spec {
 
 pub const JERK_META: Meta = Meta {
     id: "jerk",
-    missing: "écoute de la recette mélangée (la version d'avant est validée)",
     label: "jerk",
     tempo: bpm(130, 150, 155),
     feel: Feel::Normal,
     specs: &[&JERK, &super::jerk2::LEGION, &super::jerk2::LEGION],
     doc: "docs/rythmes/JERK.md",
+    validated_on: Some("2027-01-01"),
     ..BASE
 };
 
