@@ -14,11 +14,11 @@ Pour les styles bâtis sur un modèle par source : chaque rôle vient d'un modè
 restent ensemble, les deux charlestons aussi ; le kick apporte sa basse, son swing et le micro-placement. Rien n'est
 inventé : tout vient des sources déjà lues du style ; seules les combinaisons sont nouvelles.
 
-Les 18 versions ci-dessous passent les mêmes contrôles automatiques que les autres. **Validées à l'écoute le 2027-01-01 : Memphis
-(`memphis-3`), phonk sombre (`phonk-3`), jerk (`jerk-3`), pluggnb (`pluggnb-3`), phonk brésilien (`brphonk-4`), Neptunes (`neptunes-5`), 2000s swag (`swag-4`), West Coast d'aujourd'hui (`westcoast-3`), West Coast club (`ratchet-3`), West Coast trap (`newwest-3`), R&B West Coast (`rnbwest-2`), jersey club (`jerseyclub-4`), jersey drill (`jerseydrill-4`), funk carioca (`funkcarioca-3`), funk 150 (`funkcent-3`), mandelão, automotivo (`mandelao-3`), brega funk (`bregafunk-3`), West Coast hyphy (`hyphy-3`).** Les 0 autres ne sont pas encore écoutées : leurs styles sont en bêta. La version d'avant, validée à l'écoute, reste jouable avec son code.
+Les 18 versions ci-dessous passent les mêmes contrôles automatiques que les autres. **Validées à l'écoute les 2027-01-01 et 02 : Memphis
+(`memphis-3`), phonk sombre (`phonk-3`), jerk (`jerk-3`), pluggnb (`pluggnb-3`), phonk brésilien (`brphonk-4`), Neptunes (`neptunes-5`), 2000s swag (`swag-4`), West Coast d'aujourd'hui (`westcoast-3`), West Coast club (`ratchet-3`), West Coast trap (`newwest-3`), R&B West Coast (`rnbwest-2`), jersey club (`jerseyclub-4`), jersey drill (`jerseydrill-4`), funk carioca (`funkcarioca-3`), funk 150 (`funkcent-3`), mandelão, automotivo (`mandelao-3`), brega funk (`bregafunk-3`), West Coast hyphy (`hyphy-3`).** La version d'avant de chacune reste jouable avec son code.
 
-Le drift phonk (`driftphonk-3`, mélange de `driftphonk-2`) n'avait jamais été validé : sa recette est à écouter aussi,
-mais le défaut entendu le 2026-12-31 (une boucle sonne West Coast) peut rester.
+Le drift phonk (`driftphonk-3`, mélange de `driftphonk-2`) n'a jamais été validé : sa recette, écoutée le 2027-01-02,
+n'est pas bonne non plus ; il reste à retravailler avec de nouvelles sources.
 
 | Style | Recette | Version d'avant, validée |
 | --- | --- | --- |
