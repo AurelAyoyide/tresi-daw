@@ -93,7 +93,8 @@ pub const JDRILL_META: Meta = Meta {
     tempo: bpm(124, 145, 150),
     feel: Feel::HalfTime,
     specs: &[&JDRILL, &jersey2::JAYJERSEY, &jersey2::JAYJERSEY, &jersey2::JAYJERSEY],
-    missing: "écoute de la recette mélangée (la version d'avant est validée)",
+    missing: "version 3 : quatre modèles des tutos de Jay Cactus (partie jersey, partie drill, Bandmanrill, Sdot), 808 qui glisse, six tempos mesurés (124 à 145) ; validé à l'écoute le 2026-12-29",
+    validated_on: Some("2027-01-02"),
     ..BASE
 };
 
