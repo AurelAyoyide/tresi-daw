@@ -174,13 +174,14 @@ pub const WESTCOAST_META: Meta = Meta {
     id: "westcoast",
     label: "West Coast d'aujourd'hui (Shoreline Mafia, Fenix Flexin, Larry June)",
     tempo: bpm(88, 98, 120),
-    missing: "écoute de la recette mélangée (la version d'avant est validée)",
+    missing: "validée le 2026-12-29 (version 2, quatre modèles d'après les morceaux et les tutos) ; aimée à l'écoute ; sons à faire",
     specs: &[
         &WESTCOAST,
         &crate::world::data::westcoast_models::BANDS,
         &crate::world::data::westcoast_models::BANDS,
     ],
     bass_name: "808",
+    validated_on: Some("2027-01-02"),
     ..BASE
 };
 
