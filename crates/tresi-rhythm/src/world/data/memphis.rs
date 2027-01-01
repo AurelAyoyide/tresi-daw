@@ -91,10 +91,10 @@ pub const MEMPHIS90_META: Meta = Meta {
     tempo: bpm(130, 144, 160),
     feel: Feel::HalfTime,
     specs: &[&FROM_SCRATCH, &super::memphis2::FROM_SCRATCH],
-    missing: "écoute de l'utilisateur ; chansons d'époque mesurées au spectre, pas lues coup par coup",
+    missing: "chansons d'époque mesurées au spectre, pas lues coup par coup",
     doc: "docs/rythmes/MEMPHIS.md",
     bass_name: "808",
-    validated_on: None,
+    validated_on: Some("2027-01-01"),
 };
 
 #[cfg(test)]
