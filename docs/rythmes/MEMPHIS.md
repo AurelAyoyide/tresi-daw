@@ -56,4 +56,5 @@ Love » 114 (les MIDI disent 108 à 115). La version 1 (`phonk-1-…`, moyennes 
 ## Validation (2027-01-01)
 
 `memphis-2` est validé à l'écoute : l'utilisateur, après avoir comparé avec des « type beats » sur YouTube, le juge
-« très proche, sinon c'est ça ». La phonk sombre (`phonk-2`) reste en bêta.
+« très proche, sinon c'est ça ». La phonk sombre (`phonk-2`) est validée le même jour sur décision de l'utilisateur, sans nouvelle écoute (la
+première « sonnait trap » et il dit ne pas connaître le genre) : à corriger sur les retours des utilisateurs.

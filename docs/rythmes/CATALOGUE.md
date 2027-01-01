@@ -28,7 +28,7 @@ Légende de l'état : ✅ validé à l'écoute · 🟡 bêta (fait ou sources en
 | 5 | Jerk (le jerk récent, 2023-2026) | États-Unis, Royaume-Uni | LEGION « JERK » (8), JayStacks « HOODTRAP JERK », album « Rebel » (262), 2 tutos (v2, `JERK.md`) | ✅ validé le 2026-12-31 (`jerk-2`, sept modèles, 150 BPM) ; ma note 85 |
 | 6 | Pluggnb | États-Unis | 4 tutos lus (yngkane, silo/vvsmalibu…, v2, `PLUGGNB.md`) ; Fxel « 90s Pluggnb » (9), mayze (accords), Smash29k (99) | ✅ validé le 2026-12-31 (`pluggnb-2`, six modèles, 140 BPM) ; ma note 85 |
 | 7 | Plugg | États-Unis | Smash29k (probable) | 🟡 à confirmer |
-| 8 | Phonk sombre (de Memphis, son `$uicideboy$`) | États-Unis | 3 MIDI du kit `raw-phonk`, 2 tutos, 4 instrumentales mesurées (`MEMPHIS.md`) | 🟡 `phonk-2`, sonnait trap à la première écoute |
+| 8 | Phonk sombre (de Memphis, son `$uicideboy$`) | États-Unis | 3 MIDI du kit `raw-phonk`, 2 tutos, 4 instrumentales mesurées (`MEMPHIS.md`) | ✅ |
 | 9 | Drift phonk (cloche, 808) | Russie, monde | 3 morceaux mesurés (Kordhell, Interworld), voir `PHONK-BRESILIEN.md` | 🟡 `driftphonk-2`, PAS FINI (ma note 65) |
 | 10 | Rap UK underground (cloud, trap, jerk) | Royaume-Uni | album « Rebel » d'EsDeeKid (262) | 🟡 |
 | 11 | Trap mélodique | États-Unis | Billboard (par titre) | 🟡 contrôle |
@@ -329,8 +329,8 @@ taper, et distinct du simple « stomp », le bruit de pas qu'on pose ailleurs co
   Mais les autres sont des cousins de ceux-ci (une langue ou une scène de plus, le même rythme).
 - **Environ 20 moteurs** de batterie électronique (3 qui existent, 14 nouveaux de B1 à B14, plus 3 qui pourraient
   devenir des moteurs à part : dembow dominicain, hardstyle, footwork), et **environ 10 moteurs de groupe** (partie C).
-- Fait (au 2027-01-01) : **48 lignes sur 151** validées (certaines lignes en couvrent plusieurs : 4 reggaeton, 4
-  dancehall), 72 en bêta (dont la plupart écrits PAS FINIS dans le moteur commun, ci-dessous), 32 sans rien (surtout la
+- Fait (au 2027-01-01) : **49 lignes sur 151** validées (certaines lignes en couvrent plusieurs : 4 reggaeton, 4
+  dancehall), 71 en bêta (dont la plupart écrits PAS FINIS dans le moteur commun, ci-dessous), 32 sans rien (surtout la
   pop, le rock et les musiques de groupe).
 
 ## Où en est chaque style (nuit du 26 décembre 2026)
