@@ -61,7 +61,8 @@ pub const JERSEY_META: Meta = Meta {
     label: "jersey club",
     tempo: bpm(125, 140, 165),
     specs: &[&JERSEY, &jersey2::COLDFISH, &jersey2::COLDFISH, &jersey2::COLDFISH],
-    missing: "écoute de la recette mélangée (la version d'avant est validée)",
+    missing: "version 3 : quatre modèles (tutos ColdF1sh, Jay Cactus, Native Instruments ; Lay Bankz lu dans le son), kick du jersey à chaque mesure, tempos mesurés ; validé à l'écoute le 2026-12-29",
+    validated_on: Some("2027-01-02"),
     ..BASE
 };
 
@@ -92,7 +93,8 @@ pub const JDRILL_META: Meta = Meta {
     tempo: bpm(124, 145, 150),
     feel: Feel::HalfTime,
     specs: &[&JDRILL, &jersey2::JAYJERSEY, &jersey2::JAYJERSEY, &jersey2::JAYJERSEY],
-    missing: "écoute de la recette mélangée (la version d'avant est validée)",
+    missing: "version 3 : quatre modèles des tutos de Jay Cactus (partie jersey, partie drill, Bandmanrill, Sdot), 808 qui glisse, six tempos mesurés (124 à 145) ; validé à l'écoute le 2026-12-29",
+    validated_on: Some("2027-01-02"),
     ..BASE
 };
 

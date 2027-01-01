@@ -74,7 +74,8 @@ pub const NEPTUNES_META: Meta = Meta {
         &crate::world::data::neptunes_models::GRINDIN,
         &crate::world::data::neptunes_models::GRINDIN,
     ],
-    missing: "écoute de la recette mélangée (la version d'avant est validée)",
+    missing: "validée le 2026-12-29 (version 4, sept modèles d'après les morceaux) ; l'utilisateur a laissé trancher, sur la foi des sources ; sons à faire",
+    validated_on: Some("2027-01-02"),
     ..BASE
 };
 
@@ -100,7 +101,7 @@ pub const SWAG_META: Meta = Meta {
     id: "swag",
     label: "2000s swag (son prodbycircus, Lil Tecca : stabs, shakers qui rebondissent, 90-110 BPM)",
     tempo: bpm(68, 104, 112),
-    missing: "écoute de la recette mélangée (la version d'avant est validée)",
+    missing: "batterie validée le 2026-12-29 (version 3, six modèles d'après les tutos prodbycircus), sur la foi des sources ; mélodies à écouter ; sons à faire",
     specs: &[
         &SWAG,
         &crate::world::data::swag_models::CRANK,
@@ -108,6 +109,7 @@ pub const SWAG_META: Meta = Meta {
         &crate::world::data::swag3_models::CIRCUS,
     ],
     bass_name: "808",
+    validated_on: Some("2027-01-02"),
     ..BASE
 };
 
@@ -172,13 +174,14 @@ pub const WESTCOAST_META: Meta = Meta {
     id: "westcoast",
     label: "West Coast d'aujourd'hui (Shoreline Mafia, Fenix Flexin, Larry June)",
     tempo: bpm(88, 98, 120),
-    missing: "écoute de la recette mélangée (la version d'avant est validée)",
+    missing: "validée le 2026-12-29 (version 2, quatre modèles d'après les morceaux et les tutos) ; aimée à l'écoute ; sons à faire",
     specs: &[
         &WESTCOAST,
         &crate::world::data::westcoast_models::BANDS,
         &crate::world::data::westcoast_models::BANDS,
     ],
     bass_name: "808",
+    validated_on: Some("2027-01-02"),
     ..BASE
 };
 

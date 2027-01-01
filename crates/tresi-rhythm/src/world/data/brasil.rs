@@ -60,9 +60,9 @@ const TAMBORZAO: Spec = Spec {
 /// Le funk carioca (Rio de Janeiro).
 pub const TAMBORZAO_META: Meta = Meta {
     id: "funkcarioca",
-    missing: "écoute de la recette mélangée (la version d'avant est validée)",
     label: "funk carioca (tamborzão)",
     specs: &[&TAMBORZAO, &brasil2::TAMBORZINHO, &brasil2::TAMBORZINHO],
+    validated_on: Some("2027-01-02"),
     ..BASE
 };
 
@@ -86,10 +86,10 @@ const FUNK150: Spec = Spec {
 /// Le funk 150 BPM (Rio).
 pub const FUNK150_META: Meta = Meta {
     id: "funkcent",
-    missing: "écoute de la recette mélangée (la version d'avant est validée)",
     label: "funk 150",
     tempo: bpm(145, 150, 155),
     specs: &[&FUNK150, &brasil2::GAIOLA, &brasil2::GAIOLA],
+    validated_on: Some("2027-01-02"),
     ..BASE
 };
 
@@ -112,10 +112,10 @@ const MANDELAO: Spec = Spec {
 /// Le funk mandelão et l'automotivo (São Paulo).
 pub const MANDELAO_META: Meta = Meta {
     id: "mandelao",
-    missing: "écoute de la recette mélangée (la version d'avant est validée)",
     label: "mandelão, automotivo",
     tempo: bpm(125, 130, 140),
     specs: &[&MANDELAO, &mandelao2::MILTIM, &mandelao2::MILTIM],
+    validated_on: Some("2027-01-02"),
     ..BASE
 };
 
@@ -138,9 +138,9 @@ const BREGA: Spec = Spec {
 /// Le brega funk (Recife) ; la version 2 vient de neuf sources mesurées (`brega2`).
 pub const BREGA_META: Meta = Meta {
     id: "bregafunk",
-    missing: "écoute de la recette mélangée (la version d'avant est validée)",
     label: "brega funk",
     tempo: bpm(160, 170, 188),
     specs: &[&BREGA, &brega2::TUTO, &brega2::TUTO],
+    validated_on: Some("2027-01-02"),
     ..BASE
 };

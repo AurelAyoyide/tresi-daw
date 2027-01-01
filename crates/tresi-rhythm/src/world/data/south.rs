@@ -80,8 +80,9 @@ pub const HYPHY_META: Meta = Meta {
     family: "rap 2000",
     tempo: bpm(95, 101, 108),
     specs: &[&HYPHY, &hyphy2::FEDERATION, &hyphy2::FEDERATION],
-    missing: "écoute de la recette mélangée (la version d'avant est validée)",
+    missing: "version 2 : six modèles, un par morceau (The Federation, E-40, Keak da Sneak, The Pack, Mistah F.A.B.), grille lue dans le son",
     doc: "docs/rythmes/RAP-2000.md",
+    validated_on: Some("2027-01-02"),
     ..BASE
 };
 

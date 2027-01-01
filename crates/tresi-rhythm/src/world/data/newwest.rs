@@ -140,8 +140,8 @@ pub const NEWWEST_META: Meta = Meta {
     tempo: bpm(68, 93, 100),
     feel: Feel::Normal,
     specs: &[&GTA, &newwest2::GTA2, &newwest2::GTA2],
-    missing: "écoute de la recette mélangée (la version d'avant est validée)",
+    missing: "version 2 : douze modèles (six morceaux de `PayGotti`, cinq type beats, le tuto `IIInfinite`) ; « DnD » illisible sous la voix",
     doc: "docs/rythmes/RAP-2000.md",
     bass_name: "808",
-    validated_on: None,
+    validated_on: Some("2027-01-02"),
 };

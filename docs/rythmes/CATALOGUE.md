@@ -15,8 +15,8 @@ aucune source en main, à apprendre sur des vidéos longues de producteurs.
 
 Légende de l'état : ✅ validé à l'écoute · 🟡 bêta (fait ou sources en main, pas encore validé à l'écoute) · ⬜ aucune source
 
-Depuis le 2027-01-01, la dernière version de 15 styles est une recette pas encore écoutée (`RECETTES.md`) : leur ✅
-vaut pour la version d'avant.
+Les recettes mélangées des styles déjà validés ont été écoutées et validées (`RECETTES.md`). Le drift phonk reste
+en bêta.
 
 ## A. Moteurs qui existent déjà
 
