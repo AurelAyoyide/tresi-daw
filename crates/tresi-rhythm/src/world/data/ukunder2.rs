@@ -16,6 +16,7 @@ pub const REBEL_META: Meta = Meta {
     tempo: bpm(135, 140, 195),
     specs: &[&trapvar::REBEL, &CALI, &ukunder3::CALI, &ukunder4::BASE],
     doc: "docs/rythmes/UK-UNDERGROUND.md",
+    validated_on: Some("2027-01-01"),
     ..trapvar::BASE
 };
 
