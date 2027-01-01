@@ -119,7 +119,10 @@ mod tests {
                 _ => None,
             })
             .collect();
-        assert!(!written.is_empty());
+        assert!(
+            written.len() >= 11,
+            "les onze morceaux de « Rebel » ont une basse écrite"
+        );
         for (id, notes) in written {
             assert!(notes.iter().all(|&(at, len, _)| len > 0 && at + len <= END), "{id}");
             assert!(
