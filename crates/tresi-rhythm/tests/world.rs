@@ -1,9 +1,6 @@
 //! Les styles du catalogue (`src/world`) : chaque fiche se joue sans erreur d'oreille connue, toujours pareil, avec
 //! les pistes qu'elle déclare, et aucune mesure ne se répète note pour note sur toute la boucle.
 
-mod common;
-
-use common::{PRAGUE_ROLLS, TWO_BAR_SONGS};
 use tresi_rhythm::critic::issues;
 use tresi_rhythm::world::spec::Bass;
 use tresi_rhythm::{Maturity, Rhythm, Style, TrackKey, generate, parse_code, rhythm_midi};
@@ -30,8 +27,7 @@ fn loop_of(style: Style, seed: u64, energy: u32) -> Rhythm {
 
 /// Les styles validés à l'écoute : le bouyon, le shatta, les dancehalls, la famille dembow et la famille afro (sauf le
 /// zouglou et l'azonto).
-const VALIDATED: [&str; 50] = [
-    "ukunder",
+const VALIDATED: [&str; 49] = [
     "bouyon",
     "jerk",
     "pluggnb",
@@ -112,11 +108,7 @@ fn every_loop_has_the_declared_tracks_and_no_known_mistake() {
             let keys: Vec<TrackKey> = r.tracks.iter().map(|(k, _)| *k).collect();
             assert_eq!(keys, style.tracks(style.version()), "{}", style.id());
             let c = code(style, seed, energy, style.tempo().default);
-            // Le rap UK underground rejoue de vrais morceaux (voir `common.rs`).
-            let as_recorded =
-                |i: &String| style.id() == "ukunder" && [PRAGUE_ROLLS, TWO_BAR_SONGS].iter().any(|m| i.starts_with(m));
-            let found: Vec<String> = issues(&r).into_iter().filter(|i| !as_recorded(i)).collect();
-            assert_eq!(found, Vec::<String>::new(), "{c}");
+            assert_eq!(issues(&r), Vec::<String>::new(), "{c}");
         }
     }
 }
