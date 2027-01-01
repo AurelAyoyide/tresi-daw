@@ -6,7 +6,7 @@
 //! - 165 à 174 BPM (170 dans six sources sur neuf, « Me Separei » à 187), toutes les frappes sur les croches ;
 //! - le kick sur 0 et 8 de chaque mesure (les temps d'un 85 BPM), une montée 10-12-14 ou un 14 en fin de cellule ;
 //! - la caisse en deux familles : « 6 et 12 » (tuto `MaxPlay`, boucle de batteur, « Tome Empurradão », « Me
-//!   Separei », deux bases) ou « 4 et 8 » (batterie seule, « Tome na Pepeka », « Envolvimento ») ;
+//!   Separei », deux bases) ou « 4 et 8 » (batterie seule, « Tome na Pepeka ») ; « Envolvimento » met la sienne sur 4 et 12 ;
 //! - la bande aiguë suit la caisse : aucune charleston régulière.
 
 use crate::note::TrackKey::{self, Bass808, Clap, Hat, Kick, Snare};
