@@ -144,11 +144,11 @@ const MEMPHIS: Spec = Spec {
 /// Le phonk de Memphis.
 pub const MEMPHIS_META: Meta = Meta {
     id: "phonk",
+    missing: "écoute de la recette mélangée (la version d'avant est validée)",
     label: "phonk sombre",
     tempo: bpm(104, 112, 140),
-    specs: &[&MEMPHIS, &super::phonkus::LULLABY],
+    specs: &[&MEMPHIS, &super::phonkus::LULLABY, &super::phonkus::LULLABY],
     doc: "docs/rythmes/MEMPHIS.md",
-    validated_on: Some("2027-01-01"),
     ..BASE
 };
 
