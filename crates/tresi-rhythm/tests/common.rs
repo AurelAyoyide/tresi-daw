@@ -38,3 +38,9 @@ pub fn text<'a>(line: &'a Value, key: &str) -> &'a str {
         .as_str()
         .unwrap_or_else(|| panic!("champ {key} absent : {line}"))
 }
+
+/// Ce que le rap UK underground garde des morceaux qu'il rejoue et que le contrôleur signale : les dix roulements de
+/// charleston de « Prague » (ce message et aucun autre de la charleston).
+pub const PRAGUE_ROLLS: &str = "hat : 10 roulements en 8 mesures";
+/// Les boucles de deux mesures répétées de bout en bout (« Cali Man »).
+pub const TWO_BAR_SONGS: &str = "les quatre cellules";
