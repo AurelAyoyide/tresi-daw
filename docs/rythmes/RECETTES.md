@@ -54,4 +54,5 @@ mais le défaut entendu le 2026-12-31 (une boucle sonne West Coast) peut rester.
 5. **Dans un mélange** : clap et caisse claire ensemble, les deux charlestons ensemble ; la basse, le swing et le
    micro-placement viennent de la source du kick (un retard venu d'ailleurs sort de la grille) ; retirer au sort
    s'il n'y a plus rien de variable (sinon les huit mesures se répètent).
-6. **Dire ce qui est vérifié et ce qui ne l'est pas.** Les contrôles automatiques ne remplacent pas l'oreille.
+6. Après un « oui » à l'écoute : `python scripts/valider_recette.py <style> <date>`.
+7. **Dire ce qui est vérifié et ce qui ne l'est pas.** Les contrôles automatiques ne remplacent pas l'oreille.

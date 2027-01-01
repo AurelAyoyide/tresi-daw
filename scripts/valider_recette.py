@@ -39,7 +39,8 @@ assert k == 1
 wr(p, s.replace(row, new))
 
 done = [i for i, _ in re.findall(r'\("(\w+)", (\d)\),', rd("crates/tresi-rhythm/src/world/mix.rs"))]
-left = 50 - n
+listed = rd("crates/tresi-rhythm/tests/world.rs")
+left = sum(1 for i in done if i != "driftphonk" and '    "%s",' % i not in listed)
 p = "docs/rythmes/RECETTES.md"; s = rd(p)
 s, k = re.subn(r"\(`(\w+-\d)`\)\.\*\*", lambda m: "(`%s`), %s (`%s`).**" % (m.group(1), label.split(" (")[0], re.search(r'"%s", (\d)' % style, rd("crates/tresi-rhythm/src/world/mix.rs")).expand(style + r"-\1")), s); assert k == 1
 s, k = re.subn(r"Les \d+ autres ne", "Les %d autres ne" % left, s); assert k == 1
