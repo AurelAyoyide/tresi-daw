@@ -77,8 +77,8 @@ pub const RATCHET_META: Meta = Meta {
     tempo: bpm(84, 97, 104),
     feel: Feel::Normal,
     specs: &[&RATCHET, &ratchet2::RACK, &ratchet2::RACK],
-    missing: "écoute de la recette mélangée (la version d'avant est validée)",
+    missing: "version 2 : sept modèles, un par morceau de DJ Mustard, grille lue dans le son",
     doc: "docs/rythmes/RAP-2000.md",
     bass_name: "808",
-    validated_on: None,
+    validated_on: Some("2027-01-02"),
 };
