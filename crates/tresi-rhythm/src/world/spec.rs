@@ -1,7 +1,8 @@
 //! La fiche de batterie d'un style du moteur commun : ses pistes, le poids de chaque pas, ses remplissages, sa basse.
 //!
-//! Une fiche ne recopie aucun motif d'un kit : elle donne, pour chaque double croche d'une cellule de deux mesures, la
-//! part des boucles où le coup joue (une moyenne mesurée ou croisée entre plusieurs guides).
+//! Une fiche donne d'ordinaire, pour chaque double croche d'une cellule de deux mesures, la part des boucles où le
+//! coup joue (une moyenne mesurée ou croisée entre plusieurs guides). Exception : `Fill::Written` et `Bass::Written`
+//! rejouent huit mesures d'un vrai morceau, lues dans le MIDI d'un kit de retranscription (rap UK underground 3).
 
 use crate::note::TrackKey;
 
