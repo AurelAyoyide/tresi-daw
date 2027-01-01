@@ -193,7 +193,6 @@ const BRAZIL: Spec = Spec {
 /// Le phonk brésilien (funk mandelão + phonk).
 pub const BRAZIL_META: Meta = Meta {
     id: "brphonk",
-    missing: "écoute de la recette mélangée (la version d'avant est validée)",
     label: "phonk brésilien",
     tempo: bpm(110, 130, 142),
     feel: Feel::Normal,
@@ -203,6 +202,7 @@ pub const BRAZIL_META: Meta = Meta {
         &super::phonk2::XONADA,
         &super::phonk2::XONADA,
     ],
+    validated_on: Some("2027-01-02"),
     ..BASE
 };
 
