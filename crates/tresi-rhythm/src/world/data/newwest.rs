@@ -139,9 +139,9 @@ pub const NEWWEST_META: Meta = Meta {
     family: "rap 2000",
     tempo: bpm(68, 93, 100),
     feel: Feel::Normal,
-    specs: &[&GTA, &newwest2::GTA2],
-    missing: "version 2 : douze modèles (six morceaux de `PayGotti`, cinq type beats, le tuto `IIInfinite`) ; « DnD » illisible sous la voix",
+    specs: &[&GTA, &newwest2::GTA2, &newwest2::GTA2],
+    missing: "écoute de la recette mélangée (la version d'avant est validée)",
     doc: "docs/rythmes/RAP-2000.md",
     bass_name: "808",
-    validated_on: Some("2026-12-29"),
+    validated_on: None,
 };

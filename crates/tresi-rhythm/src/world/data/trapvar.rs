@@ -48,12 +48,12 @@ const JERK: Spec = Spec {
 
 pub const JERK_META: Meta = Meta {
     id: "jerk",
+    missing: "écoute de la recette mélangée (la version d'avant est validée)",
     label: "jerk",
     tempo: bpm(130, 150, 155),
     feel: Feel::Normal,
-    specs: &[&JERK, &super::jerk2::LEGION],
+    specs: &[&JERK, &super::jerk2::LEGION, &super::jerk2::LEGION],
     doc: "docs/rythmes/JERK.md",
-    validated_on: Some("2026-12-31"),
     ..BASE
 };
 
@@ -79,10 +79,10 @@ const PLUGGNB: Spec = Spec {
 /// Le pluggnb (Atlanta, années 2010-2020).
 pub const PLUGGNB_META: Meta = Meta {
     id: "pluggnb",
+    missing: "écoute de la recette mélangée (la version d'avant est validée)",
     label: "pluggnb",
     tempo: bpm(127, 140, 160),
-    validated_on: Some("2026-12-31"),
-    specs: &[&PLUGGNB, &super::pluggnb2::YNGKANE],
+    specs: &[&PLUGGNB, &super::pluggnb2::YNGKANE, &super::pluggnb2::YNGKANE],
     doc: "docs/rythmes/PLUGGNB.md",
     ..BASE
 };
@@ -144,11 +144,11 @@ const MEMPHIS: Spec = Spec {
 /// Le phonk de Memphis.
 pub const MEMPHIS_META: Meta = Meta {
     id: "phonk",
+    missing: "écoute de la recette mélangée (la version d'avant est validée)",
     label: "phonk sombre",
     tempo: bpm(104, 112, 140),
-    specs: &[&MEMPHIS, &super::phonkus::LULLABY],
+    specs: &[&MEMPHIS, &super::phonkus::LULLABY, &super::phonkus::LULLABY],
     doc: "docs/rythmes/MEMPHIS.md",
-    validated_on: Some("2027-01-01"),
     ..BASE
 };
 
@@ -193,11 +193,16 @@ const BRAZIL: Spec = Spec {
 /// Le phonk brésilien (funk mandelão + phonk).
 pub const BRAZIL_META: Meta = Meta {
     id: "brphonk",
+    missing: "écoute de la recette mélangée (la version d'avant est validée)",
     label: "phonk brésilien",
     tempo: bpm(110, 130, 142),
     feel: Feel::Normal,
-    specs: &[&BRAZIL, &super::phonk2::XONADA, &super::phonk2::XONADA],
-    validated_on: Some("2026-12-31"),
+    specs: &[
+        &BRAZIL,
+        &super::phonk2::XONADA,
+        &super::phonk2::XONADA,
+        &super::phonk2::XONADA,
+    ],
     ..BASE
 };
 

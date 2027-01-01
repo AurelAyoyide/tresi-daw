@@ -137,11 +137,11 @@ pub const RNBWEST_META: Meta = Meta {
     family: "rap 2000",
     tempo: bpm(88, 95, 100),
     feel: Feel::Normal,
-    specs: &[&INFINITE],
-    missing: "chansons mesurées au spectre, pas lues coup par coup",
+    specs: &[&INFINITE, &INFINITE],
+    missing: "écoute de la recette mélangée (la version d'avant est validée)",
     doc: "docs/rythmes/RNB-WESTCOAST.md",
     bass_name: "808",
-    validated_on: Some("2026-12-31"),
+    validated_on: None,
 };
 
 #[cfg(test)]

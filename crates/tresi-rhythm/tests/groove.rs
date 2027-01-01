@@ -1,6 +1,7 @@
 //! La batterie joue le groove commun : celui que la mélodie lira. Si ces tests passent, une mélodie posée sur les
 //! appuis du groove tombe avec la batterie.
 
+use tresi_rhythm::world::{World, mix, model};
 use tresi_rhythm::{Rhythm, Style, TrackKey, generate, parse_code};
 use tresi_session::groove::{Accent, Feel, Swing, Tempo};
 
@@ -43,6 +44,22 @@ fn every_style_tempo_fits_the_groove() {
     }
 }
 
+/// Les swings permis à une version : ceux de ses modèles (une version mélangée garde le swing de la source de son
+/// kick), sinon celui de la fiche.
+fn swings(w: World, version: u32) -> Vec<u32> {
+    let mixed = mix::sources(w.meta(), version);
+    let models = if mixed.is_empty() {
+        model::of(w.meta(), version)
+    } else {
+        mixed
+    };
+    if models.is_empty() {
+        vec![w.meta().spec(version).swing]
+    } else {
+        models.iter().map(|m| m.swing).collect()
+    }
+}
+
 #[test]
 fn the_groove_describes_the_loop() {
     for style in Style::ALL {
@@ -60,12 +77,7 @@ fn the_groove_describes_the_loop() {
                     .nth(1)
                     .and_then(|v| v.parse().ok())
                     .unwrap_or(style.version());
-                let models = tresi_rhythm::world::model::of(w.meta(), version);
-                let swings: Vec<u32> = if models.is_empty() {
-                    vec![w.meta().spec(version).swing]
-                } else {
-                    models.iter().map(|m| m.swing).collect()
-                };
+                let swings = swings(w, version);
                 assert!(
                     swings.contains(&g.swing().percent()),
                     "{code} : le swing de la fiche ou d'un de ses modèles"
