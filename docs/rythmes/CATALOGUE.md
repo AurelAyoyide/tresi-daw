@@ -322,7 +322,7 @@ taper, et distinct du simple « stomp », le bruit de pas qu'on pose ailleurs co
 | 147 | **Glam stomp** : le rythme de « Black Skinhead » (glam rock et rap : Kanye, Travis Scott, Billie Eilish) ; code `glamstomp-` | États-Unis | un tuto (Ellis Lost, 174 k) ; morceaux à mesurer | ⬜ |
 | 148 | **Tektonik** : l'electro dansante française de la fin des années 2000 (la danse de la Tecktonik, l'electro house de l'époque) | France, Belgique | à chercher ; demander à l'utilisateur 2 ou 3 morceaux de référence | ⬜ |
 | 149 | **Logobi** : la danse et le rythme d'Abidjan, cousin du coupé-décalé (ligne 49) et du zouglou (ligne 50) | Côte d'Ivoire | à chercher ; demander à l'utilisateur 2 ou 3 morceaux de référence | ⬜ |
-| 150 | **R&B West Coast** : beat R&B californien d'aujourd'hui (façon Blxst, Kalan.FrFr) ; code `rnbwest-` | États-Unis | tuto `IIInfinite` (avec Lucid Beats), deux autres tutos, instrumentales et chansons mesurées (`RNB-WESTCOAST.md`) | ✅ |
+| 150 | **R&B West Coast** : beat R&B californien d'aujourd'hui (façon Blxst, Kalan.FrFr) ; code `rnbwest-` | États-Unis | tuto `IIInfinite` (avec Lucid Beats), deux autres tutos, instrumentales et chansons mesurées (`RNB-WESTCOAST.md`) | ✅ ; ma note 80 |
 | 151 | **Memphis rap des années 90** (Three 6 Mafia, Tommy Wright III) ; code `memphis-` | États-Unis | 3 projets de tutos, 7 instrumentales mesurées (`MEMPHIS.md`) | ✅ |
 
 ## Le compte
