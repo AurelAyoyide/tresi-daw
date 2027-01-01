@@ -29,6 +29,21 @@ Seules « Wrong Or Right » et « Light Breeze » donnent une grille nette, claq
 
 Instrumentales (tempo et claquement) : `uk7QBs6h4HE`, `UscfMLIZ_d4`, `mmi8rPQ2puI`, `snB2IbmeKJk`.
 
+## Ma note : 80 sur 100 (2027-01-01)
+
+Une estimation, pas une mesure : chaque élément est noté selon la solidité de ses sources.
+
+| Élément | Note | Pourquoi |
+| --- | --- | --- |
+| Clap sur 2 et 4 | 95 | deux projets, quatre instrumentales, deux chansons nettes |
+| Tempo (95) | 90 | un projet et des morceaux de 90 à 100 |
+| Charleston | 80 | lue dans les projets (modèles 1 à 4), au spectre pour les modèles 5 et 6 |
+| Grosse caisse | 75 | lue pour les modèles 1 et 2 ; venue des instrumentales ou du spectre pour les quatre autres |
+| Percussions | 70 | lues pour les modèles 1 à 4, ajoutées pour les modèles 5 et 6 |
+| 808 | 65 | pas reprise des projets : posée sur la grosse caisse |
+
+Pour monter à 85 : lire de nouveaux projets qui montrent la grosse caisse et la 808.
+
 ## Limites
 
 - Le grave des modèles 3 et 4 n'est pas lu dans le tuto : il vient du bas du spectre des instrumentales.
