@@ -1,8 +1,8 @@
-# Le rap UK underground (version 4 en BÊTA)
+# Le rap UK underground (version 4 validée le 2027-01-01)
 
 Code `ukunder-4-…`, 135 à 195 BPM (140 par défaut), famille trap.
 
-## Version 4 : la recette (2027-01-01, pas encore écoutée)
+## Version 4 : la recette (validée à l'écoute le 2027-01-01)
 
 La batterie n'est plus une fiche toute faite : `world/recipe.rs` l'assemble ingrédient par ingrédient, chacun tiré à
 part sur la graine (fiche : `data/ukunder4.rs`). Aucun morceau n'est rejoué.
@@ -22,7 +22,7 @@ le 3 plus un sur le pas 14 des mesures 4 et 8, kick `0, 12 | 2, 10`, caisse clai
 avec roulements) et `dxTHPjtier4` (pakzz, 41 k vues : caisse claire `2, 3, 6, 10, 13`).
 
 Ce qui n'est pas vérifié : les poids sont des jugements tirés de peu de sources, pas des statistiques ; le clap sur le
-3 du tuto `dxTHPjtier4` n'a pas été lu ; rien n'est écouté.
+3 du tuto `dxTHPjtier4` n'a pas été lu.
 
 ## Version 3 : les morceaux rejoués (validée à l'écoute le 2027-01-01)
 
