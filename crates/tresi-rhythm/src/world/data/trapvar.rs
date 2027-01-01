@@ -11,7 +11,7 @@ use crate::world::meta::{Meta, bpm};
 use crate::world::spec::{Bass, Fill, Part, Spec, cell, part, two};
 
 /// Ce que partagent les fiches de la famille.
-const BASE: Meta = Meta {
+pub(super) const BASE: Meta = Meta {
     id: "",
     label: "",
     family: "trap",
@@ -201,7 +201,7 @@ pub const BRAZIL_META: Meta = Meta {
     ..BASE
 };
 
-const REBEL: Spec = Spec {
+pub(super) const REBEL: Spec = Spec {
     tracks: &[Kick, Clap, Hat, OpenHat, Bass808],
     parts: &[
         cell(
@@ -238,13 +238,4 @@ const REBEL: Spec = Spec {
     },
     swing: 50,
     degrees: &[0, 0, -2, 3, 5],
-};
-
-/// Le rap UK underground (`EsDeeKid`, « Rebel »).
-pub const REBEL_META: Meta = Meta {
-    id: "ukunder",
-    label: "rap UK underground",
-    tempo: bpm(135, 145, 155),
-    specs: &[&REBEL],
-    ..BASE
 };
