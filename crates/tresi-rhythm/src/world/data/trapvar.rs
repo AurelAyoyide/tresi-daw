@@ -170,7 +170,7 @@ pub const DRIFT_META: Meta = Meta {
     id: "driftphonk",
     label: "drift phonk",
     tempo: bpm(105, 118, 132),
-    specs: &[&DRIFT, &super::phonk2::MURDER],
+    specs: &[&DRIFT, &super::phonk2::MURDER, &super::phonk2::MURDER],
     ..BASE
 };
 
