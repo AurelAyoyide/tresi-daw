@@ -8,18 +8,12 @@ use tresi_session::groove::Feel;
 
 use crate::note::TrackKey::{self, Bass808, Clap, Cowbell, Hat, Kick};
 use crate::world::data::brasil2::{kick, light, off, same};
-use crate::world::data::grid::{EIGHTHS, LOUD, MID, SOFT, at, plus};
+use crate::world::data::grid::{CLAP_ON_THREE, EIGHTHS, MID, SOFT, at, plus};
 use crate::world::meta::{Meta, bpm};
 use crate::world::spec::{Bass, Fill, Part, Spec, cell, two};
 
 /// Les pistes du style.
 const TRACKS: &[TrackKey] = &[Kick, Clap, Hat, Cowbell, Bass808];
-
-/// Le clap sur le 3 de chaque mesure.
-const CLAP: Part = Part {
-    vary: 0,
-    ..cell(Clap, same(at(&[8], 100)), LOUD, MID)
-};
 
 /// La charleston de deux mesures, avec des rafales en fin de phrase.
 const fn hats(steps: [u8; 32]) -> Part {
@@ -51,7 +45,7 @@ const BELL: Part = light(Cowbell, two(at(&[0, 6, 12], 100), at(&[2, 8], 100)), 1
 /// dans le piano roll.
 const FROM_SCRATCH: Spec = model(&[
     kick(two(at(&[0, 12, 14], 100), at(&[2, 6, 12], 100))),
-    CLAP,
+    CLAP_ON_THREE,
     hats(two(plus(EIGHTHS, &[13], 80), plus(EIGHTHS, &[3], 80))),
     off(Cowbell),
 ]);
@@ -59,7 +53,7 @@ const FROM_SCRATCH: Spec = model(&[
 /// « Making a Three 6 Mafia Type Beat » (`SmgGO_wgh6I`, 50 k, 74 BPM compté droit) : grosse caisse lue dans le rack.
 const THREE_SIX: Spec = model(&[
     kick(two(at(&[0, 6], 100), at(&[2, 6], 100))),
-    CLAP,
+    CLAP_ON_THREE,
     hats(same(EIGHTHS)),
     off(Cowbell),
 ]);
@@ -67,7 +61,7 @@ const THREE_SIX: Spec = model(&[
 /// « Making a Memphis Rap Beat in 31 Seconds » (`m6lXfuxrU6E`, 417 k, 69 BPM compté droit), première moitié.
 const BELL_A: Spec = model(&[
     kick(two(at(&[0, 4, 14], 100), at(&[6, 10, 14], 100))),
-    CLAP,
+    CLAP_ON_THREE,
     hats(same(EIGHTHS)),
     BELL,
 ]);
@@ -75,7 +69,7 @@ const BELL_A: Spec = model(&[
 /// Le même projet, seconde moitié.
 const BELL_B: Spec = model(&[
     kick(two(at(&[0, 4, 6, 14], 100), at(&[2, 4, 14], 100))),
-    CLAP,
+    CLAP_ON_THREE,
     hats(same(EIGHTHS)),
     BELL,
 ]);

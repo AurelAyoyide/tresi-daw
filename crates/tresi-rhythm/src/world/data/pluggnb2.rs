@@ -7,17 +7,11 @@
 
 use crate::note::TrackKey::{self, Bass808, Clap, Hat, Kick, Perc, Snare};
 use crate::world::data::brasil2::{kick, light, off, same};
-use crate::world::data::grid::{EIGHTHS, LOUD, MID, SOFT, at, plus};
+use crate::world::data::grid::{CLAP_ON_THREE, EIGHTHS, MID, SOFT, at, plus};
 use crate::world::spec::{Bass, Fill, Part, Spec, cell, two};
 
 /// Les pistes de la version 2.
 const TRACKS: &[TrackKey] = &[Kick, Clap, Snare, Hat, Perc, Bass808];
-
-/// Le clap sur le 3 de chaque mesure.
-const CLAP: Part = Part {
-    vary: 0,
-    ..cell(Clap, same(at(&[8], 100)), LOUD, MID)
-};
 
 /// La charleston de deux mesures d'une source.
 const fn hats(steps: [u8; 32]) -> Part {
@@ -41,7 +35,7 @@ const fn model(parts: &'static [Part]) -> Spec {
 /// Tuto `TchdStkuQ-U` (yngkane, 140 BPM) : charleston trouée avec roulements, percussion rare.
 pub const YNGKANE: Spec = model(&[
     kick(two(at(&[0, 6], 100), plus(at(&[4], 100), &[14], 40))),
-    CLAP,
+    CLAP_ON_THREE,
     light(Snare, two(at(&[14, 15], 80), at(&[0, 2], 80)), 75),
     Part {
         fill: Fill::Rolls {
@@ -56,7 +50,7 @@ pub const YNGKANE: Spec = model(&[
 /// Tuto `dg4pX7DXriA` (127 BPM) : charleston en rafales de doubles, percussions serrées.
 const EZZIE: Spec = model(&[
     kick(two(plus(at(&[0, 12], 100), &[6], 70), at(&[6, 10], 100))),
-    CLAP,
+    CLAP_ON_THREE,
     light(Snare, two(at(&[10], 90), at(&[0, 2, 10, 12, 14], 70)), 65),
     hats(two(
         at(&[0, 1, 2, 3, 4, 5, 14, 15], 100),
@@ -68,7 +62,7 @@ const EZZIE: Spec = model(&[
 /// Tuto `P9WebwabzEY` (style silo et vvsmalibu, 145 BPM), mesures 1 et 2.
 const SILO: Spec = model(&[
     kick(two(plus(at(&[0], 100), &[12], 35), at(&[4, 10], 100))),
-    CLAP,
+    CLAP_ON_THREE,
     light(Snare, two(at(&[10, 12], 90), at(&[2, 6, 10, 12], 80)), 85),
     hats(two(at(&[0, 4, 6, 10, 12, 14], 100), at(&[2, 4, 6, 10, 12, 14], 100))),
     off(Perc),
@@ -77,7 +71,7 @@ const SILO: Spec = model(&[
 /// Le même projet, mesures 3 et 4.
 const SILO_B: Spec = model(&[
     kick(two(plus(at(&[0], 100), &[12], 70), plus(at(&[10], 100), &[6], 60))),
-    CLAP,
+    CLAP_ON_THREE,
     light(Snare, two(at(&[10, 12], 90), at(&[2, 6], 90)), 85),
     hats(two(at(&[0, 2, 4, 6, 10, 12], 100), at(&[2, 4, 6, 10, 14], 100))),
     off(Perc),
@@ -86,7 +80,7 @@ const SILO_B: Spec = model(&[
 /// Tuto `adXk-7UdVOs` (140 BPM) : charleston en croches, rim sur 2 et 10.
 const ADXK: Spec = model(&[
     kick(two(plus(at(&[0, 12], 100), &[10], 60), at(&[4, 14], 100))),
-    CLAP,
+    CLAP_ON_THREE,
     off(Snare),
     hats(same(EIGHTHS)),
     light(Perc, two(at(&[2, 10], 100), at(&[14], 100)), 90),
@@ -95,7 +89,7 @@ const ADXK: Spec = model(&[
 /// Le même projet, mesures 3 et 4.
 const ADXK_B: Spec = model(&[
     kick(two(at(&[0, 8], 100), plus(at(&[4, 10], 100), &[14], 55))),
-    CLAP,
+    CLAP_ON_THREE,
     off(Snare),
     hats(same(EIGHTHS)),
     light(Perc, two(at(&[2, 10], 100), at(&[6], 100)), 90),
