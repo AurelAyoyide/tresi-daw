@@ -15,7 +15,7 @@ restent ensemble, les deux charlestons aussi ; le kick apporte sa basse, son swi
 inventé : tout vient des sources déjà lues du style ; seules les combinaisons sont nouvelles.
 
 Les 18 versions ci-dessous passent les mêmes contrôles automatiques que les autres. **Validées à l'écoute le 2027-01-01 : Memphis
-(`memphis-3`), phonk sombre (`phonk-3`), jerk (`jerk-3`), pluggnb (`pluggnb-3`), phonk brésilien (`brphonk-4`), Neptunes (`neptunes-5`), 2000s swag (`swag-4`), West Coast d'aujourd'hui (`westcoast-3`), West Coast club (`ratchet-3`), West Coast trap (`newwest-3`), R&B West Coast (`rnbwest-2`), jersey club (`jerseyclub-4`), jersey drill (`jerseydrill-4`), funk carioca (`funkcarioca-3`), funk 150 (`funkcent-3`), mandelão, automotivo (`mandelao-3`).** Les 2 autres ne sont pas encore écoutées : leurs styles sont en bêta. La version d'avant, validée à l'écoute, reste jouable avec son code.
+(`memphis-3`), phonk sombre (`phonk-3`), jerk (`jerk-3`), pluggnb (`pluggnb-3`), phonk brésilien (`brphonk-4`), Neptunes (`neptunes-5`), 2000s swag (`swag-4`), West Coast d'aujourd'hui (`westcoast-3`), West Coast club (`ratchet-3`), West Coast trap (`newwest-3`), R&B West Coast (`rnbwest-2`), jersey club (`jerseyclub-4`), jersey drill (`jerseydrill-4`), funk carioca (`funkcarioca-3`), funk 150 (`funkcent-3`), mandelão, automotivo (`mandelao-3`), brega funk (`bregafunk-3`).** Les 1 autres ne sont pas encore écoutées : leurs styles sont en bêta. La version d'avant, validée à l'écoute, reste jouable avec son code.
 
 Le drift phonk (`driftphonk-3`, mélange de `driftphonk-2`) n'avait jamais été validé : sa recette est à écouter aussi,
 mais le défaut entendu le 2026-12-31 (une boucle sonne West Coast) peut rester.

@@ -138,9 +138,9 @@ const BREGA: Spec = Spec {
 /// Le brega funk (Recife) ; la version 2 vient de neuf sources mesurées (`brega2`).
 pub const BREGA_META: Meta = Meta {
     id: "bregafunk",
-    missing: "écoute de la recette mélangée (la version d'avant est validée)",
     label: "brega funk",
     tempo: bpm(160, 170, 188),
     specs: &[&BREGA, &brega2::TUTO, &brega2::TUTO],
+    validated_on: Some("2027-01-02"),
     ..BASE
 };
