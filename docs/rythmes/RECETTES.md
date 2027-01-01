@@ -17,6 +17,9 @@ inventé : tout vient des sources déjà lues du style ; seules les combinaisons
 Les 18 versions ci-dessous passent les mêmes contrôles automatiques que les autres. **Validées à l'écoute le 2027-01-01 : Memphis
 (`memphis-3`), phonk sombre (`phonk-3`), jerk (`jerk-3`).** Les 15 autres ne sont pas encore écoutées : leurs styles sont en bêta. La version d'avant, validée à l'écoute, reste jouable avec son code.
 
+Le drift phonk (`driftphonk-3`, mélange de `driftphonk-2`) n'avait jamais été validé : sa recette est à écouter aussi,
+mais le défaut entendu le 2026-12-31 (une boucle sonne West Coast) peut rester.
+
 | Style | Recette | Version d'avant, validée |
 | --- | --- | --- |
 | jerk | `jerk-3` | `jerk-2` |
@@ -37,3 +40,18 @@ Les 18 versions ci-dessous passent les mêmes contrôles automatiques que les au
 | mandelão, automotivo | `mandelao-3` | `mandelao-2` |
 | brega funk | `bregafunk-3` | `bregafunk-2` |
 | West Coast hyphy (Bay Area) | `hyphy-3` | `hyphy-2` |
+
+## Règles (apprises en corrigeant)
+
+1. **Un nouveau style naît en recette** : des ingrédients avec leurs façons de faire et leurs poids. Les sources
+   (tutos, MIDI, morceaux) nourrissent les ingrédients ; elles ne sont pas rejouées.
+2. **Jamais un modèle entier par boucle, jamais des mesures recopiées** dans la version par défaut
+   (`tests/recettes.rs` le vérifie ; ne pas affaiblir ce test).
+3. **Avant de dire « validé » ou « terminé »**, se demander : « si je supprime les fichiers sources, le moteur
+   sait-il encore faire ce genre ? » et « deux boucles de suite sont-elles vraiment différentes ? ». Mesurer la
+   seconde (nombre de batteries différentes sur 1 000 graines, et zéro défaut du critique).
+4. **Tout changement de son est une nouvelle version**, en bêta jusqu'à l'écoute ; la version validée ne bouge pas.
+5. **Dans un mélange** : clap et caisse claire ensemble, les deux charlestons ensemble ; la basse, le swing et le
+   micro-placement viennent de la source du kick (un retard venu d'ailleurs sort de la grille) ; retirer au sort
+   s'il n'y a plus rien de variable (sinon les huit mesures se répètent).
+6. **Dire ce qui est vérifié et ce qui ne l'est pas.** Les contrôles automatiques ne remplacent pas l'oreille.
