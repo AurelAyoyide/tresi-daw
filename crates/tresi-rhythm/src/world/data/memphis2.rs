@@ -5,6 +5,7 @@
 use crate::note::TrackKey::{self, Bass808, Clap, Cowbell, Hat, Kick, OpenHat};
 use crate::world::data::brasil2::{kick, light};
 use crate::world::data::grid::{CLAP_ON_THREE, EIGHTHS, MID, SOFT, at, plus};
+use crate::world::data::memphis::{KICK_BELL_A, KICK_BELL_B, KICK_FROM_SCRATCH, KICK_THREE_SIX};
 use crate::world::spec::{Bass, Part, Spec, cell, two};
 
 /// Les pistes de la version 2.
@@ -51,7 +52,7 @@ const SHAKE: Part = bell(two(at(&[0, 4, 7, 10, 14], 100), at(&[0, 4, 6, 14], 100
 
 /// La grosse caisse de `Pj2TSdcG8yc`, avec ses deux charlestons doublées.
 pub const FROM_SCRATCH: Spec = model(&[
-    kick(two(at(&[0, 12, 14], 100), at(&[2, 6, 12], 100))),
+    kick(KICK_FROM_SCRATCH),
     CLAP_ON_THREE,
     hats(two(plus(EIGHTHS, &[13], 80), plus(EIGHTHS, &[3], 80))),
     OPEN,
@@ -59,31 +60,13 @@ pub const FROM_SCRATCH: Spec = model(&[
 ]);
 
 /// La grosse caisse de `SmgGO_wgh6I`.
-const THREE_SIX: Spec = model(&[
-    kick(two(at(&[0, 6], 100), at(&[2, 6], 100))),
-    CLAP_ON_THREE,
-    hats(DOUBLES),
-    OPEN,
-    SHAKE,
-]);
+const THREE_SIX: Spec = model(&[kick(KICK_THREE_SIX), CLAP_ON_THREE, hats(DOUBLES), OPEN, SHAKE]);
 
 /// `m6lXfuxrU6E`, première moitié.
-const BELL_A: Spec = model(&[
-    kick(two(at(&[0, 4, 14], 100), at(&[6, 10, 14], 100))),
-    CLAP_ON_THREE,
-    hats(DOUBLES),
-    OPEN,
-    EVERY_THREE,
-]);
+const BELL_A: Spec = model(&[kick(KICK_BELL_A), CLAP_ON_THREE, hats(DOUBLES), OPEN, EVERY_THREE]);
 
 /// `m6lXfuxrU6E`, seconde moitié.
-const BELL_B: Spec = model(&[
-    kick(two(at(&[0, 4, 6, 14], 100), at(&[2, 4, 14], 100))),
-    CLAP_ON_THREE,
-    hats(DOUBLES),
-    OPEN,
-    EVERY_THREE,
-]);
+const BELL_B: Spec = model(&[kick(KICK_BELL_B), CLAP_ON_THREE, hats(DOUBLES), OPEN, EVERY_THREE]);
 
 /// Les modèles de la version 2 ; le premier est la fiche de la version.
 pub const MEMPHIS90_MODELS_2: &[&Spec] = &[&FROM_SCRATCH, &THREE_SIX, &BELL_A, &BELL_B];
