@@ -25,7 +25,7 @@ Elles valent pour **tout travail dans ce dépôt** : batterie, mélodie, sons, m
 | 9 | Chaque genre a sa carte d'identité : sons obligatoires, possibles, interdits, vraie basse, source de chacun | à construire |
 | 10 | Aucun son ajouté ou retiré sans source ; « pas vu » ne prouve rien | `an_instrument_without_a_source_is_refused` (moteur unique) ; second lecteur |
 | 11 | Un seul moteur de batterie ; aucun nouveau genre avant la fin de la migration | `a_new_style_comes_through_the_maker` et `the_frozen_list_only_shrinks` (un nouveau style passe par le moteur unique) ; utilisateur ; à construire |
-| 12 | Seul l'utilisateur valide un style, à l'oreille | utilisateur ; à construire |
+| 12 | Seul l'utilisateur valide un style, à l'oreille | `only_listed_styles_are_validated` ; étape « Styles validés » ; utilisateur |
 | 13 | Rien de fusionné, d'effacé ni de téléchargé sans le oui de l'utilisateur, même la nuit | utilisateur |
 | 14 | L'état des genres est une page écrite par le programme | à construire |
 | 15 | Rappeler : chaque décision et chaque question ouverte est notée, puis redite au bon moment | second lecteur |
@@ -35,6 +35,9 @@ se tromper ; il ne remplace ni les tests ni l'oreille.
 
 La **règle 13** n'a pas de machine : GitHub ne voit qu'un seul compte, celui de l'utilisateur, et ne sait pas si son oui a été
 donné. Un compte séparé, sans droit de fusion, en tiendra la partie « fusionné » ; remis à plus tard le 2027-01-02.
+
+La **règle 12** : `STYLES-VALIDES.txt` dit quels styles sont validés, dans quelle version et quel jour. Une PR qui y touche reste
+refusée tant que l'étiquette `oreille-ok` n'y est pas. Elle empêche l'oubli, pas la triche : le compte GitHub est le même.
 
 ## Avant chaque fonction
 

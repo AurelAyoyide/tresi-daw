@@ -32,17 +32,6 @@ fn code_and_plan_agree() {
     }
 }
 
-/// Les six premiers genres sont validés à l'écoute (2026-12-26) ; ceux du catalogue attendent la leur.
-#[test]
-fn the_six_first_genres_are_finished() {
-    let unfinished: Vec<&str> = Style::ALL
-        .iter()
-        .filter(|s| !matches!(s, Style::World(_)) && !s.maturity().is_finished())
-        .map(|s| s.id())
-        .collect();
-    assert_eq!(unfinished, Vec::<&str>::new());
-}
-
 #[test]
 fn an_unfinished_genre_points_to_a_real_document() {
     for style in Style::ALL {
