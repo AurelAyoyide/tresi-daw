@@ -36,7 +36,7 @@ const fn sound(key: TrackKey) -> Sound {
     Sound { key, proof: TEST }
 }
 
-const fn levels(key: TrackKey) -> Forces {
+pub const fn levels(key: TrackKey) -> Forces {
     Forces {
         key,
         levels: [(100, 120), (90, 110), (70, 90)],
