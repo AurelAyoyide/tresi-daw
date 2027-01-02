@@ -24,6 +24,8 @@ env:
   # sous ce seuil (89 % le 2026-12-24). Le relever quand la couverture monte, jamais le baisser pour faire passer un
   # envoi.
   COUVERTURE_MIN: 88
+  # Les lignes qu'une PR peut ajouter.
+  LIGNES_MAX: 400
 
 jobs:
   verifier:
@@ -40,6 +42,17 @@ jobs:
           git remote add origin "https://github.com/${{ github.repository }}.git"
           git fetch --quiet --depth 1 origin "${{ github.sha }}"
           git checkout --quiet --detach FETCH_HEAD
+
+      # `docs/REGLES.md`, règle 8. GitHub vérifie la fusion de la PR dans main : son premier parent est main. Supprimer
+      # ne compte pas ; `Cargo.lock`, écrit par cargo, non plus.
+      - name: Taille de la PR
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          git fetch --quiet --depth 2 origin "${{ github.sha }}"
+          lignes=$(git diff --numstat HEAD^1 HEAD -- . ':!Cargo.lock' | awk '{ n += $1 } END { print n + 0 }')
+          echo "$lignes lignes ajoutées (au plus $LIGNES_MAX)"
+          [ "$lignes" -le "$LIGNES_MAX" ]
 
       - name: Chaîne Rust de rust-toolchain.toml
         run: rustup show active-toolchain || rustup toolchain install
