@@ -2,7 +2,6 @@
 # Cette liste ne peut que raccourcir : un style validé de plus arrive avec sa carte.
 bouyon
 gqom
-jerseyclub
 jerseydrill
 kompa
 threestep

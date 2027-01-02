@@ -104,6 +104,7 @@ Ces dimensions sont déclarées « non vérifiées » dans la fiche, avec la rai
 - `afrohouse-5` : basse avec la grosse caisse, hauteurs et glissés, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 - `ukgarage-5` : basse avec la grosse caisse, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 - `dnb-5` : basse avec la grosse caisse, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
+- `jerseyclub-5` : forme sur 8 mesures, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 
 ## Ce qu'aucun test ne garde
 

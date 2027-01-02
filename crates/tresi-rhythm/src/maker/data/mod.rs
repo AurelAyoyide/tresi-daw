@@ -38,6 +38,7 @@ mod hoodtrap7_drums;
 pub mod house5;
 pub mod hyphy5;
 pub mod jerk5;
+pub mod jerseyclub5;
 pub mod lofi5;
 pub mod mandelao5;
 pub mod memphis5;

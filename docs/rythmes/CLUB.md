@@ -10,6 +10,10 @@ Moteur commun, fiches dans `crates/tresi-rhythm/src/world/data/club.rs`.
 | Footwork | `footwork-1-…` | 155 à 165 (160) | kick en triolets de croches, clap sur le 3, mi-vitesse |
 | Bounce (Nouvelle-Orléans) | `bounce-1-…` | 95 à 106 (100) | le rythme Triggerman : kick 1, « et » du 2, 3 ; snare 2 et 4 |
 
+## Jersey club, version 5 : au moteur unique (à écouter)
+
+`jerseyclub-5` : les ingrédients de la version 4, tirés à part comme avant. La 4 reste validée et jouée par défaut.
+
 ## Sources
 
 - Mesure locale : kit « HELLSCAPE » (jersey) : 808 et kick sur 0, 4, 8, 11, 14 dans 75 à 100 % des cellules.
