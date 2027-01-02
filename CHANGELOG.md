@@ -16,6 +16,7 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Crunk, version 5 (à écouter)** : `crunk-5`, au moteur unique. La 4 reste celle par défaut.
 - **West Coast des années 2000, version 3 (à écouter)** : `compton-3`, au moteur unique. La 2 reste celle par défaut.
 - **Moteur unique** : chaque ligne de basse peut avoir sa propre durée de note, au lieu d'une seule pour tout le genre.
 - **Moteur unique** : un son peut remplacer le contretemps dans les mesures où il se tait (le rim du lo-fi).
