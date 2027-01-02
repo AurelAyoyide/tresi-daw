@@ -10,7 +10,7 @@ Elles valent pour **tout travail dans ce dépôt** : batterie, mélodie, sons, m
 
 ## Les règles
 
-« À construire » veut dire : la règle vaut déjà, mais aucune machine ne la tient encore.
+« À construire » voudrait dire : la règle vaut déjà, mais aucune machine ne la tient encore. Aucune n'en est là aujourd'hui.
 
 | N° | Règle | Tenue par |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ Elles valent pour **tout travail dans ce dépôt** : batterie, mélodie, sons, m
 | 6 | Remplacer, c'est retirer l'ancien dans le même chantier | `no_new_copy_and_no_new_unused_function` (l'ancien code que plus rien n'appelle) ; second lecteur |
 | 7 | Une leçon apprise devient un test, pas seulement une note | second lecteur |
 | 8 | De petits morceaux : 40 lignes par fonction, 250 par fichier, 400 lignes ajoutées par PR, Rust seulement | `every_function_and_file_stays_small` ; `only_known_file_types_enter` ; étape « Taille de la PR » |
-| 9 | Chaque genre a sa carte d'identité : sons obligatoires, possibles, interdits, vraie basse, source de chacun | à construire |
+| 9 | Chaque genre a sa carte d'identité : sons obligatoires, possibles, interdits, vraie basse, source de chacun (`docs/cartes`) | `every_card_tells_what_the_engine_plays` ; `every_validated_style_has_its_card` ; étape « Listes gelées » ; second lecteur |
 | 10 | Aucun son ajouté ou retiré sans source ; « pas vu » ne prouve rien | `an_instrument_without_a_source_is_refused` (moteur unique) ; second lecteur |
 | 11 | Un seul moteur de batterie ; aucun nouveau genre avant la fin de la migration | `a_new_style_comes_through_the_maker` (un nouveau style passe par le moteur unique) ; étape « Listes gelées » ; étape « Aucun nouveau genre » ; utilisateur |
 | 12 | Seul l'utilisateur valide un style, à l'oreille | `only_listed_styles_are_validated` ; étape « Styles validés » ; utilisateur |
@@ -65,7 +65,8 @@ Une réponse manque : on ne l'écrit pas, ou on demande.
 
 1. Supprimer ce qui recopie un morceau note par note (`ukunder3`), sans décaler les numéros : `ukunder-4` reste `ukunder-4`.
 2. Donner un vrai nom et un vrai son à chaque instrument : basse, 808 et log drum séparés, plus de « percussion » vague.
-3. Écrire la carte d'identité des 68 genres validés, sources rouvertes.
+3. Écrire la carte d'identité des 68 genres validés, sources rouvertes : trap et Memphis faites, les 66 autres
+   (`crates/tresi-rhythm/tests/sans_carte.txt`) avant la migration de leur famille.
 4. Élargir le moteur unique, qui ne connaît que la trap et ses cousines, et lui apprendre les mesures autres que 4/4. Le 6/8
    d'abord : le chaabi, le khaleeji et les corridos l'imitent aujourd'hui en 4/4 (demandé le 2027-01-02).
 5. Migrer famille par famille : contrôles, second lecteur, écoute de l'utilisateur, puis suppression de l'ancien code.

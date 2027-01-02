@@ -29,6 +29,10 @@ avec son code, mais n'est jamais la version par défaut.
 Un nouveau style ne peut pas passer à côté : `tests/hors_moteur.txt` gèle les 130 styles des anciens moteurs, et la CI compare
 cette liste à celle de `main`. Elle ne peut que raccourcir.
 
+Sa carte d'identité (`docs/cartes/<préfixe>.md`) dit quels sons appartiennent au genre : obligatoire (dans chaque boucle), possible ou
+interdit, avec une source par son. « Interdit » demande une source qui le dit ; sinon, écrire « aucun connu ». Un son possible que le
+moteur n'a pas s'écrit avec la piste « aucune » (`tests/cartes.rs`).
+
 ## La note
 
 Seize dimensions, de 0 à 100. Le total est le milieu entre la moyenne et la pire : une dimension ratée suffit à faire tomber la
