@@ -94,10 +94,10 @@ fn attempt(style: Style, sheet: &Sheet, settings: &Settings, number: u32) -> Mad
     let mut full = cells.clone();
     rest::spots(&mut rng, sheet, &mut full);
     let swing = Swing::new(sheet.swing.value).expect("swing de la fiche entre 50 et 75 (`faults`)");
-    let extras = if matches!(style, Style::World(_)) {
-        Extras::World
-    } else {
+    let extras = if style == Style::Trap {
         Extras::Trap
+    } else {
+        Extras::World
     };
     let tracks = play::tracks(sheet, settings, &full, salt);
     let rhythm = rhythm(style, settings, groove(style, settings, swing), extras, tracks);

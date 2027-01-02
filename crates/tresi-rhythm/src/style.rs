@@ -3,6 +3,7 @@
 use crate::maturity::Maturity;
 use crate::note::TrackKey;
 use crate::tracks::{FIVE_TRACKS, HOOD_TRACKS, HOOD2_TRACKS, HOOD3_TRACKS, HOOD4_TRACKS, HOOD5_TRACKS, SEVEN_TRACKS};
+use crate::versions::numbers;
 use crate::world::{World, is_retired};
 use tresi_session::groove::Feel;
 
@@ -34,11 +35,6 @@ const FIRST: [Style; 6] = [
     Style::Rage,
     Style::SuperTrap,
 ];
-
-/// Les numéros de version des styles du moteur commun.
-const VERSIONS: [u32; 9] = [1, 2, 3, 4, 5, 6, 7, 8, 9];
-/// Les mêmes pour le rap UK underground, dont la version 3 est retirée (`world::is_retired`).
-const WITHOUT_3: [u32; 8] = [1, 2, 4, 5, 6, 7, 8, 9];
 
 /// Plage de tempo d'un style, en BPM.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -121,36 +117,40 @@ impl Style {
         }
     }
 
-    /// Version actuelle du moteur du style.
-    #[must_use]
-    pub const fn version(self) -> u32 {
+    /// La dernière version que joue son ancien moteur.
+    const fn before_maker(self) -> u32 {
         match self {
             Self::UkDrill | Self::SuperTrap => 4,
-            Self::Trap => 9,
+            Self::Trap => 7,
             Self::HoodTrap => 6,
             Self::BoomBap | Self::Rage => 2,
-            Self::World(w) => crate::maker::newest(w.meta().id, w.meta().version(), true),
+            Self::World(w) => w.meta().version(),
         }
     }
 
-    /// Versions de code lues : les anciens codes rejouent leur boucle.
+    /// Le numéro qui ne joue rien, 0 s'il n'y en a pas : une version retirée, ou un code que `golden-rhythm.jsonl` refuse
+    /// depuis toujours.
+    const fn hole(self) -> u32 {
+        match self {
+            Self::UkDrill => 5,
+            Self::BoomBap | Self::Rage => 3,
+            Self::Trap => 8,
+            Self::World(w) if is_retired(w.meta().id, 3) => 3,
+            _ => 0,
+        }
+    }
+
+    /// Version jouée par défaut : la dernière validée.
+    #[must_use]
+    pub const fn version(self) -> u32 {
+        crate::maker::newest(self.id(), self.before_maker(), true)
+    }
+
+    /// Versions de code lues : les anciens codes rejouent leur boucle. Après celles de l'ancien moteur, les fiches du moteur
+    /// unique, même pas encore validées : il faut pouvoir les écouter.
     #[must_use]
     pub const fn accepted_versions(self) -> &'static [u32] {
-        match self {
-            Self::UkDrill | Self::SuperTrap => &[1, 2, 3, 4],
-            Self::Trap => &[1, 2, 3, 4, 5, 6, 7, 9], // 9 : moteur unique, 8 reste refusé
-            Self::HoodTrap => &[1, 2, 3, 4, 5, 6],
-            Self::BoomBap | Self::Rage => &[1, 2],
-            // Après les fiches de `world`, celles du moteur unique, même pas encore validées : il faut pouvoir les écouter.
-            Self::World(w) => {
-                let newest = crate::maker::newest(w.meta().id, w.meta().version(), false);
-                if is_retired(w.meta().id, 3) {
-                    WITHOUT_3.split_at(newest as usize - 1).0
-                } else {
-                    VERSIONS.split_at(newest as usize).0
-                }
-            }
-        }
+        numbers(self.hole(), crate::maker::newest(self.id(), self.before_maker(), false))
     }
 
     /// Plage de tempo.

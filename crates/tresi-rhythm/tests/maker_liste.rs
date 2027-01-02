@@ -40,6 +40,8 @@ fn a_sheet_is_the_default_only_once_validated() {
         assert!(style.accepted_versions().contains(&sheet.version), "{}", sheet.id);
         let validated = sheet.validated_on.is_some();
         assert_eq!(style.version() == sheet.version, validated, "{}", sheet.id);
+        let free = validated || style.version() < sheet.version;
+        assert!(free, "{} : numéro déjà pris", sheet.id);
         if let Style::World(w) = style {
             assert!(w.meta().version() < sheet.version, "{} : numéro déjà pris", sheet.id);
         }

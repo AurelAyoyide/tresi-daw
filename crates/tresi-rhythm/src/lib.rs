@@ -26,6 +26,7 @@ mod style;
 pub(crate) mod styles;
 mod ticks;
 mod tracks;
+mod versions;
 pub mod world;
 
 pub use code::{RhythmCode, format_code, parse_code};
