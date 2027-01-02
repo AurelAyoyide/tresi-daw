@@ -10,6 +10,11 @@ Repris le 2027-01-02 : la version 3 avait « des airs de West Coast ». Deux sty
 Le drift funk est un proche cousin du phonk brésilien (`brphonk`) : même tempo, même clave. Il s'en distingue par la
 frappe saturée, le clap en clave et la cloche du drift.
 
+## Drift funk, version 2 : au moteur unique (à écouter)
+
+`driftfunk-2` : les ingrédients de la version 1. Une différence : le clap et la frappe saturée se tirent à part, alors qu'ils allaient
+par paires. La 1 reste validée et jouée par défaut.
+
 ## Drift phonk, version 7 : au moteur unique (à écouter)
 
 `driftphonk-7` : les ingrédients de la version 6. Deux différences : la 808 à contretemps tient plus longtemps, jusqu'au coup suivant ; la charleston fermée et l'ouverte se tirent à part ; l'ouverte fait

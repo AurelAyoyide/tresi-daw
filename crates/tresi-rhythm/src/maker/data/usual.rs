@@ -28,6 +28,7 @@ pub const HEARD_FORMS: &[(Form, f64)] = &[
 ];
 pub const FORMS_HEARD: Proof = Proof::Heard("les formes validées le 2027-01-02 (docs/rythmes/FORME.md)");
 
+pub const NO_FORM: Proof = Proof::Unverified("les sources montrent deux à quatre mesures, pas la forme sur huit");
 pub const NO_ANSWER: Proof = Proof::Unverified("la part des pistes qui changent n'a pas été comptée dans les sources");
 pub const NO_TOUCH: Proof = Proof::Unverified("les retouches n'ont pas été comptées dans les sources");
 pub const NO_ENDING: Proof =
