@@ -5,9 +5,9 @@ mod essai;
 use essai::{SHEET, TEST, loops};
 use tresi_rhythm::TrackKey::{Bass, Clap, Conga, Kick};
 use tresi_rhythm::maker::form::Ending;
-use tresi_rhythm::maker::pattern::STEP;
+use tresi_rhythm::maker::pattern::{Pattern, STEP};
 use tresi_rhythm::maker::proof::known;
-use tresi_rhythm::maker::sheet::{Backbeat, Family, Line, Link, Low, Sheet, Skeleton};
+use tresi_rhythm::maker::sheet::{Backbeat, Colour, Family, Line, Link, Low, Sheet, Skeleton};
 use tresi_rhythm::maker::{data::steps, faults};
 
 /// Un kick qui tombe souvent sur le clap, et une fiche qui l'interdit.
@@ -108,4 +108,31 @@ fn a_roll_leads_to_the_last_hit_on_a_beat() {
         );
         assert!(made.cells[3].plays(Clap, 28 * STEP));
     }
+}
+
+/// Un relais joue quand le contretemps se tait, et seulement là.
+#[test]
+fn a_relay_fills_in_for_the_backbeat() {
+    const ALONE: &[Colour] = &[Colour::Groove {
+        key: Conga,
+        presence: 100,
+        ways: &[(1.0, steps(&[(8, 100), (24, 100)]))],
+    }];
+    let sheet = Sheet {
+        backbeat: known(
+            Backbeat {
+                ways: &[(1.0, &[]), (1.0, &[4, 12, 20, 28])],
+                relay: Some(Conga),
+                ..SHEET.backbeat.value
+            },
+            TEST,
+        ),
+        colours: known(ALONE, TEST),
+        ..SHEET
+    };
+    let all = loops(&sheet, 100);
+    let cells = || all.iter().flat_map(|m| &m.cells);
+    let claps = |c: &Pattern| c.hits(Clap).iter().any(|h| h.force.is_none());
+    assert!(cells().all(|c| claps(c) == c.hits(Conga).is_empty()));
+    assert!(cells().any(claps) && !cells().all(claps));
 }

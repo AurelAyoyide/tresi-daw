@@ -57,6 +57,22 @@ fn pose(rng: &mut Rng, sheet: &Sheet, idea: &Idea) -> Pattern {
 /// Une section, et la famille de grosses caisses qu'elle joue.
 type Section = (Pattern, usize);
 
+/// Les couleurs d'une section qui répond : elles changent parfois, et le relais du contretemps le suit toujours.
+fn recolour(rng: &mut Rng, sheet: &Sheet, idea: &mut Idea, cell: &mut Pattern) {
+    let moves = chance(rng, f64::from(sheet.answer.value.motif) / 100.0);
+    if moves {
+        rest::move_on(rng, sheet, idea);
+        rest::motifs(rng, sheet, cell);
+        // L'ouverte change de places : la fermée qu'elle faisait taire revient.
+        if rest::opens(sheet) {
+            hats::write(rng, sheet, idea.manner, idea.energy, cell);
+        }
+        rest::percussion(rng, sheet, idea, cell);
+    } else {
+        rest::relay(rng, sheet, idea, cell);
+    }
+}
+
 /// Une section qui répond à A et qui diffère de toutes celles déjà écrites.
 fn reply(rng: &mut Rng, sheet: &Sheet, idea: &Idea, written: &[Section]) -> Section {
     let plan = &sheet.answer.value;
@@ -80,15 +96,7 @@ fn reply(rng: &mut Rng, sheet: &Sheet, idea: &Idea, written: &[Section]) -> Sect
             hats::write(rng, sheet, idea.manner, idea.energy, &mut cell);
             rest::choke(sheet, &mut cell);
         }
-        if chance(rng, f64::from(plan.motif) / 100.0) {
-            rest::move_on(rng, sheet, &mut idea);
-            rest::motifs(rng, sheet, &mut cell);
-            // L'ouverte change de places : la fermée qu'elle faisait taire revient.
-            if rest::opens(sheet) {
-                hats::write(rng, sheet, idea.manner, idea.energy, &mut cell);
-            }
-            rest::percussion(rng, sheet, &idea, &mut cell);
-        }
+        recolour(rng, sheet, &mut idea, &mut cell);
         rest::bind(sheet, &mut cell);
         if written.iter().all(|w| distance(&w.0, &cell, 0..CELL) > 0) {
             break;

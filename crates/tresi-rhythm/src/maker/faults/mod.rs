@@ -9,8 +9,9 @@ use crate::maker::dimension::Dimension;
 use crate::maker::form::Ending;
 use crate::maker::pattern::{CELL, STEP};
 use crate::maker::play::placed;
+use crate::maker::rest::grooves_of;
 use crate::maker::sheet::{Chances, Colour, Proof, Sheet};
-use crate::note::TrackKey::Hat;
+use crate::note::TrackKey::{self, Hat};
 
 /// Les fautes d'une fiche, en clair ; aucune si elle peut entrer.
 #[must_use]
@@ -155,6 +156,11 @@ fn drums(sheet: &Sheet) -> Vec<String> {
     );
     let calls = beat.calls.iter().flat_map(|c| c.1).all(inside);
     need(&mut out, calls, "un appel tombe hors de la cellule");
+    let plays = |k: TrackKey| k != beat.key && grooves_of(sheet).any(|g| g.0 == k);
+    let relayed = beat
+        .relay
+        .is_none_or(|k| plays(k) && beat.ways.iter().any(|w| w.1.is_empty()));
+    need(&mut out, relayed, "relais du contretemps sans piste ou sans emploi");
     let called = beat.calls_on.is_none_or(|k| sheet.tracks.contains(&k));
     need(
         &mut out,

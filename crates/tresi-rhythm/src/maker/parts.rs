@@ -89,6 +89,8 @@ pub struct Backbeat {
     pub ways: &'static [(f64, &'static [u8])],
     /// Vrai si la grosse caisse peut tomber avec lui ou avec un appel (un kick sur tous les temps).
     pub over_kick: bool,
+    /// La percussion qui le remplace dans les cellules où il se tait, et qui se tait dans les autres.
+    pub relay: Option<TrackKey>,
     /// La piste des coups d'appel, s'il y en a.
     pub calls_on: Option<TrackKey>,
     /// Les groupes de coups d'appel d'une cellule, et leurs poids.

@@ -66,6 +66,7 @@ pub const SHEET: Sheet = Sheet {
             key: Clap,
             ways: WAYS,
             over_kick: true,
+            relay: None,
             calls_on: None,
             calls: &[],
         },

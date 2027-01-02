@@ -61,6 +61,7 @@ pub const SHEET: Sheet = Sheet {
             key: Snare,
             ways: WAYS,
             over_kick: false,
+            relay: None,
             calls_on: None,
             calls: &[],
         },

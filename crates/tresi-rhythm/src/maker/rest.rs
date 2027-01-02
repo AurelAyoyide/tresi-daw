@@ -59,7 +59,7 @@ pub fn motifs(rng: &mut Rng, sheet: &Sheet, cell: &mut Pattern) {
 }
 
 /// Les percussions de la fiche, dans l'ordre : leur piste, leur présence et leurs manières.
-fn grooves_of(sheet: &Sheet) -> impl Iterator<Item = (TrackKey, u8, &'static [(f64, Chances)])> {
+pub(super) fn grooves_of(sheet: &Sheet) -> impl Iterator<Item = (TrackKey, u8, &'static [(f64, Chances)])> {
     sheet.colours.value.iter().filter_map(|c| match *c {
         Colour::Groove { key, presence, ways } => Some((key, presence, ways)),
         _ => None,
@@ -91,7 +91,20 @@ pub fn move_on(rng: &mut Rng, sheet: &Sheet, idea: &mut Idea) {
 
 /// Écrit les percussions d'une cellule, chacune selon sa manière.
 pub fn percussion(rng: &mut Rng, sheet: &Sheet, idea: &Idea, cell: &mut Pattern) {
-    for ((key, _, ways), way) in grooves_of(sheet).zip(&idea.grooves) {
+    write(rng, sheet, idea, |_| true, cell);
+}
+
+/// Réécrit le seul relais du contretemps : le contretemps a pu se taire ou revenir.
+pub fn relay(rng: &mut Rng, sheet: &Sheet, idea: &Idea, cell: &mut Pattern) {
+    if let Some(relay) = sheet.backbeat.value.relay {
+        write(rng, sheet, idea, |k| k == relay, cell);
+    }
+}
+
+/// Écrit les percussions voulues d'une cellule.
+fn write(rng: &mut Rng, sheet: &Sheet, idea: &Idea, wanted: impl Fn(TrackKey) -> bool, cell: &mut Pattern) {
+    let grooves = grooves_of(sheet).zip(&idea.grooves);
+    for ((key, _, ways), way) in grooves.filter(|g| wanted(g.0.0)) {
         if let Some(way) = way {
             let steps = draw(rng, sheet, &ways[*way].1, idea.energy);
             cell.set(key, steps.into_iter().map(on).collect());
@@ -102,9 +115,16 @@ pub fn percussion(rng: &mut Rng, sheet: &Sheet, idea: &Idea, cell: &mut Pattern)
     choke(sheet, cell);
 }
 
-/// Les liens entiers de la fiche. Deux pistes toujours ensemble : la première du lien, si ce n'est ni le kick ni la basse,
+/// Le relais du contretemps s'efface quand il joue, sauf un roulement. Puis les liens entiers de la fiche.
+///
+/// Deux pistes toujours ensemble : la première du lien, si ce n'est ni le kick ni la basse,
 /// prend les places de la seconde. Deux pistes jamais ensemble : la première s'efface, et la basse avec son kick.
 pub fn bind(sheet: &Sheet, cell: &mut Pattern) {
+    let beat = &sheet.backbeat.value;
+    let plain = |h: &Hit| h.force.is_none();
+    if let Some(relay) = beat.relay.filter(|_| cell.hits(beat.key).iter().any(plain)) {
+        cell.keep(relay, |h| h.force.is_some());
+    }
     let tied = |l: &&Link| l.share.0 >= 1.0 && l.of != Kick && !l.of.is_low();
     for link in sheet.links.value.iter().filter(tied) {
         let rolled = cell.hits(link.of).iter().filter(|h| h.force.is_some()).copied();

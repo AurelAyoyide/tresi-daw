@@ -119,6 +119,7 @@ const SHEET: Sheet = Sheet {
             key: Clap,
             ways: &[(1.0, &[6, 18])],
             over_kick: false,
+            relay: None,
             calls_on: None,
             calls: &[],
         },

@@ -90,6 +90,7 @@ pub const BACKBEAT: Backbeat = Backbeat {
     key: Clap,
     ways: &[(1.0, &[8, 24])],
     over_kick: false,
+    relay: None,
     calls_on: Some(Snare),
     calls: &[
         (51.0, &[]),

@@ -92,6 +92,7 @@ pub const SHEET: Sheet = Sheet {
             key: Clap,
             ways: &[(1.0, &[8, 24])],
             over_kick: false,
+            relay: None,
             calls_on: None,
             calls: &[],
         },
