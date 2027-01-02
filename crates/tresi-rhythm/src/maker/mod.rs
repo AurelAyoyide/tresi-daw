@@ -52,6 +52,7 @@ pub const SHEETS: &[&Sheet] = &[
     &data::chicagodrill3::SHEET,
     &data::afrodrill3::SHEET,
     &data::drillfr2::SHEET,
+    &data::winnersdrill2::SHEET,
 ];
 
 /// Combien d'essais sont notés avant d'en garder un.

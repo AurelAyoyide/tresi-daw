@@ -27,6 +27,7 @@ mod trap9_drums;
 pub mod ukunder5;
 mod ukunder5_drums;
 mod usual;
+pub mod winnersdrill2;
 
 use crate::maker::data::tools::{ALL, ON_KICKS, SILENT, bars, each, groove, line, manner, often, own_line};
 use crate::maker::sheet::{Band, Chances, Family, Forces, Proof, Sound};

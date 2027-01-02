@@ -16,6 +16,13 @@ pub const FORMS: &[(Form, f64)] = &[
     (form("A B A C", [(0, S), (1, S), (0, S), (2, E)]), 2.0),
 ];
 
+/// Les mêmes sans retouche, pour une batterie si vide qu'une section n'y a parfois aucun coup à perdre.
+pub const SPARE_FORMS: &[(Form, f64)] = &[
+    (form("A B A B′", [(0, S), (1, S), (0, S), (1, E)]), 3.0),
+    (form("A B A C", [(0, S), (1, S), (0, S), (2, E)]), 2.0),
+    (form("A B C B′", [(0, S), (1, S), (2, S), (1, E)]), 2.0),
+];
+
 /// Les formes des versions validées le 2027-01-02, avec leurs poids : trois sections, et une retouche quand l'une revient.
 pub const HEARD_FORMS: &[(Form, f64)] = &[
     (form("A B A′ C", [(0, S), (1, S), (0, T), (2, E)]), 4.0),
