@@ -9,7 +9,7 @@ use tresi_session::groove::Feel;
 use crate::note::TrackKey::{self, Bass808, Clap, Cowbell, Hat, Kick};
 use crate::world::data::brasil2::{kick, light, off, same};
 use crate::world::data::grid::{CLAP_ON_THREE, EIGHTHS, MID, SOFT, at, plus};
-use crate::world::meta::{Meta, bpm};
+use crate::world::meta::Meta;
 use crate::world::spec::{Bass, Fill, Part, Spec, cell, two};
 
 /// Les pistes du style.
@@ -76,7 +76,7 @@ pub const MEMPHIS90_META: Meta = Meta {
     id: "memphis",
     label: "Memphis rap (années 90)",
     family: "trap",
-    tempo: bpm(130, 144, 160),
+    tempo: crate::maker::data::memphis5::SHEET.tempo.value,
     feel: Feel::HalfTime,
     specs: &[
         &FROM_SCRATCH,

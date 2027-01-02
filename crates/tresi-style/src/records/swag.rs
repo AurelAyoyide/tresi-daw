@@ -25,7 +25,7 @@ pub static SWAG: Style = Style {
     label: "2000s swag",
     family: Family::Rap2000,
     maturity: Maturity::Unfinished,
-    // Tempos de la rythmique swag 3 (six modèles, de 93 à 109 BPM mesurés) ; le swing va de droit (Circus) à 62 %
+    // Le swing va de droit (Circus) à 62 %
     // (« 90s swag », swing poussé).
     groove: GrooveSpec {
         rhythm: Rhythm::World(World::named("swag")),

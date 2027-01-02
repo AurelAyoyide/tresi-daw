@@ -22,7 +22,7 @@ pub static BOOM_BAP: Style = Style {
     label: "Boom bap",
     family: Family::BoomBap,
     maturity: Maturity::Unfinished,
-    // Tempos et swing de la rythmique boom bap 2 (validée à l'écoute) : 51 à 58 % selon la graine.
+    // Le swing de la rythmique boom bap 2 : 51 à 58 % selon la graine.
     groove: GrooveSpec {
         rhythm: Rhythm::BoomBap,
         swing: Span { min: 51, max: 58 },
