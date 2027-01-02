@@ -23,7 +23,8 @@ Le hasard vient toujours de la graine et ne choisit qu'entre des options de la f
 Écrire une fiche `Sheet` dans `src/maker/data/`, puis l'ajouter à `SHEETS`. Chaque champ est obligatoire et porte sa preuve
 (`Measured`, `Read`, `Heard` ou `Unverified` avec la raison) : en oublier un ne compile pas. La porte (`maker/gate.rs`) refuse
 ensuite un son sans source, une preuve vide, une forme non tenue, une erreur connue, une note sous 85 et trop peu de variété.
-`tests/maker_barrieres.rs` essaie chaque refus sur un mauvais cas.
+`tests/maker_barrieres.rs` essaie chaque refus sur un mauvais cas. Une fiche sans `validated_on` s'écoute
+avec son code, mais n'est jamais la version par défaut.
 
 Un nouveau style ne peut pas passer à côté : `tests/hors_moteur.txt` gèle les 130 styles des anciens moteurs, et la CI compare
 cette liste à celle de `main`. Elle ne peut que raccourcir.
@@ -76,5 +77,5 @@ qu'elle sonne mieux. Elle est un peu moins variée que la trap 7. L'utilisateur 
 **Face à la Memphis 4, sa vraie référence, les mesures ne montrent rien de mieux.** La 5 joue un peu plus de lignes de kick (223
 contre 199), mais moins de mesures différentes dans une boucle (5,1 contre 7,5). Les deux ont la même densité et les mêmes
 sources. Aucune batterie Memphis complète n'existe pour dire laquelle est la plus fidèle, et les guides lus disent que ces
-boucles se répètent beaucoup. L'utilisateur a
-écouté la 5 et l'a validée le 2027-01-02 (« c'est bon ») : elle devient la version par défaut.
+boucles se répètent beaucoup. L'utilisateur a écouté la 5 et l'a validée le 2027-01-02 (« c'est bon ») : elle devient la version
+par défaut.

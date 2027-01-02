@@ -1,5 +1,5 @@
-//! Le garde-fou des recettes (`docs/rythmes/RECETTES.md`) : la version jouée par défaut d'un style assemble sa
-//! batterie, elle ne recopie ni un modèle entier ni des mesures écrites. Le défaut vu le 2027-01-01 : un style qui
+//! Le garde-fou des recettes (`docs/rythmes/RECETTES.md`) : la dernière version de `world` d'un style assemble sa
+//! batterie (le moteur unique a sa propre porte, `maker/gate.rs`), elle ne recopie ni un modèle entier ni des mesures écrites. Le défaut vu le 2027-01-01 : un style qui
 //! tirait un seul modèle par boucle redonnait, à peu de chose près, la même boucle que sa source.
 
 use tresi_rhythm::Style;

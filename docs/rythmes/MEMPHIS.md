@@ -4,7 +4,7 @@ Le nom « phonk de Memphis » couvre deux sons ; l'utilisateur a demandé les de
 
 | Style | Code | Tempo | Le son |
 | --- | --- | --- | --- |
-| Memphis rap (années 90) | `memphis-2-…` | 130 à 160 (144) | Three 6 Mafia, Tommy Wright III, DJ Squeeky |
+| Memphis rap (années 90) | `memphis-5-…` | 130 à 160 (144) | Three 6 Mafia, Tommy Wright III, DJ Squeeky |
 | Phonk sombre | `phonk-2-…` | 104 à 140 (112) | `$uicideboy$` |
 
 Dans les deux : mi-vitesse, clap seul sur le 3, charleston en croches, 808 sur la grosse caisse. Des rafales seulement

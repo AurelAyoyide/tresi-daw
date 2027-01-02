@@ -33,8 +33,8 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 - **Plus de Python dans le dépôt** : les scripts de mesure et d'écriture de fiches, dont le moteur ne se servait pas, sont
   retirés, et Git ignore désormais ces fichiers. Le projet est entièrement en Rust.
 - **Le moteur unique** (`crates/tresi-rhythm/src/maker/`, `docs/rythmes/MOTEUR-UNIQUE.md`) : un seul moteur compose dans un ordre
-  fixe, d'après une fiche où chaque valeur porte sa preuve. Deux pilotes en bêta, `trap-9` et `memphis-5`, pas encore écoutés ;
-  la trap 7 et les autres styles ne changent pas.
+  fixe, d'après une fiche où chaque valeur porte sa preuve. Ses deux premiers styles sont `trap-9` et `memphis-5` ; les
+  autres ne changent pas.
 - **Une note par dimension** pour chaque boucle, calée sur les boucles validées et sur des boucles abîmées exprès.
 - **La note reçoit Memphis 4**, validée à l'écoute : 180 boucles sur 200 passent, contre 90 avant. Les boucles des pilotes ne
   changent pas.

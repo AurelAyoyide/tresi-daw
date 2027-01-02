@@ -158,6 +158,7 @@ fn no_burst(r: &Rhythm) -> bool {
 pub const SHEET: Sheet = Sheet {
     id: "memphis",
     version: 5,
+    validated_on: Some("2027-01-02"),
     tracks: &[Kick, Clap, Hat, OpenHat, Cowbell, Bass808],
     sounds: &[
         sound(Kick, READ),

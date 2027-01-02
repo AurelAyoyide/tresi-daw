@@ -54,9 +54,6 @@ fn the_frozen_list_only_shrinks() {
     }
 }
 
-/// Les styles du moteur unique que l'utilisateur n'a pas encore validés à l'écoute.
-const WAITING: [&str; 0] = [];
-
 /// Une fiche ne prend jamais le numéro d'une version des anciens moteurs, et ne devient la version par défaut qu'après
 /// l'écoute.
 #[test]
@@ -64,8 +61,8 @@ fn a_sheet_is_the_default_only_once_validated() {
     for sheet in SHEETS {
         let style = Style::from_prefix(sheet.id).expect("style connu");
         assert!(style.accepted_versions().contains(&sheet.version), "{}", sheet.id);
-        let waiting = WAITING.contains(&sheet.id);
-        assert_eq!(style.version() < sheet.version, waiting, "{}", sheet.id);
+        let validated = sheet.validated_on.is_some();
+        assert_eq!(style.version() == sheet.version, validated, "{}", sheet.id);
         if let Style::World(w) = style {
             assert!(w.meta().version() < sheet.version, "{} : numéro déjà pris", sheet.id);
         }
