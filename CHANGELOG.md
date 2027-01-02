@@ -16,6 +16,11 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Les boucles ont une forme** (`world/form.rs`, `docs/rythmes/FORME.md`) : sections A, B, C, reprises retouchées et vraie
+  fin de phrase pour les dix styles en bêta, en version 3 (à écouter). Plus aucune boucle plate sur 200 par style. Les
+  codes des versions 1 et 2 rejouent toujours leurs boucles.
+- **Kompa, version 3** (à écouter) : son vrai tempo, 84 BPM (la version 2 jouait à 112, une erreur de mesure), des congas
+  qui répondent et un « kale » à deux forces. Le 3-step corrige ses rims et le gqom gagne une façon de caisse.
 - **Dix styles en bêta refaits en recettes** (à écouter) : `crunk-2`, `lofi-2`, `threestep-2`, `house-2`,
   `afrohouse-2`, `techhouse-2`, `gqom-2`, `ukgarage-2`, `dnb-2`, `kompa-2`, écrits d'après des morceaux mesurés et des
   tutos lus. Le crunk passe à son vrai tempo (102 BPM, la version 1 jouait à 76). Les codes des versions 1 rejouent

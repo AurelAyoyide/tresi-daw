@@ -75,6 +75,17 @@ lisible, et la vidéo n'a pas de transcription. <https://www.youtube.com/watch?v
 
 La plage du gqom passe de 118-130 à 118-134 pour garder le tempo de DJ Lag à l'intérieur ; le défaut reste 124.
 
+## Version 3 du 3-step et du gqom (bêta, 2027-01-02)
+
+Les recettes de la version 2 avec une forme (`FORME.md`) et deux corrections, trouvées en relisant les morceaux coup par
+coup :
+
+- `threestep-3` : les coups aigus tombent sur 2, 7, 10 et 15 (Kabza De Small, `Jazzworx`, `MaWhoo`, Thakzin, Ceejay) ; la
+  version 2 jouait 3, 6 et 11. Le kick (0, 4, 12) et le tempo (118) tiennent ;
+- `gqom-3` : une façon de plus pour les coups de caisse, 4, 7, 10 (« Omunye », « Drumming »).
+
+Non vérifié : la basse. Le gqom reste le moins sûr des deux : ses six morceaux se ressemblent peu.
+
 ## 3-step : la recette `threestep-2-…` (bêta, 2027-01-02)
 
 Mesuré dans le son le 2027-01-02 : 40 secondes par morceau à partir de la 60e, six bandes de fréquences, repliées
