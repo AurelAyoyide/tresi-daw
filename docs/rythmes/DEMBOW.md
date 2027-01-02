@@ -13,6 +13,10 @@ Le motif 3 + 3 + 2 (tresillo) de la snare ou du rim, sur un kick à chaque temps
 | Dembow dominicain | `dembow-2-…` | 110 à 135 (120) | plus rapide, snare sur 0, 3, 6, 8, 11, 14, charleston qui bouge, maraca, congas |
 | Moombahton | `moombahton-2-…` | 96 à 118 (105) | kick à chaque temps, snare du dembow, rim et shaker sur les six coups, cloche sur 0 et 8 |
 
+## Reggaeton « Rich », version 2 : au moteur unique (à écouter)
+
+`reggaetonrich-2` : la même batterie que la version 1, avec une histoire sur 8 mesures. La 1 reste validée et jouée par défaut.
+
 ## Reggaeton, version 3 : au moteur unique (à écouter)
 
 `reggaeton-3` : la même batterie que la version 2, avec une histoire sur 8 mesures. Le timbal sort de la piste `perc` et prend son nom.
