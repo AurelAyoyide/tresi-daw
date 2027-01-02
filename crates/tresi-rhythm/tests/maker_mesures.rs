@@ -6,7 +6,7 @@ use tresi_rhythm::maker::faults::faults;
 use tresi_rhythm::maker::form::{Ending, Touch};
 use tresi_rhythm::maker::gate::refusals;
 use tresi_rhythm::maker::proof::{Proof, known};
-use tresi_rhythm::maker::sheet::{Backbeat, Band, Family, Forces, Low, Manner, Sheet, Skeleton, Sound};
+use tresi_rhythm::maker::sheet::{Backbeat, Band, Family, Forces, Line, Low, Manner, Sheet, Skeleton, Sound};
 use tresi_rhythm::maker::{Made, compose, data};
 use tresi_rhythm::{Style, TrackKey, parse_code, rhythm_midi};
 use tresi_session::groove::Meter;
@@ -19,6 +19,7 @@ const fn family(kick: &[(usize, u8)]) -> Family {
     Family {
         weight: 1.0,
         kick: data::steps(kick),
+        line: 0,
     }
 }
 
@@ -94,18 +95,21 @@ const SHEET: Sheet = Sheet {
     ),
     low: known(
         Low {
-            with: data::steps(&[
-                (0, 100),
-                (2, 100),
-                (4, 100),
-                (8, 100),
-                (10, 100),
-                (12, 100),
-                (16, 100),
-                (20, 100),
-                (22, 100),
-            ]),
-            alone: [0; 32],
+            lines: &[Line {
+                with: data::steps(&[
+                    (0, 100),
+                    (2, 100),
+                    (4, 100),
+                    (8, 100),
+                    (10, 100),
+                    (12, 100),
+                    (16, 100),
+                    (20, 100),
+                    (22, 100),
+                ]),
+                alone: [0; 32],
+            }],
+            near: false,
             longest: 12,
         },
         TEST,

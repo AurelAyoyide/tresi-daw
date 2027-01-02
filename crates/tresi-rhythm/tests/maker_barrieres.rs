@@ -155,6 +155,7 @@ fn too_little_variety_is_refused() {
     const ONE: &[Family] = &[Family {
         weight: 1.0,
         kick: KICK,
+        line: 0,
     }];
     const HATS: &[Manner] = &[Manner {
         weight: (1.0, 1.0),

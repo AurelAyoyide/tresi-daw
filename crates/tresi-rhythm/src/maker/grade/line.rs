@@ -9,13 +9,13 @@ use crate::note::TrackKey::Kick;
 
 /// La basse écrite avec le kick : jamais collée à lui sans être dessus, jamais seule là où la fiche ne le permet pas.
 pub fn low(f: &Facts) -> Tally {
-    let mut t = Tally::default();
+    let (mut t, low) = (Tally::default(), &f.sheet.low.value);
     for (c, cell) in f.cells.iter().enumerate() {
         let (mut close, mut lost) = (0, 0);
         for h in cell.hits(f.sheet.low_key()).iter().filter(|h| !cell.plays(Kick, h.at)) {
-            if !cell.free(Kick, h.at) {
+            if !low.near && !cell.free(Kick, h.at) {
                 close += 1;
-            } else if f.sheet.low.value.alone[narrow::<usize, _>(h.at / STEP)] == 0 {
+            } else if low.lines.iter().all(|l| l.alone[narrow::<usize, _>(h.at / STEP)] == 0) {
                 lost += 1;
             }
         }

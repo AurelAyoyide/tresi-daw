@@ -96,5 +96,13 @@ fn swing(sheet: &Sheet, mut notes: Vec<Note>) -> Vec<Note> {
             n.start_tick += tick(clamp(late * share, 0.0, 119.0));
         }
     }
+    // Une note retardée ne déborde jamais sur la suivante : deux notes de basse ne sonnent pas ensemble.
+    for i in 1..notes.len() {
+        let (before, now) = (notes[i - 1].start_tick, notes[i].start_tick);
+        notes[i - 1].duration_ticks = notes[i - 1].duration_ticks.min(now - before);
+    }
+    if let Some(last) = notes.last_mut() {
+        last.duration_ticks = last.duration_ticks.min(8 * sheet.bar() - last.start_tick);
+    }
     notes
 }

@@ -16,6 +16,7 @@ pub fn faults(sheet: &Sheet) -> Vec<String> {
     out.extend(grid(sheet));
     out.extend(sounds(sheet));
     out.extend(drums(sheet));
+    out.extend(bass(sheet));
     out.extend(hats(sheet));
     out.extend(colours(sheet));
     out.extend(story(sheet));
@@ -76,7 +77,7 @@ fn grid(sheet: &Sheet) -> Vec<String> {
     let (mut out, cell) = (Vec::new(), 2 * sheet.bar());
     need(&mut out, cell <= CELL, "mesure plus longue que 4/4");
     let drums = sheet.skeleton.value.families.iter().map(|f| &f.kick);
-    let low = [&sheet.low.value.with, &sheet.low.value.alone];
+    let low = sheet.low.value.lines.iter().flat_map(|l| [&l.with, &l.alone]);
     let tables = drums.chain(low).chain(sheet.hats.value.iter().map(|m| &m.steps));
     let grooves = sheet.colours.value.iter().filter_map(|c| match c {
         Colour::Groove { ways, .. } => Some(ways.iter().map(|w| &w.1)),
@@ -122,6 +123,22 @@ fn drums(sheet: &Sheet) -> Vec<String> {
         called && sheet.tracks.contains(&beat.key),
         "contretemps sans piste",
     );
+    out
+}
+
+/// Une piste grave au plus, avec ses lignes et ses hauteurs.
+fn bass(sheet: &Sheet) -> Vec<String> {
+    let mut out = Vec::new();
+    let lines = sheet.low.value.lines.len();
+    let low = sheet.tracks.iter().filter(|k| k.is_low()).count();
+    need(&mut out, low <= 1, "deux pistes graves");
+    need(
+        &mut out,
+        (low == 0) == (lines == 0),
+        "basse sans ligne, ou ligne sans basse",
+    );
+    let linked = lines == 0 || sheet.skeleton.value.families.iter().all(|f| f.line < lines);
+    need(&mut out, linked, "une grosse caisse sans sa ligne de basse");
     let pitch = &sheet.pitch.value;
     let degrees = !pitch.degrees.is_empty() && pitch.degrees.iter().all(|d| (-12..=24).contains(&d.0));
     need(&mut out, degrees, "hauteurs de basse absentes ou impossibles");

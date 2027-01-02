@@ -2,11 +2,11 @@
 //! les grilles sont lues dans des projets de tutos, et l'histoire sur 8 mesures est déclarée non vérifiée
 //! (`docs/rythmes/MEMPHIS.md`, `docs/mesures/FORMES-ET-LIENS.md`).
 
-use crate::maker::data::{band, eighths, forces, sound, sure};
+use crate::maker::data::{band, eighths, family, forces, sound, sure};
 use crate::maker::form::{Echo, Ending, Form, Touch, form};
 use crate::maker::sheet::{
-    Answer, Backbeat, Band, Colour, Family, Forces, Link, Low, Manner, Pitch, Proof, Rolls, Rule, Sheet, Skeleton,
-    known,
+    Answer, Backbeat, Band, Colour, Family, Forces, Line, Link, Low, Manner, Pitch, Proof, Rolls, Rule, Sheet,
+    Skeleton, known,
 };
 use crate::note::{Rhythm, TrackKey};
 use crate::style::bpm;
@@ -16,26 +16,21 @@ use tresi_session::groove::Meter;
 const READ: Proof = Proof::Read("projets lus dans docs/rythmes/MEMPHIS.md");
 const HEARD: Proof = Proof::Heard("memphis 3 validée (docs/rythmes/MEMPHIS.md)");
 
-/// Une grosse caisse lue : toutes ses places sont sûres.
-const fn read(places: &[usize]) -> Family {
-    Family {
-        weight: 1.0,
-        kick: sure(places),
-    }
-}
-
-/// `Pj2TSdcG8yc`, `SmgGO_wgh6I`, puis les deux moitiés de `m6lXfuxrU6E`.
+/// Toutes leurs places sont sûres : `Pj2TSdcG8yc`, `SmgGO_wgh6I`, puis les deux moitiés de `m6lXfuxrU6E`.
 const KICKS: &[Family] = &[
-    read(&[0, 12, 14, 18, 22, 28]),
-    read(&[0, 6, 18, 22]),
-    read(&[0, 4, 14, 22, 26, 30]),
-    read(&[0, 4, 6, 14, 18, 20, 30]),
+    family(sure(&[0, 12, 14, 18, 22, 28])),
+    family(sure(&[0, 6, 18, 22])),
+    family(sure(&[0, 4, 14, 22, 26, 30])),
+    family(sure(&[0, 4, 6, 14, 18, 20, 30])),
 ];
 
 /// La 808 suit chaque kick et ne joue jamais seule.
 const LOW: Low = Low {
-    with: [100; 32],
-    alone: [0; 32],
+    lines: &[Line {
+        with: [100; 32],
+        alone: [0; 32],
+    }],
+    near: false,
     longest: 16,
 };
 

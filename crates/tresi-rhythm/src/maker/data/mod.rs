@@ -4,7 +4,7 @@ pub mod memphis5;
 pub mod trap9;
 mod trap9_drums;
 
-use crate::maker::sheet::{Band, Chances, Forces, Proof, Sound};
+use crate::maker::sheet::{Band, Chances, Family, Forces, Proof, Sound};
 use crate::note::TrackKey;
 
 /// Les chances écrites par couples (pas, %), 0 ailleurs.
@@ -40,6 +40,15 @@ pub const fn eighths(odd: u8) -> Chances {
         i += 2;
     }
     out
+}
+
+/// Une grosse caisse de même poids que les autres, avec la première ligne de basse.
+const fn family(kick: Chances) -> Family {
+    Family {
+        weight: 1.0,
+        kick,
+        line: 0,
+    }
 }
 
 /// Un son et sa preuve.

@@ -4,7 +4,7 @@ use TrackKey::{Bass, Clap, Conga, Kick, OpenHat, Shaker};
 use tresi_rhythm::maker::form::{Ending, Touch};
 use tresi_rhythm::maker::proof::{Proof, known};
 use tresi_rhythm::maker::sheet::{
-    Answer, Backbeat, Band, Chances, Colour, Family, Forces, Low, Rolls, Sheet, Skeleton, Sound,
+    Answer, Backbeat, Band, Chances, Colour, Family, Forces, Line, Low, Rolls, Sheet, Skeleton, Sound,
 };
 use tresi_rhythm::maker::{Made, compose, data};
 use tresi_rhythm::{Style, TrackKey, parse_code};
@@ -77,10 +77,12 @@ pub const SHEET: Sheet = Sheet {
                 Family {
                     weight: 3.0,
                     kick: BEATS,
+                    line: 0,
                 },
                 Family {
                     weight: 1.0,
                     kick: [0; 32],
+                    line: 0,
                 },
             ],
             gaps: &[],
@@ -91,8 +93,11 @@ pub const SHEET: Sheet = Sheet {
     ),
     low: known(
         Low {
-            with: [100; 32],
-            alone: data::steps(&[(0, 100), (8, 50), (14, 50), (22, 50)]),
+            lines: &[Line {
+                with: [100; 32],
+                alone: data::steps(&[(0, 100), (8, 50), (14, 50), (22, 50)]),
+            }],
+            near: false,
             longest: 4,
         },
         TEST,

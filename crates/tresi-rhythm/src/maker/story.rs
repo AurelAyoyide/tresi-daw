@@ -100,12 +100,12 @@ pub fn tell(rng: &mut Rng, sheet: &Sheet, idea: &Idea) -> [Pattern; 4] {
             Echo::Same => cell.clone(),
             Echo::Ending => end(rng, sheet, cell),
             Echo::Touched => {
-                let mut out = touch(rng, sheet, cell);
+                let mut out = touch(rng, sheet, idea, cell);
                 for _ in 0..TRIES {
                     if touched.iter().all(|t| distance(t, &out, 0..CELL) > 0) {
                         break;
                     }
-                    out = touch(rng, sheet, cell);
+                    out = touch(rng, sheet, idea, cell);
                 }
                 touched.push(out.clone());
                 out
@@ -115,14 +115,14 @@ pub fn tell(rng: &mut Rng, sheet: &Sheet, idea: &Idea) -> [Pattern; 4] {
 }
 
 /// Une section qui revient : une retouche, qui change toujours quelque chose.
-fn touch(rng: &mut Rng, sheet: &Sheet, cell: &Pattern) -> Pattern {
+fn touch(rng: &mut Rng, sheet: &Sheet, idea: &Idea, cell: &Pattern) -> Pattern {
     let touches = sheet.touches.value;
     let weights: Vec<f64> = touches.iter().map(|t| t.1).collect();
     let mut out = cell.clone();
     for _ in 0..TRIES {
         match touches[pick_index(rng, &weights).unwrap_or_default()].0 {
             Touch::Less(key) => less(rng, sheet, key, &mut out),
-            Touch::Low => more_low(rng, sheet, &mut out),
+            Touch::Low => more_low(rng, sheet, idea, &mut out),
             Touch::Call => rest::calls(rng, sheet, &mut out),
         }
         if distance(cell, &out, 0..CELL) > 0 {
@@ -147,11 +147,13 @@ fn less(rng: &mut Rng, sheet: &Sheet, key: TrackKey, cell: &mut Pattern) {
 }
 
 /// Une note de basse de plus, à une place permise et libre.
-fn more_low(rng: &mut Rng, sheet: &Sheet, cell: &mut Pattern) {
+fn more_low(rng: &mut Rng, sheet: &Sheet, idea: &Idea, cell: &mut Pattern) {
+    let line = sheet.skeleton.value.families[idea.family].line;
+    let alone = sheet.low.value.lines.get(line).map_or([0; 32], |l| l.alone);
     let weights: Vec<f64> = (0_u32..)
-        .zip(&sheet.low.value.alone)
+        .zip(&alone)
         .map(|(s, &p)| {
-            let free = cell.free(sheet.low_key(), s * STEP) && !near_kick(cell, s * STEP);
+            let free = cell.free(sheet.low_key(), s * STEP) && !near_kick(sheet, cell, s * STEP);
             if free { f64::from(p) } else { 0.0 }
         })
         .collect();
@@ -161,9 +163,9 @@ fn more_low(rng: &mut Rng, sheet: &Sheet, cell: &mut Pattern) {
     }
 }
 
-/// Vrai si un kick joue à moins de deux pas de ce tick.
-fn near_kick(cell: &Pattern, at: u32) -> bool {
-    !cell.free(Kick, at)
+/// Vrai si un kick joue à moins de deux pas de ce tick, et que la basse doit s'en écarter.
+fn near_kick(sheet: &Sheet, cell: &Pattern, at: u32) -> bool {
+    !sheet.low.value.near && !cell.free(Kick, at)
 }
 
 /// La fin de la phrase : elle change toujours la seconde mesure, et elle seule.
@@ -210,7 +212,7 @@ fn fill(sheet: &Sheet, key: TrackKey, ticks: &[u32], cell: &mut Pattern) {
 fn low_run(rng: &mut Rng, sheet: &Sheet, steps: &[u8], cell: &mut Pattern) {
     for &s in steps {
         let at = sheet.bar() + u32::from(s) * STEP;
-        if cell.free(sheet.low_key(), at) && !near_kick(cell, at) {
+        if cell.free(sheet.low_key(), at) && !near_kick(sheet, cell, at) {
             let note = low::note(rng, sheet, at);
             cell.add(sheet.low_key(), note);
         }

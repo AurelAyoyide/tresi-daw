@@ -24,6 +24,8 @@ pub struct Family {
     pub weight: f64,
     /// Les chances de chaque pas (100 : toujours) ; que des 0 : une boucle sans grosse caisse.
     pub kick: Chances,
+    /// La ligne de basse qui va avec elle, dans [`Low::lines`].
+    pub line: usize,
 }
 
 impl Family {
@@ -47,13 +49,22 @@ pub struct Skeleton {
     pub downbeat: bool,
 }
 
-/// La basse, écrite avec la grosse caisse.
+/// Une ligne de basse.
 #[derive(Clone, Copy, Debug)]
-pub struct Low {
+pub struct Line {
     /// Chance d'une note de basse sous un kick.
     pub with: Chances,
     /// Chance d'une note de basse sans kick.
     pub alone: Chances,
+}
+
+/// La basse, écrite avec la grosse caisse.
+#[derive(Clone, Copy, Debug)]
+pub struct Low {
+    /// Ses lignes ; chaque famille de grosses caisses dit la sienne. Aucune si la fiche n'a pas de basse.
+    pub lines: &'static [Line],
+    /// Vrai si elle a sa propre ligne : ses notes peuvent alors toucher un kick ou se suivre en doubles croches.
+    pub near: bool,
     /// La plus longue note, en pas.
     pub longest: u32,
 }

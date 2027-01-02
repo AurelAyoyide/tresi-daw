@@ -5,7 +5,8 @@ use tresi_session::groove::Meter;
 
 use crate::maker::form::{Ending, Form, Touch};
 pub use crate::maker::parts::{
-    Answer, Backbeat, Band, Chances, Colour, Family, Forces, Link, Low, Manner, Pitch, Rolls, Rule, Skeleton, Sound,
+    Answer, Backbeat, Band, Chances, Colour, Family, Forces, Line, Link, Low, Manner, Pitch, Rolls, Rule, Skeleton,
+    Sound,
 };
 use crate::maker::pattern::STEP;
 pub use crate::maker::proof::{Known, Proof, known};

@@ -1,29 +1,26 @@
 //! Les tables de la trap 9 : kick, basse, appels, charleston, couleurs, forces, comptés ou validés
 //! (`docs/mesures/FORMES-ET-LIENS.md`, `docs/rythmes/TRAP.md`).
 
-use crate::maker::data::{band, eighths, forces, steps};
-use crate::maker::sheet::{Backbeat, Band, Colour, Family, Forces, Link, Low, Manner, Pitch, Rolls};
+use crate::maker::data::{band, eighths, family, forces, steps};
+use crate::maker::sheet::{Backbeat, Band, Colour, Family, Forces, Line, Link, Low, Manner, Pitch, Rolls};
 use crate::note::TrackKey::{Bass808, Clap, Hat, Kick, OpenHat, Perc, Snare};
 
 /// Le kick de 17 morceaux. Le premier temps est toujours joué (93 % dans les morceaux), le clap jamais couvert.
-pub const KICKS: &[Family] = &[Family {
-    weight: 1.0,
-    kick: steps(&[
-        (0, 100),
-        (2, 3),
-        (4, 3),
-        (6, 32),
-        (10, 3),
-        (12, 71),
-        (14, 21),
-        (18, 28),
-        (20, 60),
-        (22, 9),
-        (26, 44),
-        (28, 6),
-        (30, 12),
-    ]),
-}];
+pub const KICKS: &[Family] = &[family(steps(&[
+    (0, 100),
+    (2, 3),
+    (4, 3),
+    (6, 32),
+    (10, 3),
+    (12, 71),
+    (14, 21),
+    (18, 28),
+    (20, 60),
+    (22, 9),
+    (26, 44),
+    (28, 6),
+    (30, 12),
+]))];
 
 pub const GAPS: &[(u8, f64)] = &[
     (2, 0.75),
@@ -36,36 +33,39 @@ pub const GAPS: &[(u8, f64)] = &[
 ];
 
 pub const LOW: Low = Low {
-    with: steps(&[
-        (0, 98),
-        (2, 50),
-        (4, 50),
-        (6, 9),
-        (10, 50),
-        (12, 77),
-        (14, 71),
-        (18, 37),
-        (20, 83),
-        (22, 50),
-        (26, 63),
-        (28, 75),
-        (30, 50),
-    ]),
-    alone: steps(&[
-        (2, 7),
-        (4, 7),
-        (6, 15),
-        (12, 25),
-        (14, 11),
-        (16, 15),
-        (18, 14),
-        (20, 48),
-        (22, 10),
-        (24, 29),
-        (26, 4),
-        (28, 28),
-        (30, 17),
-    ]),
+    lines: &[Line {
+        with: steps(&[
+            (0, 98),
+            (2, 50),
+            (4, 50),
+            (6, 9),
+            (10, 50),
+            (12, 77),
+            (14, 71),
+            (18, 37),
+            (20, 83),
+            (22, 50),
+            (26, 63),
+            (28, 75),
+            (30, 50),
+        ]),
+        alone: steps(&[
+            (2, 7),
+            (4, 7),
+            (6, 15),
+            (12, 25),
+            (14, 11),
+            (16, 15),
+            (18, 14),
+            (20, 48),
+            (22, 10),
+            (24, 29),
+            (26, 4),
+            (28, 28),
+            (30, 17),
+        ]),
+    }],
+    near: false,
     longest: 16,
 };
 

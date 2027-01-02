@@ -79,22 +79,32 @@ pub fn note(rng: &mut Rng, sheet: &Sheet, at: u32) -> Hit {
     }
 }
 
-/// La basse d'une cellule, d'après ses kicks.
-fn bass(rng: &mut Rng, sheet: &Sheet, kicks: &[Hit], e: f64) -> Vec<Hit> {
-    let low = &sheet.low.value;
+/// La basse d'une cellule, d'après ses kicks et la ligne de sa famille.
+fn bass(rng: &mut Rng, sheet: &Sheet, family: usize, kicks: &[Hit], e: f64) -> Vec<Hit> {
+    let (skeleton, low) = (&sheet.skeleton.value, &sheet.low.value);
+    let family = &skeleton.families[family];
+    let Some(line) = low.lines.get(family.line) else {
+        return Vec::new();
+    };
+    // Sans kick sûr sur le 1, c'est la première note, où qu'elle soit, qui pose la fondamentale.
+    let floats = family.silent() || !skeleton.downbeat;
     let mut out: Vec<Hit> = Vec::new();
     for s in 0..32_u32 {
         let at = s * STEP;
         let i = position(tresi_core::convert::narrow(s));
         let percent = if kicks.iter().any(|k| k.at == at) {
-            low.with[i]
-        } else if kicks.iter().chain(&out).any(|k| k.at.abs_diff(at) < 2 * STEP) {
+            line.with[i]
+        } else if !low.near && kicks.iter().chain(&out).any(|k| k.at.abs_diff(at) < 2 * STEP) {
             0
         } else {
-            low.alone[i]
+            line.alone[i]
         };
         if chance(rng, odds(sheet, percent, e)) {
-            out.push(note(rng, sheet, at));
+            out.push(if floats && out.is_empty() {
+                on(s)
+            } else {
+                note(rng, sheet, at)
+            });
         }
     }
     out
@@ -103,7 +113,7 @@ fn bass(rng: &mut Rng, sheet: &Sheet, kicks: &[Hit], e: f64) -> Vec<Hit> {
 /// Écrit la grosse caisse et la basse de la section A.
 pub fn write(rng: &mut Rng, sheet: &Sheet, family: usize, e: f64, cell: &mut Pattern) {
     let drums = kicks(rng, sheet, family, e);
-    let line = bass(rng, sheet, &drums, e);
+    let line = bass(rng, sheet, family, &drums, e);
     cell.set(Kick, drums);
     cell.set(sheet.low_key(), line);
 }
@@ -117,11 +127,13 @@ pub fn answer(rng: &mut Rng, sheet: &Sheet, from: usize, e: f64, cell: &mut Patt
     if !moves && !percent(rng, plan.low) {
         return;
     }
-    // Une fiche à familles sûres ne change qu'en prenant une autre famille ; une boucle sans grosse caisse le reste.
+    // Une fiche à familles sûres ne change de grosse caisse qu'en changeant de famille, et de basse seule qu'en prenant la ligne
+    // d'une famille au même kick. Une boucle sans grosse caisse le reste.
     let families = sheet.skeleton.value.families;
     let others: Vec<usize> = (1..families.len())
         .map(|i| (from + i) % families.len())
-        .filter(|&i| !families[i].silent() && !families[from].silent())
+        .filter(|&i| (families[i].kick != families[from].kick) == moves)
+        .filter(|&i| families[i].silent() == families[from].silent())
         .collect();
     let other = if others.is_empty() {
         from
@@ -132,7 +144,7 @@ pub fn answer(rng: &mut Rng, sheet: &Sheet, from: usize, e: f64, cell: &mut Patt
     if moves {
         drums = kicks(rng, sheet, other, e);
     }
-    let mut line = bass(rng, sheet, &drums, e);
+    let mut line = bass(rng, sheet, other, &drums, e);
     if percent(rng, plan.keeps_first_bar) {
         let splice = |new: &[Hit], old: &[Hit]| -> Vec<Hit> {
             let first = old.iter().filter(|h| h.at < bar);
