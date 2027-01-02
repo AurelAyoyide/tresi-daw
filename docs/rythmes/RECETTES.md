@@ -9,10 +9,11 @@ Chaque ingrédient a ses façons de faire et leurs poids, écrits dans la fiche 
 drift funk 1, `DRIFT-PHONK.md`).
 C'est la forme à utiliser pour un nouveau style.
 
-En bêta depuis le 2027-01-02, à écouter : `crunk-3`, `lofi-3`, `threestep-3`, `house-3`, `afrohouse-3`, `techhouse-3`,
-`gqom-3`, `ukgarage-3`, `dnb-3` et `kompa-3`. Elles ont une forme (`FORME.md`) : des sections A, B, C au lieu des mêmes deux
-mesures. Les versions 1 et 2 de chacun restent jouables avec leur code. Six styles validés ont aussi une nouvelle version en
-bêta avec une forme : `memphis-4`, `pluggnb-4`, `swag-5`, `driftphonk-5`, `dancehallmcgregor-2`, `coupedecale-2`.
+En bêta depuis le 2027-01-02, à écouter : `crunk-4`, `lofi-4`, `threestep-3`, `house-4`, `afrohouse-3`, `techhouse-4`,
+`gqom-4`, `ukgarage-4`, `dnb-4` et `kompa-4`. Elles ont une forme (`FORME.md`) : des sections A, B, C au lieu des mêmes deux
+mesures. Les versions 1 et 2 de chacun restent jouables avec leur code. Quinze styles validés ont aussi une nouvelle version en
+bêta avec une forme : `memphis-4`, `pluggnb-4`, `swag-6`, `driftphonk-6`, `dancehallmcgregor-3`, `coupedecale-2`,
+`phonk-4`, `brphonk-5`, `funkcent-4`, `mandelao-4`, `bregafunk-4`, `jerk-4`, `hyphy-4`, `neptunes-6`, `gfunk-3`.
 Les sons permis par style sont dans `INSTRUMENTS.md`.
 
 Piège appris avec elles : si aucune façon tirée n'a de coup non sûr (poids sous 99), les huit mesures se répètent à

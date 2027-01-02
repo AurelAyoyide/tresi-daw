@@ -15,6 +15,7 @@ motif ennuyeux répété du début à la fin.
 - Une boucle sortie plate malgré tout (une sur quelques milliers) est retirée au sort (`phrase::compose`).
 
 `tests/formes.rs` refuse une boucle où deux cellules sont identiques, ou qui change moins de deux pistes.
+Une piste mobile entre presque toujours en B ou en C : un son rare ne doit donc pas être mobile.
 Un nouveau style en recette s'ajoute à `shaped::SHAPED` (`world/shaped.rs`).
 
 ## La mesure sur tout le catalogue (2027-01-02)
@@ -37,11 +38,25 @@ premières mesures et la suite.
 Styles **validés** à l'écoute et pourtant souvent plats : Memphis (100 %), dancehall McGregor (50 %), pluggnb (49 %), coupé-décalé
 (49 %), 2000s swag (38 %), drift phonk (32 %), jersey club (27 %), R&B West Coast (26 %). Les autres validés sont sous 25 %.
 Les six premiers ont maintenant une version avec une forme, en bêta jusqu'à l'écoute : `memphis-4`, `dancehallmcgregor-2`,
-`pluggnb-4`, `coupedecale-2`, `swag-5`, `driftphonk-5`. Plus aucune de leurs boucles ne répète deux mesures. Les versions
+`pluggnb-4`, `coupedecale-2`, `swag-5`, `driftphonk-5` (puis `swag-6`, `driftphonk-6`, `dancehallmcgregor-3`, voir `INSTRUMENTS.md`). Plus aucune de leurs boucles ne répète deux mesures. Les versions
 validées rejouent toujours leurs boucles.
 
-Une autre façon de compter (moins de deux pistes qui changent en huit mesures, 200 boucles) montre d'autres validés à
-reprendre : phonk sombre (100 %, seul le kick change), brega funk (46 %), jerk (40 %), funk 150 (36 %), hyphy (31 %), phonk
-brésilien (28 %), mandelão (25 %), Neptunes (23 %), G-funk (22 %). Ils n'ont pas bougé.
+Une autre façon de compter (moins de deux pistes qui changent en huit mesures, 200 boucles) a montré neuf autres validés plats.
+Ils ont aussi une version avec une forme, en bêta jusqu'à l'écoute ; les versions validées rejouent toujours leurs boucles :
+
+| Style | Version validée | Nouvelle version |
+| --- | --- | --- |
+| phonk sombre | 100 % | `phonk-4`, 0 % |
+| brega funk | 46 % | `bregafunk-4`, 0 % |
+| jerk | 40 % | `jerk-4`, 0 % |
+| funk 150 | 36 % | `funkcent-4`, 0 % |
+| hyphy | 31 % | `hyphy-4`, 0 % |
+| phonk brésilien | 28 % | `brphonk-5`, 0 % |
+| mandelão | 25 % | `mandelao-4`, 0 % |
+| Neptunes | 23 % | `neptunes-6`, 0 % |
+| G-funk | 22 % | `gfunk-3`, 0 % |
+
+Restent au-dessus de 10 %, sans changement : new west et funk carioca (19 %), jersey club (17 %), R&B West Coast (15 %), rap UK
+underground (13 %).
 
 Cette mesure compte les coups, pas le plaisir : un style peut être volontairement répétitif (la cloche du Memphis).

@@ -133,3 +133,8 @@ L'utilisateur a écouté les trois boucles et validé : les boucles 01 (« Envol
 « vont bien » ; la 03 (boucle de batteur) « sonne un peu reggaeton ». C'est dans les sources : la cellule « kick 0 et
 8, caisse 6 et 12 » à 170 est la cellule du dembow jouée deux fois plus vite (six sources sur neuf) ; le kick en plus
 sur 12 de la boucle de batteur la renforce. Gardé tel quel.
+
+## Funk 150, mandelão et brega funk, versions 4 (bêta, 2027-01-02)
+
+`funkcent-4`, `mandelao-4` et `bregafunk-4` : les ingrédients des modèles lus, avec une forme (`FORME.md`). La cellule du funk (la
+frappe sur le 6) et le kick 0 et 8 du brega ne bougent jamais. Les versions 3 restent validées.
