@@ -9,15 +9,13 @@ use crate::maker::pattern::{Pattern, STEP};
 use crate::maker::sheet::{Chances, Colour};
 use crate::note::TrackKey::{self, Hat, Kick, OpenHat};
 
-/// Ticks d'une mesure.
-const BAR: u32 = 16 * STEP;
 /// Une place aussi peu probable, en %, compte pour une demi-faute.
 const RARE: u8 = 8;
 
 /// Les fautes d'une piste dans une mesure d'une cellule, face à une table : coup interdit, coup sûr manquant.
-fn faults(cell: &Pattern, key: TrackKey, table: &Chances, bar: u32, skip: &dyn Fn(u32) -> bool) -> f64 {
+fn faults(cell: &Pattern, key: TrackKey, table: &Chances, (bar, long): (u32, u32), skip: &dyn Fn(u32) -> bool) -> f64 {
     let mut lost = 0.0;
-    for h in cell.hits(key).iter().filter(|h| h.at / BAR == bar && !skip(h.at)) {
+    for h in cell.hits(key).iter().filter(|h| h.at / long == bar && !skip(h.at)) {
         let p = table[narrow::<usize, _>(h.at / STEP)];
         if p == 0 || h.at % STEP != 0 {
             lost += 1.0;
@@ -25,7 +23,7 @@ fn faults(cell: &Pattern, key: TrackKey, table: &Chances, bar: u32, skip: &dyn F
             lost += 0.25;
         }
     }
-    for s in bar * 16..bar * 16 + 16 {
+    for s in bar * long / STEP..(bar + 1) * long / STEP {
         let sure = table[narrow::<usize, _>(s)] == 100;
         if sure && !skip(s * STEP) && !cell.plays(key, s * STEP) {
             lost += 1.0;
@@ -40,7 +38,7 @@ pub fn skeleton(f: &Facts) -> Tally {
     let mut t = Tally::default();
     for (c, cell) in f.cells.iter().enumerate() {
         for bar in 0..2 {
-            let of = |family: &Chances| faults(cell, Kick, family, bar, &|_| false);
+            let of = |family: &Chances| faults(cell, Kick, family, (bar, f.sheet.bar()), &|_| false);
             let lost = plan.families.iter().map(|x| of(&x.kick)).fold(f64::MAX, f64::min);
             // La fin de phrase peut déplacer un kick ou couper la mesure.
             let free = if c == 3 && bar == 1 { 2.0 } else { 0.5 };
@@ -68,14 +66,17 @@ pub fn backbeat(f: &Facts) -> Tally {
     let mut t = Tally::default();
     for (c, cell) in f.cells.iter().enumerate() {
         for bar in 0..2 {
-            if !cell.plays(plan.key, (bar * 16 + plan.step) * STEP) {
+            if !cell.plays(plan.key, bar * f.sheet.bar() + plan.step * STEP) {
                 t.lose(20.0, format!("contretemps absent, mesure {}", c * 2 + 1));
             }
         }
+        // Un remplissage de fin de phrase peut jouer sur ces deux pistes.
+        let last = 2 * f.sheet.bar() - f.sheet.beat();
+        let ending = |key, at: u32| c == 3 && at >= last && fills(f, key);
         let extra = cell
             .hits(plan.key)
             .iter()
-            .filter(|h| h.at % BAR != plan.step * STEP)
+            .filter(|h| h.at % f.sheet.bar() != plan.step * STEP && !ending(plan.key, h.at))
             .count();
         t.lose(
             f64::from(small(extra)) * 20.0,
@@ -87,8 +88,11 @@ pub fn backbeat(f: &Facts) -> Tally {
                 .iter()
                 .any(|(_, s)| s.iter().any(|&s| u32::from(s) * STEP == at))
         };
-        let ending = |at: u32| c == 3 && at >= BAR + 12 * STEP && fills(f, key);
-        let odd = cell.hits(key).iter().filter(|h| !known(h.at) && !ending(h.at)).count();
+        let odd = cell
+            .hits(key)
+            .iter()
+            .filter(|h| !known(h.at) && !ending(key, h.at))
+            .count();
         t.lose(
             f64::from(small(odd)) * 5.0,
             format!("appel hors des places connues, cellule {}", c + 1),
@@ -111,9 +115,13 @@ pub fn hats(f: &Facts) -> Tally {
     let mut t = Tally::default();
     let rolls = f.rolls(Hat);
     for (c, cell) in f.story.iter().enumerate() {
-        let from = narrow::<u32, _>(c) * 2 * BAR;
+        let from = narrow::<u32, _>(c) * 2 * f.sheet.bar();
         let skip = |at: u32| rolls.iter().any(|r| (r.start..=r.last).contains(&(from + at)));
-        let of = |table: &Chances| -> f64 { (0..2).map(|b| faults(cell, Hat, table, b, &skip)).sum() };
+        let of = |table: &Chances| -> f64 {
+            (0..2)
+                .map(|b| faults(cell, Hat, table, (b, f.sheet.bar()), &skip))
+                .sum()
+        };
         let lost = f.sheet.hats.value.iter().map(|m| of(&m.steps)).fold(f64::MAX, f64::min);
         // Une retouche en enlève une, la fin de phrase peut couper une demi-mesure.
         let free = if c == 3 { 5.0 } else { 1.5 };
@@ -158,7 +166,11 @@ pub fn colours(f: &Facts) -> Tally {
                 ..
             } => {
                 let most = figures.iter().map(|x| x.1.len()).max().unwrap_or_default();
-                let found: Vec<u32> = f.notes(*key).iter().map(|n| n.start_tick % BAR / STEP).collect();
+                let found: Vec<u32> = f
+                    .notes(*key)
+                    .iter()
+                    .map(|n| n.start_tick % f.sheet.bar() / STEP)
+                    .collect();
                 let id = key.id();
                 let many = found.len().saturating_sub(most);
                 t.lose(f64::from(small(many)) * 10.0, format!("{id} : {} coups", found.len()));

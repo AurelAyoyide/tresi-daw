@@ -3,7 +3,7 @@
 use tresi_core::convert::{narrow, tick};
 use tresi_core::num::round_half_up;
 
-use crate::maker::pattern::{CELL, Hit, Pattern, STEP};
+use crate::maker::pattern::{Hit, Pattern, STEP};
 use crate::maker::sheet::{Colour, Sheet};
 use crate::note::TrackKey::{self, Hat, OpenHat};
 use crate::note::{Note, Rhythm};
@@ -41,14 +41,14 @@ fn straight(at: u32, percent: u32) -> u32 {
 
 impl<'a> Facts<'a> {
     pub fn read(sheet: &'a Sheet, rhythm: &'a Rhythm) -> Self {
-        let root = root(rhythm);
+        let (root, long) = (root(rhythm), 2 * sheet.bar());
         let mut cells: [Pattern; 4] = Default::default();
         for (key, notes) in &rhythm.tracks {
             for n in notes {
                 let at = straight(n.start_tick, sheet.swing.value);
-                let cell = narrow::<usize, _>((at / CELL).min(3));
+                let cell = narrow::<usize, _>((at / long).min(3));
                 let hit = Hit {
-                    at: at % CELL,
+                    at: at % long,
                     force: Some(n.velocity),
                     degree: n.midi - root,
                 };

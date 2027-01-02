@@ -13,8 +13,6 @@ use crate::styles::common::{chance, index};
 
 /// Combien de fois on retire une réponse, une retouche ou une fin qui ne change rien.
 const TRIES: u32 = 24;
-/// Le premier tick de la seconde mesure d'une cellule.
-const SECOND: u32 = 16 * STEP;
 
 /// L'idée de la boucle, décidée avant la première note : tout le reste la suit.
 #[derive(Clone, Copy, Debug)]
@@ -112,7 +110,7 @@ fn touch(rng: &mut Rng, sheet: &Sheet, cell: &Pattern) -> Pattern {
     let mut out = cell.clone();
     for _ in 0..TRIES {
         match touches[pick_index(rng, &weights).unwrap_or_default()].0 {
-            Touch::Less(key) => less(rng, key, &mut out),
+            Touch::Less(key) => less(rng, sheet, key, &mut out),
             Touch::Low => more_low(rng, sheet, &mut out),
             Touch::Call => rest::calls(rng, sheet, &mut out),
         }
@@ -124,11 +122,11 @@ fn touch(rng: &mut Rng, sheet: &Sheet, cell: &Pattern) -> Pattern {
 }
 
 /// Retire un coup hors des temps, jamais dans un roulement.
-fn less(rng: &mut Rng, key: TrackKey, cell: &mut Pattern) {
+fn less(rng: &mut Rng, sheet: &Sheet, key: TrackKey, cell: &mut Pattern) {
     let weak: Vec<u32> = cell
         .hits(key)
         .iter()
-        .filter(|h| h.force.is_none() && h.at % (4 * STEP) != 0)
+        .filter(|h| h.force.is_none() && h.at % sheet.beat() != 0)
         .map(|h| h.at)
         .collect();
     if !weak.is_empty() {
@@ -164,12 +162,12 @@ fn end(rng: &mut Rng, sheet: &Sheet, cell: &Pattern) -> Pattern {
     let mut out = cell.clone();
     for _ in 0..TRIES {
         match endings[pick_index(rng, &weights).unwrap_or_default()].0 {
-            Ending::Fill(key, ticks) => fill(key, ticks, &mut out),
+            Ending::Fill(key, ticks) => fill(sheet, key, ticks, &mut out),
             Ending::LowRun(steps) => low_run(rng, sheet, steps, &mut out),
             Ending::Kick(steps) => turn_kick(rng, sheet, steps, &mut out),
             Ending::Mute(keys, from) => {
                 for &key in keys {
-                    out.keep(key, |h| h.at < SECOND + from * STEP);
+                    out.keep(key, |h| h.at < sheet.bar() + from * STEP);
                 }
             }
         }
@@ -181,15 +179,15 @@ fn end(rng: &mut Rng, sheet: &Sheet, cell: &Pattern) -> Pattern {
 }
 
 /// Un remplissage qui monte ; il remplace ce que la piste jouait dans le dernier temps.
-fn fill(key: TrackKey, ticks: &[u32], cell: &mut Pattern) {
-    const LAST_BEAT: u32 = 28 * STEP;
+fn fill(sheet: &Sheet, key: TrackKey, ticks: &[u32], cell: &mut Pattern) {
+    let last = 2 * sheet.bar() - sheet.beat();
     let many: u32 = narrow(ticks.len());
-    cell.keep(key, |h| h.at < LAST_BEAT);
+    cell.keep(key, |h| h.at < last);
     for (i, &t) in (1_u32..).zip(ticks) {
         cell.add(
             key,
             Hit {
-                at: LAST_BEAT + t,
+                at: last + t,
                 force: Some(narrow(62 + 46 * i / many)),
                 degree: 0,
             },
@@ -200,7 +198,7 @@ fn fill(key: TrackKey, ticks: &[u32], cell: &mut Pattern) {
 /// Une ou deux notes de basse en plus dans la dernière mesure.
 fn low_run(rng: &mut Rng, sheet: &Sheet, steps: &[u8], cell: &mut Pattern) {
     for &s in steps {
-        let at = SECOND + u32::from(s) * STEP;
+        let at = sheet.bar() + u32::from(s) * STEP;
         if cell.free(sheet.low_key(), at) && !near_kick(cell, at) {
             let note = low::note(rng, sheet, at);
             cell.add(sheet.low_key(), note);
@@ -210,7 +208,7 @@ fn low_run(rng: &mut Rng, sheet: &Sheet, steps: &[u8], cell: &mut Pattern) {
 
 /// Un kick de la dernière mesure part ou arrive, avec sa basse.
 fn turn_kick(rng: &mut Rng, sheet: &Sheet, steps: &[u8], cell: &mut Pattern) {
-    let at = SECOND + u32::from(steps[index(rng, steps.len())]) * STEP;
+    let at = sheet.bar() + u32::from(steps[index(rng, steps.len())]) * STEP;
     let calls = sheet.backbeat.value.calls_on;
     if cell.plays(Kick, at) {
         cell.keep(Kick, |h| h.at != at);

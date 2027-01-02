@@ -2,23 +2,16 @@
 //! valeur par défaut : oublier une dimension ne compile pas, et une valeur non prouvée se déclare `Proof::Unverified`.
 
 use tresi_core::weights::Weights;
+use tresi_session::groove::Meter;
 
 use crate::maker::form::{Ending, Form, Touch};
-pub use crate::maker::proof::{Known, Proof, known};
+use crate::maker::pattern::STEP;
+pub use crate::maker::proof::{Known, Proof, Sound, known};
 use crate::note::{Rhythm, TrackKey};
 use crate::style::TempoRange;
 
-/// Les chances, en %, de chaque double croche d'une cellule de deux mesures.
+/// Les chances, en %, de chaque double croche d'une cellule de deux mesures ; 0 après la fin d'une mesure plus courte que 4/4.
 pub type Chances = [u8; 32];
-
-/// Un son du style, et la preuve qu'il lui appartient.
-#[derive(Clone, Copy, Debug)]
-pub struct Sound {
-    /// La piste.
-    pub key: TrackKey,
-    /// La preuve : jamais `Unverified` (`faults`).
-    pub proof: Proof,
-}
 
 /// Une famille de grosses caisses : ses places et son poids.
 #[derive(Clone, Copy, Debug)]
@@ -190,6 +183,8 @@ pub struct Sheet {
     pub sounds: &'static [Sound],
     /// Les tempos.
     pub tempo: Known<TempoRange>,
+    /// La mesure : 4/4, 6/8…
+    pub meter: Known<Meter>,
     /// Le swing, en % (50 : droit).
     pub swing: Known<u32>,
     /// La densité de chaque piste.
@@ -229,6 +224,19 @@ pub struct Sheet {
 }
 
 impl Sheet {
+    /// Ticks d'une mesure.
+    #[must_use]
+    pub const fn bar(&self) -> u32 {
+        self.meter.value.steps_per_bar() * STEP
+    }
+
+    /// Ticks d'un temps : la noire, ou la noire pointée quand les croches vont par trois (6/8, 12/8).
+    #[must_use]
+    pub const fn beat(&self) -> u32 {
+        let by_three = self.meter.value.unit() == 8 && self.meter.value.beats().is_multiple_of(3);
+        if by_three { 6 * STEP } else { 4 * STEP }
+    }
+
     /// Sa piste grave : 808, basse ou log drum. Sans piste grave, celle de la 808, que rien n'écrit alors (`faults`).
     #[must_use]
     pub fn low_key(&self) -> TrackKey {

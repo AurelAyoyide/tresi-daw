@@ -1,15 +1,19 @@
 //! Ce qui interdit une fiche : son sans source, preuve vide, dimension impossible. Une fiche fautive n'entre pas
 //! (`tests/maker_barrieres.rs`).
 
+use tresi_core::convert::narrow;
+
 use crate::maker::dimension::Dimension;
 use crate::maker::form::{Echo, Ending, Touch};
-use crate::maker::sheet::{Colour, Proof, Sheet};
+use crate::maker::pattern::{CELL, STEP};
+use crate::maker::sheet::{Chances, Colour, Proof, Sheet};
 use crate::note::TrackKey::{self, Kick};
 
 /// Les fautes d'une fiche, en clair ; aucune si elle peut entrer.
 #[must_use]
 pub fn faults(sheet: &Sheet) -> Vec<String> {
     let mut out = proofs(sheet);
+    out.extend(grid(sheet));
     out.extend(sounds(sheet));
     out.extend(drums(sheet));
     out.extend(hats(sheet));
@@ -67,16 +71,33 @@ fn sounds(sheet: &Sheet) -> Vec<String> {
     out
 }
 
+/// La mesure tient dans une cellule de deux mesures à 4/4, et aucune table ne joue après sa fin.
+fn grid(sheet: &Sheet) -> Vec<String> {
+    let (mut out, cell) = (Vec::new(), 2 * sheet.bar());
+    need(&mut out, cell <= CELL, "mesure plus longue que 4/4");
+    let drums = sheet.skeleton.value.families.iter().map(|f| &f.kick);
+    let low = [&sheet.low.value.with, &sheet.low.value.alone];
+    let tables = drums.chain(low).chain(sheet.hats.value.iter().map(|m| &m.steps));
+    let late = |t: &Chances| (0_u32..).zip(t).any(|(s, &p)| s * STEP >= cell && p > 0);
+    need(
+        &mut out,
+        !tables.into_iter().any(late),
+        "une table joue après la fin de la cellule",
+    );
+    out
+}
+
 /// La grosse caisse part sur le 1 et laisse le contretemps ; la basse et les appels ont des places possibles.
 fn drums(sheet: &Sheet) -> Vec<String> {
     let mut out = Vec::new();
     let (skeleton, beat) = (&sheet.skeleton.value, &sheet.backbeat.value);
     need(&mut out, !skeleton.families.is_empty(), "aucune grosse caisse");
+    let bar = usize::try_from(sheet.bar() / STEP).unwrap_or_default();
     let step = usize::try_from(beat.step).unwrap_or(usize::MAX);
-    need(&mut out, step < 16, "contretemps hors de la mesure");
-    for f in skeleton.families.iter().filter(|_| step < 16) {
+    need(&mut out, step < bar, "contretemps hors de la mesure");
+    for f in skeleton.families.iter().filter(|_| step < bar) {
         need(&mut out, f.kick[0] == 100, "une grosse caisse ne part pas sur le 1");
-        let clear = f.kick[step] == 0 && f.kick[16 + step] == 0;
+        let clear = f.kick[step] == 0 && f.kick[bar + step] == 0;
         need(&mut out, clear, "une grosse caisse couvre le contretemps");
     }
     need(
@@ -84,7 +105,11 @@ fn drums(sheet: &Sheet) -> Vec<String> {
         skeleton.count.0 <= skeleton.count.1,
         "nombre de kicks impossible",
     );
-    let even = beat.calls.iter().flat_map(|c| c.1).all(|s| s % 2 == 0 && *s < 32);
+    let even = beat
+        .calls
+        .iter()
+        .flat_map(|c| c.1)
+        .all(|s| s % 2 == 0 && u32::from(*s) * STEP < 2 * sheet.bar());
     need(&mut out, even, "un appel tombe hors des croches");
     let called = beat.calls_on.is_none_or(|k| sheet.tracks.contains(&k));
     need(
@@ -130,13 +155,16 @@ fn colours(sheet: &Sheet) -> Vec<String> {
         let (key, fits) = match colour {
             Colour::Motif { key, ways } => (
                 key,
-                !ways.is_empty() && ways.iter().all(|w| w.1.iter().all(|s| *s < 32)),
+                !ways.is_empty()
+                    && ways
+                        .iter()
+                        .all(|w| w.1.iter().all(|s| u32::from(*s) * STEP < 2 * sheet.bar())),
             ),
             Colour::Spot {
                 key, places, figures, ..
             } => {
                 let bars = figures.iter().all(|f| !f.1.is_empty() && f.1.iter().all(|b| *b < 8));
-                let inside = places.iter().all(|p| (0..16).contains(&p.0));
+                let inside = places.iter().all(|p| (0..narrow(sheet.bar() / STEP)).contains(&p.0));
                 (key, bars && inside && !figures.is_empty() && !places.is_empty())
             }
         };

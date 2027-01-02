@@ -28,7 +28,7 @@ use crate::names::same_text;
 use crate::note::{Extras, Rhythm, TrackKey};
 use crate::settings::Settings;
 use crate::style::Style;
-use crate::styles::common::{groove, rhythm, stream};
+use crate::styles::common::{groove_in, rhythm, stream};
 
 /// Les fiches du moteur unique. Un style de plus s'ajoute ici.
 pub const SHEETS: &[&Sheet] = &[&data::trap9::SHEET, &data::memphis5::SHEET];
@@ -100,7 +100,13 @@ fn attempt(style: Style, sheet: &Sheet, settings: &Settings, number: u32) -> Mad
         Extras::World
     };
     let tracks = play::tracks(sheet, settings, &full, salt);
-    let rhythm = rhythm(style, settings, groove(style, settings, swing), extras, tracks);
+    let rhythm = rhythm(
+        style,
+        settings,
+        groove_in(sheet.meter.value, style, settings, swing),
+        extras,
+        tracks,
+    );
     let grade = grade::grade(sheet, &rhythm);
     Made {
         rhythm,

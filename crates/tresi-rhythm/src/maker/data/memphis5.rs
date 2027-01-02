@@ -11,6 +11,7 @@ use crate::maker::sheet::{
 use crate::note::{Rhythm, TrackKey};
 use crate::style::bpm;
 use TrackKey::{Bass808, Clap, Cowbell, Hat, Kick, OpenHat};
+use tresi_session::groove::Meter;
 
 const READ: Proof = Proof::Read("projets lus dans docs/rythmes/MEMPHIS.md");
 const HEARD: Proof = Proof::Heard("memphis 3 validée (docs/rythmes/MEMPHIS.md)");
@@ -169,6 +170,7 @@ pub const SHEET: Sheet = Sheet {
         sound(Bass808, READ),
     ],
     tempo: known(bpm(130, 144, 160), READ),
+    meter: known(Meter::FOUR_FOUR, READ),
     swing: known(50, READ),
     density: known(DENSITY, READ),
     skeleton: known(

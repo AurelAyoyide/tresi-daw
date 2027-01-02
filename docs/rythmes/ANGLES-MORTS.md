@@ -7,6 +7,7 @@ la garde. `tests/maker_registre.rs` refuse une dimension sans ligne, une ligne s
 | --- | --- | --- | --- |
 | instruments | la fiche (`sounds`), chacun avec sa preuve | morceaux, projets lus, oreille | `an_instrument_without_a_source_is_refused` |
 | tempo | le code de la boucle, dans la plage de la fiche | tempos mesurés du style | `every_graded_dimension_is_moved_by_a_damage` |
+| mesure | la fiche ; chaque place se compte dans sa mesure | grilles lues | `every_bar_is_six_eighths_long` |
 | swing | la fiche, appliqué par `play.rs` | grilles lues (50 : droit) | `the_grid_is_kept` |
 | densité | les tables de chaque piste ; la fiche en donne les bornes | coups comptés par mesure | `every_sheet_passes_the_gate` |
 | grosse caisse | `low.rs` : douze tirages, choix selon les écarts | places et écarts comptés (trap), quatre grilles lues (Memphis) | `damaged_loops_fail` |

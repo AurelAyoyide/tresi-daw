@@ -54,8 +54,17 @@ pub fn sorted(values: &[i32]) -> Vec<i32> {
 ///
 /// Jamais : le tempo est déjà validé dans la plage du style, comprise dans celle du groove (un test le vérifie).
 pub fn groove(style: Style, settings: &Settings, swing: Swing) -> Groove {
+    groove_in(Meter::FOUR_FOUR, style, settings, swing)
+}
+
+/// Le même groove dans une autre mesure.
+///
+/// # Panics
+///
+/// Jamais, comme [`groove`].
+pub fn groove_in(meter: Meter, style: Style, settings: &Settings, swing: Swing) -> Groove {
     let tempo = Tempo::new(settings.tempo).expect("tempo validé dans la plage du style");
-    Groove::new(tempo, Meter::FOUR_FOUR, style.feel(), swing, narrow(BARS)).expect("8 mesures")
+    Groove::new(tempo, meter, style.feel(), swing, narrow(BARS)).expect("8 mesures")
 }
 
 /// La boucle finale d'un style.

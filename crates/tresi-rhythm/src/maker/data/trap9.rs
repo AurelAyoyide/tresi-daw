@@ -11,6 +11,7 @@ use crate::note::{Rhythm, TrackKey};
 use crate::style::bpm;
 use crate::tracks::SEVEN_TRACKS;
 use TrackKey::{Bass808, Clap, Hat, Kick, OpenHat, Perc, Snare};
+use tresi_session::groove::Meter;
 
 const fn measured(songs: u32) -> Proof {
     Proof::Measured {
@@ -80,6 +81,7 @@ pub const SHEET: Sheet = Sheet {
         sound(Bass808, measured(32)),
     ],
     tempo: known(bpm(130, 140, 160), TRAP7),
+    meter: known(Meter::FOUR_FOUR, measured(32)),
     swing: known(50, TRAP7),
     density: known(DENSITY, measured(17)),
     skeleton: known(

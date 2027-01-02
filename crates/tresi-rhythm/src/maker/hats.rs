@@ -38,9 +38,9 @@ fn roll(rng: &mut Rng, sheet: &Sheet, hits: &mut Vec<Hit>) {
     let weights: Vec<f64> = rolls.kinds.iter().map(|k| k.2).collect();
     let Some(kind) = pick_index(rng, &weights) else { return };
     let (every, span, _) = rolls.kinds[kind];
-    let bar = if chance(rng, 0.5) { 0 } else { 16 };
-    let start = (bar + narrow::<u32, _>(pick(rng, rolls.starts))) * STEP;
-    let end = (start + span * STEP).min(32 * STEP);
+    let bar = if chance(rng, 0.5) { 0 } else { sheet.bar() };
+    let start = bar + narrow::<u32, _>(pick(rng, rolls.starts)) * STEP;
+    let end = (start + span * STEP).min(2 * sheet.bar());
     hits.retain(|h| h.at < start || h.at >= end);
     let down = chance(rng, 0.25);
     let many = (end - start) / every;

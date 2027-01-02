@@ -111,8 +111,7 @@ pub fn write(rng: &mut Rng, sheet: &Sheet, family: usize, e: f64, cell: &mut Pat
 /// Écrit la réponse d'une section B ou C à A : la grosse caisse et sa basse, ou la basse seule. La première mesure de
 /// A reste ou non.
 pub fn answer(rng: &mut Rng, sheet: &Sheet, from: usize, e: f64, cell: &mut Pattern) {
-    const BAR: u32 = 16 * STEP;
-    let plan = &sheet.answer.value;
+    let (plan, bar) = (&sheet.answer.value, sheet.bar());
     let percent = |rng: &mut Rng, p: u8| chance(rng, f64::from(p) / 100.0);
     let moves = percent(rng, plan.kick);
     if !moves && !percent(rng, plan.low) {
@@ -132,8 +131,8 @@ pub fn answer(rng: &mut Rng, sheet: &Sheet, from: usize, e: f64, cell: &mut Patt
     let mut line = bass(rng, sheet, &drums, e);
     if percent(rng, plan.keeps_first_bar) {
         let splice = |new: &[Hit], old: &[Hit]| -> Vec<Hit> {
-            let first = old.iter().filter(|h| h.at < BAR);
-            first.chain(new.iter().filter(|h| h.at >= BAR)).copied().collect()
+            let first = old.iter().filter(|h| h.at < bar);
+            first.chain(new.iter().filter(|h| h.at >= bar)).copied().collect()
         };
         drums = splice(&drums, cell.hits(Kick));
         line = splice(&line, cell.hits(sheet.low_key()));

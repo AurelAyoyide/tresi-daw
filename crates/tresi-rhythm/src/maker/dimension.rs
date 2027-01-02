@@ -9,6 +9,7 @@ use crate::maker::sheet::{Proof, Sheet};
 pub enum Dimension {
     Instruments,
     Tempo,
+    Meter,
     Swing,
     Density,
     Skeleton,
@@ -31,9 +32,10 @@ pub enum Dimension {
 
 impl Dimension {
     /// Toutes les dimensions.
-    pub const ALL: [Self; 20] = [
+    pub const ALL: [Self; 21] = [
         Self::Instruments,
         Self::Tempo,
+        Self::Meter,
         Self::Swing,
         Self::Density,
         Self::Skeleton,
@@ -60,6 +62,7 @@ impl Dimension {
         match self {
             Self::Instruments => "instruments",
             Self::Tempo => "tempo",
+            Self::Meter => "mesure",
             Self::Swing => "swing",
             Self::Density => "densité",
             Self::Skeleton => "grosse caisse",
@@ -89,6 +92,7 @@ impl Sheet {
         match dimension {
             Dimension::Instruments => self.weakest_sound(),
             Dimension::Tempo => self.tempo.proof,
+            Dimension::Meter => self.meter.proof,
             Dimension::Swing => self.swing.proof,
             Dimension::Density => self.density.proof,
             Dimension::Skeleton => self.skeleton.proof,

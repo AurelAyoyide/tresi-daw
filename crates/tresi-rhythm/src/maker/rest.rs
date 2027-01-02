@@ -4,7 +4,7 @@ use tresi_core::convert::narrow;
 use tresi_core::rng::Rng;
 use tresi_core::weights::pick_index;
 
-use crate::maker::pattern::{CELL, Hit, Pattern, STEP, on};
+use crate::maker::pattern::{Hit, Pattern, STEP, on};
 use crate::maker::sheet::{Colour, Sheet};
 use crate::note::TrackKey::{self, Hat, Kick, OpenHat};
 use crate::styles::common::chance;
@@ -12,7 +12,7 @@ use crate::styles::common::chance;
 /// Le contretemps des deux mesures.
 pub fn backbeat(sheet: &Sheet, cell: &mut Pattern) {
     let beat = &sheet.backbeat.value;
-    cell.set(beat.key, vec![on(beat.step), on(16 + beat.step)]);
+    cell.set(beat.key, vec![on(beat.step), on(sheet.bar() / STEP + beat.step)]);
 }
 
 /// Les coups d'appel : un groupe mesuré, parmi ceux qui ne tombent sur aucun kick.
@@ -61,45 +61,47 @@ pub fn spots(rng: &mut Rng, sheet: &Sheet, cells: &mut [Pattern; 4]) {
         // La place et la figure se tirent ensemble, parmi celles qui tombent toutes dans un trou.
         let options: Vec<(f64, Vec<u32>)> = figures
             .iter()
-            .flat_map(|(fw, bars)| places.iter().map(move |&(step, pw)| (fw * pw, ticks(bars, step))))
+            .flat_map(|(fw, bars)| {
+                places
+                    .iter()
+                    .map(move |&(step, pw)| (fw * pw, ticks(sheet, bars, step)))
+            })
             .map(|(w, at)| {
-                (
-                    if at.iter().all(|&t| is_hole(cells, avoid, t)) {
-                        w
-                    } else {
-                        0.0
-                    },
-                    at,
-                )
+                let free = at.iter().all(|&t| is_hole(cells, avoid, place(sheet, t)));
+                (if free { w } else { 0.0 }, at)
             })
             .collect();
         let weights: Vec<f64> = options.iter().map(|o| o.0).collect();
         if let Some(chosen) = pick_index(rng, &weights) {
             for &t in &options[chosen].1 {
-                put(cells, *key, t);
+                put(cells, *key, place(sheet, t));
             }
         }
     }
 }
 
 /// Les ticks d'un pas dans ces mesures de la boucle.
-fn ticks(bars: &[u8], step: i32) -> Vec<u32> {
+fn ticks(sheet: &Sheet, bars: &[u8], step: i32) -> Vec<u32> {
     let step: u32 = narrow(step);
-    bars.iter().map(|&b| (u32::from(b) * 16 + step) * STEP).collect()
+    bars.iter().map(|&b| u32::from(b) * sheet.bar() + step * STEP).collect()
 }
 
-/// Vrai si aucune de ces pistes ne joue à ce tick de la boucle, ni ne roule dans la croche qui suit.
-fn is_hole(cells: &[Pattern; 4], avoid: &[TrackKey], tick: u32) -> bool {
-    let cell = &cells[narrow::<usize, _>(tick / CELL)];
-    let at = tick % CELL;
+/// La cellule d'un tick de la boucle, et sa place dedans.
+fn place(sheet: &Sheet, tick: u32) -> (usize, u32) {
+    let long = 2 * sheet.bar();
+    (narrow(tick / long), tick % long)
+}
+
+/// Vrai si aucune de ces pistes ne joue à cette place, ni ne roule dans la croche qui suit.
+fn is_hole(cells: &[Pattern; 4], avoid: &[TrackKey], (cell, at): (usize, u32)) -> bool {
+    let cell = &cells[cell];
     let rolls = |h: &Hit| h.force.is_some() && (at..at + 2 * STEP).contains(&h.at);
     avoid.iter().all(|&k| !cell.plays(k, at)) && !cell.hits(Hat).iter().any(rolls)
 }
 
 /// Pose un coup ; une ouverte fait taire la fermée.
-fn put(cells: &mut [Pattern; 4], key: TrackKey, tick: u32) {
-    let cell = &mut cells[narrow::<usize, _>(tick / CELL)];
-    let at = tick % CELL;
+fn put(cells: &mut [Pattern; 4], key: TrackKey, (cell, at): (usize, u32)) {
+    let cell = &mut cells[cell];
     if key == OpenHat {
         cell.keep(Hat, |h| h.at != at);
     }

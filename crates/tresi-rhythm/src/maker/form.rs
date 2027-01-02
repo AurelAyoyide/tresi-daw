@@ -80,21 +80,19 @@ pub enum Ending {
 const MOST_TOUCHED: usize = 4;
 /// L'écart compté quand deux cellules qui doivent différer sont pareilles.
 const COPIED: usize = 10;
-/// Ticks d'une mesure.
-const BAR: u32 = 1920;
 
-/// De combien quatre cellules s'écartent d'une forme, en coups ; 0 si elle est tenue.
+/// De combien quatre cellules s'écartent d'une forme, en coups ; 0 si elle est tenue. `bar` : les ticks d'une mesure.
 #[must_use]
-pub fn misfit(form: &Form, cells: &[Pattern; 4]) -> usize {
+pub fn misfit(form: &Form, cells: &[Pattern; 4], bar: u32) -> usize {
     let pairs = (0..4).flat_map(|i| (0..i).map(move |j| (i, j)));
     pairs
-        .map(|(i, j)| strays(form.places[i], form.places[j], &cells[i], &cells[j]))
+        .map(|(i, j)| strays(form.places[i], form.places[j], (&cells[i], &cells[j]), bar))
         .sum()
 }
 
 /// L'écart d'une cellule face à une cellule d'avant.
-fn strays(place: Place, before: Place, now: &Pattern, then: &Pattern) -> usize {
-    let changed = distance(now, then, 0..2 * BAR);
+fn strays(place: Place, before: Place, (now, then): (&Pattern, &Pattern), bar: u32) -> usize {
+    let changed = distance(now, then, 0..2 * bar);
     let copied = if changed == 0 { COPIED } else { 0 };
     if place.section != before.section {
         return copied;
@@ -105,6 +103,6 @@ fn strays(place: Place, before: Place, now: &Pattern, then: &Pattern) -> usize {
     match place.echo {
         Echo::Same => changed,
         Echo::Touched => copied + changed.saturating_sub(MOST_TOUCHED),
-        Echo::Ending => copied + distance(now, then, 0..BAR),
+        Echo::Ending => copied + distance(now, then, 0..bar),
     }
 }

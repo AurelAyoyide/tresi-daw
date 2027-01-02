@@ -16,6 +16,8 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Le moteur unique joue dans d'autres mesures que 4/4**, 6/8 d'abord : la grille, les appuis, la forme et le fichier MIDI suivent la mesure
+  de la fiche. Aucun style ne s'en sert encore.
 - **Chaque percussion nommée par une source a sa piste** (claquement, timbal, bongo, triangle, tambourin, crash, stomp, voix, effet) ; `perc` ne
   reste que là où personne ne dit ce que c'est (`docs/rythmes/PERCUSSIONS.md`).
 - **La basse porte son vrai nom** dans le moteur unique : une 808, une basse ou un log drum sont trois pistes différentes. Les boucles déjà

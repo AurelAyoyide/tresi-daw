@@ -6,24 +6,24 @@ use tresi_core::num::clamp;
 use tresi_core::rng::Rng;
 use tresi_core::time::ONE_SHOT_NOTE;
 
-use crate::maker::pattern::{CELL, Hit, Pattern, STEP};
+use crate::maker::pattern::{Hit, Pattern, STEP};
 use crate::maker::sheet::Sheet;
 use crate::note::{Note, TrackKey};
 use crate::settings::Settings;
 use crate::styles::common::{chance, stream, vel};
 
-/// Ticks de la boucle.
-const LOOP: u32 = 4 * CELL;
-
 /// Le niveau d'un coup d'après sa place : 0 sur un appui, 1 sur une croche, 2 sur une double croche. La grosse caisse et
 /// la basse s'appuient sur le 1 ; les autres pistes sur chaque temps.
-pub fn level(key: TrackKey, at: u32) -> usize {
-    let step = at / STEP;
-    let beat = if key == TrackKey::Kick || key.is_low() { 16 } else { 4 };
-    if step.is_multiple_of(beat) {
+pub fn level(sheet: &Sheet, key: TrackKey, at: u32) -> usize {
+    let strong = if key == TrackKey::Kick || key.is_low() {
+        sheet.bar()
+    } else {
+        sheet.beat()
+    };
+    if (at / STEP).is_multiple_of(strong / STEP) {
         0
     } else {
-        1 + usize::from(step % 2 == 1)
+        1 + usize::from(at / STEP % 2 == 1)
     }
 }
 
@@ -34,7 +34,7 @@ fn force(rng: &mut Rng, sheet: &Sheet, key: TrackKey, hit: &Hit) -> u8 {
     }
     let plan = sheet.forces.value.iter().find(|f| f.key == key);
     let plan = plan.expect("chaque piste a ses forces (`faults`)");
-    let (low, high) = plan.levels[level(key, hit.at)];
+    let (low, high) = plan.levels[level(sheet, key, hit.at)];
     narrow(vel(rng, low, high))
 }
 
@@ -44,11 +44,11 @@ fn track(sheet: &Sheet, settings: &Settings, cells: &[Pattern; 4], key: TrackKey
     let bass = key.is_low();
     let hits: Vec<(u32, Hit)> = (0_u32..)
         .zip(cells)
-        .flat_map(|(c, cell)| cell.hits(key).iter().map(move |h| (c * CELL + h.at, *h)))
+        .flat_map(|(c, cell)| cell.hits(key).iter().map(move |h| (c * 2 * sheet.bar() + h.at, *h)))
         .collect();
     let mut out: Vec<Note> = Vec::with_capacity(hits.len());
     for (i, (at, hit)) in hits.iter().enumerate() {
-        let next = hits.get(i + 1).map_or(LOOP, |n| n.0);
+        let next = hits.get(i + 1).map_or(8 * sheet.bar(), |n| n.0);
         let longest = if bass { sheet.low.value.longest * STEP } else { STEP };
         let midi = if bass {
             settings.root() + hit.degree

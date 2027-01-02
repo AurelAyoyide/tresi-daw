@@ -6,7 +6,7 @@ use crate::note::TrackKey;
 
 /// Ticks d'une double croche.
 pub const STEP: u32 = 120;
-/// Ticks d'une cellule de deux mesures.
+/// Ticks de la plus longue cellule : deux mesures à 4/4. Une mesure plus courte en laisse la fin vide.
 pub const CELL: u32 = 32 * STEP;
 
 /// Un coup.

@@ -6,13 +6,11 @@ use crate::critic;
 use crate::maker::form::{Form, misfit};
 use crate::maker::grade::Tally;
 use crate::maker::grade::facts::Facts;
-use crate::maker::pattern::{CELL, Pattern, STEP, distance};
+use crate::maker::pattern::{CELL, Pattern, distance};
 use crate::maker::play::level;
 use crate::maker::sheet::Colour;
 use crate::note::TrackKey::{self, Hat, Kick};
 
-/// Ticks d'une mesure.
-const BAR: u32 = 16 * STEP;
 /// La note d'une forme admise mais jamais tirée, et d'une phrase sans fin : valable, moins bonne.
 const PLAIN: f64 = 20.0;
 
@@ -87,12 +85,12 @@ pub fn forces(f: &Facts) -> Tally {
         let rolls = f.rolls(plan.key);
         for (c, cell) in f.cells.iter().enumerate() {
             for h in cell.hits(plan.key) {
-                let at = narrow::<u32, _>(c) * CELL + h.at;
+                let at = narrow::<u32, _>(c) * 2 * f.sheet.bar() + h.at;
                 let rolled = rolls.iter().any(|r| (r.start..=r.last).contains(&at));
-                if rolled || at >= 7 * BAR + 12 * STEP {
+                if rolled || at >= 8 * f.sheet.bar() - f.sheet.beat() {
                     continue;
                 }
-                let (low, high) = plan.levels[level(plan.key, h.at)];
+                let (low, high) = plan.levels[level(f.sheet, plan.key, h.at)];
                 let force = i32::from(h.force.unwrap_or_default());
                 all += 1;
                 out += u32::from(force < low - ROOM || force > high + ROOM);
@@ -121,7 +119,10 @@ fn flat(f: &Facts) -> Option<TrackKey> {
 pub fn forms(f: &Facts) -> Tally {
     let away = |(form, weight): &(Form, f64)| {
         let plain = if *weight > 0.0 { 0.0 } else { PLAIN };
-        (1.7 * f64::from(small(misfit(form, &f.story))) + plain, form.name)
+        (
+            1.7 * f64::from(small(misfit(form, &f.story, f.sheet.bar()))) + plain,
+            form.name,
+        )
     };
     let best = f.sheet.forms.value.iter().map(away).min_by(|a, b| a.0.total_cmp(&b.0));
     let mut t = Tally::default();
@@ -137,10 +138,10 @@ pub fn forms(f: &Facts) -> Tally {
 
 /// La fin de phrase : la huitième mesure ne copie aucune des autres secondes mesures.
 pub fn endings(f: &Facts) -> Tally {
-    let mut t = Tally::default();
-    if (0..3).any(|c| distance(&f.story[3], &f.story[c], BAR..CELL) == 0) {
+    let (mut t, last) = (Tally::default(), f.sheet.bar()..CELL);
+    if (0..3).any(|c| distance(&f.story[3], &f.story[c], last.clone()) == 0) {
         t.lose(PLAIN, "la dernière mesure en copie une autre");
-    } else if (0..3).any(|c| distance(&f.story[3], &f.story[c], BAR..CELL) < AUDIBLE) {
+    } else if (0..3).any(|c| distance(&f.story[3], &f.story[c], last.clone()) < AUDIBLE) {
         t.lose(FAINT, "la fin de phrase ne change qu'un coup");
     }
     t

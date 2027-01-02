@@ -23,7 +23,7 @@ pub fn refusals(sheet: &Sheet, loops: &[Made]) -> Vec<String> {
     out.extend(
         loops
             .iter()
-            .filter_map(|m| one(m).map(|why| format!("graine {} : {why}", m.rhythm.seed))),
+            .filter_map(|m| one(sheet, m).map(|why| format!("graine {} : {why}", m.rhythm.seed))),
     );
     out.extend(variety(sheet, loops));
     out.extend(energy(loops));
@@ -32,8 +32,8 @@ pub fn refusals(sheet: &Sheet, loops: &[Made]) -> Vec<String> {
 }
 
 /// Ce qui interdit une boucle : la forme, une erreur connue, la note.
-fn one(made: &Made) -> Option<String> {
-    let away = misfit(&made.form, &made.cells);
+fn one(sheet: &Sheet, made: &Made) -> Option<String> {
+    let away = misfit(&made.form, &made.cells, sheet.bar());
     if away > 0 {
         return Some(format!("forme {} non respectée, {away} coups", made.form.name));
     }
