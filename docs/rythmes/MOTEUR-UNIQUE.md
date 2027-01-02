@@ -2,7 +2,8 @@
 
 Un seul moteur (`crates/tresi-rhythm/src/maker/`) compose comme un beatmaker, dans un ordre fixe. Décidé le 2027-01-02. Il joue
 la trap (`trap-9`, validée à l'écoute le 2027-01-02, version par défaut) et un pilote en bêta, `memphis-5`, qui attend l'écoute face à
-la Memphis 4. Les anciens moteurs jouent tout le reste. La migration des autres styles n'est pas décidée.
+la Memphis 4. Les anciens moteurs jouent tout le reste. La migration des autres styles est décidée ; son ordre est dans
+`docs/REGLES.md`.
 
 ## Comment il compose
 

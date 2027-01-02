@@ -35,7 +35,7 @@ référence : tant que la parité n'est pas prouvée, c'est lui que l'applicatio
 
 1. **Parité exacte.** Pour chaque code de rythme `style-version-graine-tempo-énergie-tonalité`, le Rust sort les mêmes
    notes et le même fichier MIDI, octet par octet, que le JavaScript. Les anciens codes (drill 1, boom bap 1,
-   trap 1 à 3) rejouent aussi leur boucle.
+   trap 1 à 3) rejouent aussi leur boucle, jusqu'à la migration de leur style (`REGLES.md`).
 2. **Code de niveau production.** Petits fichiers (cible 150 lignes, plafond 250), fonctions courtes (cible 40 lignes),
    un module par idée, aucun `unsafe`, erreurs typées, aucune panique sur une entrée utilisateur.
 3. **Un seul cœur, toutes les plateformes natives.** Le même code tourne sous Windows, Linux, macOS, Android et iOS :
@@ -153,7 +153,8 @@ Chaque fichier de style suit la même forme : une fonction publique par piste, q
 dont elle dépend (les pas de la snare pour le kick, les kicks pour la 808), et rend des `DraftNote`. Le `mod.rs` du
 style ne fait que l'ordre des appels, comme le corps de `generateDrillRhythm` aujourd'hui, en moins de 60 lignes.
 
-Les versions anciennes (trap 1 à 3, drill 1, boom bap 1) sont portées : un code déjà partagé doit rejouer pareil.
+Les versions anciennes (trap 1 à 3, drill 1, boom bap 1) sont portées et rejouent pareil. Depuis le 2027-01-02, elles
+partiront quand leur style sera passé au moteur unique (`REGLES.md`).
 Un style s'ajoute sans toucher aux autres : un dossier dans `styles/`, une variante dans `Style`.
 
 Les kits de sons (`rhythm-kits.js`, synthèse audio) ne font pas partie de cette étape : leur sortie est un son en
