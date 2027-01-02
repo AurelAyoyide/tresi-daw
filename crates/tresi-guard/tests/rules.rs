@@ -43,6 +43,19 @@ fn read(file: &str) -> String {
     std::fs::read_to_string(root().join(file)).unwrap_or_else(|e| panic!("{file} : {e}"))
 }
 
+/// Ce qui tient une règle existe : de vrais tests (`nom`), une étape de la vérification (« nom ») ou un nom de [`KEEPERS`].
+fn holds(keeper: &str, code: &str, steps: &str) -> bool {
+    let tests: Vec<&str> = keeper.split('`').skip(1).step_by(2).collect();
+    if !tests.is_empty() {
+        return tests.iter().all(|t| code.contains(&format!("#[test]\nfn {t}() {{")));
+    }
+    let step = keeper.split_once('«').and_then(|(_, s)| s.split_once('»'));
+    step.map_or_else(
+        || KEEPERS.contains(&keeper),
+        |(name, _)| steps.contains(&format!("- name: {}\n", name.trim())),
+    )
+}
+
 /// Les fautes du tableau des règles. `code` : le texte des tests ; `steps` : celui de la vérification.
 fn faults(rules: &str, code: &str, steps: &str) -> Vec<String> {
     let mut out = Vec::new();
@@ -55,23 +68,18 @@ fn faults(rules: &str, code: &str, steps: &str) -> Vec<String> {
             out.push(format!("règle {n} : ligne mal écrite"));
             continue;
         }
-        for keeper in cells[2].split(';').map(str::trim) {
-            let quoted = |open: char, close: char| keeper.split_once(open)?.1.split_once(close).map(|x| x.0.trim());
-            let held = match (quoted('`', '`'), quoted('«', '»')) {
-                (Some(test), _) => code.contains(&format!("fn {test}()")),
-                (_, Some(step)) => steps.contains(&format!("- name: {step}\n")),
-                _ => KEEPERS.contains(&keeper),
-            };
-            if !held {
-                out.push(format!("règle {n} : rien ne s'appelle « {keeper} »"));
-            }
-        }
+        let keepers = cells[2].split(';').map(str::trim);
+        out.extend(
+            keepers
+                .filter(|k| !holds(k, code, steps))
+                .map(|k| format!("règle {n} : rien ne s'appelle « {k} »")),
+        );
     }
     out
 }
 
 fn is_known(file: &str) -> bool {
-    file.rsplit(['/', '.']).next().is_some_and(|t| FILE_TYPES.contains(&t))
+    file.rsplit_once('.').is_some_and(|(_, t)| FILE_TYPES.contains(&t))
 }
 
 #[test]
@@ -86,9 +94,12 @@ fn every_rule_names_what_really_holds_it() {
 
 #[test]
 fn a_rule_held_by_nothing_is_found() {
-    let found = |row: &str| faults(row, "fn real() {}", "- name: Tests\n").len();
+    let code = "#[test]\nfn real() {}\nfn helper() {}";
+    let found = |row: &str| faults(row, code, "- name: Tests\n").len();
     assert_eq!(found("| 1 | Une règle | `real` ; étape « Tests » ; à construire |"), 0);
     assert_eq!(found("| 1 | Une règle | `invented` |"), 1);
+    assert_eq!(found("| 1 | Une règle | `helper` |"), 1, "une aide n'est pas un test");
+    assert_eq!(found("| 1 | Une règle | `real` et `invented` |"), 1);
     assert_eq!(found("| 1 | Une règle | étape « Rien » |"), 1);
     assert_eq!(found("| 1 | Une règle | la bonne volonté |"), 1);
     assert_eq!(found("| 2 | La première manque | utilisateur |"), 1);
@@ -99,5 +110,5 @@ fn only_known_file_types_enter() {
     let unknown: Vec<String> = tracked().into_iter().filter(|f| !is_known(f)).collect();
     assert!(unknown.is_empty(), "types de fichiers à faire accepter : {unknown:?}");
     assert!(is_known("docs/REGLES.md") && is_known(".gitignore"));
-    assert!(!is_known("outils/mesure.py") && !is_known("LISEZMOI"));
+    assert!(!is_known("outils/mesure.py") && !is_known("outils/txt"));
 }
