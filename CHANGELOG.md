@@ -16,6 +16,9 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Les règles du projet** (`docs/REGLES.md`) : quinze règles pour tout travail dans le dépôt, avec ce qui tient chacune. La
+  vérification refuse une PR de plus de 400 lignes ajoutées et tout type de fichier inconnu. Les anciens codes de boucles pourront
+  disparaître une fois leur style passé au moteur unique.
 - **La trap 9 est validée à l'écoute** le 2027-01-02 et devient la version par défaut : la trap est le premier style joué par le
   moteur unique. Les codes `trap-1-…` à `trap-7-…` rejouent toujours leur boucle.
 - **Vingt-cinq batteries validées à l'écoute** le 2027-01-02 : les dix recettes en bêta (`kompa-4`, `crunk-4`, `lofi-4`,
