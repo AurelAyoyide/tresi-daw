@@ -1,6 +1,6 @@
 //! Le garde-fou des recettes (`docs/rythmes/RECETTES.md`) : la dernière version de `world` d'un style assemble sa
-//! batterie (le moteur unique a sa propre porte, `maker/gate.rs`), elle ne recopie pas un modèle entier (jouer des mesures écrites n'existe plus). Le défaut vu le 2027-01-01 : un style qui
-//! tirait un seul modèle par boucle redonnait, à peu de chose près, la même boucle que sa source.
+//! batterie (le moteur unique a sa propre porte, `maker/gate.rs`), elle ne recopie pas un modèle entier. Le défaut vu le
+//! 2027-01-01 : un style qui tirait un seul modèle par boucle redonnait, à peu de chose près, la même boucle que sa source.
 
 use tresi_rhythm::Style;
 use tresi_rhythm::world::{World, model};

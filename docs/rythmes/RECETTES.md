@@ -56,8 +56,8 @@ recette écrite, `driftphonk-4`, et un style voisin, le drift funk (`driftfunk-1
 
 1. **Un nouveau style naît en recette** : des ingrédients avec leurs façons de faire et leurs poids. Les sources
    (tutos, MIDI, morceaux) nourrissent les ingrédients ; elles ne sont pas rejouées.
-2. **Jamais un modèle entier par boucle, jamais des mesures recopiées** dans la version par défaut
-   (`tests/recettes.rs` le vérifie ; ne pas affaiblir ce test).
+2. **Jamais un modèle entier par boucle** dans la version par défaut (`tests/recettes.rs` le vérifie ; ne pas affaiblir
+   ce test), et jamais des mesures recopiées : le moteur ne sait plus en jouer.
 3. **Avant de dire « validé » ou « terminé »**, se demander : « si je supprime les fichiers sources, le moteur
    sait-il encore faire ce genre ? » et « deux boucles de suite sont-elles vraiment différentes ? ». Mesurer la
    seconde (nombre de batteries différentes sur 1 000 graines, et zéro défaut du critique).

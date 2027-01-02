@@ -30,7 +30,9 @@ Elle rejouait onze morceaux note pour note. L'utilisateur l'avait validée à l'
 aucun style ne recopie un morceau. Les codes `ukunder-3-…` sont refusés ; son numéro reste pris et la version 4 garde le sien.
 Ce que ses partitions ont appris reste ci-dessous : la version 4 s'appuie dessus.
 
-Le son visé : EsDeeKid, album « Rebel » (2025). Le reste de la scène (Fakemink, par exemple) n'est pas étudié.
+## Le son visé
+
+EsDeeKid, album « Rebel » (2025). Le reste de la scène (Fakemink, par exemple) n'est pas étudié.
 
 ## Ce qui le fait
 
@@ -68,12 +70,9 @@ partitions à tous les décalages.
 - Tempos mesurés : « 4 Raws » 144,1, « Phantom » 140,0, « LV Sandals » 190,0, « Mist » 194,8, « Rottweiler » et
   « Tartan » 140,0.
 
-## Choix faits
+## Choix faits (toujours vrais pour la version 4)
 
-- Les effets de transition (impacts, « FX ») ne sont pas joués : ils relèvent de l'arrangement.
 - Les voix rythmiques vont sur la piste `perc`, les « stomps » sur `tom`, le triangle et les petits coups sur `rim`.
-- Certains morceaux gardent les deux mêmes mesures de bout en bout, et « Prague » roule beaucoup sa charleston.
-- Les forces ne sont pas celles des MIDI (elles y sont presque uniformes).
 
 ## Versions d'avant
 

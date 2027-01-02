@@ -81,7 +81,19 @@ impl Meta {
 #[cfg(test)]
 mod tests {
     use super::is_retired;
+    use crate::style::Style;
     use crate::world::World;
+
+    #[test]
+    fn no_code_plays_a_retired_version() {
+        for style in Style::ALL {
+            let Style::World(w) = style else { continue };
+            let id = w.meta().id;
+            let newest = crate::maker::newest(id, w.meta().version(), false);
+            let kept: Vec<u32> = (1..=newest).filter(|&v| !is_retired(id, v)).collect();
+            assert_eq!(style.accepted_versions(), kept, "{id}");
+        }
+    }
 
     #[test]
     fn a_retired_version_leaves_the_others_in_place() {
