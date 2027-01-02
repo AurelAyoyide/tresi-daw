@@ -30,7 +30,7 @@ const fn drum(key: TrackKey, style: RhythmStyle) -> Option<&'static str> {
 }
 
 /// Le nom de la piste grave : une 808 seulement là où le genre en a une, sinon une basse ou un log drum.
-pub const fn low(style: RhythmStyle) -> &'static str {
+const fn low(style: RhythmStyle) -> &'static str {
     match style.bass_name().as_bytes() {
         b"808" => "808",
         b"Log drum" => "log-drum",
@@ -79,19 +79,9 @@ pub fn key_name(key: u64) -> &'static str {
 /// basse est écrite pour un échantillon accordé sur do (une 808, ou la basse du boom bap) ; la basse, la mélodie et sa
 /// doublure sont jouées avec le jeu `play` du style.
 pub fn all(rhythm: &Rhythm, bass: &Layer, lead: &Layer, layers: &[Layer], play: Play) -> Vec<Track> {
-    let bass_name = low(rhythm.style);
     let groove = rhythm.groove;
     let mut tracks = drums(rhythm);
-    let (bass, bass_play) = legato_bass(bass, play.bass, groove);
-    tracks.push(layer_track(
-        bass_name,
-        1,
-        38,
-        &bass,
-        -SAMPLE_TO_PITCH,
-        bass_play,
-        groove,
-    ));
+    tracks.push(self::bass(rhythm, bass, play.bass));
     tracks.push(layer_track("melodie", 0, 0, lead, 0, play.lead, groove));
     for (layer, channel) in layers.iter().zip(2_u8..) {
         let (name, program) = role_name(layer.role());
@@ -103,6 +93,13 @@ pub fn all(rhythm: &Rhythm, bass: &Layer, lead: &Layer, layers: &[Layer], play: 
         tracks.push(layer_track(name, channel, program, layer, 0, expression, groove));
     }
     tracks
+}
+
+/// La piste de basse d'une boucle, avec ou sans mélodie, jouée avec `play`.
+pub fn bass(rhythm: &Rhythm, layer: &Layer, play: Expression) -> Track {
+    let groove = rhythm.groove;
+    let (layer, play) = legato_bass(layer, play, groove);
+    layer_track(low(rhythm.style), 1, 38, &layer, -SAMPLE_TO_PITCH, play, groove)
 }
 
 /// La basse avec ses glissés écrits en notes liées (la note d'où elle glisse passe sous la suivante), et le reste de

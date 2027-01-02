@@ -36,8 +36,9 @@ Partout, chaque coup de batterie est au C5 (do central), la note où un one-shot
 (ou la basse du boom bap) est écrite pour un sample accordé sur do : si elle sonne trop haut ou trop bas avec ton
 sample, transpose-la d'une octave.
 
-Les glisses de la 808 (drill, trap, rage) sont ecrits comme dans FL : la note d'ou la 808 glisse se prolonge sous la
-suivante (les deux notes se chevauchent). Pour les entendre, regle le canal de la 808 en Mono et coche Porta (FL :
+Les glisses de la basse sont ecrits comme dans FL : la note d'ou elle glisse se prolonge sous la suivante (les deux
+notes se chevauchent). Apres un silence, une petite note d'appui ouvre le glisse, et la vraie note part juste apres :
+c'est voulu. Pour les entendre, regle le canal de la 808 en Mono et coche Porta (FL :
 reglages du canal, onglet des fonctions diverses, zone Polyphony) ; le bouton du temps de portamento regle la duree
 du glisse. Sans ca, les notes qui se chevauchent sonnent ensemble. La melodie reste droite, sans glisse ni vibrato,
 comme le veut le style.
