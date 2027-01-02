@@ -63,7 +63,7 @@ Une réponse manque : on ne l'écrit pas, ou on demande.
 
 ## La migration vers le moteur unique
 
-1. Supprimer ce qui recopie un morceau note par note (`ukunder3`), sans décaler les numéros : `ukunder-4` reste `ukunder-4`.
+1. Supprimer ce qui recopie un morceau note par note (`ukunder3`, retiré le 2027-01-02), sans décaler les numéros : `ukunder-4` reste `ukunder-4`.
 2. Donner un vrai nom et un vrai son à chaque instrument : basse, 808 et log drum séparés, plus de « percussion » vague.
 3. Écrire la carte d'identité des 68 genres validés, sources rouvertes : trap et Memphis faites, les 66 autres
    (`crates/tresi-rhythm/tests/sans_carte.txt`) avant la migration de leur famille.

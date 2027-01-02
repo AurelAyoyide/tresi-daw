@@ -16,6 +16,8 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **`ukunder-3` est retirée** : elle recopiait onze morceaux note pour note. Ses codes sont refusés ; `ukunder-4`, la version validée, garde son
+  numéro et ses boucles, à l'octet près.
 - **La carte d'identité des genres** (`docs/cartes/`) : sons obligatoires, possibles et interdits, vraie basse, et la source de chacun.
   Trap et Memphis ont la leur ; les 66 autres genres validés attendent dans une liste qui ne peut que raccourcir. Un test joue 300
   boucles par carte et refuse tout son que la carte ne permet pas. Aucune boucle ne change.

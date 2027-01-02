@@ -24,10 +24,11 @@ avec roulements) et `dxTHPjtier4` (pakzz, 41 k vues : caisse claire `2, 3, 6, 10
 Ce qui n'est pas vérifié : les poids sont des jugements tirés de peu de sources, pas des statistiques ; le clap sur le
 3 du tuto `dxTHPjtier4` n'a pas été lu.
 
-## Version 3 : les morceaux rejoués (validée à l'écoute le 2027-01-01)
+## Version 3 : retirée le 2027-01-02
 
-Code `ukunder-3-…`. Les boucles sans kick sont fidèles à la partition du kit : la 808 y tient le grave. Fiches dans
-`crates/tresi-rhythm/src/world/data/ukunder3.rs` et `ukunder3b.rs`.
+Elle rejouait onze morceaux note pour note. L'utilisateur l'avait validée à l'écoute le 2027-01-01, puis a accepté son retrait :
+aucun style ne recopie un morceau. Les codes `ukunder-3-…` sont refusés ; son numéro reste pris et la version 4 garde le sien.
+Ce que ses partitions ont appris reste ci-dessous : la version 4 s'appuie dessus.
 
 Le son visé : EsDeeKid, album « Rebel » (2025). Le reste de la scène (Fakemink, par exemple) n'est pas étudié.
 
@@ -38,11 +39,9 @@ Le son visé : EsDeeKid, album « Rebel » (2025). Le reste de la scène (Fakemi
 - Une caisse claire grave en 3+3+2 puis sa réponse, dans plusieurs morceaux.
 - Des voix courtes jouées comme des percussions, des toms sourds, des rafales en triolets en fin de boucle.
 
-## Version 3 : les onze morceaux rejoués
+## Les onze morceaux lus
 
-Chaque modèle joue la batterie d'un morceau sur ses huit mesures (`Fill::Written`, `Bass::Written`), triolets
-compris. Les graines ne changent que la tonalité, les forces et les ornements : à Énergie basse, certains petits
-éléments (ouverte, tom, voix, triangle, cloche) se taisent.
+Sept sur onze n'ont pas de grosse caisse : la 808 y tient le grave.
 
 | Morceau | BPM | Vérifié dans le vrai morceau |
 | --- | --- | --- |
@@ -73,10 +72,9 @@ partitions à tous les décalages.
 
 - Les effets de transition (impacts, « FX ») ne sont pas joués : ils relèvent de l'arrangement.
 - Les voix rythmiques vont sur la piste `perc`, les « stomps » sur `tom`, le triangle et les petits coups sur `rim`.
-- Certains morceaux gardent les deux mêmes mesures de bout en bout, et « Prague » roule beaucoup sa charleston : le
-  contrôleur l'accepte pour ce style seulement, parce que le vrai morceau le fait.
+- Certains morceaux gardent les deux mêmes mesures de bout en bout, et « Prague » roule beaucoup sa charleston.
 - Les forces ne sont pas celles des MIDI (elles y sont presque uniformes).
 
 ## Versions d'avant
 
-La 1 était la moyenne de l'album ; la 2, neuf modèles simplifiés sur deux mesures. Les deux restent rejouables.
+La 1 était la moyenne de l'album ; la 2, neuf modèles simplifiés sur deux mesures. Les deux restent rejouables ; la 3 ne l'est plus.
