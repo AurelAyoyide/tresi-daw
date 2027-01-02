@@ -9,6 +9,7 @@ use tresi_core::rng::{Rng, Seed};
 use tresi_rhythm::{Style, generate};
 
 use crate::batterie::{code_of, export};
+use crate::cote;
 
 /// Ce qu'on compare.
 pub struct Blind {
@@ -19,16 +20,8 @@ pub struct Blind {
 impl Blind {
     /// Lit `trap:7:9` : un style et deux versions qu'il sait jouer.
     pub fn read(text: &str) -> Option<Self> {
-        let mut parts = text.split(':');
-        let style = Style::from_prefix(parts.next()?)?;
-        let mut version = || {
-            parts
-                .next()?
-                .parse()
-                .ok()
-                .filter(|v| style.accepted_versions().contains(v))
-        };
-        let versions = [version()?, version()?];
+        let (style, versions) = cote::read(text)?;
+        let versions = versions.try_into().ok()?;
         Some(Self { style, versions })
     }
 }
@@ -70,8 +63,22 @@ pub fn write(blind: &Blind, pairs: u64, folder: &Path, key: &Path) -> Result<usi
     Ok(codes.len())
 }
 
+/// Compare des versions si `name` le demande : `aveugle:…` (puis le fichier du corrigé) ou `cote:…`.
+pub fn compare(
+    folder: &Path,
+    loops: u64,
+    name: Option<&str>,
+    rest: &mut impl Iterator<Item = String>,
+) -> Option<ExitCode> {
+    if let Some(text) = name?.strip_prefix("cote:") {
+        return Some(cote::run(folder, loops, text));
+    }
+    let versions = name?.strip_prefix("aveugle:")?;
+    Some(run(folder, loops, versions, rest.next().as_deref()))
+}
+
 /// L'écoute à l'aveugle de deux versions.
-pub fn run(folder: &Path, pairs: u64, versions: &str, key: Option<&str>) -> ExitCode {
+fn run(folder: &Path, pairs: u64, versions: &str, key: Option<&str>) -> ExitCode {
     let (Some(blind), Some(key)) = (Blind::read(versions), key) else {
         eprintln!("attendu : aveugle:<style>:<version>:<version>, puis le fichier du corrigé");
         return ExitCode::FAILURE;

@@ -41,10 +41,17 @@ fn refused(sheet: &Sheet, loops: &[Made], why: &str) {
 
 #[test]
 fn every_sheet_passes_the_gate() {
-    for sheet in SHEETS {
-        let found = refusals(sheet, &loops(sheet, 1_000));
-        assert!(found.is_empty(), "{} : {found:#?}", sheet.id);
-    }
+    // Une fiche par fil : mille boucles chacune, et il y en aura des dizaines.
+    std::thread::scope(|scope| {
+        let all: Vec<_> = SHEETS
+            .iter()
+            .map(|sheet| (sheet, scope.spawn(|| refusals(sheet, &loops(sheet, 1_000)))))
+            .collect();
+        for (sheet, found) in all {
+            let found = found.join().expect("fil");
+            assert!(found.is_empty(), "{}-{} : {found:#?}", sheet.id, sheet.version);
+        }
+    });
 }
 
 #[test]
