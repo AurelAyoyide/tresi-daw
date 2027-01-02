@@ -9,6 +9,10 @@ Moteur commun, fiches dans `crates/tresi-rhythm/src/world/data/brasil.rs`.
 | Mandelão, automotivo | `mandelao-1-…` | 125 à 140 (130) | kick en tresillo appuyé, cloche en clave, 808 qui glisse |
 | Brega funk | `bregafunk-2-…` | 160 à 188 (170) | kick 0 et 8, caisse « 6 et 12 » ou « 4 et 8 », sur les croches (Recife) |
 
+## Brega funk, version 5 : au moteur unique (à écouter)
+
+`bregafunk-5` : les ingrédients de la version 4, tirés à part comme avant. La 4 reste validée et jouée par défaut.
+
 ## Mandelão, version 5 : au moteur unique (à écouter)
 
 `mandelao-5` : les ingrédients de la version 4, tirés à part comme avant. La 4 reste validée et jouée par défaut.
