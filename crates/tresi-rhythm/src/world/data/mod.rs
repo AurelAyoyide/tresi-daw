@@ -22,6 +22,8 @@ pub mod dancehalltrap;
 pub mod dembow;
 pub mod dembow2;
 pub mod divers;
+pub mod drift;
+pub mod drift4;
 pub mod drillfr;
 pub mod drillvar;
 pub mod drillvar2;
