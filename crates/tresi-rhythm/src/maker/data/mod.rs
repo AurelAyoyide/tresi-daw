@@ -3,6 +3,7 @@
 pub mod afrodrill3;
 pub mod brphonk6;
 pub mod chicagodrill3;
+pub mod compton3;
 pub mod driftfunk2;
 pub mod driftphonk7;
 mod driftphonk7_drums;
