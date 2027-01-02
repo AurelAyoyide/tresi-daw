@@ -7,7 +7,11 @@
 //!
 //! Pour un style du catalogue (`reggaeton`…), ou `catalogue` pour tous, seule la batterie s'écrit (avec sa basse) :
 //! ces styles n'ont pas de fiche de mélodie. `batterie:swag` fait de même pour un style du catalogue qui en a une.
+//!
+//! `tresi-ecoute <dossier neuf> <paires> aveugle:trap:7:9 <corrigé>` mêle deux versions sous des noms neutres et écrit qui
+//! est qui dans le fichier `corrigé`. Rien n'est effacé.
 
+mod aveugle;
 mod batterie;
 mod midi;
 mod session;
@@ -48,14 +52,15 @@ fn main() -> ExitCode {
         print!("{}", batterie::rows());
         return ExitCode::SUCCESS;
     }
+    if let Some(blind) = name.as_deref().and_then(|n| n.strip_prefix("aveugle:")) {
+        return aveugle::run(&folder, loops, blind, args.next().as_deref());
+    }
     let drums = name.as_deref().and_then(|n| n.strip_prefix("batterie:"));
     let Some(styles) = styles(name.as_deref()).filter(|_| drums.is_none()) else {
         let name = drums.or(name.as_deref());
         return drums_only(&folder, loops, name, args.next(), args.next().as_deref());
     };
-    let tempos: Vec<u32> = args.next().map_or_else(Vec::new, |t| {
-        t.split(',').filter_map(|x| x.trim().parse().ok()).collect()
-    });
+    let tempos = tempos(args.next());
     let only = args.next();
     if let Err(error) = prepare(&folder) {
         eprintln!("{error}");
@@ -77,6 +82,13 @@ fn main() -> ExitCode {
         }
     }
     ExitCode::SUCCESS
+}
+
+/// Les tempos écrits `145,155,165` ; aucun si l'argument manque.
+fn tempos(text: Option<String>) -> Vec<u32> {
+    text.map_or_else(Vec::new, |t| {
+        t.split(',').filter_map(|x| x.trim().parse().ok()).collect()
+    })
 }
 
 /// Crée le dossier d'écoute, efface les anciennes boucles et écrit le guide.
@@ -164,9 +176,7 @@ fn drums_only(folder: &Path, loops: u64, name: Option<&str>, tempos: Option<Stri
         eprintln!("style inconnu");
         return ExitCode::FAILURE;
     }
-    let tempos: Vec<u32> = tempos.map_or_else(Vec::new, |t| {
-        t.split(',').filter_map(|x| x.trim().parse().ok()).collect()
-    });
+    let tempos = self::tempos(tempos);
     if let Err(error) = prepare(folder) {
         eprintln!("{error}");
         return ExitCode::FAILURE;
