@@ -7,6 +7,12 @@
 Date : 20 décembre 2026. Page `rythme.html` (onglet Rythmique), moteur `src/rhythm/drill-rhythm.js`,
 export `src/rhythm/rhythm-midi.js`, lecture `src/rhythm/rhythm-audio.js`, test `tests/rhythm/drill-rhythm.test.mjs`.
 
+## UK drill, version 6 : au moteur unique (à écouter)
+
+`drill-6` : la même batterie que la version 4, relevée sur 2 000 boucles et jouée par le moteur commun, avec une histoire sur 8
+mesures. Le kick n'est jamais sur la caisse claire, et le roulement de fin mène toujours à elle. La 4 reste validée et jouée par
+défaut.
+
 ## Ce que fait la page
 
 - Elle génère une boucle de drill de 8 mesures, en cinq pistes : kick, snare, charleston, perc, 808. Chaque piste a son canal MIDI (1 à 5).

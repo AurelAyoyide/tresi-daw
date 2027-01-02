@@ -16,6 +16,7 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **UK drill, version 6 (à écouter)** : `drill-6`, au moteur unique. La 4 reste celle par défaut.
 - **Super trap, version 5 (à écouter)** : `supertrap-5`, au moteur unique. La 4 reste celle par défaut.
 - **Moteur unique** : la charleston peut changer de hauteur d'un coup à l'autre, et glisser dans ses roulements (super trap).
 - **Hood trap, version 7 (à écouter)** : `hoodtrap-7`, au moteur unique. La 6 reste celle par défaut.
