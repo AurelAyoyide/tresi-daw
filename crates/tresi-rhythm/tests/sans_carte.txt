@@ -20,7 +20,6 @@ dembow
 dnb
 funkcarioca
 funkcent
-gfunk
 gqom
 house
 hyphy

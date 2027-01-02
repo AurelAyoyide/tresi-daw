@@ -16,6 +16,7 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **G-funk, versions 4 et 5 (à écouter)** : `gfunk-4` et `gfunk-5` (avec les glissés de basse), au moteur unique. La 3 reste celle par défaut.
 - **Crunk, version 5 (à écouter)** : `crunk-5`, au moteur unique. La 4 reste celle par défaut.
 - **West Coast des années 2000, version 3 (à écouter)** : `compton-3`, au moteur unique. La 2 reste celle par défaut.
 - **Moteur unique** : chaque ligne de basse peut avoir sa propre durée de note, au lieu d'une seule pour tout le genre.
