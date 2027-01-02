@@ -52,4 +52,34 @@ impl Meter {
     pub const fn steps_per_bar(self) -> u32 {
         self.beats * self.steps_per_beat()
     }
+
+    /// Ce que le MIDI écrit de la mesure (événement `0x58`) : les temps, l'unité en puissance de deux, les tops de
+    /// métronome par battement (24 par noire ; une noire pointée quand les croches vont par trois), huit triples croches
+    /// par noire.
+    #[must_use]
+    pub const fn midi(self) -> [u8; 4] {
+        let clicks = if self.unit == 8 && self.beats.is_multiple_of(3) {
+            36
+        } else {
+            24
+        };
+        [
+            self.beats.to_le_bytes()[0],
+            self.unit.trailing_zeros().to_le_bytes()[0],
+            clicks,
+            8,
+        ]
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Meter;
+
+    #[test]
+    fn midi_writes_the_meter() {
+        assert_eq!(Meter::FOUR_FOUR.midi(), [4, 2, 24, 8]);
+        assert_eq!(Meter::new(6, 8).expect("6/8").midi(), [6, 3, 36, 8]);
+        assert_eq!(Meter::new(3, 4).expect("3/4").midi(), [3, 2, 24, 8]);
+    }
 }

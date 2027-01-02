@@ -44,7 +44,7 @@ fn tempo_track(r: &Rhythm) -> Vec<u8> {
     let mut track = TrackWriter::new();
     track.meta_text(0, 0x03, "Tempo");
     track.meta(0, 0x51, &us_per_beat.to_be_bytes()[1..]);
-    track.meta(0, 0x58, &[4, 2, 24, 8]);
+    track.meta(0, 0x58, &r.groove.meter().midi());
     let text = format!(
         "Tresi rhythm engine {} | {} | seed {}",
         r.engine_version,

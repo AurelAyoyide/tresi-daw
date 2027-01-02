@@ -3,6 +3,7 @@
 
 use tresi_core::midi::{TimedEvent, TrackWriter, smf_type1};
 use tresi_core::time::PPQ;
+use tresi_session::groove::Meter;
 
 /// Une note d'une piste, en ticks.
 #[derive(Clone, Copy, Debug)]
@@ -25,10 +26,10 @@ pub struct Track {
     pub bend_range: u8,
 }
 
-/// Le fichier MIDI de `tracks` au tempo `bpm`, en 4/4 : une piste de tempo, puis une piste par instrument.
-pub fn file(bpm: u32, tracks: &[Track]) -> Vec<u8> {
+/// Le fichier MIDI de `tracks` au tempo `bpm`, dans la mesure `meter` : une piste de tempo, puis une piste par instrument.
+pub fn file(bpm: u32, meter: Meter, tracks: &[Track]) -> Vec<u8> {
     let mut tempo = TrackWriter::new();
-    write_tempo(&mut tempo, bpm);
+    write_tempo(&mut tempo, bpm, meter);
     let mut chunks = vec![tempo.finish(0)];
     chunks.extend(tracks.iter().map(|t| chunk(TrackWriter::new(), t)));
     smf_type1(u16::try_from(PPQ).unwrap_or(480), &chunks)
@@ -36,15 +37,15 @@ pub fn file(bpm: u32, tracks: &[Track]) -> Vec<u8> {
 
 /// Le fichier MIDI d'un seul instrument : une seule piste, qui porte aussi le tempo. Glissé sur un canal d'un
 /// séquenceur (FL Studio…), il se pose en entier sur ce canal.
-pub fn single(bpm: u32, track: &Track) -> Vec<u8> {
+pub fn single(bpm: u32, meter: Meter, track: &Track) -> Vec<u8> {
     let mut writer = TrackWriter::new();
-    write_tempo(&mut writer, bpm);
+    write_tempo(&mut writer, bpm, meter);
     smf_type1(u16::try_from(PPQ).unwrap_or(480), &[chunk(writer, track)])
 }
 
-fn write_tempo(writer: &mut TrackWriter, bpm: u32) {
+fn write_tempo(writer: &mut TrackWriter, bpm: u32, meter: Meter) {
     writer.meta(0, 0x51, &(60_000_000 / bpm.max(1)).to_be_bytes()[1..]);
-    writer.meta(0, 0x58, &[4, 2, 24, 8]);
+    writer.meta(0, 0x58, &meter.midi());
 }
 
 /// Une piste ; à tick égal, une fin de note passe avant un début.
@@ -115,7 +116,7 @@ fn bend_events(track: &Track, channel: u8) -> Vec<TimedEvent> {
 
 #[cfg(test)]
 mod tests {
-    use super::{MidiNote, Track, single};
+    use super::{Meter, MidiNote, Track, single};
 
     #[test]
     fn a_glide_is_written_as_pitch_bend_with_its_range() {
@@ -132,7 +133,7 @@ mod tests {
             bends: vec![(0, -1200), (45, -600), (90, 0)],
             bend_range: 12,
         };
-        let bytes = single(140, &track);
+        let bytes = single(140, Meter::FOUR_FOUR, &track);
         let has = |w: [u8; 3]| bytes.windows(3).any(|x| x == w);
         assert!(
             has([0xb1, 101, 0]) && has([0xb1, 100, 0]) && has([0xb1, 6, 12]),
@@ -162,7 +163,7 @@ mod tests {
             bend_range: 2,
         };
         // Après les en-têtes du fichier et de la piste (22 octets) : la résolution 480 s'écrit 01 e0.
-        let events = &single(140, &track)[22..];
+        let events = &single(140, Meter::FOUR_FOUR, &track)[22..];
         assert!(
             !events.windows(2).any(|w| w == [0xb0, 6] || w[0] == 0xe0),
             "ni amplitude ni courbe : {events:02x?}"

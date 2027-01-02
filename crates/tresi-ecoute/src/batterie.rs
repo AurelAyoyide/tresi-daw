@@ -111,10 +111,10 @@ pub fn export(rhythm: &Rhythm, dir: &Path) -> Result<(), String> {
     let fail = |path: &Path, e: std::io::Error| format!("{} : {e}", path.display());
     std::fs::create_dir_all(dir).map_err(|e| fail(dir, e))?;
     let complete = dir.join("complet.mid");
-    std::fs::write(&complete, midi::file(rhythm.tempo, &all)).map_err(|e| fail(&complete, e))?;
+    std::fs::write(&complete, midi::file(rhythm.tempo, rhythm.groove.meter(), &all)).map_err(|e| fail(&complete, e))?;
     for (i, track) in all.iter().enumerate() {
         let path = dir.join(format!("{:02}-{}.mid", i + 1, track.name));
-        std::fs::write(&path, midi::single(rhythm.tempo, track)).map_err(|e| fail(&path, e))?;
+        std::fs::write(&path, midi::single(rhythm.tempo, rhythm.groove.meter(), track)).map_err(|e| fail(&path, e))?;
     }
     Ok(())
 }

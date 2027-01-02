@@ -139,10 +139,10 @@ fn save(dir: &Path, tempo: u32, p: &Parts<'_>) -> Result<PathBuf, String> {
     clear(dir).map_err(|e| fail(dir, e))?;
     let all = tracks::all(p.rhythm, p.bass, p.lead, p.layers, p.play);
     let complete = dir.join("complet.mid");
-    std::fs::write(&complete, midi::file(tempo, &all)).map_err(|e| fail(&complete, e))?;
+    std::fs::write(&complete, midi::file(tempo, p.rhythm.groove.meter(), &all)).map_err(|e| fail(&complete, e))?;
     for (i, track) in all.iter().enumerate() {
         let path = dir.join(format!("{:02}-{}.mid", i + 1, track.name));
-        std::fs::write(&path, midi::single(tempo, track)).map_err(|e| fail(&path, e))?;
+        std::fs::write(&path, midi::single(tempo, p.rhythm.groove.meter(), track)).map_err(|e| fail(&path, e))?;
     }
     Ok(dir.to_path_buf())
 }
