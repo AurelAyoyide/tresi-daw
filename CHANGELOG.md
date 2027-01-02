@@ -16,6 +16,7 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Afro-dancehall, version 3 (à écouter)** : `afrodancehall-3`, au moteur unique. La 2 reste celle par défaut.
 - **Shatta, version 2 (à écouter)** : `shatta-2`, au moteur unique. La 1 reste celle par défaut.
 - **Dancehall trap, version 4 (à écouter)** : `dancehalltrap-4`, au moteur unique. La 3 reste celle par défaut.
 - **Dancehall génération rimshot, versions 2 et 3 (à écouter)** : `dancehallrim-2` et `dancehallrim-3` (avec les glissés de basse), au moteur unique. La 1 reste celle par défaut.

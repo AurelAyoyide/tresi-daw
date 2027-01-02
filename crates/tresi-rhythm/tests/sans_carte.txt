@@ -2,7 +2,6 @@
 # Cette liste ne peut que raccourcir : un style validé de plus arrive avec sa carte.
 afrobeats
 afrobeatsclassique
-afrodancehall
 afrohouse
 afropop
 afroswing
