@@ -58,6 +58,7 @@ Une réponse manque : on ne l'écrit pas, ou on demande.
 1. Supprimer ce qui recopie un morceau note par note (`ukunder3`), sans décaler les numéros : `ukunder-4` reste `ukunder-4`.
 2. Donner un vrai nom et un vrai son à chaque instrument : basse, 808 et log drum séparés, plus de « percussion » vague.
 3. Écrire la carte d'identité des 68 genres validés, sources rouvertes.
-4. Élargir le moteur unique, qui ne connaît que la trap et ses cousines.
+4. Élargir le moteur unique, qui ne connaît que la trap et ses cousines, et lui apprendre les mesures autres que 4/4. Le 6/8
+   d'abord : le chaabi, le khaleeji et les corridos l'imitent aujourd'hui en 4/4 (demandé le 2027-01-02).
 5. Migrer famille par famille : contrôles, second lecteur, écoute de l'utilisateur, puis suppression de l'ancien code.
 6. Supprimer les anciens moteurs, puis seulement reprendre les genres en bêta et ceux pas commencés.
