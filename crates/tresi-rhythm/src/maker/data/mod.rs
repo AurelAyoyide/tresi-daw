@@ -1,5 +1,7 @@
 //! Les fiches du moteur unique, une par style et par version.
 
+pub mod driftphonk7;
+mod driftphonk7_drums;
 pub mod jerk5;
 pub mod memphis5;
 pub mod phonk5;
@@ -11,7 +13,7 @@ pub mod ukunder5;
 mod ukunder5_drums;
 mod usual;
 
-use crate::maker::data::tools::{ON_KICKS, SILENT, bars, groove, manner, often};
+use crate::maker::data::tools::{ON_KICKS, SILENT, bars, groove, manner, often, own_line};
 use crate::maker::sheet::{Band, Chances, Family, Forces, Proof, Sound};
 use crate::note::TrackKey;
 

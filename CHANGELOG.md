@@ -16,6 +16,7 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Drift phonk, version 7 (à écouter)** : `driftphonk-7`, au moteur unique. La 6 reste celle par défaut.
 - **Phonk sombre, version 5 (à écouter)** : `phonk-5`, au moteur unique. La 4 reste celle par défaut.
 - **Pluggnb, version 5 (à écouter)** : `pluggnb-5`, au moteur unique. La 4 reste celle par défaut.
 - **Jerk, version 5 (à écouter)** : `jerk-5`, au moteur unique. La 4 reste celle par défaut.

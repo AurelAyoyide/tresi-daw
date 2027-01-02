@@ -38,6 +38,7 @@ Ces dimensions sont déclarées « non vérifiées » dans la fiche, avec la rai
 - `jerk-5` : contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 - `pluggnb-5` : contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 - `phonk-5` : contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
+- `driftphonk-7` : basse avec la grosse caisse, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 
 ## Ce qu'aucun test ne garde
 

@@ -34,6 +34,14 @@ pub const ON_KICKS: Line = Line {
     alone: SILENT,
 };
 
+/// Une ligne de basse à elle, la même avec ou sans kick.
+pub const fn own_line(steps: Chances) -> Line {
+    Line {
+        with: steps,
+        alone: steps,
+    }
+}
+
 /// Un petit son, sa part des boucles en % et ses manières.
 pub const fn groove(key: TrackKey, presence: u8, ways: &'static [(f64, Chances)]) -> Colour {
     Colour::Groove { key, presence, ways }
