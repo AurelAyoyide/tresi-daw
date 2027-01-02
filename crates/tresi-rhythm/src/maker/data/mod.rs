@@ -19,6 +19,7 @@ pub mod jerk5;
 pub mod lofi5;
 pub mod memphis5;
 pub mod neptunes7;
+pub mod newwest4;
 pub mod nydrill3;
 pub mod phonk5;
 pub mod pluggnb5;

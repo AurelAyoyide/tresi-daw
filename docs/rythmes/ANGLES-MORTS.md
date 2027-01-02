@@ -60,6 +60,7 @@ Ces dimensions sont déclarées « non vérifiées » dans la fiche, avec la rai
 - `lofi-5` : basse avec la grosse caisse, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 - `lofi-6` : basse avec la grosse caisse, hauteurs et glissés, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 - `neptunes-7` : contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
+- `newwest-4` : forme sur 8 mesures, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 
 ## Ce qu'aucun test ne garde
 
