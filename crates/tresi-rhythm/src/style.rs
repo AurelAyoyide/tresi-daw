@@ -130,10 +130,15 @@ impl Style {
     pub const fn accepted_versions(self) -> &'static [u32] {
         match self {
             Self::UkDrill | Self::SuperTrap => &[1, 2, 3, 4],
-            Self::Trap => &[1, 2, 3, 4, 5, 6, 7],
+            Self::Trap => &[1, 2, 3, 4, 5, 6, 7, 9], // 9 : pilote du moteur unique, 8 reste refusé
             Self::HoodTrap => &[1, 2, 3, 4, 5, 6],
             Self::BoomBap | Self::Rage => &[1, 2],
-            Self::World(w) => VERSIONS.split_at(w.meta().specs.len()).0,
+            // 5 : pilote du moteur unique (`crate::maker`), pas une fiche de `world`.
+            Self::World(w) => {
+                VERSIONS
+                    .split_at(w.meta().specs.len() + crate::maker::pilots(w.meta().id))
+                    .0
+            }
         }
     }
 

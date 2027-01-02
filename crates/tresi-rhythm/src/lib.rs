@@ -16,6 +16,7 @@ pub mod critic;
 mod draft;
 mod error;
 mod json;
+pub mod maker;
 mod maturity;
 mod midi;
 mod names;

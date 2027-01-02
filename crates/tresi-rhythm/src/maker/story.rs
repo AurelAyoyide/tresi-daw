@@ -1,0 +1,224 @@
+//! L'histoire sur 8 mesures : la boucle pose A, répond avec B et C, reprend en retouchant, et finit sa phrase.
+
+use tresi_core::convert::narrow;
+use tresi_core::rng::Rng;
+use tresi_core::weights::pick_index;
+
+use crate::maker::form::{Echo, Ending, Form, Touch};
+use crate::maker::pattern::{CELL, Hit, Pattern, STEP, distance, on};
+use crate::maker::sheet::Sheet;
+use crate::maker::{hats, low, rest};
+use crate::note::TrackKey::{self, Bass808, Kick};
+use crate::styles::common::{chance, index};
+
+/// Combien de fois on retire une réponse, une retouche ou une fin qui ne change rien.
+const TRIES: u32 = 24;
+/// Le premier tick de la seconde mesure d'une cellule.
+const SECOND: u32 = 16 * STEP;
+
+/// L'idée de la boucle, décidée avant la première note : tout le reste la suit.
+#[derive(Clone, Copy, Debug)]
+pub struct Idea {
+    /// La forme.
+    pub form: Form,
+    /// La famille de grosses caisses de A.
+    pub family: usize,
+    /// La manière de la charleston.
+    pub manner: usize,
+    /// L'énergie, de 0 à 1.
+    pub energy: f64,
+}
+
+/// Tire l'idée.
+pub fn idea(rng: &mut Rng, sheet: &Sheet, energy: f64) -> Idea {
+    let forms = sheet.forms.value;
+    let weights: Vec<f64> = forms.iter().map(|f| f.1).collect();
+    Idea {
+        form: forms[pick_index(rng, &weights).unwrap_or_default()].0,
+        family: low::family(rng, sheet),
+        manner: hats::manner(rng, sheet, energy),
+        energy,
+    }
+}
+
+/// La section A : kick et basse, contretemps, appels, charleston, couleurs, dans cet ordre.
+fn pose(rng: &mut Rng, sheet: &Sheet, idea: &Idea) -> Pattern {
+    let mut cell = Pattern::default();
+    low::write(rng, sheet, idea.family, idea.energy, &mut cell);
+    rest::backbeat(sheet, &mut cell);
+    rest::calls(rng, sheet, &mut cell);
+    hats::write(rng, sheet, idea.manner, idea.energy, &mut cell);
+    rest::motifs(rng, sheet, &mut cell);
+    cell
+}
+
+/// Une section qui répond à A et qui diffère de toutes celles déjà écrites.
+fn reply(rng: &mut Rng, sheet: &Sheet, idea: &Idea, written: &[Pattern]) -> Pattern {
+    let plan = &sheet.answer.value;
+    let mut cell = written[0].clone();
+    for _ in 0..TRIES {
+        cell = written[0].clone();
+        low::answer(rng, sheet, idea.family, idea.energy, &mut cell);
+        let clash = |c: &Pattern, k: TrackKey| c.hits(k).iter().any(|h| c.plays(Kick, h.at));
+        let calls_on = sheet.backbeat.value.calls_on;
+        if chance(rng, f64::from(plan.calls) / 100.0) || calls_on.is_some_and(|k| clash(&cell, k)) {
+            rest::calls(rng, sheet, &mut cell);
+        }
+        if chance(rng, f64::from(plan.hats) / 100.0) {
+            hats::write(rng, sheet, idea.manner, idea.energy, &mut cell);
+        }
+        if chance(rng, f64::from(plan.motif) / 100.0) {
+            rest::motifs(rng, sheet, &mut cell);
+        }
+        if written.iter().all(|w| distance(w, &cell, 0..CELL) > 0) {
+            break;
+        }
+    }
+    cell
+}
+
+/// Les quatre cellules de la boucle.
+pub fn tell(rng: &mut Rng, sheet: &Sheet, idea: &Idea) -> [Pattern; 4] {
+    let mut sections = vec![pose(rng, sheet, idea)];
+    for _ in 0..2 {
+        let next = reply(rng, sheet, idea, &sections);
+        sections.push(next);
+    }
+    let mut touched: Vec<Pattern> = Vec::new();
+    idea.form.places.map(|place| {
+        let cell = &sections[place.section];
+        match place.echo {
+            Echo::Same => cell.clone(),
+            Echo::Ending => end(rng, sheet, cell),
+            Echo::Touched => {
+                let mut out = touch(rng, sheet, cell);
+                for _ in 0..TRIES {
+                    if touched.iter().all(|t| distance(t, &out, 0..CELL) > 0) {
+                        break;
+                    }
+                    out = touch(rng, sheet, cell);
+                }
+                touched.push(out.clone());
+                out
+            }
+        }
+    })
+}
+
+/// Une section qui revient : une retouche, qui change toujours quelque chose.
+fn touch(rng: &mut Rng, sheet: &Sheet, cell: &Pattern) -> Pattern {
+    let touches = sheet.touches.value;
+    let weights: Vec<f64> = touches.iter().map(|t| t.1).collect();
+    let mut out = cell.clone();
+    for _ in 0..TRIES {
+        match touches[pick_index(rng, &weights).unwrap_or_default()].0 {
+            Touch::Less(key) => less(rng, key, &mut out),
+            Touch::Low => more_low(rng, sheet, &mut out),
+            Touch::Call => rest::calls(rng, sheet, &mut out),
+        }
+        if distance(cell, &out, 0..CELL) > 0 {
+            break;
+        }
+    }
+    out
+}
+
+/// Retire un coup hors des temps, jamais dans un roulement.
+fn less(rng: &mut Rng, key: TrackKey, cell: &mut Pattern) {
+    let weak: Vec<u32> = cell
+        .hits(key)
+        .iter()
+        .filter(|h| h.force.is_none() && h.at % (4 * STEP) != 0)
+        .map(|h| h.at)
+        .collect();
+    if !weak.is_empty() {
+        let gone = weak[index(rng, weak.len())];
+        cell.keep(key, |h| h.at != gone);
+    }
+}
+
+/// Une note de basse de plus, à une place permise et libre.
+fn more_low(rng: &mut Rng, sheet: &Sheet, cell: &mut Pattern) {
+    let weights: Vec<f64> = (0_u32..)
+        .zip(&sheet.low.value.alone)
+        .map(|(s, &p)| {
+            let free = cell.free(Bass808, s * STEP) && !near_kick(cell, s * STEP);
+            if free { f64::from(p) } else { 0.0 }
+        })
+        .collect();
+    if let Some(s) = pick_index(rng, &weights) {
+        let note = low::note(rng, sheet, narrow::<u32, _>(s) * STEP);
+        cell.add(Bass808, note);
+    }
+}
+
+/// Vrai si un kick joue à moins de deux pas de ce tick.
+fn near_kick(cell: &Pattern, at: u32) -> bool {
+    !cell.free(Kick, at)
+}
+
+/// La fin de la phrase : elle change toujours la seconde mesure, et elle seule.
+fn end(rng: &mut Rng, sheet: &Sheet, cell: &Pattern) -> Pattern {
+    let endings = sheet.endings.value;
+    let weights: Vec<f64> = endings.iter().map(|t| t.1).collect();
+    let mut out = cell.clone();
+    for _ in 0..TRIES {
+        match endings[pick_index(rng, &weights).unwrap_or_default()].0 {
+            Ending::Fill(key, ticks) => fill(key, ticks, &mut out),
+            Ending::LowRun(steps) => low_run(rng, sheet, steps, &mut out),
+            Ending::Kick(steps) => turn_kick(rng, sheet, steps, &mut out),
+            Ending::Mute(keys, from) => {
+                for &key in keys {
+                    out.keep(key, |h| h.at < SECOND + from * STEP);
+                }
+            }
+        }
+        if distance(cell, &out, 0..CELL) > 0 {
+            break;
+        }
+    }
+    out
+}
+
+/// Un remplissage qui monte ; il remplace ce que la piste jouait dans le dernier temps.
+fn fill(key: TrackKey, ticks: &[u32], cell: &mut Pattern) {
+    const LAST_BEAT: u32 = 28 * STEP;
+    let many: u32 = narrow(ticks.len());
+    cell.keep(key, |h| h.at < LAST_BEAT);
+    for (i, &t) in (1_u32..).zip(ticks) {
+        cell.add(
+            key,
+            Hit {
+                at: LAST_BEAT + t,
+                force: Some(narrow(62 + 46 * i / many)),
+                degree: 0,
+            },
+        );
+    }
+}
+
+/// Une ou deux notes de basse en plus dans la dernière mesure.
+fn low_run(rng: &mut Rng, sheet: &Sheet, steps: &[u8], cell: &mut Pattern) {
+    for &s in steps {
+        let at = SECOND + u32::from(s) * STEP;
+        if cell.free(Bass808, at) && !near_kick(cell, at) {
+            let note = low::note(rng, sheet, at);
+            cell.add(Bass808, note);
+        }
+    }
+}
+
+/// Un kick de la dernière mesure part ou arrive, avec sa basse.
+fn turn_kick(rng: &mut Rng, sheet: &Sheet, steps: &[u8], cell: &mut Pattern) {
+    let at = SECOND + u32::from(steps[index(rng, steps.len())]) * STEP;
+    let calls = sheet.backbeat.value.calls_on;
+    if cell.plays(Kick, at) {
+        cell.keep(Kick, |h| h.at != at);
+        cell.keep(Bass808, |h| h.at != at);
+    } else if cell.free(Kick, at) && calls.is_none_or(|k| !cell.plays(k, at)) {
+        cell.add(Kick, on(at / STEP));
+        cell.keep(Bass808, |h| h.at.abs_diff(at) >= 2 * STEP);
+        let note = low::note(rng, sheet, at);
+        cell.add(Bass808, note);
+    }
+}

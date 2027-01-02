@@ -60,6 +60,17 @@ jobs:
       - name: Clippy
         run: cargo clippy --workspace --all-targets --locked -- -D warnings
 
+      # Les styles hors du moteur unique : une PR ne peut rien ajouter à la liste de main (`tests/maker_liste.rs`).
+      - name: Liste gelée de main
+        shell: bash
+        run: |
+          git fetch --quiet --depth 1 origin main
+          if git show FETCH_HEAD:crates/tresi-rhythm/tests/hors_moteur.txt > "$RUNNER_TEMP/liste-main.txt"; then
+            echo "TRESI_LISTE_MAIN=$RUNNER_TEMP/liste-main.txt" >> "$GITHUB_ENV"
+          else
+            echo "::notice::main n'a pas encore de liste gelée"
+          fi
+
       - name: Tests
         run: cargo test --workspace --locked
 

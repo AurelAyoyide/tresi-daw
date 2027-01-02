@@ -15,6 +15,9 @@ use crate::style::Style;
 
 /// La boucle d'un style, pour des réglages déjà validés.
 pub fn generate(style: Style, settings: &Settings) -> Rhythm {
+    if let Some(sheet) = crate::maker::sheet(style.id(), settings.version) {
+        return crate::maker::compose(style, sheet, settings).rhythm;
+    }
     match style {
         Style::UkDrill => drill::generate(settings),
         Style::BoomBap => boombap::generate(settings),
