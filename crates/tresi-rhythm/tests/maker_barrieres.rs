@@ -139,7 +139,9 @@ fn a_grade_under_the_bar_is_refused() {
     let mut made = loops(&TRAP, 1);
     for (key, notes) in &mut made[0].rhythm.tracks {
         if *key == TrackKey::Bass808 {
-            notes.iter_mut().for_each(|n| n.midi += 11);
+            for n in notes.iter_mut() {
+                n.midi += 11;
+            }
         }
     }
     made[0].grade = grade(&TRAP, &made[0].rhythm);

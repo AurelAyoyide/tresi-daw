@@ -1,4 +1,6 @@
 //! Des boucles abîmées exprès : ce que la note du moteur unique doit refuser.
+// Chaque test n'en utilise qu'une partie.
+#![allow(dead_code)]
 
 use tresi_rhythm::{Note, Rhythm, TrackKey, generate, parse_code};
 

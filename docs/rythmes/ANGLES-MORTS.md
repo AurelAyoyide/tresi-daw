@@ -1,0 +1,47 @@
+# Registre des angles morts
+
+Une ligne par dimension d'une boucle du moteur unique (`MOTEUR-UNIQUE.md`) : qui décide, d'où vient la valeur, quel test
+la garde. `tests/maker_registre.rs` refuse une dimension sans ligne, une ligne sans test et un test qui n'existe pas.
+
+| Dimension | Qui décide | D'où vient la valeur | Test qui la garde |
+| --- | --- | --- | --- |
+| instruments | la fiche (`sounds`), chacun avec sa preuve | morceaux, projets lus, oreille | `an_instrument_without_a_source_is_refused` |
+| tempo | le code de la boucle, dans la plage de la fiche | tempos mesurés du style | `every_graded_dimension_is_moved_by_a_damage` |
+| swing | la fiche, appliqué par `play.rs` | grilles lues (50 : droit) | `the_grid_is_kept` |
+| densité | les tables de chaque piste ; la fiche en donne les bornes | coups comptés par mesure | `every_sheet_passes_the_gate` |
+| grosse caisse | `low.rs` : douze tirages, choix selon les écarts | places et écarts comptés (trap), quatre grilles lues (Memphis) | `damaged_loops_fail` |
+| basse avec la grosse caisse | `low.rs`, note par note, selon que le kick joue ou non | part des notes sous un kick et sans kick | `damaged_loops_fail` |
+| hauteurs et glissés | `low.rs` (hauteurs), `play.rs` (glissés) | MIDI de 808 comptés | `damaged_loops_fail` |
+| contretemps et appels | `rest.rs`, après le kick, jamais dessus | groupes de coups comptés | `damaged_loops_fail` |
+| charleston | `hats.rs` : une manière par boucle | manières comptées ou lues | `damaged_loops_fail` |
+| roulements | `hats.rs` : d'une croche à une croche, une noire au plus | roulements comptés, règles de l'oreille | `rolls_keep_to_the_beat` |
+| percussions et couleurs | `rest.rs` : une phrase, ou un coup rare dans un trou | phrases lues, places validées à l'oreille | `rare_hits_keep_one_place_in_the_holes` |
+| liens entre pistes | l'ordre d'écriture ; la fiche donne la part permise | liens mesurés | `damaged_loops_fail` |
+| vélocités | `play.rs`, selon la place du coup | bornes des versions validées | `damaged_loops_fail` |
+| forme sur 8 mesures | `story.rs` : une forme tirée parmi celles de la fiche | formes comptées | `a_form_that_is_not_held_is_refused` |
+| contenu de B et C | `story.rs` | part des pistes qui changent, comptée | `every_sheet_passes_the_gate` |
+| retouches A′ | `story.rs` : quatre coups au plus | écarts comptés entre deux reprises | `a_return_is_touched_lightly` |
+| fin de phrase | `story.rs` : elle change toujours la huitième mesure | changements comptés dans la huitième mesure | `the_last_bar_ends_the_phrase` |
+| énergie | la fiche : un facteur sur les chances | supposée | `too_little_variety_is_refused` |
+| variété entre boucles | la porte d'entrée, sur 1 000 boucles | objectif choisi | `too_little_variety_is_refused` |
+| règles propres au style | la fiche | oreille et sources du style | `every_graded_dimension_is_moved_by_a_damage` |
+
+## Ce que les fiches supposent
+
+Ces dimensions sont déclarées « non vérifiées » dans la fiche, avec la raison. Un test compare cette liste aux fiches.
+
+- `trap-9` : énergie, variété entre boucles.
+- `memphis-5` : forme sur 8 mesures, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
+
+## Ce qu'aucun test ne garde
+
+- **Si la boucle plaît.** La note dit qu'une boucle tient sa fiche et n'a aucune erreur connue. Seule l'écoute dit le reste.
+- **Une piste prise dans une autre bonne boucle du même style.** Une charleston de trap sur une autre boucle de trap passe : les
+  vrais morceaux ne montrent aucun lien entre kick et charleston, la note n'en invente pas.
+- **Le choix des sons** (one-shots, volume, effets) : hors du moteur de rythme.
+- **Le décalage humain de quelques millisecondes** : les kits mesurés sont tous calés sur la grille, le moteur aussi.
+- **Les vélocités des vrais morceaux** : 29 charlestons sur 32 ont une force constante dans les kits. Les bornes viennent donc
+  des versions validées à l'oreille.
+- **L'arrangement au-delà de 8 mesures** (intro, couplet, refrain).
+- **Une nouvelle version d'un ancien style, hors du moteur unique.** La liste gelée porte sur les styles, pas sur leurs versions :
+  les corrections en cours doivent encore pouvoir sortir. À fermer style par style pendant la migration.

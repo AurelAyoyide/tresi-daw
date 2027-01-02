@@ -1,0 +1,72 @@
+# Le moteur unique
+
+Un seul moteur (`crates/tresi-rhythm/src/maker/`) compose comme un beatmaker, dans un ordre fixe. Décidé le 2027-01-02. Il ne joue
+encore que deux pilotes, `trap-9` et `memphis-5`, en bêta : aucun n'est la version par défaut, et les anciens moteurs jouent tout
+le reste. La migration attend le choix de l'utilisateur à l'écoute.
+
+## Comment il compose
+
+Chaque étape lit les précédentes.
+
+1. **L'idée** : la forme, la famille de grosse caisse, la manière de la charleston.
+2. **Le kick et la basse, ensemble** : douze kicks tirés, un choisi ; puis la basse, note par note.
+3. **Le contretemps et ses appels**, jamais sur un kick.
+4. **La charleston** et ses roulements.
+5. **Les couleurs** : une cloche qui répond, une ouverte et une percussion rares dans les trous.
+6. **L'histoire sur 8 mesures** : B répond à A, A revient parfois retouché, la huitième mesure finit la phrase.
+7. **Huit essais au plus**, notés. Le premier sans faute gagne, sinon le meilleur.
+
+Le hasard vient toujours de la graine et ne choisit qu'entre des options de la fiche. Même code, même boucle.
+
+## Ajouter un style
+
+Écrire une fiche `Sheet` dans `src/maker/data/`, puis l'ajouter à `SHEETS`. Chaque champ est obligatoire et porte sa preuve
+(`Measured`, `Read`, `Heard` ou `Unverified` avec la raison) : en oublier un ne compile pas. La porte (`maker/gate.rs`) refuse
+ensuite un son sans source, une preuve vide, une forme non tenue, une erreur connue, une note sous 85 et trop peu de variété.
+`tests/maker_barrieres.rs` essaie chaque refus sur un mauvais cas.
+
+Un nouveau style ne peut pas passer à côté : `tests/hors_moteur.txt` gèle les 132 styles des anciens moteurs, et la CI compare
+cette liste à celle de `main`. Elle ne peut que raccourcir.
+
+## La note
+
+Seize dimensions, de 0 à 100. Le total est le milieu entre la moyenne et la pire : une dimension ratée suffit à faire tomber la
+boucle. Elle se calcule sur la boucle finie, donc aussi sur les anciennes versions.
+
+| Boucles | Reçues (85 ou plus) |
+| --- | --- |
+| trap 7, les quatre boucles jugées « c'est carré » | 4 sur 4 |
+| trap 7, 200 graines | 146 sur 200 |
+| Memphis 3, 200 graines | 200 sur 200 |
+| onze dégâts volontaires, 100 graines chacun, sur trap 7, trap 9, Memphis 3 et Memphis 5 | 2 sur 100 au plus |
+
+Les coûts ont été réglés pour que les boucles validées passent : ce tableau montre que la note sépare les deux groupes, pas
+qu'elle les a devinés. Les trap 7 refusées jouent surtout 7 ou 8 kicks en deux mesures (les morceaux : 3 à 5) ou des roulements
+partis hors d'une croche. **Comme le moteur garde l'essai le mieux noté, ses propres boucles ont presque toujours 100 : cette
+note est un garde-fou, pas une preuve de qualité.**
+
+## Les pilotes face aux versions validées
+
+600 graines par version, mesures hors de la note : `cargo run -p tresi-rhythm --example comparer_pilotes -- trap 7 9`.
+
+| Trap | trap 7 (validée) | trap 9 | Vrais morceaux |
+| --- | --- | --- | --- |
+| écart moyen des places du kick aux 17 morceaux | 10,8 points | 3,1 points | 0 |
+| kicks en deux mesures | 4,9 | 4,0 | 3 à 5 |
+| notes de 808 en deux mesures | 5,6 | 4,7 | environ 5 |
+| boucles avec percussion | 59 % | 38 % | 25 à 29 % |
+| mesures différentes sur 8 | 5,6 | 5,1 | pas compté |
+| lignes de kick différentes sur 600 | 597 | 543 | |
+
+La trap 9 est plus proche des morceaux mesurés, mais sa fiche vient de ces mêmes morceaux : c'est attendu, et cela ne dit pas
+qu'elle sonne mieux. Elle est un peu moins variée que la trap 7.
+
+| Memphis | memphis 3 (validée) | memphis 4 (bêta) | memphis 5 |
+| --- | --- | --- | --- |
+| mesures différentes sur 8 | 3,3 | 7,5 | 5,1 |
+| la grosse caisse change de A à B | 0 % | 41 % | 50 % |
+| la grosse caisse change à la fin | 0 % | 67 % | 69 % |
+| lignes de kick différentes sur 600 | 4 | 199 | 223 |
+
+La Memphis 5 n'est plus plate et varie bien plus que la 3. **Rien ne prouve qu'elle est plus fidèle** : aucune batterie Memphis
+complète n'existe dans les sources, et les guides lus disent que ces boucles se répètent beaucoup. L'oreille tranchera.
