@@ -12,6 +12,8 @@ pub mod dancehall3;
 pub mod dancehallclassique2;
 pub mod dancehallmcgregor4;
 pub mod dancehallrim2;
+pub mod dancehalltrap4;
+mod dancehalltrap4_drums;
 pub mod dembow3;
 pub mod driftfunk2;
 pub mod driftphonk7;
