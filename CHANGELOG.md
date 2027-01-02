@@ -20,6 +20,8 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
   fixe, d'après une fiche où chaque valeur porte sa preuve. Deux pilotes en bêta, `trap-9` et `memphis-5`, pas encore écoutés ;
   la trap 7 et les autres styles ne changent pas.
 - **Une note par dimension** pour chaque boucle, calée sur les boucles validées et sur des boucles abîmées exprès.
+- **Écoute à l'aveugle** (`tresi-ecoute <dossier> 6 aveugle:trap:7:9 <corrigé>`) : deux versions mêlées sur les mêmes graines, sous des
+  noms neutres, le corrigé dans un fichier à part.
 - **Des barrières en CI** : un nouveau style passe par le moteur unique, la liste des anciens ne peut que raccourcir, un son sans
   source ou une forme non tenue est refusé. Le registre des angles morts (`docs/rythmes/ANGLES-MORTS.md`) dit quel test garde quoi.
 - **Neuf autres styles validés ont une version avec une forme** (à écouter) : `phonk-4`, `bregafunk-4`, `jerk-4`, `funkcent-4`,
