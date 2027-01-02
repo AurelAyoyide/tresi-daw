@@ -13,7 +13,7 @@ use crate::world::spec::{Bass, Fill, Spec, cell, two};
 const TRACKS: &[TrackKey] = &[Kick, Clap, Rim, Shaker, Hat, OpenHat, Conga, Bass808];
 
 /// Le kick : trois coups par mesure, jamais sur le 3 (pas 8).
-const KICKS: &[Choice] = &[
+pub const KICKS: &[Choice] = &[
     way(
         35,
         &[hard(
@@ -52,7 +52,7 @@ const KICKS: &[Choice] = &[
 ];
 
 /// Le clap : sur le 2 et le 4, ou seulement le 4.
-const CLAPS: &[Choice] = &[
+pub const CLAPS: &[Choice] = &[
     way(50, &[hard(Clap, same(at(&[4, 12], 100)))]),
     way(30, &[hard(Clap, same(at(&[12], 100)))]),
     way(
@@ -70,7 +70,7 @@ const RIMS: &[Choice] = &[
 ];
 
 /// Le shaker : les doubles croches, toujours.
-const SHAKERS: &[Choice] = &[
+pub const SHAKERS: &[Choice] = &[
     way(70, &[cell(Shaker, same(SHAKER), MID, GHOST)]),
     way(
         30,
@@ -84,7 +84,7 @@ const SHAKERS: &[Choice] = &[
 ];
 
 /// La charleston, discrète.
-const HATS: &[Choice] = &[
+pub const HATS: &[Choice] = &[
     way(45, &[]),
     way(30, &[light(OpenHat, same(OFFBEATS))]),
     way(25, &[light(Hat, same(at(&[2, 6, 10, 14], 100)))]),

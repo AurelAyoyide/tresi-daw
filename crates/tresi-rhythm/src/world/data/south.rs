@@ -9,10 +9,10 @@
 use tresi_session::groove::Feel;
 
 use crate::note::TrackKey::{Bass808, Clap, Hat, Kick, OpenHat, Perc, Rim, Shaker, Snare};
-use crate::world::data::crunk2;
 use crate::world::data::grid::{BACKBEAT, EIGHTHS, GHOST, LOUD, MID, SHAKER, SOFT, THREE, at, plus};
 use crate::world::data::hyphy2;
-use crate::world::data::lofi2;
+use crate::world::data::{crunk2, crunk3};
+use crate::world::data::{lofi2, lofi3};
 use crate::world::meta::{Meta, bpm};
 use crate::world::spec::{Bass, Fill, Part, Spec, cell, part, two};
 
@@ -51,7 +51,7 @@ pub const CRUNK_META: Meta = Meta {
     id: "crunk",
     label: "crunk",
     tempo: bpm(70, 102, 110),
-    specs: &[&CRUNK, &crunk2::BASE],
+    specs: &[&CRUNK, &crunk2::BASE, &crunk3::BASE],
     missing: "écoute de l'utilisateur (recette mesurée sur de vrais morceaux) ; arrangement ; sons",
     ..BASE
 };
@@ -161,7 +161,7 @@ pub const LOFI_META: Meta = Meta {
     id: "lofi",
     label: "lo-fi",
     tempo: bpm(66, 80, 92),
-    specs: &[&LOFI, &lofi2::BASE],
+    specs: &[&LOFI, &lofi2::BASE, &lofi3::BASE],
     bass_name: "Bass",
     validated_on: None,
     missing: "écoute de l'utilisateur (recette mesurée sur de vrais morceaux) ; arrangement ; sons",

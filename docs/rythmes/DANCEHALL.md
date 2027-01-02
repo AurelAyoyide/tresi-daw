@@ -179,3 +179,9 @@ schéma, et d'ajouter des rolls de charleston « comme dans la drill ». <https:
 
 La fiche suit : kick 0, 6, 10 (le 3 et le 14 en variante), snare 3 et 12 (6 et 14 en fantômes), clap sur le 12
 seulement ; tempo par défaut 100 (plage 88 à 110). L'ancienne fiche (snare du dembow) n'avait pas de source.
+
+## Génération McGregor, version 2 (bêta, 2027-01-02)
+
+`dancehallmcgregor-2` : la grille de `TrackStar` (kick 0, 3, 10 ; caisse claire 6, 12 puis 6, 14 ; doubles croches) avec une
+forme (`FORME.md`). Les trous de la charleston sont une variation à moi, pas une lecture. La percussion rare est retirée :
+le projet n'en a pas.

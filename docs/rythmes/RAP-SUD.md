@@ -18,6 +18,17 @@ Moteur commun, fiches dans `crates/tresi-rhythm/src/world/data/south.rs`.
 
 **Reste à faire** : l'écoute.
 
+## Version 3 du crunk et du lo-fi (bêta, 2027-01-02)
+
+Sons revus (`INSTRUMENTS.md`) : la cloche du crunk et les percussions vagues du lo-fi sont retirées, faute de source ; le
+roulement de caisse claire et le shaker swingué entrent.
+
+`crunk-3` et `lofi-3` : les recettes de la version 2 avec une forme (`FORME.md`). Le tempo a été recherché de 62 à 180 BPM,
+et trois morceaux changent : « What U Gon' Do » est à 75 et « Neva Eva » à 78 (et non 100 et 104), le morceau lo-fi
+« i'm closing my eyes » à 67 (et non 89). Cinq instrumentales crunk sur huit restent entre 101 et 105 ; les trois autres
+vont de 75 à 78. Kick 0 et 6, clap 4 et 12, charleston sur 2, 6, 10, 14 confirmés (« Get Low », « Yeah! »). Non vérifié : la
+basse.
+
 ## Crunk : la recette `crunk-2-…` (bêta, 2027-01-02)
 
 Mesuré dans le son le 2027-01-02 : 40 secondes par morceau à partir de la 60e, six bandes de fréquences, repliées

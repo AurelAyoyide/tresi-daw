@@ -35,3 +35,7 @@ connaissait pas, je les ai choisies (le son de Summrs et Autumn!, produit par go
 
 **Validé** à l'écoute par l'utilisateur le 2026-12-31 (boucle préférée : la 01, grille silo et vvsmalibu). Reste hors
 batterie : arrangement et sons.
+
+## Version 4 (bêta, 2027-01-02)
+
+`pluggnb-4` : les ingrédients des six modèles lus, avec une forme (`FORME.md`). Aucun son nouveau. La version 3 reste validée.

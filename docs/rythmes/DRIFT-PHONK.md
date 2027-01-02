@@ -96,3 +96,7 @@ Pas vérifié : le rythme de la 808 du drift phonk (un seul projet lu, plus les 
 grave) ; les petits sons (un projet) ; les mélodies de cloche, seules leurs places sont jouées ; les sons saturés, qui
 font une grande part du genre et ne sont pas dans le moteur. La charleston ouverte joue sur chaque contretemps : c'est
 la règle de ce genre, contraire à la règle « ouverte rare » des genres trap.
+
+## Version 5 (bêta, 2027-01-02)
+
+`driftphonk-5` : la recette de la version 4, sans rien changer à ses ingrédients, avec une forme (`FORME.md`).

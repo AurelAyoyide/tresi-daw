@@ -5,7 +5,7 @@ Lente et roulée : la cloche ou le rim tiennent le motif, le kick sur le 1 et le
 
 | Style | Code | Tempo | Ce qui le distingue |
 | --- | --- | --- | --- |
-| Kompa | `kompa-2-…` (recette) | 105 à 120 (112) | cloche sur les temps, kick 1 et 3, toms et congas, shaker |
+| Kompa | `kompa-3-…` (recette avec une forme) | 76 à 120 (84) | kick sur chaque temps, rim en 3 + 3 + 2, tom grave 6 et 14, congas qui répondent |
 | Zouk | `zouk-1-…` | 86 à 108 (96) | rim en tresillo, snare sur le 4, basse 1, « a » du 2, 3 |
 | Kizomba, ghetto zouk | `kizomba-1-…` | 80 à 98 (88) | kick 0, 6, 8 ; rim en 3 + 3 + 2 ; 808 |
 | Kadans | `kadans-1-…` | 108 à 126 (116) | cloche, snare 2 et 4, plus rapide |
@@ -80,7 +80,62 @@ conga sur 3 et 11. <https://www.youtube.com/watch?v=HJKy9BuiGxc>
 Les deux tutos s'accordent sur le kick, la charleston et la frappe grave sur 6 et 14. Le rim diffère : 3, 6, 11, 14
 chez Guto Keys, 0, 3, 8, 11 chez Malcom Beatz. La fiche garde le premier.
 
-## Kompa : la recette `kompa-2-…` (bêta, 2027-01-02)
+## Kompa : la recette `kompa-3-…` (bêta, 2027-01-02)
+
+`kompa-2` a été refusée à l'écoute : trop rapide, pas reconnue, et « c'est la même pattern qu'on entend et qu'on
+réentend ». L'utilisateur avait raison sur les deux points.
+
+**Le tempo.** La mesure de `kompa-2` cherchait entre 95 et 130 BPM : elle trouvait 112, qui est 84 × 4/3. Refaite de
+70 à 135 BPM :
+
+| Morceau | Tempo |
+| --- | --- |
+| T-Vice « Che Devan », Klass « Map Marye » et « Pale Pou Tèt Ou » | 84 |
+| Instrumentales `XEXuAaGk5Tc` et `3z3W-bfAYEs` | 84 et 82 |
+| Joé Dwèt Filé « Fem Voyé », « Rihanna », « 4 Kampé » | 82, 88, 92 |
+| Harmonik « Incroyable » | 82 |
+| Enposib « Overdose », « Defo » ; Rutshelle Guillaume et Kaï « Tolere w » | 87, 88, 88 |
+| Nu Look « What about Tmrw » ; T-Vice « An Nou Kite » | 90, 93 |
+| Carimi « Ayiti » ; Zafem « Savalou » | 96, 100 |
+| Batteries seules `1LeXaHrZXxk`, `vCBP2D4Rb34`, `8kZcFx1lKOM` | 82, 80, 90 (annoncés dans leur titre) |
+| Tutos Samy Beatz, `-xdOMP6yZUs`, Guto Keys, `WFkFo--5-2E` | 82, 80, 85, 90 (affichés dans FL Studio) |
+
+Pour « Defo », « Incroyable » et « What about Tmrw » la mesure seule hésite avec les 4/3 (117, 109, 120). Tabou Combo
+et Nu Look « My Feelings » restent trop flous pour conclure.
+
+**La batterie**, lue mesure par mesure sur les trois batteries seules et dans le tuto « How To Make KONPA Drums from
+Scratch » (`WFkFo--5-2E`, 64 pas) :
+
+- kick 0, 4, 8, 12 ; tom 6 et 14 ;
+- « kale » appuyé sur 0, 3, 6, 8, 11, 14 et doux sur 2, 5, 10, 13 ; ouvert une fois toutes les deux mesures, sur le 14 ;
+- cloche 0, 3, 4, 8, 10, 12, comme la notation de mycongaplace ;
+- conga grave 0, 1, 15, puis une descente de 9 à 15 une mesure sur deux. La batterie seule à 90 BPM fait la même chose ;
+- une phrase de huit mesures, avec une coupe ou un remplissage au bout (la charleston de « 4 Kampé » se coupe aux
+  mesures 8, 10 et 12).
+
+**La basse.** Le kompa a une basse (guitare basse, ou grave de synthé), pas une 808 de trap : notes courtes, sans glissé.
+Guto Keys (`-xdOMP6yZUs`, 80 BPM, rack complet) joue 0, 6, 10, 14, avec le 13 en plus une mesure sur deux. Samy Beatz joue
+un grave rare : 0, puis 14. Dans les morceaux mesurés le grave s'entend aussi sur le 6 et le 14, mais le tom y tombe en même
+temps. La première ligne de `kompa-3` (0, 6, 8…) a été remplacée.
+
+**Vérifié** : tempo, kick, rim, tom, « kale », cloche, congas, basse (deux tutos). **Retiré** : le shaker, absent des quatre tutos.
+
+| Élément | Kompa 3 |
+| --- | --- |
+| Tempo | 10 / 10 |
+| Kick | 19 / 20 |
+| Rim, caisse | 14 / 15 |
+| Charleston | 13 / 15 |
+| Petits sons | 13 / 15 |
+| Basse | 12 / 15 |
+| Variété | 9 / 10 |
+| **Total** | **90** |
+
+Cette note juge la batterie sur le papier : `kompa-2` avait eu la même et elle était fausse. Seule l'écoute tranche.
+
+## Kompa : la recette `kompa-2-…` (refusée à l'écoute le 2027-01-02)
+
+**Ses tempos (112) et sa note sont faux, voir `kompa-3` ci-dessus.** Gardé pour mémoire.
 
 Mesuré dans le son le 2027-01-02 : 40 secondes par morceau à partir de la 60e, six bandes de fréquences, repliées
 sur une grille de 32 pas (un pas = une double croche). Les petits sons se lisent mal dans un morceau complet : ce qui
@@ -113,4 +168,4 @@ morceaux complets les grilles sont brouillées). **Non vérifié** : la basse, l
 | Petits sons | 12 / 15 |
 | Basse | 10 / 15 |
 | Variété | 10 / 10 |
-| **Total** | **88** |
+| **Total** | **88, retirée** |

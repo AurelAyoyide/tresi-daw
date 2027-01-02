@@ -75,10 +75,9 @@ pub const COUPE_DECALE_META: Meta = Meta {
     family: "afro",
     tempo: bpm(128, 135, 150),
     feel: Feel::Normal,
-    specs: &[&COUPE_DECALE],
-    missing: "deux projets lus (SKT KOSMO, Baris Beats), la basse supposée, les roulades \
-              approchées par des doubles croches de fin de phrase",
+    specs: &[&COUPE_DECALE, &super::coupedecale2::BASE],
+    missing: "écoute de la version avec une forme (la version d'avant est validée)",
     doc: "docs/rythmes/AFRO.md",
     bass_name: "Bass",
-    validated_on: Some("2026-12-27"),
+    validated_on: None,
 };

@@ -11,7 +11,7 @@ use crate::styles::common::{chance, vel};
 use crate::world::spec::{Fill, Part};
 
 /// Pas d'une cellule de deux mesures.
-const CELL: usize = 32;
+pub const CELL: usize = 32;
 
 /// L'ordre des quatre cellules d'une boucle : 0 est la cellule tirée, 1, 2 et 3 des variantes. Il est tiré une fois
 /// par boucle pour toutes les pistes, pour que la batterie ne suive pas toujours la même forme ; la dernière
@@ -44,7 +44,7 @@ fn odds(w: u8, e: f64) -> f64 {
 }
 
 /// Une cellule tirée aux poids.
-fn draw(rng: &mut Rng, steps: &[u8; 32], e: f64) -> [bool; 32] {
+pub fn draw(rng: &mut Rng, steps: &[u8; 32], e: f64) -> [bool; 32] {
     let mut out = [false; CELL];
     for (hit, &w) in out.iter_mut().zip(steps) {
         *hit = chance(rng, odds(w, e));
@@ -54,7 +54,7 @@ fn draw(rng: &mut Rng, steps: &[u8; 32], e: f64) -> [bool; 32] {
 
 /// La cellule `base` dont une part des coups non sûrs est tirée à nouveau ; si rien n'a changé, le coup non sûr le
 /// plus probable change quand même.
-fn vary(rng: &mut Rng, part: &Part, base: [bool; 32], e: f64) -> [bool; 32] {
+pub fn vary(rng: &mut Rng, part: &Part, base: [bool; 32], e: f64) -> [bool; 32] {
     let mut out = base;
     for (i, &w) in part.steps.iter().enumerate() {
         if (1..99).contains(&w) && chance(rng, f64::from(part.vary) / 100.0) {
@@ -71,7 +71,7 @@ fn vary(rng: &mut Rng, part: &Part, base: [bool; 32], e: f64) -> [bool; 32] {
 }
 
 /// Les coups d'une cellule, posés à partir du pas `from`.
-fn hits(rng: &mut Rng, part: &Part, cell: &[bool; 32], from: usize) -> Vec<Draft> {
+pub fn hits(rng: &mut Rng, part: &Part, cell: &[bool; 32], from: usize) -> Vec<Draft> {
     let force = |rng: &mut Rng, w: u8| {
         let (lo, hi) = if w >= 100 { part.strong } else { part.weak };
         vel(rng, i32::from(lo), i32::from(hi))

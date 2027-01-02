@@ -8,11 +8,14 @@
 mod bass;
 mod data;
 mod fill;
+pub mod form;
 mod meta;
 pub mod mix;
 pub mod model;
+mod phrase;
 mod play;
 pub mod recipe;
+pub mod shaped;
 pub mod spec;
 mod table;
 
@@ -80,15 +83,28 @@ fn choke(tracks: &mut [(TrackKey, Vec<Draft>)]) {
     }
 }
 
-/// Les pistes en pas : la batterie de la fiche, puis la basse posée sur ses kicks.
-fn drafts(spec: &spec::Spec, parts: &[spec::Part], settings: &Settings) -> Vec<(TrackKey, Vec<Draft>)> {
+/// La batterie d'une boucle avant d'être jouée : les pistes d'une fiche ou d'une recette, ou une boucle en sections.
+enum Kit {
+    /// Les mêmes pistes d'un bout à l'autre, variées cellule par cellule.
+    Parts(Vec<spec::Part>),
+    /// Des sections (`form.rs`) déjà jouées, et leur ordre.
+    Shaped(Vec<(TrackKey, Vec<Draft>)>, play::Order),
+}
+
+/// Les pistes en pas : la batterie, puis la basse posée sur ses kicks.
+fn drafts(spec: &spec::Spec, kit: &Kit, settings: &Settings) -> Vec<(TrackKey, Vec<Draft>)> {
     let e = settings.e();
-    let order = play::order(&mut stream(settings, 0x570f));
-    let mut tracks: Vec<(TrackKey, Vec<Draft>)> = Vec::new();
-    for (i, part) in parts.iter().enumerate() {
-        let mut rng = stream(settings, 0x5700 + u32::try_from(i).unwrap_or_default());
-        tracks.push((part.key, play::track(&mut rng, part, e, order)));
-    }
+    let (mut tracks, order, tune) = match kit {
+        Kit::Shaped(tracks, order) => (tracks.clone(), *order, bass::Form::Answered(*order)),
+        Kit::Parts(parts) => {
+            let order = play::order(&mut stream(settings, 0x570f));
+            let played = parts.iter().enumerate().map(|(i, part)| {
+                let mut rng = stream(settings, 0x5700 + u32::try_from(i).unwrap_or_default());
+                (part.key, play::track(&mut rng, part, e, order))
+            });
+            (played.collect(), order, bass::Form::Repeated)
+        }
+    };
     choke(&mut tracks);
     if spec.bass != spec::Bass::None {
         let kicks = tracks
@@ -96,7 +112,7 @@ fn drafts(spec: &spec::Spec, parts: &[spec::Part], settings: &Settings) -> Vec<(
             .find(|(k, _)| *k == TrackKey::Kick)
             .map_or_default(|(_, n)| n.clone());
         let mut rng = stream(settings, 0x57ba);
-        let line = bass::line(&mut rng, spec, &kicks, settings.root(), e, order);
+        let line = bass::line(&mut rng, spec, &kicks, settings.root(), e, order, tune);
         tracks.push((TrackKey::Bass808, line));
     }
     tracks
@@ -112,13 +128,19 @@ pub fn generate(world: World, settings: &Settings) -> Rhythm {
     let meta = world.meta();
     let picked = model::pick(meta, settings);
     let mixed = mix::mix(mix::sources(meta, settings.version), settings);
-    let (parts, spec) = match (recipe::of(meta, settings.version), mixed) {
+    let (kit, spec) = match (recipe::of(meta, settings.version), mixed) {
         (Some(recipe), _) => {
-            let (parts, low) = recipe.compose(settings);
-            (parts, spec::Spec { bass: low, ..*picked })
+            let (kit, low) = if let Some(moving) = shaped::of(meta, settings.version) {
+                let made = phrase::compose(recipe, moving, settings);
+                (Kit::Shaped(made.tracks, made.order), made.low)
+            } else {
+                let (parts, low) = recipe.compose(settings);
+                (Kit::Parts(parts), low)
+            };
+            (kit, spec::Spec { bass: low, ..*picked })
         }
-        (None, Some((parts, source))) => (parts, *source),
-        (None, None) => (picked.parts.to_vec(), *picked),
+        (None, Some((parts, source))) => (Kit::Parts(parts), *source),
+        (None, None) => (Kit::Parts(picked.parts.to_vec()), *picked),
     };
     let swing = Swing::new(spec.swing).expect("swing de la fiche entre 50 et 75");
     let tempo = Tempo::new(settings.tempo).expect("tempo validé");
@@ -131,7 +153,7 @@ pub fn generate(world: World, settings: &Settings) -> Rhythm {
             swung(n, groove)
         }
     };
-    let tracks = drafts(&spec, &parts, settings)
+    let tracks = drafts(&spec, &kit, settings)
         .into_iter()
         .map(|(k, n)| (k, tick(n)))
         .collect();

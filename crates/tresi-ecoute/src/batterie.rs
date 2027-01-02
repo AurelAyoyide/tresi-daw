@@ -68,7 +68,7 @@ fn bass(rhythm: &Rhythm) -> Option<Track> {
         })
         .collect();
     (!midi.is_empty()).then(|| Track {
-        name: "808".into(),
+        name: tracks::low(rhythm.style).into(),
         channel: 1,
         program: Some(38),
         notes: midi,

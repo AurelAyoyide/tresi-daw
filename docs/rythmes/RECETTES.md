@@ -9,8 +9,11 @@ Chaque ingrédient a ses façons de faire et leurs poids, écrits dans la fiche 
 drift funk 1, `DRIFT-PHONK.md`).
 C'est la forme à utiliser pour un nouveau style.
 
-En bêta depuis le 2027-01-02, à écouter : `crunk-2`, `lofi-2`, `threestep-2`, `house-2`, `afrohouse-2`,
-`techhouse-2`, `gqom-2`, `ukgarage-2`, `dnb-2` et `kompa-2`. La version 1 de chacun reste jouable avec son code.
+En bêta depuis le 2027-01-02, à écouter : `crunk-3`, `lofi-3`, `threestep-3`, `house-3`, `afrohouse-3`, `techhouse-3`,
+`gqom-3`, `ukgarage-3`, `dnb-3` et `kompa-3`. Elles ont une forme (`FORME.md`) : des sections A, B, C au lieu des mêmes deux
+mesures. Les versions 1 et 2 de chacun restent jouables avec leur code. Six styles validés ont aussi une nouvelle version en
+bêta avec une forme : `memphis-4`, `pluggnb-4`, `swag-5`, `driftphonk-5`, `dancehallmcgregor-2`, `coupedecale-2`.
+Les sons permis par style sont dans `INSTRUMENTS.md`.
 
 Piège appris avec elles : si aucune façon tirée n'a de coup non sûr (poids sous 99), les huit mesures se répètent à
 l'identique et le contrôleur le refuse. Chaque combinaison doit garder au moins une petite variation.
@@ -63,3 +66,6 @@ recette écrite, `driftphonk-4`, et un style voisin, le drift funk (`driftfunk-1
    s'il n'y a plus rien de variable (sinon les huit mesures se répètent).
 6. Après un « oui » à l'écoute : `python scripts/valider_recette.py <style> <date>`.
 7. **Dire ce qui est vérifié et ce qui ne l'est pas.** Les contrôles automatiques ne remplacent pas l'oreille.
+8. **Jamais une boucle plate** : un style en recette prend une forme (`form::SHAPED`, `FORME.md`).
+9. **Chercher le tempo sans limite** (62 à 180 BPM) et le comparer à celui qu'affichent les tutos : une plage trop étroite
+   a donné 112 au lieu de 84 pour le kompa (piège des 4/3).
