@@ -26,7 +26,7 @@ versions d'avant restent jouables.
 
 | # | Style | Où | Sources en main | État |
 | --- | --- | --- | --- | --- |
-| 1 | Trap d'Atlanta | États-Unis | Proof, JRHITMAKER, Billboard | ✅ trap 7 |
+| 1 | Trap d'Atlanta | États-Unis | Proof, JRHITMAKER, Billboard | ✅ trap 9 |
 | 2 | Hood trap | États-Unis, Royaume-Uni (Nemzzz) | JSewell, JayStacks | ✅ hood trap 6 ; « ça ressemble vraiment » à Nemzzz (2026-12-27) |
 | 3 | Rage | États-Unis | che, Uzi (1 192 MIDI), 2093 de Yeat (179) | ✅ rage 2 |
 | 4 | Super trap | États-Unis | DEMON DRUMS | ✅ super trap 4 |

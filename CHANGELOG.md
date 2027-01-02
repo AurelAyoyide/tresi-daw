@@ -16,6 +16,8 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **La trap 9 est validée à l'écoute** le 2027-01-02 et devient la version par défaut : la trap est le premier style joué par le
+  moteur unique. Les codes `trap-1-…` à `trap-7-…` rejouent toujours leur boucle.
 - **Vingt-cinq batteries validées à l'écoute** le 2027-01-02 : les dix recettes en bêta (`kompa-4`, `crunk-4`, `lofi-4`,
   `threestep-3`, `house-4`, `afrohouse-3`, `techhouse-4`, `gqom-4`, `ukgarage-4`, `dnb-4`) et les quinze styles repris avec une
   forme. 62 styles du catalogue sont validés.

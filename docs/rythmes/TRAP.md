@@ -1,4 +1,4 @@
-# Rythmique : trap d'Atlanta (moteur trap 7)
+# Rythmique : trap d'Atlanta (moteur trap 9)
 
 > Document de conception repris du projet web Tresi le 2026-12-23. Les chemins `src/…` et `tests/…` y désignent
 > l'ancien moteur JavaScript de ce projet, qui sert de référence ; ici, le style vit dans
@@ -11,11 +11,12 @@ Date : 22 décembre 2026. Moteur : `src/rhythm/trap-rhythm.js`. Test : `tests/rh
 Code : `trap-3-graine-tempo-énergie-tonalité`, tempo 130 à 160 (140 par défaut). Les codes `trap-1-…` et `trap-2-…`
 restent lus et rejouent exactement la boucle de leur version (huit empreintes SHA-256 figées dans le test).
 
-## Version 9 (pilote du moteur unique, pas encore écoutée)
+## Version 9 : le moteur unique (validée à l'écoute le 2027-01-02)
 
 `trap-9` est composée par le moteur unique (`MOTEUR-UNIQUE.md`) d'après 17 à 68 morceaux mesurés (`../mesures/FORMES-ET-LIENS.md`) : le
 kick et la 808 s'écrivent ensemble, la boucle répond et finit sa phrase. L'ouverte, la perc et les forces restent celles que la
-trap 7 a fait valider. La trap 7 reste la version par défaut. Le numéro 8 n'existe pas : ce code sert d'exemple de code refusé.
+trap 7 a fait valider. L'utilisateur l'a validée le 2027-01-02 (« je valide la trap du moteur ») : elle devient la version par défaut,
+et les codes `trap-1-…` à `trap-7-…` rejouent toujours leur boucle. Le numéro 8 n'existe pas : ce code sert d'exemple de code refusé.
 
 ## Version 7 : l'ouverte rare, à une seule place (2026-12-26)
 
