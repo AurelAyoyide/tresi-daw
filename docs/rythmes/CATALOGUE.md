@@ -235,18 +235,18 @@ mélodie. Pas un style de batterie à part.
 Elles font danser des centaines de millions de gens, mais leur batterie est jouée par des musiciens (clave, congas,
 güira, tambora, accordéon) et non programmée. Il faudra d'autres sons et un autre moteur pour chacune.
 
-| # | Style | Où |
-| --- | --- | --- |
-| 113 | Salsa, timba, son | Cuba, Porto Rico, Colombie |
-| 114 | Bachata | Rép. dominicaine |
-| 115 | Merengue | Rép. dominicaine |
-| 116 | Corridos tumbados, regional mexicano | Mexique |
-| 117 | Samba, pagode, axé | Brésil |
-| 118 | Forró, piseiro | Brésil |
-| 119 | Sertanejo | Brésil |
-| 120 | Mbalax (sabar) | Sénégal |
-| 121 | Turbo-folk, chalga (mesures 7/8, 9/8) | Balkans |
-| 122 | Gwoka, bèlè | Guadeloupe, Martinique |
+| # | Style | Où | État |
+| --- | --- | --- | --- |
+| 113 | Salsa, timba, son | Cuba, Porto Rico, Colombie | 🟡 `salsa` |
+| 114 | Bachata | Rép. dominicaine | 🟡 `bachata` |
+| 115 | Merengue | Rép. dominicaine | 🟡 `merengue` |
+| 116 | Corridos tumbados, regional mexicano | Mexique | 🟡 `corridos` |
+| 117 | Samba, pagode, axé | Brésil | 🟡 `samba` |
+| 118 | Forró, piseiro | Brésil | 🟡 `forro` |
+| 119 | Sertanejo | Brésil | 🟡 `sertanejo` |
+| 120 | Mbalax (sabar) | Sénégal | 🟡 `mbalax` |
+| 121 | Turbo-folk, chalga (mesures 7/8, 9/8) | Balkans | ⬜ |
+| 122 | Gwoka, bèlè | Guadeloupe, Martinique | 🟡 `gwoka` |
 
 ## D. Rap et pop des États-Unis (ajoutés le 2026-12-26)
 

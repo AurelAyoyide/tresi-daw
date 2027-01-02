@@ -4,7 +4,7 @@ Page écrite par le programme, à ne pas modifier à la main : `cargo run -p tre
 
 - **68** genres validés à l'écoute par l'utilisateur
 - **64** genres en attente (bêta) : ils jouent, mais ne sont pas validés
-- **28** genres pas commencés
+- **29** genres pas commencés
 - **2** genres sur 132 dans le moteur unique ; les autres attendent la migration (`REGLES.md`)
 
 « Validé » vaut pour la boucle de batterie de 8 mesures, pas pour l'arrangement ni les sons. Les simples réglages d'un
@@ -152,7 +152,7 @@ genre d'ici (trap mélodique, new jazz…) et les sources de chaque genre sont d
 | zouglou | `zouglou-1` | ancien | écoute de l'utilisateur ; un seul projet lu (Mister Janoh, 610 vues), la basse supposée | `docs/rythmes/AFRO.md` |
 | zouk | `zouk-1` | ancien | écoute de l'utilisateur ; positions d'un tuto (Guto Keys, zouk-kompa à 85 BPM) et de Wikipedia | `docs/rythmes/ZOUK.md` |
 
-## Pas commencés (28)
+## Pas commencés (29)
 
 | Genre | D'où |
 | --- | --- |
@@ -160,6 +160,7 @@ genre d'ici (trap mélodique, new jazz…) et les sources de chaque genre sont d
 | Ndombolo, rumba congolaise (seben) | Congo |
 | Alté, afro-fusion | Nigeria |
 | Lagu timur | Est de l'Indonésie |
+| Turbo-folk, chalga (mesures 7/8, 9/8) | Balkans |
 | Chopped & screwed (ralenti, 60-75) | Houston |
 | Cloud rap (half-time, nappes) | États-Unis |
 | Emo rap (SoundCloud, half-time, guitare) | États-Unis |
@@ -181,6 +182,6 @@ genre d'ici (trap mélodique, new jazz…) et les sources de chaque genre sont d
 | Trap brasileiro (Matuê, Teto, L7nnon) | Brésil |
 | Pagodão baiano (pagode de Bahia, plus rapide que celui de Rio) | Bahia |
 | Arrocha | Nord-Est du Brésil |
-| Glam stomp : le rythme de « Black Skinhead » (glam rock et rap : Kanye, Travis Scott, Billie Eilish) ; code `glamstomp-` | États-Unis |
-| Tektonik : l'electro dansante française de la fin des années 2000 (la danse de la Tecktonik, l'electro house de l'époque) | France, Belgique |
-| Logobi : la danse et le rythme d'Abidjan, cousin du coupé-décalé (ligne 49) et du zouglou (ligne 50) | Côte d'Ivoire |
+| Glam stomp | États-Unis |
+| Tektonik | France, Belgique |
+| Logobi | Côte d'Ivoire |

@@ -16,8 +16,9 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
-- **La page d'état des genres** (`docs/ETAT-DES-GENRES.md`) : validés, en attente, pas commencés, et quel moteur joue chacun. Le
-  programme l'écrit (`tresi-ecoute etat`) ; elle remplace le tableau tenu à la main dans `ARCHITECTURE.md` et la commande `fiches`.
+- **La page d'état des genres** (`docs/ETAT-DES-GENRES.md`) : validés, en attente, pas commencés, et quel moteur joue chacun.
+  Le programme l'écrit (`tresi-ecoute etat`) ; elle remplace le tableau tenu à la main dans `ARCHITECTURE.md` et la commande
+  `fiches`. Le turbo-folk, oublié jusqu'ici, y a sa ligne.
 - **La liste des styles validés** (`docs/STYLES-VALIDES.txt`) : 68 styles, leur version et le jour de leur validation. Le code
   doit dire la même chose, et la vérification refuse que la liste change sans l'étiquette `oreille-ok` de l'utilisateur.
 - **Une seule PR ouverte à la fois** : la vérification refuse une PR tant qu'une plus ancienne est ouverte (`docs/REGLES.md`,

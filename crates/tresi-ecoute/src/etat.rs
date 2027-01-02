@@ -37,14 +37,23 @@ fn coded() -> (Vec<String>, Vec<String>) {
     (done, waiting)
 }
 
-/// Les genres du catalogue marqués ⬜ (aucune source, aucun code) : leur nom et leur lieu.
+/// Les lignes numérotées du catalogue, cellule par cellule.
+fn genres(catalogue: &str) -> impl Iterator<Item = Vec<&str>> {
+    catalogue
+        .lines()
+        .map(|l| l.trim().trim_matches('|').split('|').map(str::trim).collect::<Vec<_>>())
+        .filter(|c| c[0].parse::<u32>().is_ok())
+}
+
+/// Les genres du catalogue marqués ⬜ (aucun code) : leur nom, sans l'explication après « : », et leur lieu.
 fn not_started(catalogue: &str) -> Vec<String> {
-    let row = |line: &str| {
-        let cells: Vec<&str> = line.trim().trim_matches('|').split('|').map(str::trim).collect();
-        let listed = cells[0].parse::<u32>().is_ok() && cells.last().is_some_and(|c| c.contains('⬜'));
-        listed.then(|| format!("| {} | {} |", cells[1].replace("**", ""), cells[2]))
-    };
-    catalogue.lines().filter_map(row).collect()
+    genres(catalogue)
+        .filter(|c| c.last().is_some_and(|state| state.contains('⬜')))
+        .map(|c| {
+            let name = c[1].replace("**", "");
+            format!("| {} | {} |", name.split(" : ").next().unwrap_or_default(), c[2])
+        })
+        .collect()
 }
 
 /// Un titre avec son compte, puis le tableau.
@@ -94,7 +103,7 @@ pub fn run() -> ExitCode {
 
 #[cfg(test)]
 mod tests {
-    use super::{PAGE, not_started, page};
+    use super::{CATALOGUE, PAGE, genres, not_started, page};
 
     #[test]
     fn the_state_page_is_up_to_date() {
@@ -108,7 +117,17 @@ mod tests {
 
     #[test]
     fn only_untouched_genres_are_not_started() {
-        let list = "| # | Style | Où | Sources | État |\n| 1 | Trap | ici | kit | ✅ trap 9 |\n| 2 | **Arrocha** | Brésil | — | ⬜ |\n⬜ aucune";
+        let list = "| # | Style | Où | Sources | État |\n| 1 | Trap | ici | kit | ✅ trap 9 |\n\
+                    | 2 | **Arrocha** : lent | Brésil | — | ⬜ |\n⬜ aucune";
         assert_eq!(not_started(list), ["| Arrocha | Brésil |"]);
+    }
+
+    /// Une ligne sans état ne serait sur la page ni validée, ni en attente, ni pas commencée.
+    #[test]
+    fn every_genre_of_the_catalogue_has_a_state() {
+        let known = |c: &Vec<&str>| c.last().is_some_and(|s| s.starts_with(['✅', '🟡', '⬜']));
+        let lost: Vec<_> = genres(CATALOGUE).filter(|c| !known(c)).collect();
+        assert!(lost.is_empty(), "lignes du catalogue sans état : {lost:?}");
+        assert!(genres("| 9 | Chalga | Balkans |").all(|c| !known(&c)));
     }
 }
