@@ -43,6 +43,8 @@ morceaux n'en ont pas non plus. Le moteur ne doit donc pas inventer ce lien. Le 
 
 - La 808 joue aussi sous le contretemps de la 2e mesure (pas 24) : 29 %.
 - L'écart entre deux kicks : **6 doubles croches** le plus souvent (85 écarts sur environ 205), puis 12, 8, 2, 4 et 14.
+  Mais ces écarts viennent surtout des places elles-mêmes : face à des tirages place par place, 6 ne pèse que 1,2 fois plus, 2 et 12
+  0,8 fois. L'enchaînement des kicks compte donc peu.
 - Par cellule : 4 à 5 kicks (quartiles 3 et 5), 5 notes de 808 en médiane.
 - Hauteur de la 808 : 54 % sur la note la plus jouée.
 
