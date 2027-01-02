@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 concurrency:
   group: verification-${{ github.ref }}
@@ -42,6 +43,19 @@ jobs:
           git remote add origin "https://github.com/${{ github.repository }}.git"
           git fetch --quiet --depth 1 origin "${{ github.sha }}"
           git checkout --quiet --detach FETCH_HEAD
+
+      # `docs/REGLES.md`, règle 4. La plus ancienne PR ouverte passe, brouillon compris ; les suivantes attendent leur tour.
+      - name: Une seule PR ouverte
+        if: github.event_name == 'pull_request'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPOT: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          avant=$(gh pr list --repo "$DEPOT" --state open --limit 1000 --json number --jq "[.[].number | select(. < $PR)] | join(\", \")")
+          echo "PR plus anciennes encore ouvertes : ${avant:-aucune}"
+          [ -z "$avant" ]
 
       # `docs/REGLES.md`, règle 8. GitHub vérifie la fusion de la PR dans main : son premier parent est main. Supprimer
       # ne compte pas ; `Cargo.lock`, écrit par cargo, non plus.

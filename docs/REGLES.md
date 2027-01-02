@@ -17,7 +17,7 @@ Elles valent pour **tout travail dans ce dépôt** : batterie, mélodie, sons, m
 | 1 | Un plan court, puis le oui de l'utilisateur, avant de coder : pourquoi, ce que ça touche, ce qui sera supprimé | utilisateur |
 | 2 | Chercher ce qui existe avant d'écrire, et dire dans la PR pourquoi cela ne suffisait pas | second lecteur |
 | 3 | Un doute devient une question, jamais une supposition ; la question vient avec un conseil | second lecteur |
-| 4 | Un seul chantier à la fois : une seule PR ouverte | à construire |
+| 4 | Un seul chantier à la fois : une seule PR ouverte | étape « Une seule PR ouverte » |
 | 5 | Une idée, un seul endroit ; une fonction a une raison d'exister et quelqu'un qui s'en sert | second lecteur ; à construire |
 | 6 | Remplacer, c'est retirer l'ancien dans le même chantier | second lecteur ; à construire |
 | 7 | Une leçon apprise devient un test, pas seulement une note | second lecteur |
@@ -26,12 +26,15 @@ Elles valent pour **tout travail dans ce dépôt** : batterie, mélodie, sons, m
 | 10 | Aucun son ajouté ou retiré sans source ; « pas vu » ne prouve rien | `an_instrument_without_a_source_is_refused` (moteur unique) ; second lecteur |
 | 11 | Un seul moteur de batterie ; aucun nouveau genre avant la fin de la migration | `a_new_style_comes_through_the_maker` et `the_frozen_list_only_shrinks` (un nouveau style passe par le moteur unique) ; utilisateur ; à construire |
 | 12 | Seul l'utilisateur valide un style, à l'oreille | utilisateur ; à construire |
-| 13 | Rien de fusionné, d'effacé ni de téléchargé sans le oui de l'utilisateur, même la nuit | utilisateur ; à construire |
+| 13 | Rien de fusionné, d'effacé ni de téléchargé sans le oui de l'utilisateur, même la nuit | utilisateur |
 | 14 | L'état des genres est une page écrite par le programme | à construire |
 | 15 | Rappeler : chaque décision et chaque question ouverte est notée, puis redite au bon moment | second lecteur |
 
 Le **second lecteur** n'a pas écrit le code. Il lit toute la PR, rouvre les sources citées et cherche ce qui est faux. Il peut
 se tromper ; il ne remplace ni les tests ni l'oreille.
+
+La **règle 13** n'a pas de machine : GitHub ne voit qu'un seul compte, celui de l'utilisateur, et ne peut pas savoir si son oui a été
+donné. Un compte séparé, sans droit de fusion, la tiendra ; l'utilisateur l'a remis à plus tard le 2027-01-02.
 
 ## Avant chaque fonction
 
@@ -52,6 +55,8 @@ Une réponse manque : on ne l'écrit pas, ou on demande.
 - **Les anciens codes de boucles peuvent disparaître** : rien n'est en ligne. Ils rejouent jusqu'à la migration de leur style, puis
   partent avec l'ancien code. Une version validée du moteur unique ne change plus.
 - **Un style validé reste celui joué par défaut** jusqu'à ce que l'utilisateur valide sa version migrée.
+- **L'outil d'écoute vide les anciennes boucles du dossier qu'on lui donne** (2027-01-02) : voulu, pour n'y trouver que les
+  boucles du moment.
 
 ## La migration vers le moteur unique
 
