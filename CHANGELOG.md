@@ -16,6 +16,7 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Funk 150, version 5 (à écouter)** : `funkcent-5`, au moteur unique. La 4 reste celle par défaut.
 - **Funk carioca, version 4 (à écouter)** : `funkcarioca-4`, au moteur unique. La 3 reste celle par défaut.
 - **Boom bap, version 4 (à écouter)** : `boombap-4`, au moteur unique. La 2 reste celle par défaut.
 - **West Coast d'aujourd'hui, versions 4 et 5 (à écouter)** : `westcoast-4` et `westcoast-5` (avec les glissés de basse), au moteur unique. La 3 reste celle par défaut.
