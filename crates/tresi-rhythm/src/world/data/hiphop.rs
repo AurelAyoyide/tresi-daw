@@ -75,8 +75,8 @@ pub const NEPTUNES_META: Meta = Meta {
         &crate::world::data::neptunes_models::GRINDIN,
         &crate::world::data::neptunes6::BASE,
     ],
-    missing: "écoute de la version avec une forme (la version d'avant est validée)",
-    validated_on: None,
+    missing: "arrangement ; sons",
+    validated_on: Some("2027-01-02"),
     ..BASE
 };
 
@@ -102,7 +102,7 @@ pub const SWAG_META: Meta = Meta {
     id: "swag",
     label: "2000s swag (son prodbycircus, Lil Tecca : stabs, shakers qui rebondissent, 90-110 BPM)",
     tempo: bpm(68, 104, 112),
-    missing: "écoute de la version avec une forme (la version d'avant est validée)",
+    missing: "arrangement ; sons",
     specs: &[
         &SWAG,
         &crate::world::data::swag_models::CRANK,
@@ -112,7 +112,7 @@ pub const SWAG_META: Meta = Meta {
         &crate::world::data::swag5::BASE,
     ],
     bass_name: "808",
-    validated_on: None,
+    validated_on: Some("2027-01-02"),
     ..BASE
 };
 
@@ -218,12 +218,12 @@ pub const GFUNK_META: Meta = Meta {
     id: "gfunk",
     tempo: bpm(85, 92, 100),
     label: "G-funk des années 90",
-    missing: "écoute de la version avec une forme (la version d'avant est validée)",
+    missing: "arrangement ; sons",
     specs: &[
         &GFUNK,
         &crate::world::data::hiphop2::GFUNK2,
         &crate::world::data::hiphop2::GFUNK2,
     ],
-    validated_on: None,
+    validated_on: Some("2027-01-02"),
     ..BASE
 };

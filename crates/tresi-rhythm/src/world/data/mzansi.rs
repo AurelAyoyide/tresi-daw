@@ -160,7 +160,8 @@ pub const THREESTEP_META: Meta = Meta {
     label: "3-step",
     tempo: bpm(110, 118, 122),
     specs: &[&THREESTEP, &threestep2::BASE, &threestep3::BASE],
-    missing: "écoute de l'utilisateur (recette mesurée sur de vrais morceaux) ; arrangement ; sons",
+    missing: "arrangement ; sons",
+    validated_on: Some("2027-01-02"),
     ..BASE
 };
 
@@ -188,8 +189,8 @@ pub const GQOM_META: Meta = Meta {
     tempo: bpm(118, 126, 134),
     specs: &[&GQOM, &gqom2::BASE, &gqom3::BASE, &crate::world::data::sons4::GQOM_BASE],
     bass_name: "Bass",
-    validated_on: None,
-    missing: "écoute de l'utilisateur (recette mesurée sur de vrais morceaux) ; arrangement ; sons",
+    validated_on: Some("2027-01-02"),
+    missing: "arrangement ; sons",
     ..BASE
 };
 

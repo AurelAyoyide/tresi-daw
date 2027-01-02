@@ -37,12 +37,12 @@ premières mesures et la suite.
 
 Styles **validés** à l'écoute et pourtant souvent plats : Memphis (100 %), dancehall McGregor (50 %), pluggnb (49 %), coupé-décalé
 (49 %), 2000s swag (38 %), drift phonk (32 %), jersey club (27 %), R&B West Coast (26 %). Les autres validés sont sous 25 %.
-Les six premiers ont maintenant une version avec une forme, en bêta jusqu'à l'écoute : `memphis-4`, `dancehallmcgregor-2`,
+Les six premiers ont maintenant une version avec une forme, validée à l'écoute le 2027-01-02 : `memphis-4`, `dancehallmcgregor-2`,
 `pluggnb-4`, `coupedecale-2`, `swag-5`, `driftphonk-5` (puis `swag-6`, `driftphonk-6`, `dancehallmcgregor-3`, voir `INSTRUMENTS.md`). Plus aucune de leurs boucles ne répète deux mesures. Les versions
 validées rejouent toujours leurs boucles.
 
 Une autre façon de compter (moins de deux pistes qui changent en huit mesures, 200 boucles) a montré neuf autres validés plats.
-Ils ont aussi une version avec une forme, en bêta jusqu'à l'écoute ; les versions validées rejouent toujours leurs boucles :
+Ils ont aussi une version avec une forme, validée à l'écoute le 2027-01-02 ; les versions validées rejouent toujours leurs boucles :
 
 | Style | Version validée | Nouvelle version |
 | --- | --- | --- |

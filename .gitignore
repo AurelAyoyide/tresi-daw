@@ -1,3 +1,6 @@
 /target/
 /fixtures/full/
 /ecoute/
+# Le projet est en Rust : les scripts Python de travail restent hors du depot.
+*.py
+__pycache__/

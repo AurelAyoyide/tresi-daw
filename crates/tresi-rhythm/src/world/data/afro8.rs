@@ -76,8 +76,8 @@ pub const COUPE_DECALE_META: Meta = Meta {
     tempo: bpm(128, 135, 150),
     feel: Feel::Normal,
     specs: &[&COUPE_DECALE, &super::coupedecale2::BASE],
-    missing: "écoute de la version avec une forme (la version d'avant est validée)",
+    missing: "arrangement ; sons",
     doc: "docs/rythmes/AFRO.md",
     bass_name: "Bass",
-    validated_on: None,
+    validated_on: Some("2027-01-02"),
 };

@@ -73,7 +73,8 @@ pub const KOMPA_META: Meta = Meta {
     label: "kompa",
     tempo: bpm(76, 84, 120),
     specs: &[&KOMPA, &kompa2::BASE, &kompa3::BASE, &crate::world::data::kompa4::BASE],
-    missing: "écoute de l'utilisateur (recette mesurée sur de vrais morceaux) ; arrangement ; sons",
+    missing: "arrangement ; sons",
+    validated_on: Some("2027-01-02"),
     ..BASE
 };
 

@@ -67,7 +67,8 @@ pub const HOUSE_META: Meta = Meta {
         &house3::BASE,
         &crate::world::data::club4::HOUSE_BASE,
     ],
-    missing: "écoute de l'utilisateur (recette mesurée sur de vrais morceaux) ; arrangement ; sons",
+    missing: "arrangement ; sons",
+    validated_on: Some("2027-01-02"),
     ..BASE
 };
 
@@ -125,7 +126,8 @@ pub const AFROHOUSE_META: Meta = Meta {
     label: "afro house",
     tempo: bpm(118, 120, 126),
     specs: &[&AFROHOUSE, &afrohouse2::BASE, &afrohouse2::BASE],
-    missing: "écoute de l'utilisateur (recette mesurée sur de vrais morceaux) ; arrangement ; sons",
+    missing: "arrangement ; sons",
+    validated_on: Some("2027-01-02"),
     ..BASE
 };
 
@@ -164,7 +166,8 @@ pub const TECH_META: Meta = Meta {
         &house3::TECH_BASE,
         &crate::world::data::club4::TECH_BASE,
     ],
-    missing: "écoute de l'utilisateur (recette mesurée sur de vrais morceaux) ; arrangement ; sons",
+    missing: "arrangement ; sons",
+    validated_on: Some("2027-01-02"),
     ..BASE
 };
 

@@ -58,8 +58,8 @@ pub const JERK_META: Meta = Meta {
         &crate::world::data::jerk2::LEGION,
     ],
     doc: "docs/rythmes/JERK.md",
-    missing: "écoute de la version avec une forme (la version d'avant est validée)",
-    validated_on: None,
+    missing: "arrangement ; sons",
+    validated_on: Some("2027-01-02"),
     ..BASE
 };
 
@@ -94,8 +94,8 @@ pub const PLUGGNB_META: Meta = Meta {
         &super::pluggnb4::BASE,
     ],
     doc: "docs/rythmes/PLUGGNB.md",
-    missing: "écoute de la version avec une forme (la version d'avant est validée)",
-    validated_on: None,
+    missing: "arrangement ; sons",
+    validated_on: Some("2027-01-02"),
     ..BASE
 };
 
@@ -165,8 +165,8 @@ pub const MEMPHIS_META: Meta = Meta {
         &crate::world::data::phonk4::DARK_BASE,
     ],
     doc: "docs/rythmes/MEMPHIS.md",
-    missing: "écoute de la version avec une forme (la version d'avant est validée)",
-    validated_on: None,
+    missing: "arrangement ; sons",
+    validated_on: Some("2027-01-02"),
     ..BASE
 };
 
@@ -199,8 +199,8 @@ pub const BRAZIL_META: Meta = Meta {
         &super::phonk2::XONADA,
         &crate::world::data::phonk2::XONADA,
     ],
-    missing: "écoute de la version avec une forme (la version d'avant est validée)",
-    validated_on: None,
+    missing: "arrangement ; sons",
+    validated_on: Some("2027-01-02"),
     ..BASE
 };
 

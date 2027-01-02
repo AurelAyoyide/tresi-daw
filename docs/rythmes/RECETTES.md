@@ -9,10 +9,10 @@ Chaque ingrédient a ses façons de faire et leurs poids, écrits dans la fiche 
 drift funk 1, `DRIFT-PHONK.md`).
 C'est la forme à utiliser pour un nouveau style.
 
-En bêta depuis le 2027-01-02, à écouter : `crunk-4`, `lofi-4`, `threestep-3`, `house-4`, `afrohouse-3`, `techhouse-4`,
+Validées à l'écoute le 2027-01-02 : `crunk-4`, `lofi-4`, `threestep-3`, `house-4`, `afrohouse-3`, `techhouse-4`,
 `gqom-4`, `ukgarage-4`, `dnb-4` et `kompa-4`. Elles ont une forme (`FORME.md`) : des sections A, B, C au lieu des mêmes deux
-mesures. Les versions 1 et 2 de chacun restent jouables avec leur code. Quinze styles validés ont aussi une nouvelle version en
-bêta avec une forme : `memphis-4`, `pluggnb-4`, `swag-6`, `driftphonk-6`, `dancehallmcgregor-3`, `coupedecale-2`,
+mesures. Les versions 1 et 2 de chacun restent jouables avec leur code. Quinze styles déjà validés ont aussi
+une nouvelle version avec une forme, validée le même jour : `memphis-4`, `pluggnb-4`, `swag-6`, `driftphonk-6`, `dancehallmcgregor-3`, `coupedecale-2`,
 `phonk-4`, `brphonk-5`, `funkcent-4`, `mandelao-4`, `bregafunk-4`, `jerk-4`, `hyphy-4`, `neptunes-6`, `gfunk-3`.
 Les sons permis par style sont dans `INSTRUMENTS.md`.
 
@@ -65,7 +65,8 @@ recette écrite, `driftphonk-4`, et un style voisin, le drift funk (`driftfunk-1
 5. **Dans un mélange** : clap et caisse claire ensemble, les deux charlestons ensemble ; la basse, le swing et le
    micro-placement viennent de la source du kick (un retard venu d'ailleurs sort de la grille) ; retirer au sort
    s'il n'y a plus rien de variable (sinon les huit mesures se répètent).
-6. Après un « oui » à l'écoute : `python scripts/valider_recette.py <style> <date>`.
+6. Après un « oui » à l'écoute : poser `validated_on` et `missing` dans la fiche, ajouter
+   le style à `VALIDATED` (`tests/world.rs`), puis mettre à jour `ARCHITECTURE.md` et `CATALOGUE.md`.
 7. **Dire ce qui est vérifié et ce qui ne l'est pas.** Les contrôles automatiques ne remplacent pas l'oreille.
 8. **Jamais une boucle plate** : un style en recette prend une forme (`form::SHAPED`, `FORME.md`).
 9. **Chercher le tempo sans limite** (62 à 180 BPM) et le comparer à celui qu'affichent les tutos : une plage trop étroite

@@ -27,7 +27,7 @@ Mesuré dans le son le 2027-01-02 : 40 secondes par morceau à partir de la 60e,
 sur une grille de 32 pas (un pas = une double croche). Les petits sons se lisent mal dans un morceau complet : ce qui
 n'est confirmé par aucune grille de tuto est dit « non vérifié ».
 
-## Version 3 des trois recettes (bêta, 2027-01-02)
+## Version 3 des trois recettes (2027-01-02 ; `afrohouse-3` validée à l'écoute)
 
 Sons revus (`INSTRUMENTS.md`) : les percussions vagues de la house et de la tech house sont retirées, faute de source.
 
@@ -95,7 +95,7 @@ morceaux, sans grille), les percussions, la basse note par note.
 | Variété | 9 / 10 | 10 / 10 | 9 / 10 |
 | **Total** | **93** | **93** | **92** |
 
-## Version 4 de la house et de la tech house (bêta, 2027-01-02)
+## Version 4 de la house et de la tech house (validée le 2027-01-02)
 
 `house-4` et `techhouse-4` : les versions 3 avec des congas douces, sur les pas que le kick et le clap laissent libres
 (`INSTRUMENTS.md`). La « percussion » sans nom des versions 2 devient ainsi un instrument précis.
