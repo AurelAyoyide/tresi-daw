@@ -32,6 +32,7 @@ pub mod pluggnb5;
 pub mod rage4;
 mod rage4_drums;
 pub mod ratchet4;
+pub mod reggaeton3;
 pub mod rnbdrill2;
 pub mod rnbwest3;
 mod rnbwest3_drums;

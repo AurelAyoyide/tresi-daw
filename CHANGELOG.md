@@ -16,6 +16,7 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Reggaeton, version 3 (à écouter)** : `reggaeton-3`, au moteur unique. La 2 reste celle par défaut.
 - **Brega funk, version 5 (à écouter)** : `bregafunk-5`, au moteur unique. La 4 reste celle par défaut.
 - **Mandelão, version 5 (à écouter)** : `mandelao-5`, au moteur unique. La 4 reste celle par défaut.
 - **Funk 150, version 5 (à écouter)** : `funkcent-5`, au moteur unique. La 4 reste celle par défaut.
