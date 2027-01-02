@@ -13,6 +13,7 @@ mod driftphonk7_drums;
 pub mod drill6;
 mod drill6_drums;
 pub mod drillfr2;
+pub mod funkcarioca4;
 pub mod gfunk4;
 pub mod hoodtrap7;
 mod hoodtrap7_drums;

@@ -71,6 +71,7 @@ pub const SHEETS: &[&Sheet] = &[
     &data::westcoast4::SHEET,
     &data::westcoast4::GLIDING,
     &data::boombap4::SHEET,
+    &data::funkcarioca4::SHEET,
 ];
 
 /// Combien d'essais sont notés avant d'en garder un.
