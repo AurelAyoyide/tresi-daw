@@ -25,6 +25,15 @@ const fn drum(key: TrackKey, style: RhythmStyle) -> Option<&'static str> {
         TrackKey::Conga => Some("conga"),
         TrackKey::Tom => Some("tom"),
         TrackKey::Cowbell => Some("cowbell"),
+        TrackKey::Snap => Some("claquement"),
+        TrackKey::Timbal => Some("timbal"),
+        TrackKey::Bongo => Some("bongo"),
+        TrackKey::Triangle => Some("triangle"),
+        TrackKey::Tambourine => Some("tambourin"),
+        TrackKey::Crash => Some("crash"),
+        TrackKey::Stomp => Some("stomp"),
+        TrackKey::Voice => Some("voix"),
+        TrackKey::Fx => Some("fx"),
         TrackKey::Bass808 | TrackKey::Bass | TrackKey::LogDrum => None,
     }
 }

@@ -17,7 +17,8 @@ pub enum TrackKey {
     Hat,
     /// Charleston ouverte (trap et rage).
     OpenHat,
-    /// Percussion (un shaker pour le boom bap).
+    /// Percussion dont aucune source ne dit le nom (les anciens moteurs y mettent aussi shakers, voix et effets :
+    /// `docs/rythmes/PERCUSSIONS.md`).
     Perc,
     /// 808 (les styles de `world` y mettent aussi leur basse et leur log drum : `Style::bass_name` dit laquelle).
     Bass808,
@@ -35,11 +36,29 @@ pub enum TrackKey {
     Bass,
     /// Log drum de l'amapiano (moteur unique).
     LogDrum,
+    /// Claquement de doigts (snap).
+    Snap,
+    /// Timbales (timbal).
+    Timbal,
+    /// Bongos.
+    Bongo,
+    /// Triangle.
+    Triangle,
+    /// Tambourin.
+    Tambourine,
+    /// Cymbale frappée (crash).
+    Crash,
+    /// Coup de pied sourd (stomp).
+    Stomp,
+    /// Voix courte jouée comme une percussion.
+    Voice,
+    /// Effet (impact).
+    Fx,
 }
 
 impl TrackKey {
     /// Toutes les pistes.
-    pub const ALL: [Self; 14] = [
+    pub const ALL: [Self; 23] = [
         Self::Kick,
         Self::Clap,
         Self::Snare,
@@ -54,6 +73,15 @@ impl TrackKey {
         Self::Cowbell,
         Self::Bass,
         Self::LogDrum,
+        Self::Snap,
+        Self::Timbal,
+        Self::Bongo,
+        Self::Triangle,
+        Self::Tambourine,
+        Self::Crash,
+        Self::Stomp,
+        Self::Voice,
+        Self::Fx,
     ];
 
     /// Clé de la piste dans les codes et les fichiers (`kick`, `openhat`, `bass808`…).
@@ -74,6 +102,15 @@ impl TrackKey {
             Self::Cowbell => "cowbell",
             Self::Bass => "bass",
             Self::LogDrum => "logdrum",
+            Self::Snap => "snap",
+            Self::Timbal => "timbal",
+            Self::Bongo => "bongo",
+            Self::Triangle => "triangle",
+            Self::Tambourine => "tambourine",
+            Self::Crash => "crash",
+            Self::Stomp => "stomp",
+            Self::Voice => "voice",
+            Self::Fx => "fx",
         }
     }
 

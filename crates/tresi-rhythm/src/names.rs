@@ -21,6 +21,15 @@ pub const fn track_name(style: Style, key: TrackKey) -> &'static str {
         TrackKey::Cowbell => "Cowbell",
         TrackKey::Bass => "Bass",
         TrackKey::LogDrum => "Log drum",
+        TrackKey::Snap => "Snap",
+        TrackKey::Timbal => "Timbal",
+        TrackKey::Bongo => "Bongo",
+        TrackKey::Triangle => "Triangle",
+        TrackKey::Tambourine => "Tambourine",
+        TrackKey::Crash => "Crash",
+        TrackKey::Stomp => "Stomp",
+        TrackKey::Voice => "Voice",
+        TrackKey::Fx => "FX",
     }
 }
 

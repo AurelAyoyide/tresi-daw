@@ -31,6 +31,14 @@ pub enum Kind {
     Conga,
     Tom,
     Cowbell,
+    Snap,
+    Timbal,
+    Bongo,
+    Triangle,
+    Tambourine,
+    Crash,
+    Stomp,
+    Voice,
     Tone(Timbre),
 }
 
@@ -44,7 +52,15 @@ impl Kind {
             "hihat" => Self::Hat,
             "openhat" => Self::OpenHat,
             "perc" => Self::Perc,
-            "fx" | "voix" => Self::Fx,
+            "fx" => Self::Fx,
+            "voix" => Self::Voice,
+            "claquement" => Self::Snap,
+            "timbal" => Self::Timbal,
+            "bongo" => Self::Bongo,
+            "triangle" => Self::Triangle,
+            "tambourin" => Self::Tambourine,
+            "crash" => Self::Crash,
+            "stomp" => Self::Stomp,
             "808" | "log-drum" => Self::Bass808,
             "rim" => Self::Rim,
             "shaker" => Self::Shaker,
@@ -81,8 +97,8 @@ impl Kind {
             (Self::Perc, _) => &["Aurel kits/PERCS"],
             (Self::Fx, _) => &["Aurel kits/RISER_FX", "Aurel kits/PERCS"],
             (Self::Bass808, _) => &["Aurel kits/808s"],
-            (Self::Rim | Self::Shaker | Self::Conga | Self::Tom | Self::Cowbell, _) => self.percussion(),
             (Self::Tone(_), _) => &[],
+            _ => self.percussion(),
         }
     }
 
@@ -109,6 +125,24 @@ impl Kind {
                 "FREE_Caribbean_Drum_Starter_Pack_Mandragonbeat/02_Kompa#cow",
                 "Drums/Percussion#cowbell",
             ],
+            _ => self.named(),
+        }
+    }
+
+    /// Les percussions nommées une par une. Aucun dossier n'a de coup de pied : un tom grave le remplace à l'écoute.
+    const fn named(self) -> &'static [&'static str] {
+        match self {
+            Self::Snap => &["Hood trap JSewell/3 snares et claps#snap", "Aurel kits/CLAPS"],
+            Self::Timbal => &[
+                "MegaDembowPack2017/MegaDembowPack2017/Librerias dembow/MAS/DEMBOW11/Dembow Loob/Dembow Loob#timbal hembra",
+                "Drums/Toms",
+            ],
+            Self::Bongo => &["Drums/Percussion#bongo"],
+            Self::Triangle => &["Drums/Percussion#triangle"],
+            Self::Tambourine => &["Drums/Percussion#tamb"],
+            Self::Crash => &["Clark Audio - Boom Bap Drum Kit/Drum Hits/Crash", "Drums/Cymbals#crash"],
+            Self::Stomp => &["Drums/Toms"],
+            Self::Voice => &["Aurel kits/VOX"],
             _ => &[],
         }
     }
@@ -128,6 +162,18 @@ mod tests {
         assert_eq!(Kind::of("kick"), Kind::Kick);
         assert_eq!(Kind::of("openhat"), Kind::OpenHat);
         assert_eq!(Kind::of("808"), Kind::Bass808);
+        for name in [
+            "claquement",
+            "timbal",
+            "bongo",
+            "triangle",
+            "tambourin",
+            "crash",
+            "stomp",
+            "voix",
+        ] {
+            assert!(!Kind::of(name).folders(false).is_empty(), "{name} : aucun dossier");
+        }
         assert_eq!(Kind::of("nappe"), Kind::Tone(Timbre::Pad));
         assert_eq!(Kind::of("melodie"), Kind::Tone(Timbre::Keys));
         assert!(Kind::Snare.sampled() && !Kind::of("accords").sampled());
