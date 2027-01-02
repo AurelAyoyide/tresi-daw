@@ -60,11 +60,9 @@ fn no_new_copy_and_no_new_unused_function() {
         .filter(|f| !WAITING.iter().any(|w| f.starts_with(w)))
         .collect();
     let (copies, unused) = (faults(COPIES, &survey.copies()), faults(UNUSED, &unused));
-    assert!(copies.is_empty(), "copies (copies.txt) :\n{}", copies.join("\n"));
     assert!(
-        unused.is_empty(),
-        "jamais appelées hors des tests (inutilisees.txt) :\n{}",
-        unused.join("\n")
+        copies.is_empty() && unused.is_empty(),
+        "copies (copies.txt) : {copies:#?}\njamais appelées hors des tests (inutilisees.txt) : {unused:#?}"
     );
 }
 
@@ -110,7 +108,7 @@ fn a_copy_under_another_name_is_found() {
 #[test]
 fn the_lists_follow_the_code() {
     let found = ["a.rs one".to_owned()];
-    assert!(faults("# note\na.rs one\n", &found).is_empty());
+    assert_eq!(faults("# note\na.rs one\n", &found), Vec::<String>::new());
     assert_eq!(faults("", &found), ["nouveau : a.rs one"]);
     assert_eq!(
         faults("a.rs one\na.rs two", &found),
