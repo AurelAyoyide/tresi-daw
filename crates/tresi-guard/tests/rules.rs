@@ -45,7 +45,7 @@ fn read(file: &str) -> String {
 
 /// Un test rangé dans un module du code est décalé : sans l'espace du début, il s'écrit comme les autres.
 fn unindented(code: &str) -> String {
-    code.lines().map(|l| format!("{}\n", l.trim_start())).collect()
+    code.lines().flat_map(|l| [l.trim_start(), "\n"]).collect()
 }
 
 /// Ce qui tient une règle existe : de vrais tests (`nom`), une étape de la vérification (« nom ») ou un nom de [`KEEPERS`].
