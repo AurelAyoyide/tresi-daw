@@ -95,8 +95,6 @@ pub mod uk;
 pub mod uk3;
 pub mod ukgarage2;
 pub mod ukunder2;
-pub mod ukunder3;
-pub mod ukunder3b;
 pub mod ukunder4;
 pub mod west4;
 pub mod westbounce;

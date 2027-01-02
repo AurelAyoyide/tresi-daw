@@ -30,6 +30,7 @@ use crate::styles::common::{BARS, rhythm, stream};
 use crate::ticks::{straight, swung};
 
 pub use meta::Meta;
+pub(crate) use meta::is_retired;
 
 use crate::names::same_text;
 

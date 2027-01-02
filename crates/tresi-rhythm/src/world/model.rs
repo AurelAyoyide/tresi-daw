@@ -7,8 +7,7 @@ use crate::settings::Settings;
 use crate::styles::common::stream;
 use crate::world::data::{
     brasil2, brega2, hyphy2, jerk2, jersey2, jersey3, mandelao2, memphis, memphis2, neptunes_models, newwest, newwest2,
-    phonk2, phonk3, phonkus, pluggnb2, ratchet2, rnbwest, swag_models, swag3_models, ukunder2, ukunder3,
-    westcoast_models,
+    phonk2, phonk3, phonkus, pluggnb2, ratchet2, rnbwest, swag_models, swag3_models, ukunder2, westcoast_models,
 };
 use crate::world::meta::Meta;
 use crate::world::spec::Spec;
@@ -42,7 +41,6 @@ pub const MODELS: &[(&str, u32, &[&Spec])] = &[
     ("memphis", 2, memphis2::MEMPHIS90_MODELS_2),
     ("phonk", 2, phonkus::PHONK_US_MODELS),
     ("ukunder", 2, ukunder2::UKUNDER_MODELS),
-    ("ukunder", 3, ukunder3::UKUNDER_MODELS_3),
 ];
 
 /// Les modèles d'une version, vides s'il n'y en a pas.
@@ -74,7 +72,7 @@ pub fn pick(meta: &Meta, settings: &Settings) -> &'static Spec {
 mod tests {
     use super::MODELS;
     use crate::world::World;
-    use crate::world::spec::{Bass, Spec};
+    use crate::world::spec::Spec;
 
     #[test]
     fn models_export_the_tracks_of_their_version() {
@@ -104,31 +102,6 @@ mod tests {
                     "{id} : pistes dans l'ordre"
                 );
             }
-        }
-    }
-
-    #[test]
-    fn every_written_bass_is_in_order_and_fits_in_eight_bars() {
-        /// Huit mesures, en sixièmes de double croche.
-        const END: u16 = 8 * 16 * 6;
-        let written: Vec<_> = MODELS
-            .iter()
-            .flat_map(|(id, _, list)| list.iter().map(move |spec| (id, spec.bass)))
-            .filter_map(|(id, bass)| match bass {
-                Bass::Written { notes } => Some((id, notes)),
-                _ => None,
-            })
-            .collect();
-        assert!(
-            written.len() >= 11,
-            "les onze morceaux de « Rebel » ont une basse écrite"
-        );
-        for (id, notes) in written {
-            assert!(notes.iter().all(|&(at, len, _)| len > 0 && at + len <= END), "{id}");
-            assert!(
-                notes.windows(2).all(|n| n[0].0 + n[0].1 <= n[1].0),
-                "{id} : notes qui se chevauchent"
-            );
         }
     }
 }

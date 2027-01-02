@@ -1,8 +1,7 @@
 //! La fiche de batterie d'un style du moteur commun : ses pistes, le poids de chaque pas, ses remplissages, sa basse.
 //!
 //! Une fiche donne d'ordinaire, pour chaque double croche d'une cellule de deux mesures, la part des boucles où le
-//! coup joue (une moyenne mesurée ou croisée entre plusieurs guides). Exception : `Fill::Written` et `Bass::Written`
-//! rejouent huit mesures d'un vrai morceau, lues dans le MIDI d'un kit de retranscription (rap UK underground 3).
+//! coup joue (une moyenne mesurée ou croisée entre plusieurs guides).
 
 use crate::note::TrackKey;
 
@@ -24,9 +23,6 @@ pub enum Fill {
     /// Des rafales de trois ou quatre doubles croches collées, une ou deux par mesure, à une place tirée (la
     /// charleston du dancehall trap).
     Bursts,
-    /// La piste d'un vrai morceau, jouée telle quelle : ses places sur les huit mesures, en sixièmes de double
-    /// croche (triolets et triples croches compris). Le poids des pas ne compte pas.
-    Written(&'static [u16]),
 }
 
 /// Une piste de batterie.
@@ -63,11 +59,6 @@ pub enum Bass {
         most: u8,
         /// Part des glissés, en %.
         glide: u8,
-    },
-    /// La ligne d'un vrai morceau, jouée telle quelle.
-    Written {
-        /// Les notes des huit mesures, dans l'ordre : place et longueur en sixièmes de double croche, demi-tons.
-        notes: &'static [(u16, u16, i8)],
     },
     /// Une ligne à elle (log drum de l'amapiano, basse du reggaeton) : ses pas et la longueur de ses notes.
     Own {

@@ -103,13 +103,6 @@ pub fn line(
             starts.dedup();
             held(rng, &starts, spec, root, f64::from(most), glide, form)
         }
-        Bass::Written { notes } => notes
-            .iter()
-            .map(|&(at, len, semi)| {
-                let (step, len) = (f64::from(at) / 6.0, f64::from(len) / 6.0);
-                Draft::held(step, len, root + i32::from(semi), vel(rng, 100, 118))
-            })
-            .collect(),
         Bass::Own { steps, len, glide } => {
             let mut starts: Vec<f64> = play::track(rng, &own(steps), e, order).iter().map(|n| n.step).collect();
             starts.sort_by(f64::total_cmp);

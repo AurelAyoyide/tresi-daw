@@ -97,6 +97,9 @@ mod tests {
         assert_eq!(parse_code("jazz-1-1-140-50-0"), Err(RhythmError::InvalidCode));
         assert_eq!(parse_code("drill-2-1-99-50-0"), Err(RhythmError::InvalidCode));
         assert_eq!(parse_code("drill-5-1-140-50-0"), Err(RhythmError::UnknownVersion));
+        // Retirée : elle recopiait des morceaux. Sa voisine garde son numéro.
+        assert_eq!(parse_code("ukunder-3-1-140-50-0"), Err(RhythmError::UnknownVersion));
+        assert!(parse_code("ukunder-4-1-140-50-0").is_ok());
         assert_eq!(
             parse_code("drill-99999999999-1-140-50-0"),
             Err(RhythmError::UnknownVersion)

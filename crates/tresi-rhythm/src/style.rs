@@ -3,7 +3,7 @@
 use crate::maturity::Maturity;
 use crate::note::TrackKey;
 use crate::tracks::{FIVE_TRACKS, HOOD_TRACKS, HOOD2_TRACKS, HOOD3_TRACKS, HOOD4_TRACKS, HOOD5_TRACKS, SEVEN_TRACKS};
-use crate::world::World;
+use crate::world::{World, is_retired};
 use tresi_session::groove::Feel;
 
 /// Un style de rythme.
@@ -37,6 +37,8 @@ const FIRST: [Style; 6] = [
 
 /// Les numéros de version des styles du moteur commun.
 const VERSIONS: [u32; 9] = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+/// Les mêmes pour le rap UK underground, dont la version 3 est retirée (`world::is_retired`).
+const WITHOUT_3: [u32; 8] = [1, 2, 4, 5, 6, 7, 8, 9];
 
 /// Plage de tempo d'un style, en BPM.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -142,7 +144,11 @@ impl Style {
             // Après les fiches de `world`, celles du moteur unique, même pas encore validées : il faut pouvoir les écouter.
             Self::World(w) => {
                 let newest = crate::maker::newest(w.meta().id, w.meta().version(), false);
-                VERSIONS.split_at(newest as usize).0
+                if is_retired(w.meta().id, 3) {
+                    WITHOUT_3.split_at(newest as usize - 1).0
+                } else {
+                    VERSIONS.split_at(newest as usize).0
+                }
             }
         }
     }

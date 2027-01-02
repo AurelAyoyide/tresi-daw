@@ -9,7 +9,7 @@ use crate::world::data::grid::{CLAP_ON_THREE, EIGHTHS, LOUD, MID, SOFT, at, plus
 use crate::world::recipe::{Choice, Ending, Recipe};
 use crate::world::spec::{Bass, Fill, Part, Spec, cell, two};
 
-/// Les pistes, celles de la version 3.
+/// Les pistes.
 const TRACKS: &[TrackKey] = &[Kick, Clap, Snare, Hat, OpenHat, Tom, Perc, Rim, Cowbell, Bass808];
 
 /// La caisse claire d'un socle.
