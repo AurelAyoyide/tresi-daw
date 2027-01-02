@@ -100,6 +100,8 @@ Ces dimensions sont déclarées « non vérifiées » dans la fiche, avec la rai
 - `house-5` : basse avec la grosse caisse, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 - `house-6` : basse avec la grosse caisse, hauteurs et glissés, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 - `techhouse-5` : basse avec la grosse caisse, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
+- `afrohouse-4` : basse avec la grosse caisse, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
+- `afrohouse-5` : basse avec la grosse caisse, hauteurs et glissés, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 
 ## Ce qu'aucun test ne garde
 
