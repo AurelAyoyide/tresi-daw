@@ -13,6 +13,11 @@ genre). Moteur commun, fiches dans `crates/tresi-rhythm/src/world/data/house.rs`
 | Techno | `techno-1-…` | 125 à 140 (132) | pas de basse, clap une boucle sur deux de moins, rim et toms qui changent |
 | Disco | `disco-1-…` | 110 à 126 (118) | snare sur le 2 et le 4, basse en octaves sur chaque croche |
 
+## House, versions 5 et 6 : au moteur unique (à écouter)
+
+`house-5` et `house-6` (avec les glissés de basse) : les ingrédients de la version 4, tirés à part comme avant. La 4 reste validée et
+jouée par défaut.
+
 ## Sources
 
 - MusicRadar, « How to program a house beat » et « How to program a techno beat ».

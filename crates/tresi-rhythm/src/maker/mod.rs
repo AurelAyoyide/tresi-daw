@@ -99,6 +99,8 @@ pub const SHEETS: &[&Sheet] = &[
     &data::afroswing4::SHEET,
     &data::afrotrap4::SHEET,
     &data::coupedecale3::SHEET,
+    &data::house5::SHEET,
+    &data::house5::GLIDING,
 ];
 
 /// Combien d'essais sont notés avant d'en garder un.

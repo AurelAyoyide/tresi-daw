@@ -33,6 +33,7 @@ pub mod funkcent5;
 pub mod gfunk4;
 pub mod hoodtrap7;
 mod hoodtrap7_drums;
+pub mod house5;
 pub mod hyphy5;
 pub mod jerk5;
 pub mod lofi5;
