@@ -70,6 +70,14 @@ pub const fn line(with: Chances, alone: Chances) -> Line {
     }
 }
 
+/// La même ligne de basse, avec des notes plus courtes que les autres : `longest` pas au plus.
+pub const fn held(longest: u32, line: Line) -> Line {
+    Line {
+        longest: Some(longest),
+        ..line
+    }
+}
+
 /// Des grosses caisses qui ont chacune leur ligne de basse, dans le même ordre.
 pub const fn each<const N: usize>(kicks: &[(f64, Chances)]) -> [Family; N] {
     let mut out = [Family {

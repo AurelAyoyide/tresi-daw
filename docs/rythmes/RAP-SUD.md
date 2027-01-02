@@ -10,6 +10,11 @@ Moteur commun, fiches dans `crates/tresi-rhythm/src/world/data/south.rs`.
 | Lo-fi | `lofi-2-…` (recette) | 66 à 92 (80) | caisse claire 2 et 4, kick paresseux, swing |
 | R&B des années 2000 | `rnb-1-…` | 80 à 104 (92) | kick en doubles croches (Timbaland), rim, swing 56 % |
 
+## Lo-fi, versions 5 et 6 : au moteur unique (à écouter)
+
+`lofi-5` et `lofi-6` (avec les glissés de basse) : les ingrédients de la version 4, tirés à part comme avant. La 4 reste validée et
+jouée par défaut.
+
 ## Crunk, version 5 : au moteur unique (à écouter)
 
 `crunk-5` : les ingrédients de la version 4, tirés à part comme avant. La voix « hey » sort de la piste `perc` et prend son nom. La 4

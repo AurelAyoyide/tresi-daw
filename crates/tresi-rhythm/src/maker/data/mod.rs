@@ -16,6 +16,7 @@ pub mod hoodtrap7;
 mod hoodtrap7_drums;
 pub mod hyphy5;
 pub mod jerk5;
+pub mod lofi5;
 pub mod memphis5;
 pub mod nydrill3;
 pub mod phonk5;
@@ -34,7 +35,7 @@ mod ukunder5_drums;
 mod usual;
 pub mod winnersdrill2;
 
-use crate::maker::data::tools::{ALL, ON_KICKS, SILENT, bars, each, groove, line, manner, often, own_line};
+use crate::maker::data::tools::{ALL, ON_KICKS, SILENT, bars, each, groove, held, line, manner, often, own_line};
 use crate::maker::sheet::{Band, Chances, Family, Forces, Proof, Sound};
 use crate::note::TrackKey;
 

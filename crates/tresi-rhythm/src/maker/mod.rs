@@ -59,6 +59,8 @@ pub const SHEETS: &[&Sheet] = &[
     &data::gfunk4::SHEET,
     &data::gfunk4::GLIDING,
     &data::hyphy5::SHEET,
+    &data::lofi5::SHEET,
+    &data::lofi5::GLIDING,
 ];
 
 /// Combien d'essais sont notés avant d'en garder un.
