@@ -10,7 +10,7 @@ Elles valent pour **tout travail dans ce dépôt** : batterie, mélodie, sons, m
 
 ## Les règles
 
-« À construire » voudrait dire : la règle vaut déjà, mais aucune machine ne la tient encore. Aucune n'en est là aujourd'hui.
+Une règle sans machine est tenue par l'utilisateur ou par le second lecteur.
 
 | N° | Règle | Tenue par |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ Elles valent pour **tout travail dans ce dépôt** : batterie, mélodie, sons, m
 | 6 | Remplacer, c'est retirer l'ancien dans le même chantier | `no_new_copy_and_no_new_unused_function` (l'ancien code que plus rien n'appelle) ; second lecteur |
 | 7 | Une leçon apprise devient un test, pas seulement une note | second lecteur |
 | 8 | De petits morceaux : 40 lignes par fonction, 250 par fichier, 400 lignes ajoutées par PR, Rust seulement | `every_function_and_file_stays_small` ; `only_known_file_types_enter` ; étape « Taille de la PR » |
-| 9 | Chaque genre a sa carte d'identité : sons obligatoires, possibles, interdits, vraie basse, source de chacun (`docs/cartes`) | `every_card_tells_what_the_engine_plays` ; `every_validated_style_has_its_card` ; étape « Listes gelées » ; second lecteur |
+| 9 | Chaque genre validé a sa carte d'identité : sons obligatoires, possibles, interdits, vraie basse, source de chacun (`docs/cartes`) | `every_card_tells_what_the_engine_plays` ; `every_validated_style_has_its_card` ; étape « Listes gelées » ; second lecteur |
 | 10 | Aucun son ajouté ou retiré sans source ; « pas vu » ne prouve rien | `an_instrument_without_a_source_is_refused` (moteur unique) ; second lecteur |
 | 11 | Un seul moteur de batterie ; aucun nouveau genre avant la fin de la migration | `a_new_style_comes_through_the_maker` (un nouveau style passe par le moteur unique) ; étape « Listes gelées » ; étape « Aucun nouveau genre » ; utilisateur |
 | 12 | Seul l'utilisateur valide un style, à l'oreille | `only_listed_styles_are_validated` ; étape « Styles validés » ; utilisateur |
