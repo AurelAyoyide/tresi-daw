@@ -23,6 +23,7 @@ pub mod dancehallrim2;
 pub mod dancehalltrap4;
 mod dancehalltrap4_drums;
 pub mod dembow3;
+pub mod dnb5;
 pub mod driftfunk2;
 pub mod driftphonk7;
 mod driftphonk7_drums;

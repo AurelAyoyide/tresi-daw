@@ -11,6 +11,10 @@ Moteur commun, fiches dans `crates/tresi-rhythm/src/world/data/uk.rs`.
 | Jungle | `jungle-1-…` | 155 à 175 (165) | la snare d'un break découpé, beaucoup de notes fantômes, basse longue |
 | UK funky | `ukfunky-1-…` | 126 à 134 (130) | kick à chaque temps, rim et toms syncopés |
 
+## Drum and bass, version 5 : au moteur unique (à écouter)
+
+`dnb-5` : les ingrédients de la version 4, tirés à part comme avant. La 4 reste validée et jouée par défaut.
+
 ## UK garage, version 5 : au moteur unique (à écouter)
 
 `ukgarage-5` : les ingrédients de la version 4, tirés à part comme avant. La 4 reste validée et jouée par défaut.
