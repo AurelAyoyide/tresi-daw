@@ -24,6 +24,7 @@ pub mod dembow2;
 pub mod divers;
 pub mod drift;
 pub mod drift4;
+pub mod driftfunk;
 pub mod drillfr;
 pub mod drillvar;
 pub mod drillvar2;
