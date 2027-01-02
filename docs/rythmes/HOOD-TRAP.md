@@ -6,6 +6,11 @@ ressemble fortement » à l'écoute (2026-12-26), avec trop peu de variations ; 
 `hoodtrap-3-…` rejoue toujours sa boucle. Le style vit dans `crates/tresi-rhythm/src/styles/hoodtrap/` ; il
 appartient à la famille trap. Pistes du moteur 4 : kick, snare, clap (un coup doux), FX (sur la piste perc), 808.
 
+## Hood trap, version 7 : au moteur unique (à écouter)
+
+`hoodtrap-7` : la même batterie que la version 6, relevée sur 2 000 boucles et jouée par le moteur commun, avec une histoire sur 8
+mesures. La caisse claire suit toujours la 808. Deux détails ne sont pas repris : l'effet en plus sur le 2, une mesure sur deux, et le roulement de clap de la mesure 8, rare. Les effets sortent de la piste `perc`. La 6 reste validée et jouée par défaut.
+
 ## Un artiste de référence
 
 Le 2026-12-27, l'utilisateur a comparé deux boucles de hood trap 6 (avec mélodie) au rappeur de Manchester Nemzzz :

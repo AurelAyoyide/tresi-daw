@@ -4,6 +4,8 @@ pub mod brphonk6;
 pub mod driftfunk2;
 pub mod driftphonk7;
 mod driftphonk7_drums;
+pub mod hoodtrap7;
+mod hoodtrap7_drums;
 pub mod jerk5;
 pub mod memphis5;
 pub mod phonk5;

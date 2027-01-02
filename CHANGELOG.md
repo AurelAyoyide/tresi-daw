@@ -16,6 +16,7 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Hood trap, version 7 (à écouter)** : `hoodtrap-7`, au moteur unique. La 6 reste celle par défaut.
 - **Rage, version 4 (à écouter)** : `rage-4`, au moteur unique. La 2 reste celle par défaut.
 - **Moteur unique** : un roulement de fin de phrase peut mener au dernier coup d'une piste posé sur un temps (la caisse claire de la drill), et une fiche peut garder deux pistes toujours ou jamais ensemble.
 - **Phonk brésilien, version 6 (à écouter)** : `brphonk-6`, au moteur unique. La 5 reste celle par défaut.
