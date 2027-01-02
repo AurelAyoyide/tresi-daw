@@ -7,7 +7,11 @@
 //!
 //! Pour un style du catalogue (`reggaeton`…), ou `catalogue` pour tous, seule la batterie s'écrit (avec sa basse) :
 //! ces styles n'ont pas de fiche de mélodie. `batterie:swag` fait de même pour un style du catalogue qui en a une.
+//!
+//! `tresi-ecoute <dossier neuf> <paires> aveugle:trap:7:9 <corrigé>` mêle deux versions sous des noms neutres et écrit qui
+//! est qui dans le fichier `corrigé`. Rien n'est effacé.
 
+mod aveugle;
 mod batterie;
 mod midi;
 mod session;
@@ -47,6 +51,9 @@ fn main() -> ExitCode {
     if name.as_deref() == Some("fiches") {
         print!("{}", batterie::rows());
         return ExitCode::SUCCESS;
+    }
+    if let Some(blind) = name.as_deref().and_then(|n| n.strip_prefix("aveugle:")) {
+        return aveugle::run(&folder, loops, blind, args.next().as_deref());
     }
     let drums = name.as_deref().and_then(|n| n.strip_prefix("batterie:"));
     let Some(styles) = styles(name.as_deref()).filter(|_| drums.is_none()) else {
