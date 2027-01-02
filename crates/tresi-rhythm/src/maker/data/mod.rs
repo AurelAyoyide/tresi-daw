@@ -33,6 +33,7 @@ pub mod rage4;
 mod rage4_drums;
 pub mod ratchet4;
 pub mod reggaeton3;
+pub mod reggaetonoldschool3;
 pub mod reggaetonrich2;
 pub mod rnbdrill2;
 pub mod rnbwest3;
