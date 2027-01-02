@@ -14,6 +14,11 @@ de moyennes de kits ; elle reste en `-1-`.
 | Phonk brésilien (montagem, São Paulo) | `brphonk-3-…` | 110 à 142 (130) | grave sur chaque temps (+ un 3) ou grosse 808 sur le 1 ; cloche en clave 0, 3, 6, 10 (+ 12 ou 14), sinon sur les croches ; peu de clap |
 | Drift phonk | `driftphonk-2-…` | 105 à 132 (118) | kick sur 0 (+ 6, 8 ou 14) ; clap sur 4 et 12 ; cloche sur les croches |
 
+## Phonk brésilien, version 6 : au moteur unique (à écouter)
+
+`brphonk-6` : les ingrédients de la version 5. Le clap reste absent de deux boucles sur trois, du début à la fin de la boucle. La 5
+reste validée et jouée par défaut.
+
 ## Phonk brésilien : les modèles
 
 | Modèle | Source (vues) | Tempo mesuré (netteté) | Grille |

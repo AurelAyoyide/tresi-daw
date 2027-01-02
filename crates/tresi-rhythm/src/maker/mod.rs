@@ -42,6 +42,7 @@ pub const SHEETS: &[&Sheet] = &[
     &data::phonk5::SHEET,
     &data::driftphonk7::SHEET,
     &data::driftfunk2::SHEET,
+    &data::brphonk6::SHEET,
 ];
 
 /// Combien d'essais sont notés avant d'en garder un.
