@@ -1,8 +1,8 @@
 # Le moteur unique
 
-Un seul moteur (`crates/tresi-rhythm/src/maker/`) compose comme un beatmaker, dans un ordre fixe. Décidé le 2027-01-02. Il ne joue
-encore que deux pilotes, `trap-9` et `memphis-5`, en bêta : aucun n'est la version par défaut, et les anciens moteurs jouent tout
-le reste. La migration attend le choix de l'utilisateur à l'écoute.
+Un seul moteur (`crates/tresi-rhythm/src/maker/`) compose comme un beatmaker, dans un ordre fixe. Décidé le 2027-01-02. Il joue
+la trap (`trap-9`, validée à l'écoute le 2027-01-02, version par défaut) et un pilote en bêta, `memphis-5`, qui attend l'écoute face à
+la Memphis 4. Les anciens moteurs jouent tout le reste. La migration des autres styles n'est pas décidée.
 
 ## Comment il compose
 
@@ -25,7 +25,7 @@ Le hasard vient toujours de la graine et ne choisit qu'entre des options de la f
 ensuite un son sans source, une preuve vide, une forme non tenue, une erreur connue, une note sous 85 et trop peu de variété.
 `tests/maker_barrieres.rs` essaie chaque refus sur un mauvais cas.
 
-Un nouveau style ne peut pas passer à côté : `tests/hors_moteur.txt` gèle les 132 styles des anciens moteurs, et la CI compare
+Un nouveau style ne peut pas passer à côté : `tests/hors_moteur.txt` gèle les 131 styles des anciens moteurs, et la CI compare
 cette liste à celle de `main`. Elle ne peut que raccourcir.
 
 ## La note
@@ -54,7 +54,7 @@ note est un garde-fou, pas une preuve de qualité.**
 
 600 graines par version, mesures hors de la note : `cargo run -p tresi-rhythm --example comparer_pilotes -- trap 7 9`.
 
-| Trap | trap 7 (validée) | trap 9 | Vrais morceaux |
+| Trap | trap 7 (validée) | trap 9 (validée) | Vrais morceaux |
 | --- | --- | --- | --- |
 | écart moyen des places du kick aux 17 morceaux | 10,8 points | 3,1 points | 0 |
 | kicks en deux mesures | 4,9 | 4,0 | 3 à 5 |
@@ -64,7 +64,7 @@ note est un garde-fou, pas une preuve de qualité.**
 | lignes de kick différentes sur 600 | 597 | 543 | |
 
 La trap 9 est plus proche des morceaux mesurés, mais sa fiche vient de ces mêmes morceaux : c'est attendu, et cela ne dit pas
-qu'elle sonne mieux. Elle est un peu moins variée que la trap 7.
+qu'elle sonne mieux. Elle est un peu moins variée que la trap 7. L'utilisateur l'a validée à l'écoute le 2027-01-02.
 
 | Memphis | memphis 3 (validée) | memphis 4 (validée) | memphis 5 |
 | --- | --- | --- | --- |
