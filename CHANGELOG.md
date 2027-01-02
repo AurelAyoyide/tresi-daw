@@ -16,6 +16,7 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Jersey drill, version 5 (à écouter)** : `jerseydrill-5`, au moteur unique. La 4 reste celle par défaut.
 - **Jersey club, version 5 (à écouter)** : `jerseyclub-5`, au moteur unique. La 4 reste celle par défaut.
 - **Drum and bass, version 5 (à écouter)** : `dnb-5`, au moteur unique. La 4 reste celle par défaut.
 - **UK garage, version 5 (à écouter)** : `ukgarage-5`, au moteur unique. La 4 reste celle par défaut.
