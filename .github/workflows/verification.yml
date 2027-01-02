@@ -124,6 +124,7 @@ jobs:
           genres HEAD > "$RUNNER_TEMP/apres.txt"
           nouveaux=$(comm -13 "$RUNNER_TEMP/avant.txt" "$RUNNER_TEMP/apres.txt")
           echo "$(wc -l < "$RUNNER_TEMP/apres.txt") genres, $reste à migrer"
+          [ -s "$RUNNER_TEMP/apres.txt" ] || { echo "::error::Aucun genre lu dans la page d'état"; exit 1; }
           [ -z "$nouveaux" ] || { echo "::error::Nouveau genre avant la fin de la migration : $nouveaux"; exit 1; }
 
       - name: Chaîne Rust de rust-toolchain.toml
