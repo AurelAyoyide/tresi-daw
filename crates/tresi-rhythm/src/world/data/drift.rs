@@ -30,7 +30,8 @@ pub const DRIFT_META: Meta = Meta {
     tempo: bpm(105, 124, 140),
     feel: Feel::Normal,
     specs: &[&DRIFT, &phonk2::MURDER, &phonk2::MURDER, &drift4::BASE],
-    missing: "écoute de l'utilisateur",
+    missing: "arrangement ; sons",
+    validated_on: Some("2027-01-02"),
     doc: "docs/rythmes/DRIFT-PHONK.md",
     ..BASE
 };

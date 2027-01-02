@@ -1,4 +1,4 @@
-# Le drift phonk (version 4) et le drift funk (version 1), BÊTA
+# Le drift phonk (version 4) et le drift funk (version 1), VALIDÉS le 2027-01-02
 
 Repris le 2027-01-02 : la version 3 avait « des airs de West Coast ». Deux styles, deux recettes (`RECETTES.md`) :
 
@@ -90,7 +90,9 @@ Cloche : les quatre MIDI de funk du kit jouent tous 0, 3, 6, 10, 12.
 
 Vérifié : 1 000 boucles de chaque, aucun défaut du contrôleur, 996 et 958 batteries différentes.
 
-Pas vérifié : l'oreille de l'utilisateur ; le rythme de la 808 du drift phonk (un seul projet lu, plus les courbes du
+L'utilisateur a validé les deux styles le 2027-01-02, sans remarque sur une boucle précise.
+
+Pas vérifié : le rythme de la 808 du drift phonk (un seul projet lu, plus les courbes du
 grave) ; les petits sons (un projet) ; les mélodies de cloche, seules leurs places sont jouées ; les sons saturés, qui
 font une grande part du genre et ne sont pas dans le moteur. La charleston ouverte joue sur chaque contretemps : c'est
 la règle de ce genre, contraire à la règle « ouverte rare » des genres trap.
