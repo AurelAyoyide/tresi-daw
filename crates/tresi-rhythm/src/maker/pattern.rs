@@ -21,6 +21,7 @@ pub struct Hit {
 }
 
 /// Un coup sur la grille des doubles croches.
+#[must_use]
 pub const fn on(step: u32) -> Hit {
     Hit {
         at: step * STEP,

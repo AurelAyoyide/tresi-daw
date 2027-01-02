@@ -58,29 +58,34 @@ pub fn spots(rng: &mut Rng, sheet: &Sheet, cells: &mut [Pattern; 4]) {
         if !chance(rng, f64::from(*presence) / 100.0) {
             continue;
         }
-        let figure = pick_index(rng, &figures.iter().map(|f| f.0).collect::<Vec<_>>()).unwrap_or_default();
-        let bars = figures[figure].1;
-        let ticks = |step: i32| {
-            bars.iter()
-                .map(move |&b| (u32::from(b) * 16 + narrow::<u32, _>(step)) * STEP)
-        };
-        let weights: Vec<f64> = places
+        // La place et la figure se tirent ensemble, parmi celles qui tombent toutes dans un trou.
+        let options: Vec<(f64, Vec<u32>)> = figures
             .iter()
-            .map(|&(step, w)| {
-                if ticks(step).all(|t| is_hole(cells, avoid, t)) {
-                    w
-                } else {
-                    0.0
-                }
+            .flat_map(|(fw, bars)| places.iter().map(move |&(step, pw)| (fw * pw, ticks(bars, step))))
+            .map(|(w, at)| {
+                (
+                    if at.iter().all(|&t| is_hole(cells, avoid, t)) {
+                        w
+                    } else {
+                        0.0
+                    },
+                    at,
+                )
             })
             .collect();
-        let Some(place) = pick_index(rng, &weights) else {
-            continue;
-        };
-        for t in ticks(places[place].0) {
-            put(cells, *key, t);
+        let weights: Vec<f64> = options.iter().map(|o| o.0).collect();
+        if let Some(chosen) = pick_index(rng, &weights) {
+            for &t in &options[chosen].1 {
+                put(cells, *key, t);
+            }
         }
     }
+}
+
+/// Les ticks d'un pas dans ces mesures de la boucle.
+fn ticks(bars: &[u8], step: i32) -> Vec<u32> {
+    let step: u32 = narrow(step);
+    bars.iter().map(|&b| (u32::from(b) * 16 + step) * STEP).collect()
 }
 
 /// Vrai si aucune de ces pistes ne joue à ce tick de la boucle, ni ne roule dans la croche qui suit.

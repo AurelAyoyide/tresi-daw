@@ -2,11 +2,11 @@
 //! les grilles sont lues dans des projets de tutos, et l'histoire sur 8 mesures est déclarée non vérifiée
 //! (`docs/rythmes/MEMPHIS.md`, `docs/mesures/FORMES-ET-LIENS.md`).
 
-use crate::maker::data::eighths;
+use crate::maker::data::{band, eighths, forces, sound};
 use crate::maker::form::{Echo, Ending, Form, Touch, form};
 use crate::maker::sheet::{
     Answer, Backbeat, Band, Chances, Colour, Family, Forces, Link, Low, Manner, Pitch, Proof, Rolls, Rule, Sheet,
-    Skeleton, Sound, known,
+    Skeleton, known,
 };
 use crate::note::{Rhythm, TrackKey};
 use crate::style::TempoRange;
@@ -14,21 +14,6 @@ use TrackKey::{Bass808, Clap, Cowbell, Hat, Kick, OpenHat};
 
 const READ: Proof = Proof::Read("projets lus dans docs/rythmes/MEMPHIS.md");
 const HEARD: Proof = Proof::Heard("memphis 3 validée (docs/rythmes/MEMPHIS.md)");
-
-const fn sound(key: TrackKey) -> Sound {
-    Sound { key, proof: READ }
-}
-
-const fn band(key: TrackKey, least: f64, most: f64) -> Band {
-    Band {
-        key,
-        hits: (least, most),
-    }
-}
-
-const fn forces(key: TrackKey, levels: [(i32, i32); 3]) -> Forces {
-    Forces { key, levels }
-}
 
 /// Une grosse caisse lue : toutes ses places sont sûres.
 const fn read(places: &[usize]) -> Family {
@@ -169,12 +154,12 @@ pub const SHEET: Sheet = Sheet {
     version: 5,
     tracks: &[Kick, Clap, Hat, OpenHat, Cowbell, Bass808],
     sounds: &[
-        sound(Kick),
-        sound(Clap),
-        sound(Hat),
-        sound(OpenHat),
-        sound(Cowbell),
-        sound(Bass808),
+        sound(Kick, READ),
+        sound(Clap, READ),
+        sound(Hat, READ),
+        sound(OpenHat, READ),
+        sound(Cowbell, READ),
+        sound(Bass808, READ),
     ],
     tempo: known(
         TempoRange {

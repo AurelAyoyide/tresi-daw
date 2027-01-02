@@ -8,9 +8,15 @@ pub const BAR: u32 = 16 * STEP;
 /// Une boucle, et une autre du même style pour lui voler des pistes.
 pub type Damage = fn(&Rhythm, &Rhythm) -> Rhythm;
 
+/// La boucle `n` d'une écoute : les mêmes graines, énergies et tonalités que `tresi-ecoute`.
 pub fn loop_of(style: &str, version: u32, n: u64) -> Rhythm {
-    let energy = [15, 50, 85][usize::try_from(n % 3).unwrap_or(0)];
-    let code = format!("{style}-{version}-{}-144-{energy}-{}", n * 7_919 + 3, n % 12);
+    let energy = [30, 50, 80][usize::try_from(n % 3).unwrap_or(0)];
+    let tempo = if style == "trap" { 140 } else { 144 };
+    let code = format!(
+        "{style}-{version}-{}-{tempo}-{energy}-{}",
+        1_000 + n * 7_919,
+        n * 5 % 12
+    );
     generate(&parse_code(&code).unwrap_or_else(|e| panic!("{code} : {e}")))
 }
 
@@ -60,7 +66,9 @@ fn one_bar(r: &Rhythm, _: &Rhythm) -> Rhythm {
 }
 
 fn shuffled(r: &Rhythm, _: &Rhythm) -> Rhythm {
-    bars(r, |track, bar| (bar * 3 + 1 + u32::try_from(track).unwrap_or(0) * 2) % 8)
+    bars(r, |track, bar| {
+        (bar * 3 + 1 + u32::try_from(track).unwrap_or(0) * 2) % 8
+    })
 }
 
 fn late_kick(r: &Rhythm, _: &Rhythm) -> Rhythm {
@@ -76,7 +84,9 @@ fn late_hats(r: &Rhythm, _: &Rhythm) -> Rhythm {
 }
 
 fn stolen_bass(r: &Rhythm, other: &Rhythm) -> Rhythm {
-    with(r, TrackKey::Bass808, |_| other.track(TrackKey::Bass808).unwrap_or_default().to_vec())
+    with(r, TrackKey::Bass808, |_| {
+        other.track(TrackKey::Bass808).unwrap_or_default().to_vec()
+    })
 }
 
 fn foreign_sound(r: &Rhythm, _: &Rhythm) -> Rhythm {
@@ -88,7 +98,10 @@ fn foreign_sound(r: &Rhythm, _: &Rhythm) -> Rhythm {
 
 fn flat(r: &Rhythm, _: &Rhythm) -> Rhythm {
     let mut out = r.clone();
-    out.tracks.iter_mut().flat_map(|t| &mut t.1).for_each(|n| n.velocity = 100);
+    out.tracks
+        .iter_mut()
+        .flat_map(|t| &mut t.1)
+        .for_each(|n| n.velocity = 100);
     out
 }
 
@@ -104,7 +117,13 @@ fn steady_kick(r: &Rhythm, _: &Rhythm) -> Rhythm {
 
 fn wrong_key(r: &Rhythm, _: &Rhythm) -> Rhythm {
     with(r, TrackKey::Bass808, |notes| {
-        notes.iter().map(|n| Note { midi: n.midi + 11, ..*n }).collect()
+        notes
+            .iter()
+            .map(|n| Note {
+                midi: n.midi + 11,
+                ..*n
+            })
+            .collect()
     })
 }
 
@@ -114,17 +133,58 @@ fn kick_and_hats_swapped(r: &Rhythm, _: &Rhythm) -> Rhythm {
     with(&out, hat, |_| r.track(kick).unwrap_or_default().to_vec())
 }
 
-/// Chaque dégât, et la part de boucles abîmées que la note doit refuser.
-pub const DAMAGES: &[(&str, Damage, f64)] = &[
-    ("une mesure copiée partout", one_bar, 1.0),
-    ("mesures mélangées piste par piste", shuffled, 1.0),
-    ("grosse caisse en retard d'une double croche", late_kick, 1.0),
-    ("clap déplacé d'un temps", moved_clap, 1.0),
-    ("charleston en retard d'une double croche", late_hats, 1.0),
-    ("basse d'une autre boucle", stolen_bass, 1.0),
-    ("son étranger", foreign_sound, 1.0),
-    ("vélocités plates", flat, 1.0),
-    ("grosse caisse sur chaque temps", steady_kick, 1.0),
-    ("basse fausse", wrong_key, 1.0),
-    ("kick et charleston échangés", kick_and_hats_swapped, 1.0),
+/// Les dégâts que la note doit refuser.
+pub const DAMAGES: &[(&str, Damage)] = &[
+    ("une mesure copiée partout", one_bar),
+    ("mesures mélangées piste par piste", shuffled),
+    ("grosse caisse en retard d'une double croche", late_kick),
+    ("clap déplacé d'un temps", moved_clap),
+    ("charleston en retard d'une double croche", late_hats),
+    ("basse d'une autre boucle", stolen_bass),
+    ("son étranger", foreign_sound),
+    ("vélocités plates", flat),
+    ("grosse caisse sur chaque temps", steady_kick),
+    ("basse fausse", wrong_key),
+    ("kick et charleston échangés", kick_and_hats_swapped),
+];
+
+fn too_fast(r: &Rhythm, _: &Rhythm) -> Rhythm {
+    Rhythm {
+        tempo: 200,
+        ..r.clone()
+    }
+}
+
+fn off_the_grid(r: &Rhythm, _: &Rhythm) -> Rhythm {
+    with(r, TrackKey::Snare, |_| {
+        let hit = |i: u32| Note {
+            start_tick: i * BAR + 1_447,
+            ..r.track(TrackKey::Clap).unwrap_or_default()[0]
+        };
+        (0..8).map(hit).collect()
+    })
+}
+
+fn early_rolls(r: &Rhythm, _: &Rhythm) -> Rhythm {
+    with(r, TrackKey::Hat, |notes| {
+        let extra = (0..8).map(|bar| Note {
+            start_tick: bar * BAR + 3 * STEP + 60,
+            ..notes[0]
+        });
+        notes.iter().copied().chain(extra).collect()
+    })
+}
+
+fn open_on_clap(r: &Rhythm, _: &Rhythm) -> Rhythm {
+    with(r, TrackKey::OpenHat, |_| {
+        r.track(TrackKey::Clap).unwrap_or_default().to_vec()
+    })
+}
+
+/// Des dégâts d'une seule dimension, pour vérifier que chacune baisse.
+pub const LIGHT: &[(&str, Damage)] = &[
+    ("trop rapide", too_fast),
+    ("snare hors de la grille", off_the_grid),
+    ("roulements hors des croches", early_rolls),
+    ("ouverte sur le clap", open_on_clap),
 ];

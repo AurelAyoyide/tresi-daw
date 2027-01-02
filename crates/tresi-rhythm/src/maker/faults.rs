@@ -165,7 +165,7 @@ fn story(sheet: &Sheet) -> Vec<String> {
     let (touches, endings) = (sheet.touches.value, sheet.endings.value);
     need(&mut out, !touches.is_empty(), "aucune retouche");
     need(&mut out, !endings.is_empty(), "aucune fin de phrase");
-    let touched = touches.iter().map(|t| match t.0 {
+    let retouched = touches.iter().map(|t| match t.0 {
         Touch::Less(key) => key,
         Touch::Low => Bass808,
         Touch::Call => sheet.backbeat.value.calls_on.unwrap_or(Kick),
@@ -176,7 +176,7 @@ fn story(sheet: &Sheet) -> Vec<String> {
         Ending::Kick(_) => vec![Kick],
         Ending::Mute(keys, _) => keys.to_vec(),
     });
-    let foreign: Vec<TrackKey> = touched.chain(ended).filter(|k| !sheet.tracks.contains(k)).collect();
+    let foreign: Vec<TrackKey> = retouched.chain(ended).filter(|k| !sheet.tracks.contains(k)).collect();
     for key in foreign {
         out.push(format!("{} : l'histoire joue une piste absente", key.id()));
     }

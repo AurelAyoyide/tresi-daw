@@ -1,27 +1,75 @@
+//! La note du moteur unique, calée sur l'oreille : les boucles validées passent, les boucles abîmées exprès tombent.
+//! Une boucle qui passe tient sa fiche ; cela ne prouve pas qu'elle plaît.
+
 mod damage;
+
 use damage::{DAMAGES, loop_of};
-use tresi_rhythm::maker::{SHEETS, grade::{PASS, grade}};
+use tresi_rhythm::maker::data::{memphis5, trap9};
+use tresi_rhythm::maker::grade::{Grade, PASS, grade};
+use tresi_rhythm::maker::sheet::Sheet;
+
+/// Une fiche, et la version que l'utilisateur a validée à l'oreille.
+const HEARD: [(&Sheet, u32); 2] = [(&trap9::SHEET, 7), (&memphis5::SHEET, 3)];
+
+fn grades(sheet: &Sheet, version: u32, many: u64) -> Vec<Grade> {
+    (0..many)
+        .map(|n| grade(sheet, &loop_of(sheet.id, version, n)))
+        .collect()
+}
+
+/// Les quatre boucles de trap 7 jugées « c'est carré », et les seize boucles d'une écoute de Memphis.
+#[test]
+fn the_loops_the_user_validated_pass() {
+    for (sheet, version, many) in [(&trap9::SHEET, 7, 4), (&memphis5::SHEET, 3, 16)] {
+        for (n, g) in grades(sheet, version, many).iter().enumerate() {
+            assert!(
+                g.total >= PASS,
+                "{}-{version} {n} : {:.1} {:?}",
+                sheet.id,
+                g.total,
+                g.worst()
+            );
+        }
+    }
+}
+
+/// Au-delà des boucles entendues, la trap 7 joue parfois trop de kicks pour un vrai morceau : la note le dit.
+#[test]
+fn most_loops_of_a_validated_version_pass() {
+    for (sheet, version) in HEARD {
+        let all = grades(sheet, version, 200);
+        let passed = all.iter().filter(|g| g.total >= PASS).count();
+        println!("{}-{version} : {passed}/200", sheet.id);
+        assert!(passed >= 140, "{}-{version} : {passed}/200", sheet.id);
+    }
+}
 
 #[test]
-fn explore() {
-    for sheet in SHEETS {
-        let old: &[u32] = if sheet.id == "trap" { &[5, 7, 9] } else { &[1, 3, 4, 5] };
-        for &v in old {
-            let grades: Vec<_> = (0..150).map(|n| grade(sheet, &loop_of(sheet.id, v, n))).collect();
-            let pass = grades.iter().filter(|g| g.total >= PASS).count();
-            let mean = grades.iter().map(|g| g.total).sum::<f64>() / 150.0;
-            let min = grades.iter().map(|g| g.total).fold(100.0, f64::min);
-            println!("== {} {v} : reçues {pass}/150 moyenne {mean:.1} min {min:.1}", sheet.id);
-            for i in 0..grades[0].marks.len() {
-                let m: f64 = grades.iter().map(|g| g.marks[i].score).sum::<f64>() / 150.0;
-                let low = grades.iter().map(|g| &g.marks[i]).min_by(|a, b| a.score.total_cmp(&b.score)).unwrap();
-                if m < 99.95 { println!("   {:28} {m:5.1} min {:5.1} {}", low.dimension.label(), low.score, low.why.chars().take(150).collect::<String>()); }
+fn damaged_loops_fail() {
+    for (sheet, heard) in HEARD {
+        for version in [heard, sheet.version] {
+            for (name, damage) in DAMAGES {
+                let caught = |n: &u64| {
+                    let (r, other) = (loop_of(sheet.id, version, *n), loop_of(sheet.id, version, n + 1));
+                    grade(sheet, &damage(&r, &other)).total < PASS
+                };
+                let caught = (0..100).filter(caught).count();
+                assert!(caught >= 98, "{}-{version}, {name} : {caught}/100", sheet.id);
             }
         }
-        let v = if sheet.id == "trap" { [7, 9] } else { [3, 5] };
-        for v in v { for (name, d, _) in DAMAGES {
-            let bad = (0..150).filter(|&n| grade(sheet, &d(&loop_of(sheet.id, v, n), &loop_of(sheet.id, v, n + 1))).total < PASS).count();
-            println!("  {} {v} {name} : refusées {bad}/150", sheet.id);
-        } }
+    }
+}
+
+/// Chaque dimension notée sert : au moins un dégât la fait baisser.
+#[test]
+fn every_graded_dimension_is_moved_by_a_damage() {
+    let sheet = &trap9::SHEET;
+    let whole = loop_of(sheet.id, sheet.version, 1);
+    let other = loop_of(sheet.id, sheet.version, 2);
+    let mut damaged: Vec<Grade> = DAMAGES.iter().map(|d| grade(sheet, &(d.1)(&whole, &other))).collect();
+    damaged.extend(damage::LIGHT.iter().map(|d| grade(sheet, &(d.1)(&whole, &other))));
+    for (i, mark) in damaged[0].marks.iter().enumerate() {
+        let moved = damaged.iter().any(|g| g.marks[i].score < 100.0);
+        assert!(moved, "{} : aucun dégât ne la touche", mark.dimension.label());
     }
 }

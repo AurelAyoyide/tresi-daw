@@ -8,11 +8,13 @@ pub mod data;
 pub mod dimension;
 pub mod faults;
 pub mod form;
+pub mod gate;
 pub mod grade;
 mod hats;
 mod low;
 pub mod pattern;
 mod play;
+pub mod proof;
 mod rest;
 pub mod sheet;
 mod story;
@@ -67,6 +69,8 @@ pub struct Made {
     pub cells: [Pattern; 4],
     /// Sa note.
     pub grade: grade::Grade,
+    /// Combien d'essais ont été notés : on s'arrête au premier sans faute.
+    pub tries: u32,
 }
 
 /// Un essai.
@@ -91,6 +95,7 @@ fn attempt(style: Style, sheet: &Sheet, settings: &Settings, number: u32) -> Mad
         form: idea.form,
         cells,
         grade,
+        tries: number + 1,
     }
 }
 
@@ -99,10 +104,14 @@ fn attempt(style: Style, sheet: &Sheet, settings: &Settings, number: u32) -> Mad
 pub fn compose(style: Style, sheet: &Sheet, settings: &Settings) -> Made {
     let mut best = attempt(style, sheet, settings, 0);
     for number in 1..ATTEMPTS {
+        if best.grade.total >= 100.0 {
+            break;
+        }
         let next = attempt(style, sheet, settings, number);
         if next.grade.total > best.grade.total {
             best = next;
         }
+        best.tries = number + 1;
     }
     best
 }

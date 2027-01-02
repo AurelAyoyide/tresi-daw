@@ -35,6 +35,7 @@ pub struct Form {
 }
 
 /// Une forme écrite en courts : section, façon.
+#[must_use]
 pub const fn form(name: &'static str, places: [(usize, Echo); 4]) -> Form {
     let mut out = [Place {
         section: 0,

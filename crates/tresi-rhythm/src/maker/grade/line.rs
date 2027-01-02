@@ -22,11 +22,11 @@ pub fn low(f: &Facts) -> Tally {
         // La fin de phrase peut laisser une note sans kick.
         let lost = if c == 3 { (lost - 1).max(0) } else { lost };
         t.lose(
-            f64::from(close) * 12.0,
+            f64::from(close) * 6.0,
             format!("basse collée au kick, cellule {}", c + 1),
         );
         t.lose(
-            f64::from(lost) * 8.0,
+            f64::from(lost) * 6.0,
             format!("basse seule mal placée, cellule {}", c + 1),
         );
     }

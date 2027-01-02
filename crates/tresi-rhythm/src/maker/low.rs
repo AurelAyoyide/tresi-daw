@@ -1,14 +1,14 @@
 //! La grosse caisse et la basse, écrites ensemble : le kick d'abord, puis la basse, note par note, selon qu'un kick joue
 //! ou non au même endroit (`docs/mesures/FORMES-ET-LIENS.md` : c'est le seul lien net entre deux pistes).
 
-use tresi_core::convert::{count, position};
+use tresi_core::convert::position;
 use tresi_core::rng::Rng;
 use tresi_core::weights::{pick, pick_index};
 
 use crate::maker::pattern::{Hit, Pattern, STEP, on};
 use crate::maker::sheet::{Chances, Sheet};
 use crate::note::TrackKey::{Bass808, Kick};
-use crate::styles::common::chance;
+use crate::styles::common::{chance, index};
 
 /// Combien de grosses caisses sont tirées avant d'en choisir une.
 const DRAWS: usize = 12;
@@ -121,7 +121,7 @@ pub fn answer(rng: &mut Rng, sheet: &Sheet, from: usize, e: f64, cell: &mut Patt
     // Une fiche à familles sûres ne change qu'en prenant une autre famille.
     let families = sheet.skeleton.value.families.len();
     let other = if families > 1 {
-        (from + 1 + count(rng.next_f64() * f64::from(tresi_core::convert::small(families - 1)))) % families
+        (from + 1 + index(rng, families - 1)) % families
     } else {
         from
     };

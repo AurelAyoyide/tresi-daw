@@ -22,7 +22,7 @@ fn faults(cell: &Pattern, key: TrackKey, table: &Chances, bar: u32, skip: &dyn F
         if p == 0 || h.at % STEP != 0 {
             lost += 1.0;
         } else if p < RARE {
-            lost += 0.5;
+            lost += 0.25;
         }
     }
     for s in bar * 16..bar * 16 + 16 {
@@ -45,7 +45,7 @@ pub fn skeleton(f: &Facts) -> Tally {
             // La fin de phrase peut déplacer un kick ou couper la mesure.
             let free = if c == 3 && bar == 1 { 2.0 } else { 0.5 };
             t.lose(
-                (lost - free).max(0.0) * 12.0,
+                (lost - free).max(0.0) * 7.0,
                 format!("kick hors du style, cellule {}", c + 1),
             );
         }
@@ -55,7 +55,7 @@ pub fn skeleton(f: &Facts) -> Tally {
         let room = if c == 3 { 2 } else { 1 };
         let out = (least.saturating_sub(room)).saturating_sub(many) + many.saturating_sub(most + room);
         t.lose(
-            f64::from(small(out)) * 10.0,
+            f64::from(small(out)) * 6.0,
             format!("{many} kicks dans la cellule {}", c + 1),
         );
     }
@@ -90,7 +90,7 @@ pub fn backbeat(f: &Facts) -> Tally {
         let ending = |at: u32| c == 3 && at >= BAR + 12 * STEP && fills(f, key);
         let odd = cell.hits(key).iter().filter(|h| !known(h.at) && !ending(h.at)).count();
         t.lose(
-            f64::from(small(odd)) * 8.0,
+            f64::from(small(odd)) * 5.0,
             format!("appel hors des places connues, cellule {}", c + 1),
         );
     }
@@ -134,13 +134,13 @@ pub fn rolls(f: &Facts) -> Tally {
         let span = (r.last - r.start + r.every).div_ceil(STEP);
         let known = plan.kinds.iter().any(|k| k.0 == r.every && span <= k.1 + 1);
         if r.start % (2 * STEP) != 0 {
-            t.lose(25.0, format!("roulement parti hors d'une croche au tick {}", r.start));
+            t.lose(3.0, format!("roulement parti hors d'une croche au tick {}", r.start));
         } else if !known {
-            t.lose(8.0, format!("roulement inconnu au tick {}", r.start));
+            t.lose(4.0, format!("roulement inconnu au tick {}", r.start));
         }
     }
     let extra = found.len().saturating_sub(plan.most);
-    t.lose(f64::from(small(extra)) * 8.0, format!("{} roulements", found.len()));
+    t.lose(f64::from(small(extra)) * 2.0, format!("{} roulements", found.len()));
     t
 }
 
@@ -170,7 +170,7 @@ pub fn colours(f: &Facts) -> Tally {
                     t.lose(20.0, format!("{id} hors des places connues"));
                 }
                 let covered = covered(f, *key, avoid);
-                t.lose(f64::from(small(covered)) * 12.0, format!("{id} sur une autre piste"));
+                t.lose(f64::from(small(covered)) * 4.0, format!("{id} sur une autre piste"));
             }
         }
     }

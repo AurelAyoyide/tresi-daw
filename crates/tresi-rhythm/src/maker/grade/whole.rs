@@ -6,7 +6,7 @@ use crate::critic;
 use crate::maker::form::{Form, misfit};
 use crate::maker::grade::Tally;
 use crate::maker::grade::facts::Facts;
-use crate::maker::pattern::{CELL, STEP, distance};
+use crate::maker::pattern::{CELL, Pattern, STEP, distance};
 use crate::maker::play::level;
 use crate::maker::sheet::Colour;
 use crate::note::TrackKey::{self, Bass808, Hat, Kick};
@@ -15,6 +15,11 @@ use crate::note::TrackKey::{self, Bass808, Hat, Kick};
 const BAR: u32 = 16 * STEP;
 /// La note d'une forme admise mais jamais tirée, et d'une phrase sans fin : valable, moins bonne.
 const PLAIN: f64 = 20.0;
+
+/// En dessous de ce nombre de coups changés, une réponse ou une fin s'entend à peine.
+const AUDIBLE: usize = 2;
+/// Ce que coûte un changement à peine audible.
+const FAINT: f64 = 8.0;
 
 /// Les instruments : tous de la fiche, et les indispensables présents.
 pub fn instruments(f: &Facts) -> Tally {
@@ -50,7 +55,7 @@ pub fn tempo(f: &Facts) -> Tally {
 
 /// La grille et le swing : chaque coup est sur une place droite une fois le swing enlevé.
 pub fn swing(f: &Facts) -> Tally {
-    let hits = || f.cells.iter().flat_map(|c| c.tracks()).flat_map(|(_, h)| h);
+    let hits = || f.cells.iter().flat_map(Pattern::tracks).flat_map(|(_, h)| h);
     let off = hits().filter(|h| h.at % 15 != 0 && h.at % 20 != 0).count();
     let mut t = Tally::default();
     t.lose(
@@ -116,12 +121,16 @@ fn flat(f: &Facts) -> Option<TrackKey> {
 pub fn forms(f: &Facts) -> Tally {
     let away = |(form, weight): &(Form, f64)| {
         let plain = if *weight > 0.0 { 0.0 } else { PLAIN };
-        (5.0 * f64::from(small(misfit(form, &f.story))) + plain, form.name)
+        (1.7 * f64::from(small(misfit(form, &f.story))) + plain, form.name)
     };
     let best = f.sheet.forms.value.iter().map(away).min_by(|a, b| a.0.total_cmp(&b.0));
     let mut t = Tally::default();
     if let Some((lost, name)) = best {
         t.lose(lost, format!("s'écarte de {name}"));
+        let answer = (1..4).map(|c| distance(&f.story[c], &f.story[0], 0..CELL)).max();
+        if lost == 0.0 && answer.is_some_and(|d| d < AUDIBLE) {
+            t.lose(FAINT, "la réponse ne change qu'un coup");
+        }
     }
     t
 }
@@ -131,6 +140,8 @@ pub fn endings(f: &Facts) -> Tally {
     let mut t = Tally::default();
     if (0..3).any(|c| distance(&f.story[3], &f.story[c], BAR..CELL) == 0) {
         t.lose(PLAIN, "la dernière mesure en copie une autre");
+    } else if (0..3).any(|c| distance(&f.story[3], &f.story[c], BAR..CELL) < AUDIBLE) {
+        t.lose(FAINT, "la fin de phrase ne change qu'un coup");
     }
     t
 }
@@ -138,7 +149,11 @@ pub fn endings(f: &Facts) -> Tally {
 /// Les erreurs connues et les règles du style.
 pub fn rules(f: &Facts) -> Tally {
     let mut t = Tally::default();
-    for issue in critic::issues(f.rhythm) {
+    // Les roulements ont déjà leur dimension.
+    for issue in critic::issues(f.rhythm)
+        .into_iter()
+        .filter(|i| !i.contains("roulement"))
+    {
         t.lose(
             if issue.starts_with("les quatre cellules") {
                 PLAIN
