@@ -9,8 +9,8 @@ Statut : **plan validé par l'utilisateur le 2026-12-23 ; rythme porté** (voir 
   (`tresi-daw`). Le seul pont est `tools/rust-golden/` dans le projet web Tresi (`melodymind`) : il écrit ces données
   ici, refuse d'écrire si le JavaScript a changé depuis le gel (sauf `--refreeze`, décision humaine), et le `npm test`
   du projet web vérifie le gel à chaque passage.
-- **Propreté, vérifiée par un test.** Le crate `tresi-guard` fait échouer `cargo test` si une fonction dépasse 40 lignes
-  ou un fichier 250 lignes, dans tout le workspace (sources et tests). Le plus long fichier fait 206 lignes.
+- **Propreté, vérifiée par des tests.** Le crate `tresi-guard` refuse une copie ou une fonction inutilisée de plus, une fonction de plus de 40 lignes
+  et un fichier de plus de 250 lignes, dans tout le workspace (les tailles valent aussi pour les tests).
   Les conversions entre nombres ne vivent que dans `tresi_core::convert` (fonctions nommées et vérifiées) ;
   clippy refuse toute conversion `as` ailleurs. 11 tests de règles musicales disent quelle règle est cassée.
 
@@ -66,7 +66,7 @@ tresi-daw/                (ce dépôt ; à l'origine melodymind/rust/)
                           harmonique, orchestration, grammaire de l'harmonie, du contrepoint, de la basse chiffrée, de
                           Schenker et du morceau, les écoles sourcées (makams turcs en 53 commas, quarts de ton
                           arabes et écarts régionaux, 22 shrutis, règles des ragas) ; sans hasard
-    tresi-guard/          règles de taille du code, vérifiées par cargo test
+    tresi-guard/          tailles, copies et fonctions inutilisées, vérifiées par cargo test
   docs/ARCHITECTURE.md    ce plan
   fixtures/
     golden-rhythm.jsonl   sorties de référence (données seules, voir section 6)
@@ -80,7 +80,7 @@ melodymind/tools/rust-golden/   dans le projet web : le seul pont avec le JavaSc
 Dépendances entre crates : `tresi-rhythm` dépend de `tresi-core` ; `tresi-style` dépend de
 `tresi-rhythm`, qui lui donne les tempos et le ressenti de chaque style, écrits nulle part ailleurs ; `tresi-guard` ne dépend de
 rien du moteur et rien ne dépend de lui. `tresi-core` n'a aucune dépendance externe. Dépendances externes : `serde_json` et `sha2` pour les tests seulement
-(lecture des références), `syn` et `proc-macro2` dans `tresi-guard` seulement ; `eframe` (fenêtre), `cpal` (son),
+(lecture des références), `syn`, `quote` et `proc-macro2` dans `tresi-guard` seulement ; `eframe` (fenêtre), `cpal` (son),
 `hound` (WAV), `lewton` (Ogg Vorbis, et son `ogg`) et `midly` (MIDI) dans `tresi-lecteur` seulement, sous licences
 MIT ou Apache-2.0 (BSD-3-Clause pour `ogg`) ; rien du moteur n'en dépend. Pas de `thiserror` : les erreurs sont des
 `enum` écrites à la main, `Display` en français, comme les messages du JS.

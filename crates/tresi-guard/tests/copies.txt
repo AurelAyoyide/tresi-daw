@@ -1,0 +1,26 @@
+# Les fonctions recopiées mot pour mot avant la règle 5 (tests/survey.rs). Cette liste ne peut que raccourcir.
+tresi-lecteur/src/pitch.rs real
+tresi-lecteur/src/render.rs real
+tresi-rhythm/src/styles/trap/v1/kick.rs cells
+tresi-rhythm/src/styles/trap/v2/kick.rs cells
+tresi-rhythm/src/world/data/brasil2.rs off
+tresi-rhythm/src/world/data/jersey2.rs off
+tresi-rhythm/src/world/data/memphis.rs hats
+tresi-rhythm/src/world/data/memphis2.rs hats
+tresi-rhythm/src/world/data/neptunes_models.rs light
+tresi-rhythm/src/world/data/neptunes_models.rs off
+tresi-rhythm/src/world/data/newwest.rs kick
+tresi-rhythm/src/world/data/newwest.rs off
+tresi-rhythm/src/world/data/phonkus.rs hats
+tresi-rhythm/src/world/data/pluggnb2.rs hats
+tresi-rhythm/src/world/data/ratchet2.rs kick
+tresi-rhythm/src/world/data/rnbwest.rs hats
+tresi-rhythm/src/world/data/swag3_models.rs light
+tresi-rhythm/src/world/data/swag3_models.rs off
+tresi-rhythm/src/world/data/swag_models.rs light
+tresi-rhythm/src/world/data/swag_models.rs off
+tresi-rhythm/src/world/data/ukunder2.rs hats
+tresi-rhythm/src/world/data/westcoast_models.rs light
+tresi-rhythm/src/world/data/westcoast_models.rs off
+tresi-theory/src/grammar/nonchord.rs is_step
+tresi-theory/src/grammar/species.rs is_step

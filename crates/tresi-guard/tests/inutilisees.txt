@@ -1,0 +1,19 @@
+# Les fonctions que seuls des tests appelaient avant la règle 5 (tests/survey.rs). Cette liste ne peut que raccourcir.
+tresi-rhythm/src/code.rs format_code
+tresi-rhythm/src/json.rs rhythm_json
+tresi-rhythm/src/maker/dimension.rs unverified
+tresi-rhythm/src/maker/gate.rs refusals
+tresi-rhythm/src/maturity.rs display_name
+tresi-rhythm/src/maturity.rs is_finished
+tresi-rhythm/src/midi.rs rhythm_midi
+tresi-rhythm/src/names.rs rhythm_file_name
+tresi-rhythm/src/note.rs from_id
+tresi-rhythm/src/world/recipe.rs promises_kick_on_one
+tresi-session/src/drums.rs snares_in
+tresi-session/src/groove/accent.rs is_beat
+tresi-session/src/groove/mod.rs felt_tempo
+tresi-session/src/request.rs as_str
+tresi-session/src/session.rs layers_of
+tresi-session/src/session.rs with_layer
+tresi-style/src/lib.rs from_name
+tresi-style/src/lib.rs members

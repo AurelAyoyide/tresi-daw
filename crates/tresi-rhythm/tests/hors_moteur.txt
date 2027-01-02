@@ -1,4 +1,4 @@
-# Les styles encore joués par les anciens moteurs (tests/maker_barrieres.rs).
+# Les styles encore joués par les anciens moteurs (tests/maker_liste.rs).
 # Cette liste ne peut que raccourcir : un nouveau style s'écrit dans src/maker/data.
 afrobeats
 afrobeatsclassique

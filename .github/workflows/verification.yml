@@ -88,6 +88,29 @@ jobs:
           accord=$(gh pr view "$PR" --repo "$DEPOT" --json labels --jq 'any(.labels[]; .name == "oreille-ok")')
           [ "$accord" = true ] || { echo "::error::$LISTE change : l'utilisateur doit poser l'étiquette oreille-ok"; exit 1; }
 
+      # Ce qui existait avant une règle est dans une liste qui ne peut que raccourcir : une PR n'y ajoute rien. Des tests
+      # vérifient que chaque liste suit le code (`maker_liste.rs`, `tresi-guard/tests/survey.rs`).
+      - name: Listes gelées
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          lignes() { git show "$1:$liste" | sed '/^#/d;/^$/d' | sort -u; }
+          ajouts=0
+          for liste in crates/tresi-rhythm/tests/hors_moteur.txt crates/tresi-guard/tests/{copies,inutilisees}.txt; do
+            if [ -z "$(git ls-tree HEAD^1 "$liste")" ]; then
+              echo "::notice::$liste n'existe pas encore dans main"
+              continue
+            fi
+            lignes HEAD^1 > "$RUNNER_TEMP/avant.txt"
+            lignes HEAD > "$RUNNER_TEMP/apres.txt"
+            comm -13 "$RUNNER_TEMP/avant.txt" "$RUNNER_TEMP/apres.txt" > "$RUNNER_TEMP/ajouts.txt"
+            [ -s "$RUNNER_TEMP/ajouts.txt" ] || continue
+            echo "::error::$liste ne peut que raccourcir, la PR y ajoute :"
+            cat "$RUNNER_TEMP/ajouts.txt"
+            ajouts=1
+          done
+          [ "$ajouts" = 0 ]
+
       - name: Chaîne Rust de rust-toolchain.toml
         run: rustup show active-toolchain || rustup toolchain install
 
@@ -106,17 +129,6 @@ jobs:
 
       - name: Clippy
         run: cargo clippy --workspace --all-targets --locked -- -D warnings
-
-      # Les styles hors du moteur unique : une PR ne peut rien ajouter à la liste de main (`tests/maker_liste.rs`).
-      - name: Liste gelée de main
-        shell: bash
-        run: |
-          git fetch --quiet --depth 1 origin main
-          if git show FETCH_HEAD:crates/tresi-rhythm/tests/hors_moteur.txt > "$RUNNER_TEMP/liste-main.txt"; then
-            echo "TRESI_LISTE_MAIN=$RUNNER_TEMP/liste-main.txt" >> "$GITHUB_ENV"
-          else
-            echo "::notice::main n'a pas encore de liste gelée"
-          fi
 
       - name: Tests
         run: cargo test --workspace --locked

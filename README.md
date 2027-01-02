@@ -55,7 +55,7 @@ même boucle de 8 mesures et le même fichier MIDI, octet par octet.
   trap) : groove, gammes, suites d'accords, disposition des
   accords, ressenti de la mélodie, rôles des couches ; chaque valeur dit si elle est mesurée ou une convention.
 - `tresi-theory` : la théorie musicale (52 gammes, 139 qualités d'accord, conduite des voix), sans hasard.
-- `tresi-guard` : les règles de taille du code, vérifiées par `cargo test` (jamais embarqué).
+- `tresi-guard` : les tailles, les copies et les fonctions inutilisées, vérifiées par `cargo test` (jamais embarqué).
 
 ## Commandes
 
