@@ -61,6 +61,7 @@ pub const SHEETS: &[&Sheet] = &[
     &data::hyphy5::SHEET,
     &data::lofi5::SHEET,
     &data::lofi5::GLIDING,
+    &data::neptunes7::SHEET,
 ];
 
 /// Combien d'essais sont notés avant d'en garder un.
