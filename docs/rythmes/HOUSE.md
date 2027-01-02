@@ -94,3 +94,8 @@ morceaux, sans grille), les percussions, la basse note par note.
 | Basse | 13 / 15 | 12 / 15 | 12 / 15 |
 | Variété | 9 / 10 | 10 / 10 | 9 / 10 |
 | **Total** | **93** | **93** | **92** |
+
+## Version 4 de la house et de la tech house (bêta, 2027-01-02)
+
+`house-4` et `techhouse-4` : les versions 3 avec des congas douces, sur les pas que le kick et le clap laissent libres
+(`INSTRUMENTS.md`). La « percussion » sans nom des versions 2 devient ainsi un instrument précis.

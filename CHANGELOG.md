@@ -16,6 +16,14 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Neuf autres styles validés ont une version avec une forme** (à écouter) : `phonk-4`, `bregafunk-4`, `jerk-4`, `funkcent-4`,
+  `hyphy-4`, `brphonk-5`, `mandelao-4`, `neptunes-6`, `gfunk-3`. Leurs versions validées rejouent toujours leurs boucles.
+- **Des sons retirés à tort reviennent** (à écouter, `docs/rythmes/INSTRUMENTS.md`) : shaker de fond du kompa (`kompa-4`), cloche
+  rare du crunk (`crunk-4`), charleston du gqom (`gqom-4`), petit bois du lo-fi (`lofi-4`), congas de la house, de la tech house
+  et du garage (`house-4`, `techhouse-4`, `ukgarage-4`), rim et shaker de la drum and bass (`dnb-4`), percussion du dancehall
+  McGregor (`dancehallmcgregor-3`).
+- **Un son rare reste rare** : la forme le faisait entrer dans presque toutes les boucles. Corrigé aussi dans `swag-6` et
+  `driftphonk-6`.
 - **Six styles validés ont une version avec une forme** (à écouter) : `memphis-4`, `pluggnb-4`, `swag-5`, `driftphonk-5`,
   `dancehallmcgregor-2`, `coupedecale-2`. Leurs versions validées rejouent toujours leurs boucles.
 - **Chaque son a sa preuve** (`docs/rythmes/INSTRUMENTS.md`) : shaker du kompa, cloche du crunk, charleston du gqom et

@@ -35,3 +35,8 @@ La version 1 n'avait ni clap ni cette figure nette : ses moyennes mélangeaient 
   tempo.
 
 **Validé** à l'écoute par l'utilisateur le 2026-12-31. Reste hors batterie : arrangement et sons.
+
+## Version 4 (bêta, 2027-01-02)
+
+`jerk-4` : les ingrédients des sept modèles, avec une forme (`FORME.md`). La figure de caisse claire garde 0 et 6, puis 4 et 10 ; la
+charleston reste absente de six boucles sur dix. La version 3 reste validée.

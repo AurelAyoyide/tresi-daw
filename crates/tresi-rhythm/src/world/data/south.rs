@@ -51,7 +51,12 @@ pub const CRUNK_META: Meta = Meta {
     id: "crunk",
     label: "crunk",
     tempo: bpm(70, 102, 110),
-    specs: &[&CRUNK, &crunk2::BASE, &crunk3::BASE],
+    specs: &[
+        &CRUNK,
+        &crunk2::BASE,
+        &crunk3::BASE,
+        &crate::world::data::sons4::CRUNK_BASE,
+    ],
     missing: "écoute de l'utilisateur (recette mesurée sur de vrais morceaux) ; arrangement ; sons",
     ..BASE
 };
@@ -83,10 +88,15 @@ pub const HYPHY_META: Meta = Meta {
     label: "West Coast hyphy (Bay Area)",
     family: "rap 2000",
     tempo: bpm(95, 101, 108),
-    specs: &[&HYPHY, &hyphy2::FEDERATION, &hyphy2::FEDERATION],
-    missing: "version 2 : six modèles, un par morceau (The Federation, E-40, Keak da Sneak, The Pack, Mistah F.A.B.), grille lue dans le son",
+    specs: &[
+        &HYPHY,
+        &hyphy2::FEDERATION,
+        &hyphy2::FEDERATION,
+        &crate::world::data::hyphy2::FEDERATION,
+    ],
+    missing: "écoute de la version avec une forme (la version d'avant est validée)",
     doc: "docs/rythmes/RAP-2000.md",
-    validated_on: Some("2027-01-02"),
+    validated_on: None,
     ..BASE
 };
 
@@ -161,7 +171,7 @@ pub const LOFI_META: Meta = Meta {
     id: "lofi",
     label: "lo-fi",
     tempo: bpm(66, 80, 92),
-    specs: &[&LOFI, &lofi2::BASE, &lofi3::BASE],
+    specs: &[&LOFI, &lofi2::BASE, &lofi3::BASE, &crate::world::data::sons4::LOFI_BASE],
     bass_name: "Bass",
     validated_on: None,
     missing: "écoute de l'utilisateur (recette mesurée sur de vrais morceaux) ; arrangement ; sons",
