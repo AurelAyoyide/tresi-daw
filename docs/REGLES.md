@@ -33,8 +33,8 @@ Elles valent pour **tout travail dans ce dépôt** : batterie, mélodie, sons, m
 Le **second lecteur** n'a pas écrit le code. Il lit toute la PR, rouvre les sources citées et cherche ce qui est faux. Il peut
 se tromper ; il ne remplace ni les tests ni l'oreille.
 
-La **règle 13** n'a pas de machine : GitHub ne voit qu'un seul compte, celui de l'utilisateur, et ne peut pas savoir si son oui a été
-donné. Un compte séparé, sans droit de fusion, la tiendra ; l'utilisateur l'a remis à plus tard le 2027-01-02.
+La **règle 13** n'a pas de machine : GitHub ne voit qu'un seul compte, celui de l'utilisateur, et ne sait pas si son oui a été
+donné. Un compte séparé, sans droit de fusion, en tiendra la partie « fusionné » ; remis à plus tard le 2027-01-02.
 
 ## Avant chaque fonction
 
@@ -55,8 +55,8 @@ Une réponse manque : on ne l'écrit pas, ou on demande.
 - **Les anciens codes de boucles peuvent disparaître** : rien n'est en ligne. Ils rejouent jusqu'à la migration de leur style, puis
   partent avec l'ancien code. Une version validée du moteur unique ne change plus.
 - **Un style validé reste celui joué par défaut** jusqu'à ce que l'utilisateur valide sa version migrée.
-- **L'outil d'écoute vide les anciennes boucles du dossier qu'on lui donne** (2027-01-02) : voulu, pour n'y trouver que les
-  boucles du moment.
+- **L'outil d'écoute vide les anciennes boucles du dossier qu'on lui donne** (2027-01-02) : voulu, pour n'y trouver que celles du
+  moment. Une écoute à l'aveugle, elle, n'efface rien.
 
 ## La migration vers le moteur unique
 

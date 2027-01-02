@@ -44,7 +44,8 @@ jobs:
           git fetch --quiet --depth 1 origin "${{ github.sha }}"
           git checkout --quiet --detach FETCH_HEAD
 
-      # `docs/REGLES.md`, règle 4. La plus ancienne PR ouverte passe, brouillon compris ; les suivantes attendent leur tour.
+      # `docs/REGLES.md`, règle 4. La plus ancienne PR ouverte passe, brouillon compris ; les suivantes attendent leur tour. Celles
+      # venues d'un autre dépôt (fork) ne comptent pas : un inconnu ne peut pas bloquer le travail.
       - name: Une seule PR ouverte
         if: github.event_name == 'pull_request'
         shell: bash
@@ -53,8 +54,10 @@ jobs:
           DEPOT: ${{ github.repository }}
           PR: ${{ github.event.pull_request.number }}
         run: |
-          avant=$(gh pr list --repo "$DEPOT" --state open --limit 1000 --json number --jq "[.[].number | select(. < $PR)] | join(\", \")")
+          filtre="[.[] | select(.number < $PR and (.isCrossRepository | not)) | .number] | join(\", \")"
+          avant=$(gh pr list --repo "$DEPOT" --state open --limit 1000 --json number,isCrossRepository --jq "$filtre")
           echo "PR plus anciennes encore ouvertes : ${avant:-aucune}"
+          [ -z "$avant" ] || echo "::error::Terminer d'abord la PR $avant, puis mettre cette branche à jour"
           [ -z "$avant" ]
 
       # `docs/REGLES.md`, règle 8. GitHub vérifie la fusion de la PR dans main : son premier parent est main. Supprimer
