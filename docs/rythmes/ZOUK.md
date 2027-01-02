@@ -170,7 +170,7 @@ morceaux complets les grilles sont brouillées). **Non vérifié** : la basse, l
 | Variété | 10 / 10 |
 | **Total** | **88, retirée** |
 
-## Kompa, version 4 (bêta, 2027-01-02) : le shaker
+## Kompa, version 4 (validée le 2027-01-02) : le shaker
 
 `kompa-4` est `kompa-3` avec son shaker. La version 3 l'avait retiré parce que les quatre tutos n'en montrent pas ;
 l'utilisateur a corrigé : « pour le kompa, il y a le shaker, mais c'est utilisé de manière plus subtile ». Les `tcha-tcha`

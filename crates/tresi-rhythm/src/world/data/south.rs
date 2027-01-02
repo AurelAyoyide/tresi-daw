@@ -57,7 +57,8 @@ pub const CRUNK_META: Meta = Meta {
         &crunk3::BASE,
         &crate::world::data::sons4::CRUNK_BASE,
     ],
-    missing: "écoute de l'utilisateur (recette mesurée sur de vrais morceaux) ; arrangement ; sons",
+    missing: "arrangement ; sons",
+    validated_on: Some("2027-01-02"),
     ..BASE
 };
 
@@ -94,9 +95,9 @@ pub const HYPHY_META: Meta = Meta {
         &hyphy2::FEDERATION,
         &crate::world::data::hyphy2::FEDERATION,
     ],
-    missing: "écoute de la version avec une forme (la version d'avant est validée)",
+    missing: "arrangement ; sons",
     doc: "docs/rythmes/RAP-2000.md",
-    validated_on: None,
+    validated_on: Some("2027-01-02"),
     ..BASE
 };
 
@@ -173,8 +174,8 @@ pub const LOFI_META: Meta = Meta {
     tempo: bpm(66, 80, 92),
     specs: &[&LOFI, &lofi2::BASE, &lofi3::BASE, &crate::world::data::sons4::LOFI_BASE],
     bass_name: "Bass",
-    validated_on: None,
-    missing: "écoute de l'utilisateur (recette mesurée sur de vrais morceaux) ; arrangement ; sons",
+    validated_on: Some("2027-01-02"),
+    missing: "arrangement ; sons",
     ..BASE
 };
 

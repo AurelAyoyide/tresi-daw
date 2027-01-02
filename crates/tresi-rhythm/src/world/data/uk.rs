@@ -65,7 +65,8 @@ pub const GARAGE_META: Meta = Meta {
         &uk3::GARAGE_BASE,
         &crate::world::data::club4::GARAGE_BASE,
     ],
-    missing: "écoute de l'utilisateur (recette mesurée sur de vrais morceaux) ; arrangement ; sons",
+    missing: "arrangement ; sons",
+    validated_on: Some("2027-01-02"),
     ..BASE
 };
 
@@ -167,7 +168,8 @@ pub const DNB_META: Meta = Meta {
     label: "drum and bass",
     tempo: bpm(165, 174, 178),
     specs: &[&DNB, &dnb2::BASE, &uk3::DNB_BASE, &crate::world::data::club4::DNB_BASE],
-    missing: "écoute de l'utilisateur (recette mesurée sur de vrais morceaux) ; arrangement ; sons",
+    missing: "arrangement ; sons",
+    validated_on: Some("2027-01-02"),
     ..BASE
 };
 

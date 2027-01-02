@@ -101,5 +101,5 @@ la règle de ce genre, contraire à la règle « ouverte rare » des genres trap
 
 `driftphonk-5` : la recette de la version 4, sans rien changer à ses ingrédients, avec une forme (`FORME.md`).
 
-`driftphonk-6` est la même, avec une caisse claire qui reste dans trois boucles sur dix, comme dans la version validée
+`driftphonk-6`, validée à l'écoute le 2027-01-02, est la même, avec une caisse claire qui reste dans trois boucles sur dix, comme dans la version validée
 (`INSTRUMENTS.md`).

@@ -84,10 +84,10 @@ pub const MEMPHIS90_META: Meta = Meta {
         &super::memphis2::FROM_SCRATCH,
         &super::memphis4::BASE,
     ],
-    missing: "écoute de la version avec une forme (la version d'avant est validée)",
+    missing: "arrangement ; sons",
     doc: "docs/rythmes/MEMPHIS.md",
     bass_name: "808",
-    validated_on: None,
+    validated_on: Some("2027-01-02"),
 };
 
 #[cfg(test)]

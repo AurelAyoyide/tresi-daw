@@ -94,8 +94,8 @@ pub const FUNK150_META: Meta = Meta {
         &brasil2::GAIOLA,
         &crate::world::data::brasil2::GAIOLA,
     ],
-    missing: "écoute de la version avec une forme (la version d'avant est validée)",
-    validated_on: None,
+    missing: "arrangement ; sons",
+    validated_on: Some("2027-01-02"),
     ..BASE
 };
 
@@ -126,8 +126,8 @@ pub const MANDELAO_META: Meta = Meta {
         &mandelao2::MILTIM,
         &crate::world::data::mandelao2::MILTIM,
     ],
-    missing: "écoute de la version avec une forme (la version d'avant est validée)",
-    validated_on: None,
+    missing: "arrangement ; sons",
+    validated_on: Some("2027-01-02"),
     ..BASE
 };
 
@@ -153,7 +153,7 @@ pub const BREGA_META: Meta = Meta {
     label: "brega funk",
     tempo: bpm(160, 170, 188),
     specs: &[&BREGA, &brega2::TUTO, &brega2::TUTO, &crate::world::data::brega2::TUTO],
-    missing: "écoute de la version avec une forme (la version d'avant est validée)",
-    validated_on: None,
+    missing: "arrangement ; sons",
+    validated_on: Some("2027-01-02"),
     ..BASE
 };

@@ -37,8 +37,8 @@ pub const DRIFT_META: Meta = Meta {
         &drift4::BASE,
         &drift4::BASE,
     ],
-    missing: "écoute de la version avec une forme (la version d'avant est validée)",
-    validated_on: None,
+    missing: "arrangement ; sons",
+    validated_on: Some("2027-01-02"),
     doc: "docs/rythmes/DRIFT-PHONK.md",
     ..BASE
 };

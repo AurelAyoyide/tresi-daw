@@ -281,7 +281,7 @@ Les deux vidéos s'accordent sur le kick à chaque temps, contre le kick syncop�
 au kick à chaque temps et garde 6, 10 et 14 en légères variantes ; le rim passe à 0, 3, 6, 8, 11, 14. Le clap, le
 shaker et les congas restent ceux d'Audeobox.
 
-## Coupé-décalé, version 2 (bêta, 2027-01-02)
+## Coupé-décalé, version 2 (validée le 2027-01-02)
 
 `coupedecale-2` : les deux projets lus, séparés en ingrédients, avec une forme (`FORME.md`). Le kick et la clave ne bougent pas ;
 la caisse claire, les congas, le claquement et le shaker se répondent. La basse reste supposée.

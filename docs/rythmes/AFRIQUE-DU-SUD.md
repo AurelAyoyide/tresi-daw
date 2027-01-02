@@ -75,7 +75,7 @@ lisible, et la vidéo n'a pas de transcription. <https://www.youtube.com/watch?v
 
 La plage du gqom passe de 118-130 à 118-134 pour garder le tempo de DJ Lag à l'intérieur ; le défaut reste 124.
 
-## Version 3 du 3-step et du gqom (bêta, 2027-01-02)
+## Version 3 du 3-step et du gqom (2027-01-02 ; `threestep-3` validée à l'écoute)
 
 Sons revus (`INSTRUMENTS.md`) : le gqom perd sa charleston, qu'aucune source ne donne ; son shaker suit la figure du tuto.
 
@@ -142,6 +142,6 @@ quatre temps). **Non vérifié** : le dosage entre ces familles (six morceaux se
 | Variété | 10 / 10 | 10 / 10 |
 | **Total** | **88** | **88** |
 
-## Version 4 du gqom (bêta, 2027-01-02)
+## Version 4 du gqom (validée le 2027-01-02)
 
 `gqom-4` retrouve une charleston douce, dans moins d'une boucle sur deux : trois kits de gqom en ont (`INSTRUMENTS.md`).

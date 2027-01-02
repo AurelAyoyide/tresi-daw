@@ -16,6 +16,9 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Vingt-cinq batteries validées à l'écoute** le 2027-01-02 : les dix recettes en bêta (`kompa-4`, `crunk-4`, `lofi-4`,
+  `threestep-3`, `house-4`, `afrohouse-3`, `techhouse-4`, `gqom-4`, `ukgarage-4`, `dnb-4`) et les quinze styles repris avec une
+  forme. 62 styles du catalogue sont validés.
 - **Le moteur unique** (`crates/tresi-rhythm/src/maker/`, `docs/rythmes/MOTEUR-UNIQUE.md`) : un seul moteur compose dans un ordre
   fixe, d'après une fiche où chaque valeur porte sa preuve. Deux pilotes en bêta, `trap-9` et `memphis-5`, pas encore écoutés ;
   la trap 7 et les autres styles ne changent pas.

@@ -88,7 +88,7 @@ basse.
 | Variété | 10 / 10 | 10 / 10 |
 | **Total** | **92** | **91** |
 
-## Version 4 du UK garage et de la drum and bass (bêta, 2027-01-02)
+## Version 4 du UK garage et de la drum and bass (validée le 2027-01-02)
 
 `ukgarage-4` retrouve des congas (le « et » du 4, qui ramène au 1) ; `dnb-4` retrouve un rim rare et un shaker à peine audible
 entre les coups de la charleston (`INSTRUMENTS.md`).

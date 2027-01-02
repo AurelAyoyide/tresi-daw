@@ -93,7 +93,7 @@ l'un de l'autre (120 / 160, 115 / 153, 105 / 140). Le bon est celui où la grill
   saturée qui font le drift. À reprendre : sources de drift funk nettes, cloche en triolets (`push` [0, 33, 0, −33]),
   808 plus présente.
 
-## Phonk brésilien, version 5 (bêta, 2027-01-02)
+## Phonk brésilien, version 5 (validée le 2027-01-02)
 
 `brphonk-5` : les graves et les cloches des dix modèles, avec une forme (`FORME.md`). Le clap à part reste rare. La version 4
 reste validée.

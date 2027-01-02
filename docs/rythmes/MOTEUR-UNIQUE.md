@@ -61,7 +61,7 @@ note est un garde-fou, pas une preuve de qualité.**
 La trap 9 est plus proche des morceaux mesurés, mais sa fiche vient de ces mêmes morceaux : c'est attendu, et cela ne dit pas
 qu'elle sonne mieux. Elle est un peu moins variée que la trap 7.
 
-| Memphis | memphis 3 (validée) | memphis 4 (bêta) | memphis 5 |
+| Memphis | memphis 3 (validée) | memphis 4 (validée) | memphis 5 |
 | --- | --- | --- | --- |
 | mesures différentes sur 8 | 3,3 | 7,5 | 5,1 |
 | la grosse caisse change de A à B | 0 % | 41 % | 50 % |

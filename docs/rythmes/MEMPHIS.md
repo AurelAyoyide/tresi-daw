@@ -58,7 +58,7 @@ Love » 114 (les MIDI disent 108 à 115). La version 1 (`phonk-1-…`, moyennes 
 « très proche, sinon c'est ça ». La phonk sombre (`phonk-2`) est validée le même jour sur décision de l'utilisateur, sans nouvelle écoute (la
 première « sonnait trap » et il dit ne pas connaître le genre) : à corriger sur les retours des utilisateurs.
 
-## Version 4 (bêta, 2027-01-02)
+## Version 4 (validée le 2027-01-02)
 
 `memphis-4` : les quatre grosses caisses, les charlestons et les deux phrases de cloche déjà lues, avec une forme
 (`FORME.md`). Deux cloches de plus sont écrites d'après ces phrases (une mesure, puis une réponse plus courte). Pas de
@@ -71,7 +71,7 @@ version 3. La grosse caisse répond en B, la charleston ou le kick se coupe en f
 supposée** : aucune batterie Memphis complète n'existe dans les sources. Une version 5 écrite dans `world` prendrait ce numéro :
 un test le refuse.
 
-## Phonk sombre, version 4 (bêta, 2027-01-02)
+## Phonk sombre, version 4 (validée le 2027-01-02)
 
 `phonk-4` : les cinq grosses caisses et les charlestons lues, avec une forme (`FORME.md`). Une ouverte en accent et une cloche
 rare (une boucle sur cinq) s'ajoutent : les sources `$uicideboy$` n'ont pas de cloche, le reste du genre en est plein. La

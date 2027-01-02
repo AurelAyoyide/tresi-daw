@@ -16,10 +16,9 @@ aucune source en main, à apprendre sur des vidéos longues de producteurs.
 Légende de l'état : ✅ validé à l'écoute · 🟡 bêta (fait ou sources en main, pas encore validé à l'écoute) · ⬜ aucune source
 
 Les recettes mélangées des styles déjà validés ont été écoutées et validées (`RECETTES.md`). Le drift phonk et le
-drift funk ont été validés le 2027-01-02 (`DRIFT-PHONK.md`). Quinze styles validés ont une
-nouvelle version avec une forme, pas encore écoutée (`FORME.md`) : `memphis-4`, `pluggnb-4`, `swag-6`, `driftphonk-6`,
-`dancehallmcgregor-3`, `coupedecale-2`, `phonk-4`, `brphonk-5`, `funkcent-4`, `mandelao-4`, `bregafunk-4`, `jerk-4`, `hyphy-4`,
-`neptunes-6`, `gfunk-3`. Leurs versions validées restent jouables.
+drift funk ont été validés le 2027-01-02 (`DRIFT-PHONK.md`). Les dix
+recettes en bêta et quinze styles déjà validés, tous avec une forme (`FORME.md`), ont été écoutés et validés le même jour. Les
+versions d'avant restent jouables.
 
 ## A. Moteurs qui existent déjà
 
@@ -40,7 +39,7 @@ nouvelle version avec une forme, pas encore écoutée (`FORME.md`) : `memphis-4`
 | 11 | Trap mélodique | États-Unis | Billboard (par titre) | 🟡 contrôle |
 | 12 | Trap « jeune » (mist, pxnk0r) | États-Unis | 600+ mélodies, peu de batterie | 🟡 mélodie surtout |
 | 13 | Detroit / Flint | États-Unis | Proof « Flint Type » (2) | 🟡 maigre |
-| 14 | Crunk (années 2000) | Sud des États-Unis | morceaux mesurés et tutos, voir la fiche | 🟡 `crunk-4`, bêta : recette, ma note 88, à écouter |
+| 14 | Crunk (années 2000) | Sud des États-Unis | morceaux mesurés et tutos, voir la fiche | ✅ validé le 2027-01-02 (`crunk-4`) ; ma note 88 |
 | 15 | **2000s swag** (son prodbycircus, Lil Tecca ; avant : la snap de 2007-2011) | États-Unis, TikTok | six tutos YouTube (prodbycircus : 2000s, futuristic, 8-bit, 90s, chinese ; shonci et Mayze), grilles lues dans FL ou dans le son, voir `RAP-2000.md` | ✅ batterie validée le 2026-12-29 (`swag-3`, six modèles d'après les tutos) ; mélodies validées le 2026-12-29 (« pas nulles, mais pas incroyables » : on y reviendra avec le compositeur) |
 | 16 | Trap expérimentale (Utopia) | États-Unis | Travis Scott, piste par piste | 🟡 contrôle |
 | 17 | Dubstep et riddim (half-time 140) | Royaume-Uni, monde | guides écrits, voir la fiche | 🟡 `dubstep`, PAS FINI (fait d'après des guides écrits) |
@@ -76,7 +75,7 @@ mélodie. Pas un style de batterie à part.
 | 30c | **West Coast bounce** : le son de YG sur « Still Brazy » (2016 : « FDT », « Twist My Fingaz ») | Los Angeles | trois tutos YouTube (Busy Works Beats « YG California », Jay Cactus, Servida) et trois tempos mesurés, voir `RAP-2000.md` | ✅ validé le 2026-12-28 (`westbounce-3`, grille lue dans le son des morceaux) |
 | 30d | **West Coast trap (new west)** : le son de PayGotti (« GTA », « Watch It Burn », « Uber Eats », « Stranger », 2024-2026) ; un sample haché sur une batterie clairsemée, sans charleston | Los Angeles | le son de six morceaux de PayGotti et de cinq type beats de 60 à 270 k vues, enregistré puis replié sur 16 et 32 pas ; le tuto `IIInfinite` (6 k), voir `RAP-2000.md` | ✅ validé le 2026-12-29 (`newwest-2`, douze modèles d'après les morceaux ; sur les mesures, sans écoute) |
 | 31 | **West Coast hyphy (Bay Area)** : E-40, Keak da Sneak, Mac Dre, The Federation, 2004-2008 | Californie (baie de San Francisco) | le son de six morceaux (« Hyphy », « Tell Me When to Go », « Super Hyphy », « U and Dat », « Vans », « Super Sic wit It »), enregistré puis replié sur 16 et 32 pas ; aucun tuto de batterie hyphy ne passe 30 k vues, voir `RAP-2000.md` | ✅ validé le 2026-12-29 (`hyphy-2`, six modèles d'après les morceaux ; sur les mesures, sans écoute) |
-| 32 | Lo-fi | monde | morceaux mesurés et tutos, voir la fiche | 🟡 `lofi-4`, bêta : recette, ma note 88, à écouter |
+| 32 | Lo-fi | monde | morceaux mesurés et tutos, voir la fiche | ✅ validé le 2027-01-02 (`lofi-4`) ; ma note 88 |
 | 33 | Jazz rap, new jazz | monde | mayze « newjazz » (accords) | 🟡 accords seulement |
 | 34 | R&B des années 2000 | États-Unis | Fxel « 2000s » (à trancher avec le 27) | 🟡 |
 
@@ -120,15 +119,15 @@ mélodie. Pas un style de batterie à part.
 | 55 | Amapiano | Afrique du Sud | trois vidéos de producteurs (Kooldrink, SC Tuts, « drums like a pro ») | 🟡 amapiano 2, PAS FINI (il faut un son de log drum) |
 | 56 | Private school piano | Afrique du Sud | guides écrits, voir la fiche | 🟡 `privateschool`, PAS FINI (fait d'après des guides écrits) |
 | 57 | Bacardi | Pretoria | guides écrits, voir la fiche | 🟡 `bacardi`, PAS FINI (fait d'après des guides écrits) |
-| 58 | 3-step | Afrique du Sud | morceaux mesurés et tutos, voir la fiche | 🟡 `threestep-3`, bêta : recette, ma note 88, à écouter |
+| 58 | 3-step | Afrique du Sud | morceaux mesurés et tutos, voir la fiche | ✅ validé le 2027-01-02 (`threestep-3`) ; ma note 88 |
 
 ### B4. Four-on-the-floor (house), 118 à 130 BPM
 
 | # | Style | Où | Sources | État |
 | --- | --- | --- | --- | --- |
-| 59 | House, deep house | monde | morceaux mesurés et projet FL Studio, voir la fiche | 🟡 `house-4`, bêta : recette, ma note 93, à écouter ; `deephouse` PAS FINI (guides écrits) |
-| 60 | Afro house | Afrique du Sud, monde | morceaux mesurés et tutos, voir la fiche | 🟡 `afrohouse-3`, bêta : recette, ma note 93, à écouter |
-| 61 | Tech house | monde | morceaux mesurés et tutos, voir la fiche | 🟡 `techhouse-4`, bêta : recette, ma note 92, à écouter |
+| 59 | House, deep house | monde | morceaux mesurés et projet FL Studio, voir la fiche | ✅ validé le 2027-01-02 (`house-4`) ; ma note 93 ; `deephouse` PAS FINI (guides écrits) |
+| 60 | Afro house | Afrique du Sud, monde | morceaux mesurés et tutos, voir la fiche | ✅ validé le 2027-01-02 (`afrohouse-3`) ; ma note 93 |
+| 61 | Tech house | monde | morceaux mesurés et tutos, voir la fiche | ✅ validé le 2027-01-02 (`techhouse-4`) ; ma note 92 |
 | 62 | Techno, techno mélodique | Europe | guides écrits, voir la fiche | 🟡 `techno`, PAS FINI (fait d'après des guides écrits) |
 | 63 | EDM, big room | monde | guides écrits, voir la fiche | 🟡 `bigroom`, PAS FINI (fait d'après des guides écrits) |
 | 64 | Disco, nu disco, French touch | monde | guides écrits, voir la fiche | 🟡 `disco`, PAS FINI (fait d'après des guides écrits) |
@@ -136,7 +135,7 @@ mélodie. Pas un style de batterie à part.
 | 66 | Trance (138) | Europe | guides écrits, voir la fiche | 🟡 `trance`, PAS FINI (fait d'après des guides écrits) |
 | 67 | Hardstyle (150) | Pays-Bas | guides écrits, voir la fiche | 🟡 `hardstyle`, PAS FINI (fait d'après des guides écrits ; peut-être un moteur à part) |
 | 68 | Kwaito (plus lent) | Afrique du Sud | guides écrits, voir la fiche | 🟡 `kwaito`, PAS FINI (fait d'après des guides écrits) |
-| 69 | Gqom (cassé, 120-128) | Durban | morceaux mesurés et tutos, voir la fiche | 🟡 `gqom-4`, bêta : recette, ma note 88, à écouter |
+| 69 | Gqom (cassé, 120-128) | Durban | morceaux mesurés et tutos, voir la fiche | ✅ validé le 2027-01-02 (`gqom-4`) ; ma note 88 |
 | 70 | Guaracha, aleteo | Colombie | guides écrits, voir la fiche | 🟡 `guaracha`, PAS FINI (fait d'après des guides écrits) |
 | 71 | Budots | Philippines | guides écrits, voir la fiche | 🟡 `budots`, PAS FINI (fait d'après des guides écrits) |
 | 72 | Funkot (160-200) | Indonésie | guides écrits, voir la fiche | 🟡 `funkot`, PAS FINI (fait d'après des guides écrits) |
@@ -157,7 +156,7 @@ mélodie. Pas un style de batterie à part.
 
 | # | Style | Où | Sources | État |
 | --- | --- | --- | --- | --- |
-| 80 | UK garage, 2-step | Royaume-Uni | morceaux mesurés et tutos, voir la fiche | 🟡 `ukgarage-4`, bêta : recette, ma note 92, à écouter |
+| 80 | UK garage, 2-step | Royaume-Uni | morceaux mesurés et tutos, voir la fiche | ✅ validé le 2027-01-02 (`ukgarage-4`) ; ma note 92 |
 | 81 | Speed garage, bassline | Royaume-Uni | guides écrits, voir la fiche | 🟡 `speedgarage`, PAS FINI (fait d'après des guides écrits) |
 | 82 | UK funky | Royaume-Uni | guides écrits, voir la fiche | 🟡 `ukfunky`, PAS FINI (fait d'après des guides écrits) |
 
@@ -165,7 +164,7 @@ mélodie. Pas un style de batterie à part.
 
 | # | Style | Où | Sources | État |
 | --- | --- | --- | --- | --- |
-| 83 | Drum & bass | Royaume-Uni | morceaux mesurés et tutos, voir la fiche | 🟡 `dnb-4`, bêta : recette, ma note 91, à écouter |
+| 83 | Drum & bass | Royaume-Uni | morceaux mesurés et tutos, voir la fiche | ✅ validé le 2027-01-02 (`dnb-4`) ; ma note 91 |
 | 84 | Jungle | Royaume-Uni | guides écrits, voir la fiche | 🟡 `jungle`, PAS FINI (fait d'après des guides écrits) |
 | 85 | Breakbeat, big beat (130) | Royaume-Uni | guides écrits, voir la fiche | 🟡 `breakbeat`, PAS FINI (fait d'après des guides écrits) |
 | 86 | Breakcore | monde | guides écrits, voir la fiche | 🟡 `breakcore`, PAS FINI (fait d'après des guides écrits) |
@@ -192,7 +191,7 @@ mélodie. Pas un style de batterie à part.
 
 | # | Style | Où | Sources | État |
 | --- | --- | --- | --- | --- |
-| 95 | Kompa | Haïti | morceaux mesurés et tutos, voir la fiche | 🟡 `kompa-4`, bêta : recette, ma note 88, à écouter |
+| 95 | Kompa | Haïti | morceaux mesurés et tutos, voir la fiche | ✅ validé le 2027-01-02 (`kompa-4`) ; ma note 88 |
 | 96 | Zouk, zouk love | Guadeloupe, Martinique | guides écrits, voir la fiche | 🟡 `zouk`, PAS FINI (fait d'après des guides écrits) |
 | 97 | Kizomba, ghetto zouk | Angola, Portugal | guides écrits, voir la fiche | 🟡 `kizomba`, PAS FINI (fait d'après des guides écrits) |
 | 98 | Kadans | Antilles | guides écrits, voir la fiche | 🟡 `kadans`, PAS FINI (fait d'après des guides écrits) |

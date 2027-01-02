@@ -186,6 +186,6 @@ seulement ; tempo par défaut 100 (plage 88 à 110). L'ancienne fiche (snare du 
 forme (`FORME.md`). Les trous de la charleston sont une variation à moi, pas une lecture. La percussion rare est retirée :
 le projet n'en a pas.
 
-## Génération McGregor, version 3 (bêta, 2027-01-02)
+## Génération McGregor, version 3 (validée le 2027-01-02)
 
 `dancehallmcgregor-3` retrouve sa percussion rare, un ornement dans une boucle sur trois (`INSTRUMENTS.md`).

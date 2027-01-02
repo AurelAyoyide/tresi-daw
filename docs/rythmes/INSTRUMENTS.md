@@ -41,7 +41,7 @@ boucles, jouait dans 75 %. Un son rare n'est donc plus « mobile » (`world/shap
 même défaut pour le triangle du swag (91 % au lieu de 25 %, corrigé dans `swag-6`) et la caisse claire du drift phonk (66 % au
 lieu de 30 %, corrigé dans `driftphonk-6`).
 
-## Les sons des dix styles en bêta
+## Les sons des dix recettes validées le 2027-01-02
 
 | Style | Sons (preuve) | Basse |
 | --- | --- | --- |
