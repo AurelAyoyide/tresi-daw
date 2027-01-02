@@ -33,6 +33,7 @@ pub mod drillfr2;
 pub mod funkcarioca4;
 pub mod funkcent5;
 pub mod gfunk4;
+pub mod gqom5;
 pub mod hoodtrap7;
 mod hoodtrap7_drums;
 pub mod house5;

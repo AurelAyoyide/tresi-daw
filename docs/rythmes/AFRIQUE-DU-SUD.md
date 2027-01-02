@@ -12,6 +12,11 @@ pour l'amapiano : c'est une basse jouée comme une percussion.
 | Gqom | `gqom-2-…` (recette) | 118 à 134 (126) | pas de kick à chaque temps : kick cassé, toms en 3 + 3 + 2 |
 | Kwaito | `kwaito-1-…` | 98 à 116 (108) | une house ralentie |
 
+## Gqom, version 5 : au moteur unique (à écouter)
+
+`gqom-5` : les ingrédients de la version 4, tirés à part comme avant. La voix sort de la piste `perc` et prend son nom. La 4 reste
+validée et jouée par défaut.
+
 ## Sources
 
 - Splice, « What is amapiano music? » (Kooldrink) ; Roland, « Production Hacks: Creating Amapiano Tracks » ;
