@@ -51,7 +51,7 @@ pub const CRUNK_META: Meta = Meta {
     id: "crunk",
     label: "crunk",
     tempo: bpm(70, 102, 110),
-    specs: &[&CRUNK, &crunk2::BASE],
+    specs: &[&CRUNK, &crunk2::BASE, &crunk2::BASE],
     missing: "écoute de l'utilisateur (recette mesurée sur de vrais morceaux) ; arrangement ; sons",
     ..BASE
 };
@@ -161,7 +161,7 @@ pub const LOFI_META: Meta = Meta {
     id: "lofi",
     label: "lo-fi",
     tempo: bpm(66, 80, 92),
-    specs: &[&LOFI, &lofi2::BASE],
+    specs: &[&LOFI, &lofi2::BASE, &lofi2::BASE],
     bass_name: "Bass",
     validated_on: None,
     missing: "écoute de l'utilisateur (recette mesurée sur de vrais morceaux) ; arrangement ; sons",

@@ -11,7 +11,7 @@ use tresi_session::groove::Feel;
 use crate::note::TrackKey::{Bass808, Clap, Conga, Hat, Kick, OpenHat, Rim, Shaker, Snare, Tom};
 use crate::world::data::gqom2;
 use crate::world::data::grid::{FOUR, GHOST, LOUD, MID, OFFBEATS, SHAKER, SOFT, at, plus};
-use crate::world::data::threestep2;
+use crate::world::data::{threestep2, threestep3};
 use crate::world::meta::{Meta, bpm};
 use crate::world::spec::{Bass, Fill, Part, Spec, cell, part, two};
 
@@ -159,7 +159,7 @@ pub const THREESTEP_META: Meta = Meta {
     id: "threestep",
     label: "3-step",
     tempo: bpm(110, 118, 122),
-    specs: &[&THREESTEP, &threestep2::BASE],
+    specs: &[&THREESTEP, &threestep2::BASE, &threestep3::BASE],
     missing: "écoute de l'utilisateur (recette mesurée sur de vrais morceaux) ; arrangement ; sons",
     ..BASE
 };
@@ -186,7 +186,7 @@ pub const GQOM_META: Meta = Meta {
     id: "gqom",
     label: "gqom",
     tempo: bpm(118, 126, 134),
-    specs: &[&GQOM, &gqom2::BASE],
+    specs: &[&GQOM, &gqom2::BASE, &gqom2::BASE],
     bass_name: "Bass",
     validated_on: None,
     missing: "écoute de l'utilisateur (recette mesurée sur de vrais morceaux) ; arrangement ; sons",

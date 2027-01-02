@@ -11,8 +11,8 @@ use crate::styles::common::stream;
 use crate::world::data::brasil2::off;
 use crate::world::data::grid::{LOUD, MID, SOFT};
 use crate::world::data::{
-    afrohouse2, crunk2, dnb2, drift4, driftfunk, gqom2, house2, kompa2, lofi2, techhouse2, threestep2, ukgarage2,
-    ukunder4,
+    afrohouse2, crunk2, dnb2, drift4, driftfunk, gqom2, gqom3, house2, kompa2, kompa3, lofi2, techhouse2, threestep2,
+    threestep3, ukgarage2, ukunder4,
 };
 use crate::world::meta::Meta;
 use crate::world::spec::{Bass, Fill, Part, cell};
@@ -90,6 +90,16 @@ pub const RECIPES: &[(&str, u32, &Recipe)] = &[
     ("ukgarage", 2, &ukgarage2::RECIPE),
     ("dnb", 2, &dnb2::RECIPE),
     ("kompa", 2, &kompa2::RECIPE),
+    ("crunk", 3, &crunk2::RECIPE),
+    ("lofi", 3, &lofi2::RECIPE),
+    ("threestep", 3, &threestep3::RECIPE),
+    ("gqom", 3, &gqom3::RECIPE),
+    ("house", 3, &house2::RECIPE),
+    ("afrohouse", 3, &afrohouse2::RECIPE),
+    ("techhouse", 3, &techhouse2::RECIPE),
+    ("ukgarage", 3, &ukgarage2::RECIPE),
+    ("dnb", 3, &dnb2::RECIPE),
+    ("kompa", 3, &kompa3::RECIPE),
 ];
 
 /// La recette d'une version, s'il y en a une.
@@ -127,26 +137,39 @@ fn draw(rng: &mut Rng, weights: impl Iterator<Item = u8>) -> usize {
 }
 
 impl Recipe {
+    /// La façon tirée pour chaque ingrédient, puis la basse.
+    pub(crate) fn picks(&self, rng: &mut Rng) -> (Vec<usize>, Bass) {
+        let picks = self
+            .ingredients
+            .iter()
+            .map(|choices| draw(rng, choices.iter().map(|c| c.weight)))
+            .collect();
+        let i = draw(rng, self.basses.iter().map(|(w, _)| *w));
+        (picks, self.basses.get(i).map_or(Bass::None, |(_, bass)| *bass))
+    }
+
+    /// Les pistes de batterie, dans l'ordre de l'export, pour les façons `picks` (muettes si aucune ne les joue).
+    pub(crate) fn parts(&self, picks: &[usize]) -> Vec<Part> {
+        let chosen = || {
+            self.ingredients
+                .iter()
+                .zip(picks)
+                .filter_map(|(choices, &i)| choices.get(i))
+                .flat_map(|c| c.parts)
+        };
+        self.tracks
+            .iter()
+            .filter(|&&key| key != TrackKey::Bass808)
+            .map(|&key| chosen().find(|p| p.key == key).map_or_else(|| off(key), |&p| p))
+            .collect()
+    }
+
     /// Les pistes de batterie et la basse d'une boucle, tirées sur sa graine.
     #[must_use]
     pub fn compose(&self, settings: &Settings) -> (Vec<Part>, Bass) {
         let mut rng = stream(settings, 0x57e0);
-        let chosen: Vec<&Part> = self
-            .ingredients
-            .iter()
-            .flat_map(|choices| {
-                let i = draw(&mut rng, choices.iter().map(|c| c.weight));
-                choices.get(i).map_or(&[] as &[Part], |c| c.parts)
-            })
-            .collect();
-        let mut parts: Vec<Part> = self
-            .tracks
-            .iter()
-            .filter(|&&key| key != TrackKey::Bass808)
-            .map(|&key| chosen.iter().find(|p| p.key == key).map_or_else(|| off(key), |&&p| p))
-            .collect();
-        let i = draw(&mut rng, self.basses.iter().map(|(w, _)| *w));
-        let bass = self.basses.get(i).map_or(Bass::None, |(_, bass)| *bass);
+        let (picks, bass) = self.picks(&mut rng);
+        let mut parts = self.parts(&picks);
         let i = draw(&mut rng, self.endings.iter().map(|e| e.weight));
         if let Some(ending) = self.endings.get(i)
             && let Some(part) = parts.iter_mut().find(|p| p.key == ending.key && p.presence > 0)

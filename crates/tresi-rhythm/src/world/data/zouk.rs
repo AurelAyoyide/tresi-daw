@@ -9,7 +9,7 @@ use tresi_session::groove::Feel;
 
 use crate::note::TrackKey::{Bass808, Conga, Cowbell, Hat, Kick, OpenHat, Perc, Rim, Shaker, Snare, Tom};
 use crate::world::data::grid::{BACKBEAT, EIGHTHS, FOUR, GHOST, LOUD, MID, SHAKER, SOFT, TRESILLO, at, plus};
-use crate::world::data::kompa2;
+use crate::world::data::{kompa2, kompa3};
 use crate::world::meta::{Meta, bpm};
 use crate::world::spec::{Bass, Part, Spec, cell, part, two};
 
@@ -71,7 +71,8 @@ const KOMPA: Spec = Spec {
 pub const KOMPA_META: Meta = Meta {
     id: "kompa",
     label: "kompa",
-    specs: &[&KOMPA, &kompa2::BASE],
+    tempo: bpm(76, 84, 120),
+    specs: &[&KOMPA, &kompa2::BASE, &kompa3::BASE],
     missing: "écoute de l'utilisateur (recette mesurée sur de vrais morceaux) ; arrangement ; sons",
     ..BASE
 };

@@ -13,7 +13,7 @@ use crate::world::spec::{Bass, Fill, Spec, cell, two};
 const TRACKS: &[TrackKey] = &[Kick, Clap, Snare, Hat, Shaker, Perc, Tom, Bass808];
 
 /// Le kick : la figure 3 + 3 + 2 de la deuxième moitié, précédée d'un ou deux coups.
-const KICKS: &[Choice] = &[
+pub const KICKS: &[Choice] = &[
     way(
         35,
         &[hard(
@@ -56,24 +56,24 @@ const STABS: &[Choice] = &[
 ];
 
 /// La charleston, dépouillée.
-const HATS: &[Choice] = &[
+pub const HATS: &[Choice] = &[
     way(40, &[]),
     way(35, &[light(Hat, same(at(&[2, 6, 10, 14], 100)))]),
     way(25, &[light(Hat, same(at(&[0, 2, 4, 6, 8, 10, 12, 14], 99)))]),
 ];
 
 /// Le shaker.
-const SHAKERS: &[Choice] = &[way(45, &[]), way(55, &[cell(Shaker, same(SHAKER), SOFT, GHOST)])];
+pub const SHAKERS: &[Choice] = &[way(45, &[]), way(55, &[cell(Shaker, same(SHAKER), SOFT, GHOST)])];
 
 /// Les voix (« hey »), sur la piste des percussions.
-const VOICES: &[Choice] = &[
+pub const VOICES: &[Choice] = &[
     way(35, &[light(Perc, same(at(&[2, 6, 10, 14], 100)))]),
     way(30, &[light(Perc, two(at(&[2, 10, 14], 100), at(&[2, 6, 10], 100)))]),
     way(35, &[]),
 ];
 
 /// Les toms, en fin de phrase.
-const TOMS: &[Choice] = &[
+pub const TOMS: &[Choice] = &[
     way(45, &[]),
     way(35, &[light(Tom, two([0; 16], at(&[8, 9], 90)))]),
     way(20, &[light(Tom, same(at(&[11, 14], 80)))]),
