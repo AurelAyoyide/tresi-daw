@@ -5,7 +5,7 @@ Lente et roulée : la cloche ou le rim tiennent le motif, le kick sur le 1 et le
 
 | Style | Code | Tempo | Ce qui le distingue |
 | --- | --- | --- | --- |
-| Kompa | `kompa-1-…` | 105 à 120 (112) | cloche sur les temps, kick 1 et 3, toms et congas, shaker |
+| Kompa | `kompa-2-…` (recette) | 105 à 120 (112) | cloche sur les temps, kick 1 et 3, toms et congas, shaker |
 | Zouk | `zouk-1-…` | 86 à 108 (96) | rim en tresillo, snare sur le 4, basse 1, « a » du 2, 3 |
 | Kizomba, ghetto zouk | `kizomba-1-…` | 80 à 98 (88) | kick 0, 6, 8 ; rim en 3 + 3 + 2 ; 808 |
 | Kadans | `kadans-1-…` | 108 à 126 (116) | cloche, snare 2 et 4, plus rapide |
@@ -79,3 +79,38 @@ conga sur 3 et 11. <https://www.youtube.com/watch?v=HJKy9BuiGxc>
 
 Les deux tutos s'accordent sur le kick, la charleston et la frappe grave sur 6 et 14. Le rim diffère : 3, 6, 11, 14
 chez Guto Keys, 0, 3, 8, 11 chez Malcom Beatz. La fiche garde le premier.
+
+## Kompa : la recette `kompa-2-…` (bêta, 2027-01-02)
+
+Mesuré dans le son le 2027-01-02 : 40 secondes par morceau à partir de la 60e, six bandes de fréquences, repliées
+sur une grille de 32 pas (un pas = une double croche). Les petits sons se lisent mal dans un morceau complet : ce qui
+n'est confirmé par aucune grille de tuto est dit « non vérifié ».
+
+| Morceau | Tempo mesuré |
+| --- | --- |
+| Carimi « Ayiti (Bang Bang) » `EjhlgdfhfWk` | 96 |
+| T-Vice « An Nou Kite » `y6hnhCU9dpg` | 112 |
+| T-Vice « Che Devan » `6KJZjQdJ-Is` | 112 |
+| Klass « Map Marye » `wrrSzHft6Mo` | 112 |
+| Klass « Pale Pou Tèt Ou » `vwiaayYDc5g` | 112 |
+| Tabou Combo `LU-7ylzsPC4` | 112 |
+| Instrumentale kompa `3z3W-bfAYEs` | 109 |
+| Instrumentale afro kompa `XEXuAaGk5Tc` | 112 |
+| Nu Look « My Feelings » `-5M1gjmZS18` | 117 |
+
+Deux tutos FL Studio lus dans l'image, qui s'accordent : Samy Beatz (`WxkheWeeNmY`) et un projet kompa moderne
+(`-xdOMP6yZUs`) : kick sur chaque temps, rim 0, 3, 6, 8, 11, 14, tom 6 et 14, cloche 0, 3, 10, cinquillo.
+
+**Vérifié** : tempo (112 sur six morceaux sur neuf), kick, rim, tom, cinquillo, cloche (d'après les tutos : dans les
+morceaux complets les grilles sont brouillées). **Non vérifié** : la basse, le shaker, les congas.
+
+| Élément | Kompa |
+| --- | --- |
+| Tempo | 10 / 10 |
+| Kick | 19 / 20 |
+| Clap, caisse | 14 / 15 |
+| Charleston | 13 / 15 |
+| Petits sons | 12 / 15 |
+| Basse | 10 / 15 |
+| Variété | 10 / 10 |
+| **Total** | **88** |
