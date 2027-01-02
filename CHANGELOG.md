@@ -25,6 +25,8 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
   fixe, d'après une fiche où chaque valeur porte sa preuve. Deux pilotes en bêta, `trap-9` et `memphis-5`, pas encore écoutés ;
   la trap 7 et les autres styles ne changent pas.
 - **Une note par dimension** pour chaque boucle, calée sur les boucles validées et sur des boucles abîmées exprès.
+- **La note reçoit Memphis 4**, validée à l'écoute : 180 boucles sur 200 passent, contre 90 avant. Les boucles des pilotes ne
+  changent pas.
 - **Écoute à l'aveugle** (`tresi-ecoute <dossier> 6 aveugle:trap:7:9 <corrigé>`) : deux versions mêlées sur les mêmes graines, sous des
   noms neutres, le corrigé dans un fichier à part.
 - **Des barrières en CI** : un nouveau style passe par le moteur unique, la liste des anciens ne peut que raccourcir, un son sans
