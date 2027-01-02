@@ -15,6 +15,11 @@ kick qui joue le 1 et le 3. Moteur commun, fiches dans `crates/tresi-rhythm/src/
 | Gengetone | `gengetone-1-…` | 95 à 115 (104) | le dancehall de Nairobi, clap sur le 2 et le 4 |
 | Reggae one drop | `reggae-1-…` | 66 à 90 (76) | kick et rim ensemble sur le 3 seulement, charleston en croches swinguées |
 
+## Dancehall classique, versions 2 et 3 : au moteur unique (à écouter)
+
+`dancehallclassique-2` et `dancehallclassique-3` (avec les glissés de basse) : la même batterie que la version 1, avec une histoire sur
+8 mesures. La 1 reste validée et jouée par défaut.
+
 ## Dancehall, versions 3 et 4 : au moteur unique (à écouter)
 
 `dancehall-3` et `dancehall-4` (avec les glissés de basse) : la même batterie que la version 2, avec une histoire sur 8 mesures. La 2

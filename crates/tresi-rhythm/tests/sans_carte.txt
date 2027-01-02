@@ -9,7 +9,6 @@ afroswing
 afrotrap
 bouyon
 coupedecale
-dancehallclassique
 dancehallmcgregor
 dancehallrim
 dancehalltrap
