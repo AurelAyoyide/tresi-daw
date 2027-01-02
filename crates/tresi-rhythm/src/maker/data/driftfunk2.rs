@@ -57,6 +57,7 @@ pub const SHEET: Sheet = Sheet {
         Pitch {
             degrees: &[(0, 75.0), (1, 8.3), (3, 8.3), (-2, 8.3)],
             glide: (0.15, 0.0),
+            hats: &[],
         },
         HEARD,
     ),

@@ -69,13 +69,15 @@ pub struct Low {
     pub longest: u32,
 }
 
-/// Les hauteurs de la basse.
+/// Les hauteurs de la basse, et celles de la charleston.
 #[derive(Clone, Copy, Debug)]
 pub struct Pitch {
     /// Les hauteurs depuis la fondamentale.
     pub degrees: &'static Weights,
     /// Chance d'un glissé à l'énergie 0, et ce que l'énergie y ajoute.
     pub glide: (f64, f64),
+    /// Les hauteurs de la charleston, en demi-tons autour de la sienne ; aucune si elle ne bouge pas.
+    pub hats: &'static Weights,
 }
 
 /// Le contretemps et ses coups d'appel.

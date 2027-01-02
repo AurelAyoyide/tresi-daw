@@ -83,6 +83,7 @@ pub const PITCH: Pitch = Pitch {
         (-2, 1.4),
     ],
     glide: (0.04, 0.16),
+    hats: &[],
 };
 
 pub const BACKBEAT: Backbeat = Backbeat {

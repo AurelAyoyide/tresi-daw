@@ -8,7 +8,7 @@ use tresi_rhythm::maker::data::steps;
 use tresi_rhythm::maker::form::{Echo, Ending, Touch, form};
 use tresi_rhythm::maker::pattern::STEP;
 use tresi_rhythm::maker::proof::known;
-use tresi_rhythm::maker::sheet::{Answer, Chances, Colour, Family, Line, Low, Manner, Rolls, Sheet, Skeleton};
+use tresi_rhythm::maker::sheet::{Answer, Chances, Colour, Family, Line, Low, Manner, Pitch, Rolls, Sheet, Skeleton};
 
 const EIGHTHS: Chances = tresi_rhythm::maker::data::eighths(0);
 
@@ -188,4 +188,27 @@ fn only_a_moving_part_comes_and_goes() {
     };
     assert_eq!(goes(&SHEET), 0);
     assert!(goes(&moving) > 60, "{}", goes(&moving));
+}
+
+/// La charleston change de hauteur si la fiche le dit, d'une octave au plus, et jamais sinon.
+#[test]
+fn hats_move_only_when_the_sheet_says_so() {
+    let moving = Sheet {
+        pitch: known(
+            Pitch {
+                hats: &[(0, 2.0), (3, 1.0), (-2, 1.0)],
+                ..SHEET.pitch.value
+            },
+            TEST,
+        ),
+        ..HATS
+    };
+    let heights = |sheet: &Sheet| -> Vec<i32> {
+        let all = loops(sheet, 50);
+        let notes = all.iter().flat_map(|m| m.rhythm.track(Hat).unwrap_or_default());
+        notes.map(|n| n.midi - 60).collect()
+    };
+    assert!(heights(&HATS).iter().all(|h| *h == 0));
+    let moved = heights(&moving);
+    assert!(moved.iter().any(|h| *h != 0) && moved.iter().all(|h| h.abs() <= 12));
 }

@@ -5,6 +5,7 @@ use tresi_core::convert::{narrow, tick};
 use tresi_core::num::clamp;
 use tresi_core::rng::Rng;
 use tresi_core::time::ONE_SHOT_NOTE;
+use tresi_core::weights::pick;
 
 use crate::maker::pattern::{Hit, Pattern, STEP};
 use crate::maker::sheet::Sheet;
@@ -81,8 +82,35 @@ pub fn tracks(sheet: &Sheet, settings: &Settings, cells: &[Pattern; 4], salt: u3
     (0_u32..)
         .zip(sheet.tracks)
         .map(|(i, &key)| (key, track(sheet, settings, cells, key, salt + 1 + i)))
+        .map(|(key, notes)| (key, tuned(sheet, settings, key, notes)))
         .map(|(key, notes)| (key, place(sheet, key, notes)))
         .collect()
+}
+
+/// La charleston qui change de hauteur : une hauteur pour la boucle, un coup sur quatre retire la sienne, et un roulement glisse
+/// d'un demi-ton par coup, à une octave au plus.
+fn tuned(sheet: &Sheet, settings: &Settings, key: TrackKey, mut notes: Vec<Note>) -> Vec<Note> {
+    let heights = sheet.pitch.value.hats;
+    if key != TrackKey::Hat || heights.is_empty() {
+        return notes;
+    }
+    let mut rng = stream(settings, 0x006e_0000);
+    let base = pick(&mut rng, heights);
+    let slide = pick(&mut rng, &[(0, 1.0), (1, 1.0), (-1, 1.0)]);
+    let mut run = 0;
+    for i in 0..notes.len() {
+        let rolled = i > 0 && notes[i].start_tick - notes[i - 1].start_tick < STEP;
+        run = if rolled { run + 1 } else { 0 };
+        let moved = if rolled {
+            slide * run
+        } else if chance(&mut rng, 0.25) {
+            pick(&mut rng, heights)
+        } else {
+            0
+        };
+        notes[i].midi = ONE_SHOT_NOTE + (base + moved).clamp(-12, 12);
+    }
+    notes
 }
 
 /// Où sonne un coup écrit à ce tick : le swing retarde les croches entre les temps, et les doubles croches de moitié ; puis

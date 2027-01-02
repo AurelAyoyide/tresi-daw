@@ -22,6 +22,7 @@ fn a_swung_bass_keeps_its_glides() {
     let pitch = Pitch {
         degrees: &[(0, 2.0), (3, 1.0), (7, 1.0)],
         glide: (0.5, 0.0),
+        hats: &[],
     };
     let sheet = Sheet {
         swing: known(60, TEST),

@@ -180,6 +180,8 @@ fn bass(sheet: &Sheet) -> Vec<String> {
     let pitch = &sheet.pitch.value;
     let degrees = !pitch.degrees.is_empty() && pitch.degrees.iter().all(|d| (-12..=24).contains(&d.0));
     need(&mut out, degrees, "hauteurs de basse absentes ou impossibles");
+    let hats = pitch.hats.iter().all(|d| (-12..=12).contains(&d.0));
+    need(&mut out, hats, "hauteurs de charleston impossibles");
     out
 }
 
