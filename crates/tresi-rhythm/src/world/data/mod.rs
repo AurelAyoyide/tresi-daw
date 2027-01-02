@@ -42,6 +42,7 @@ pub mod hyphy2;
 pub mod jerk2;
 pub mod jersey2;
 pub mod jersey3;
+pub mod kompa2;
 pub mod latin;
 pub mod lofi2;
 pub mod mandelao2;

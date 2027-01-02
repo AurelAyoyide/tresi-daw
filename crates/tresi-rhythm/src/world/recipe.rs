@@ -11,7 +11,8 @@ use crate::styles::common::stream;
 use crate::world::data::brasil2::off;
 use crate::world::data::grid::{LOUD, MID, SOFT};
 use crate::world::data::{
-    afrohouse2, crunk2, dnb2, drift4, driftfunk, gqom2, house2, lofi2, techhouse2, threestep2, ukgarage2, ukunder4,
+    afrohouse2, crunk2, dnb2, drift4, driftfunk, gqom2, house2, kompa2, lofi2, techhouse2, threestep2, ukgarage2,
+    ukunder4,
 };
 use crate::world::meta::Meta;
 use crate::world::spec::{Bass, Fill, Part, cell};
@@ -88,6 +89,7 @@ pub const RECIPES: &[(&str, u32, &Recipe)] = &[
     ("techhouse", 2, &techhouse2::RECIPE),
     ("ukgarage", 2, &ukgarage2::RECIPE),
     ("dnb", 2, &dnb2::RECIPE),
+    ("kompa", 2, &kompa2::RECIPE),
 ];
 
 /// La recette d'une version, s'il y en a une.
