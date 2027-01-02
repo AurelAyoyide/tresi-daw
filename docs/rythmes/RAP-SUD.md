@@ -86,3 +86,8 @@ Tuto FL Studio lu dans l'image (`0FmzFpHdwrc`) : kick 0 et 8, puis 0, 6, 10 ; ch
 | Basse | 13 / 15 | 12 / 15 |
 | Variété | 10 / 10 | 10 / 10 |
 | **Total** | **88** | **88** |
+
+## Version 4 du crunk et du lo-fi (bêta, 2027-01-02)
+
+`crunk-4` retrouve la cloche de la 808, dans une boucle sur quatre ; `lofi-4` retrouve son petit bois, un ou deux coups décalés.
+Les versions 3 les avaient retirés faute de tuto ; une recherche plus large les confirme (`INSTRUMENTS.md`).

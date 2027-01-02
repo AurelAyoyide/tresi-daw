@@ -73,9 +73,10 @@ pub const NEPTUNES_META: Meta = Meta {
         &crate::world::data::neptunes::NEPTUNES3,
         &crate::world::data::neptunes_models::GRINDIN,
         &crate::world::data::neptunes_models::GRINDIN,
+        &crate::world::data::neptunes6::BASE,
     ],
-    missing: "validée le 2026-12-29 (version 4, sept modèles d'après les morceaux) ; l'utilisateur a laissé trancher, sur la foi des sources ; sons à faire",
-    validated_on: Some("2027-01-02"),
+    missing: "écoute de la version avec une forme (la version d'avant est validée)",
+    validated_on: None,
     ..BASE
 };
 
@@ -107,6 +108,7 @@ pub const SWAG_META: Meta = Meta {
         &crate::world::data::swag_models::CRANK,
         &crate::world::data::swag3_models::CIRCUS,
         &crate::world::data::swag3_models::CIRCUS,
+        &crate::world::data::swag5::BASE,
         &crate::world::data::swag5::BASE,
     ],
     bass_name: "808",
@@ -216,8 +218,12 @@ pub const GFUNK_META: Meta = Meta {
     id: "gfunk",
     tempo: bpm(85, 92, 100),
     label: "G-funk des années 90",
-    missing: "validée à l'écoute le 2026-12-27 (version 2, trois tutos) ; variantes = basse et claviers",
-    specs: &[&GFUNK, &crate::world::data::hiphop2::GFUNK2],
-    validated_on: Some("2026-12-27"),
+    missing: "écoute de la version avec une forme (la version d'avant est validée)",
+    specs: &[
+        &GFUNK,
+        &crate::world::data::hiphop2::GFUNK2,
+        &crate::world::data::hiphop2::GFUNK2,
+    ],
+    validated_on: None,
     ..BASE
 };

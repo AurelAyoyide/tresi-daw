@@ -61,7 +61,12 @@ pub const HOUSE_META: Meta = Meta {
     id: "house",
     label: "house",
     tempo: bpm(118, 121, 130),
-    specs: &[&HOUSE, &house2::BASE, &house3::BASE],
+    specs: &[
+        &HOUSE,
+        &house2::BASE,
+        &house3::BASE,
+        &crate::world::data::club4::HOUSE_BASE,
+    ],
     missing: "écoute de l'utilisateur (recette mesurée sur de vrais morceaux) ; arrangement ; sons",
     ..BASE
 };
@@ -153,7 +158,12 @@ pub const TECH_META: Meta = Meta {
     id: "techhouse",
     label: "tech house",
     tempo: bpm(122, 125, 130),
-    specs: &[&TECH, &techhouse2::BASE, &house3::TECH_BASE],
+    specs: &[
+        &TECH,
+        &techhouse2::BASE,
+        &house3::TECH_BASE,
+        &crate::world::data::club4::TECH_BASE,
+    ],
     missing: "écoute de l'utilisateur (recette mesurée sur de vrais morceaux) ; arrangement ; sons",
     ..BASE
 };

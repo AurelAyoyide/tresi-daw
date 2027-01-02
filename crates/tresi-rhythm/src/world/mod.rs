@@ -15,6 +15,7 @@ pub mod model;
 mod phrase;
 mod play;
 pub mod recipe;
+pub mod recipes;
 pub mod shaped;
 pub mod spec;
 mod table;

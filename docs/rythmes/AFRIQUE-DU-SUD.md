@@ -141,3 +141,7 @@ quatre temps). **Non vérifié** : le dosage entre ces familles (six morceaux se
 | Basse | 12 / 15 | 12 / 15 |
 | Variété | 10 / 10 | 10 / 10 |
 | **Total** | **88** | **88** |
+
+## Version 4 du gqom (bêta, 2027-01-02)
+
+`gqom-4` retrouve une charleston douce, dans moins d'une boucle sur deux : trois kits de gqom en ont (`INSTRUMENTS.md`).

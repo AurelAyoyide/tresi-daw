@@ -10,11 +10,8 @@ use crate::settings::Settings;
 use crate::styles::common::stream;
 use crate::world::data::brasil2::off;
 use crate::world::data::grid::{LOUD, MID, SOFT};
-use crate::world::data::{
-    afrohouse2, coupedecale2, crunk2, crunk3, dnb2, drift4, driftfunk, gqom2, gqom3, house2, house3, kompa2, kompa3,
-    lofi2, lofi3, mcgregor2, memphis4, pluggnb4, swag5, techhouse2, threestep2, threestep3, uk3, ukgarage2, ukunder4,
-};
 use crate::world::meta::Meta;
+pub use crate::world::recipes::RECIPES;
 use crate::world::spec::{Bass, Fill, Part, cell};
 
 /// Une façon de faire un ingrédient : son poids au tirage et les pistes qu'elle joue (aucune : l'ingrédient est
@@ -74,39 +71,6 @@ pub const fn light(key: TrackKey, steps: [u8; 32]) -> Part {
 pub const fn ending(weight: u8, key: TrackKey, fill: Fill) -> Ending {
     Ending { weight, key, fill }
 }
-
-/// Les recettes : (style, version, recette).
-pub const RECIPES: &[(&str, u32, &Recipe)] = &[
-    ("ukunder", 4, &ukunder4::RECIPE),
-    ("driftphonk", 4, &drift4::RECIPE),
-    ("driftfunk", 1, &driftfunk::RECIPE),
-    ("crunk", 2, &crunk2::RECIPE),
-    ("lofi", 2, &lofi2::RECIPE),
-    ("threestep", 2, &threestep2::RECIPE),
-    ("gqom", 2, &gqom2::RECIPE),
-    ("house", 2, &house2::RECIPE),
-    ("afrohouse", 2, &afrohouse2::RECIPE),
-    ("techhouse", 2, &techhouse2::RECIPE),
-    ("ukgarage", 2, &ukgarage2::RECIPE),
-    ("dnb", 2, &dnb2::RECIPE),
-    ("kompa", 2, &kompa2::RECIPE),
-    ("crunk", 3, &crunk3::RECIPE),
-    ("lofi", 3, &lofi3::RECIPE),
-    ("threestep", 3, &threestep3::RECIPE),
-    ("gqom", 3, &gqom3::RECIPE),
-    ("house", 3, &house3::RECIPE),
-    ("afrohouse", 3, &afrohouse2::RECIPE),
-    ("techhouse", 3, &house3::TECH_RECIPE),
-    ("ukgarage", 3, &uk3::GARAGE_RECIPE),
-    ("dnb", 3, &uk3::DNB_RECIPE),
-    ("kompa", 3, &kompa3::RECIPE),
-    ("memphis", 4, &memphis4::RECIPE),
-    ("pluggnb", 4, &pluggnb4::RECIPE),
-    ("swag", 5, &swag5::RECIPE),
-    ("driftphonk", 5, &drift4::RECIPE),
-    ("dancehallmcgregor", 2, &mcgregor2::RECIPE),
-    ("coupedecale", 2, &coupedecale2::RECIPE),
-];
 
 /// La recette d'une version, s'il y en a une.
 #[must_use]

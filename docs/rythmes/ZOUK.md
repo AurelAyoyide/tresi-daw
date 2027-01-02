@@ -5,7 +5,7 @@ Lente et roulée : la cloche ou le rim tiennent le motif, le kick sur le 1 et le
 
 | Style | Code | Tempo | Ce qui le distingue |
 | --- | --- | --- | --- |
-| Kompa | `kompa-3-…` (recette avec une forme) | 76 à 120 (84) | kick sur chaque temps, rim en 3 + 3 + 2, tom grave 6 et 14, congas qui répondent |
+| Kompa | `kompa-4-…` (recette avec une forme) | 76 à 120 (84) | kick sur chaque temps, rim en 3 + 3 + 2, tom grave 6 et 14, congas qui répondent |
 | Zouk | `zouk-1-…` | 86 à 108 (96) | rim en tresillo, snare sur le 4, basse 1, « a » du 2, 3 |
 | Kizomba, ghetto zouk | `kizomba-1-…` | 80 à 98 (88) | kick 0, 6, 8 ; rim en 3 + 3 + 2 ; 808 |
 | Kadans | `kadans-1-…` | 108 à 126 (116) | cloche, snare 2 et 4, plus rapide |
@@ -169,3 +169,10 @@ morceaux complets les grilles sont brouillées). **Non vérifié** : la basse, l
 | Basse | 10 / 15 |
 | Variété | 10 / 10 |
 | **Total** | **88, retirée** |
+
+## Kompa, version 4 (bêta, 2027-01-02) : le shaker
+
+`kompa-4` est `kompa-3` avec son shaker. La version 3 l'avait retiré parce que les quatre tutos n'en montrent pas ;
+l'utilisateur a corrigé : « pour le kompa, il y a le shaker, mais c'est utilisé de manière plus subtile ». Les `tcha-tcha`
+(maracas) sont dans le compas direct depuis ses débuts et les kits de kompa ont des shakers (`INSTRUMENTS.md`). Il joue en
+fond, plus doux que les notes fantômes du « kale », appuyé sur le 1 et le 3, dans quatre boucles sur cinq.
