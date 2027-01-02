@@ -16,6 +16,7 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Ratchet, version 4 (à écouter)** : `ratchet-4`, au moteur unique. La 3 reste celle par défaut.
 - **West Coast trap, version 4 (à écouter)** : `newwest-4`, au moteur unique. La 3 reste celle par défaut.
 - **Neptunes, version 7 (à écouter)** : `neptunes-7`, au moteur unique. La 6 reste celle par défaut.
 - **Lo-fi, versions 5 et 6 (à écouter)** : `lofi-5` et `lofi-6` (avec les glissés de basse), au moteur unique. La 4 reste celle par défaut.
