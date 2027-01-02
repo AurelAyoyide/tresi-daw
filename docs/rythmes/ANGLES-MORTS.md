@@ -47,6 +47,7 @@ Ces dimensions sont déclarées « non vérifiées » dans la fiche, avec la rai
 - `drill-6` : forme sur 8 mesures, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 - `nydrill-3` : forme sur 8 mesures, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 - `sexydrill-3` : forme sur 8 mesures, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
+- `chicagodrill-3` : basse avec la grosse caisse, forme sur 8 mesures, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 
 ## Ce qu'aucun test ne garde
 

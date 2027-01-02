@@ -1,6 +1,7 @@
 //! Les fiches du moteur unique, une par style et par version.
 
 pub mod brphonk6;
+pub mod chicagodrill3;
 pub mod driftfunk2;
 pub mod driftphonk7;
 mod driftphonk7_drums;
