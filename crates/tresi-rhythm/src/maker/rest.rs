@@ -59,15 +59,27 @@ fn grooves_of(sheet: &Sheet) -> impl Iterator<Item = (TrackKey, u8, &'static [(f
     })
 }
 
+/// La manière d'une percussion ; rien si elle se tait.
+fn way(rng: &mut Rng, presence: u8, ways: &[(f64, Chances)]) -> Option<usize> {
+    let weights: Vec<f64> = ways.iter().map(|w| w.0).collect();
+    let way = pick_index(rng, &weights);
+    way.filter(|_| chance(rng, f64::from(presence) / 100.0))
+}
+
 /// La manière de chaque percussion, pour toute la boucle.
 pub fn grooves(rng: &mut Rng, sheet: &Sheet) -> Vec<Option<usize>> {
     grooves_of(sheet)
-        .map(|(_, presence, ways)| {
-            let weights: Vec<f64> = ways.iter().map(|w| w.0).collect();
-            let way = pick_index(rng, &weights);
-            way.filter(|_| chance(rng, f64::from(presence) / 100.0))
-        })
+        .map(|(_, presence, ways)| way(rng, presence, ways))
         .collect()
+}
+
+/// Les percussions mobiles de la fiche tirent une nouvelle manière pour la section qui répond.
+pub fn move_on(rng: &mut Rng, sheet: &Sheet, idea: &mut Idea) {
+    for ((key, presence, ways), chosen) in grooves_of(sheet).zip(&mut idea.grooves) {
+        if sheet.answer.value.moving.contains(&key) {
+            *chosen = way(rng, presence, ways);
+        }
+    }
 }
 
 /// Écrit les percussions d'une cellule, chacune selon sa manière.
@@ -76,6 +88,8 @@ pub fn percussion(rng: &mut Rng, sheet: &Sheet, idea: &Idea, cell: &mut Pattern)
         if let Some(way) = way {
             let steps = draw(rng, sheet, &ways[*way].1, idea.energy);
             cell.set(key, steps.into_iter().map(on).collect());
+        } else if !cell.hits(key).is_empty() {
+            cell.set(key, Vec::new());
         }
     }
     choke(sheet, cell);

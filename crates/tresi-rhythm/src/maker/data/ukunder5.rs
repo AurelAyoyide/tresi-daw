@@ -29,6 +29,7 @@ const ANSWER: Answer = Answer {
     hats: 30,
     motif: 70,
     keeps_first_bar: 40,
+    moving: &[],
 };
 
 const TOUCHES: &[(Touch, f64)] = &[

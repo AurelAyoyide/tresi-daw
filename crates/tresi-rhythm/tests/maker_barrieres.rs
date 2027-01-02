@@ -47,10 +47,11 @@ fn every_sheet_passes_the_gate() {
             .iter()
             .map(|sheet| (sheet, scope.spawn(|| refusals(sheet, &loops(sheet, 1_000)))))
             .collect();
-        for (sheet, found) in all {
-            let found = found.join().expect("fil");
-            assert!(found.is_empty(), "{}-{} : {found:#?}", sheet.id, sheet.version);
-        }
+        let found = all
+            .into_iter()
+            .map(|(sheet, found)| (sheet.id, sheet.version, found.join().expect("fil")));
+        let refused: Vec<_> = found.filter(|f| !f.2.is_empty()).collect();
+        assert!(refused.is_empty(), "{refused:#?}");
     });
 }
 

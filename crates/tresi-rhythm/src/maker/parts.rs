@@ -193,6 +193,8 @@ pub struct Answer {
     pub motif: u8,
     /// Quand la grosse caisse change, chance de garder la première mesure de A.
     pub keeps_first_bar: u8,
+    /// Les pistes qui peuvent changer de manière en B et en C, ou n'entrer que là ; les autres gardent la leur toute la boucle.
+    pub moving: &'static [TrackKey],
 }
 
 /// Les bornes de densité d'une piste, en coups par mesure.

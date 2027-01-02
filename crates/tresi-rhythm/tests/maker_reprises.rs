@@ -164,3 +164,28 @@ fn a_kick_can_turn_without_a_bass() {
     }
     assert!(turned > 20, "{turned}");
 }
+
+/// Une percussion mobile entre ou se tait d'une section à l'autre ; une autre garde sa manière toute la boucle.
+#[test]
+fn only_a_moving_part_comes_and_goes() {
+    let moving = Sheet {
+        answer: known(
+            Answer {
+                moving: &[Conga],
+                ..SHEET.answer.value
+            },
+            TEST,
+        ),
+        ..SHEET
+    };
+    let goes = |sheet: &Sheet| {
+        let all = loops(sheet, 300);
+        let plays = |m: &&tresi_rhythm::maker::Made| {
+            let here = m.cells.iter().filter(|c| !c.hits(Conga).is_empty()).count();
+            (1..4).contains(&here)
+        };
+        all.iter().filter(plays).count()
+    };
+    assert_eq!(goes(&SHEET), 0);
+    assert!(goes(&moving) > 60, "{}", goes(&moving));
+}

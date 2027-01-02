@@ -19,6 +19,7 @@ pub mod proof;
 mod rest;
 pub mod sheet;
 mod story;
+mod turns;
 
 use tresi_session::groove::Swing;
 

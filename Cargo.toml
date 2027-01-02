@@ -34,6 +34,10 @@ module_name_repetitions = "allow"
 [profile.dev]
 debug = false
 
+# Les tests composent des dizaines de milliers de boucles.
+[profile.dev.package.tresi-rhythm]
+opt-level = 1
+
 # La fenêtre d'écoute refait le rendu du son à chaque réglage : son code est optimisé même en mode debug.
 [profile.dev.package.tresi-lecteur]
 opt-level = 2

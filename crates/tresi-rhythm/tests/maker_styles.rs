@@ -5,6 +5,7 @@ mod damage;
 use damage::{BAR, STEP, loop_of};
 use tresi_rhythm::maker::SHEETS;
 use tresi_rhythm::maker::form::Echo;
+use tresi_rhythm::maker::grade::flat;
 use tresi_rhythm::maker::pattern::{CELL, distance};
 use tresi_rhythm::maker::sheet::{Colour, Sheet};
 use tresi_rhythm::maker::{Made, compose};
@@ -12,10 +13,13 @@ use tresi_rhythm::{Rhythm, TrackKey, format_code, parse_code};
 
 const LOOPS: u64 = 400;
 
-fn all(check: impl Fn(&Sheet, &Rhythm)) {
-    for sheet in SHEETS {
-        (0..LOOPS).for_each(|n| check(sheet, &loop_of(sheet.id, sheet.version, n)));
-    }
+/// Chaque fiche dans son fil : il y en aura des dizaines.
+fn all(check: impl Fn(&Sheet, &Rhythm) + Sync) {
+    std::thread::scope(|scope| {
+        for sheet in SHEETS {
+            scope.spawn(|| (0..LOOPS).for_each(|n| check(sheet, &loop_of(sheet.id, sheet.version, n))));
+        }
+    });
 }
 
 /// La boucle, avec sa forme et ses cellules.
@@ -34,7 +38,7 @@ fn made(sheet: &Sheet, r: &Rhythm) -> Made {
 fn the_grid_is_kept() {
     all(|sheet, r| {
         assert_eq!(r.groove.swing().percent(), sheet.swing.value);
-        for n in r.tracks.iter().flat_map(|t| &t.1) {
+        for n in flat(sheet, r).tracks.iter().flat_map(|t| &t.1) {
             assert!(n.start_tick % 60 == 0 || n.start_tick % 80 == 0, "{} : {n:?}", r.seed);
         }
     });
@@ -44,7 +48,8 @@ fn the_grid_is_kept() {
 #[test]
 fn rolls_keep_to_the_beat() {
     all(|sheet, r| {
-        let hats: Vec<u32> = r
+        let straight = flat(sheet, r);
+        let hats: Vec<u32> = straight
             .track(TrackKey::Hat)
             .unwrap_or_default()
             .iter()
@@ -95,12 +100,15 @@ fn a_return_is_touched_lightly() {
     all(|sheet, r| {
         let m = made(sheet, r);
         for (i, place) in m.form.places.iter().enumerate().filter(|p| p.1.echo == Echo::Touched) {
-            let changed = distance(&m.cells[i], &m.cells[0], 0..CELL);
-            assert!(
-                place.section == 0 && (1..=4).contains(&changed),
-                "{} : {changed}",
-                r.seed
-            );
+            let first = |p: &tresi_rhythm::maker::form::Place| p.section == place.section && p.echo == Echo::Same;
+            let first = m
+                .form
+                .places
+                .iter()
+                .position(first)
+                .expect("la section est posée avant sa reprise");
+            let changed = distance(&m.cells[i], &m.cells[first], 0..CELL);
+            assert!(first < i && (1..=4).contains(&changed), "{} : {changed}", r.seed);
         }
     });
 }

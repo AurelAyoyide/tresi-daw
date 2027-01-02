@@ -164,6 +164,7 @@ pub const SHEET: Sheet = Sheet {
             hats: 0,
             motif: 90,
             keeps_first_bar: 50,
+            moving: &[],
         },
         TEST,
     ),

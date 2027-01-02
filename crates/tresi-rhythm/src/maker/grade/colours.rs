@@ -53,7 +53,12 @@ fn groove(f: &Facts, key: TrackKey, ways: &[(f64, Chances)], t: &mut Tally) {
         return;
     }
     let (bar, tail) = (f.sheet.bar(), 2 * f.sheet.bar() - f.sheet.beat());
+    let moves = f.sheet.answer.value.moving.contains(&key);
     for (c, cell) in f.cells.iter().enumerate() {
+        // Une percussion mobile peut se taire dans une section.
+        if moves && cell.hits(key).is_empty() {
+            continue;
+        }
         let skip = |at: u32| c == 3 && at >= tail && fills(f, key);
         let of = |table: &Chances| -> f64 { (0..2).map(|b| faults(cell, key, table, (b, bar), &skip)).sum() };
         let lost = ways.iter().map(|w| of(&w.1)).fold(f64::MAX, f64::min);

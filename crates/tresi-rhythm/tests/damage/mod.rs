@@ -2,7 +2,7 @@
 // Chaque test n'en utilise qu'une partie.
 #![allow(dead_code)]
 
-use tresi_rhythm::{Note, Rhythm, TrackKey, generate, parse_code};
+use tresi_rhythm::{Note, Rhythm, Style, TrackKey, generate, parse_code};
 
 pub const STEP: u32 = 120;
 pub const BAR: u32 = 16 * STEP;
@@ -13,7 +13,12 @@ pub type Damage = fn(&Rhythm, &Rhythm) -> Rhythm;
 /// La boucle `n` d'une écoute : les mêmes graines, énergies et tonalités que `tresi-ecoute`.
 pub fn loop_of(style: &str, version: u32, n: u64) -> Rhythm {
     let energy = [30, 50, 80][usize::try_from(n % 3).unwrap_or(0)];
-    let tempo = if style == "trap" { 140 } else { 144 };
+    let known = Style::from_prefix(style).expect("style connu").tempo();
+    let tempo = if style == "trap" {
+        140
+    } else {
+        144.clamp(known.min, known.max)
+    };
     let code = format!(
         "{style}-{version}-{}-{tempo}-{energy}-{}",
         1_000 + n * 7_919,

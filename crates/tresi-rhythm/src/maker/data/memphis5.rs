@@ -109,6 +109,7 @@ const ANSWER: Answer = Answer {
     hats: 30,
     motif: 15,
     keeps_first_bar: 50,
+    moving: &[],
 };
 
 const TOUCHES: &[(Touch, f64)] = &[(Touch::Less(Hat), 3.0), (Touch::Less(Cowbell), 1.0)];

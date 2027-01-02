@@ -54,19 +54,7 @@ pub fn story(sheet: &Sheet) -> Vec<String> {
     let (touches, endings) = (sheet.touches.value, sheet.endings.value);
     need(&mut out, !touches.is_empty(), "aucune retouche");
     need(&mut out, !endings.is_empty(), "aucune fin de phrase");
-    let retouched = touches.iter().map(|t| match t.0 {
-        Touch::Less(key) => key,
-        Touch::Low => sheet.low_key(),
-        Touch::Call => sheet.backbeat.value.calls_on.unwrap_or(Kick),
-    });
-    let ended = endings.iter().flat_map(|e| match e.0 {
-        Ending::Fill(key, _) => vec![key],
-        Ending::LowRun(_) => vec![sheet.low_key()],
-        Ending::Kick(_) => vec![Kick],
-        Ending::Mute(keys, _) => keys.to_vec(),
-    });
-    let foreign: Vec<TrackKey> = retouched.chain(ended).filter(|k| !sheet.tracks.contains(k)).collect();
-    for key in foreign {
+    for key in foreign(sheet) {
         out.push(format!("{} : l'histoire joue une piste absente", key.id()));
     }
     need(&mut out, inside(sheet), "une fin de phrase sort de la mesure");
@@ -78,6 +66,24 @@ pub fn story(sheet: &Sheet) -> Vec<String> {
         "variété impossible",
     );
     out
+}
+
+/// Les pistes que l'histoire joue, et qui ne sont pas de la fiche.
+fn foreign(sheet: &Sheet) -> Vec<TrackKey> {
+    let retouched = sheet.touches.value.iter().map(|t| match t.0 {
+        Touch::Less(key) => key,
+        Touch::Low => sheet.low_key(),
+        Touch::Call => sheet.backbeat.value.calls_on.unwrap_or(Kick),
+    });
+    let ended = sheet.endings.value.iter().flat_map(|e| match e.0 {
+        Ending::Fill(key, _) => vec![key],
+        Ending::LowRun(_) => vec![sheet.low_key()],
+        Ending::Kick(_) => vec![Kick],
+        Ending::Mute(keys, _) => keys.to_vec(),
+    });
+    let moving = sheet.answer.value.moving.iter().copied();
+    let all = retouched.chain(ended).chain(moving);
+    all.filter(|k| !sheet.tracks.contains(k)).collect()
 }
 
 /// Vrai si chaque fin de phrase joue quelque chose et reste dans la dernière mesure.
