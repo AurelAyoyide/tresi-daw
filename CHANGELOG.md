@@ -16,6 +16,8 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **La basse porte son vrai nom** dans le moteur unique : une 808, une basse ou un log drum sont trois pistes différentes. Les boucles déjà
+  validées ne changent pas.
 - **`ukunder-3` est retirée** : elle recopiait onze morceaux note pour note. Ses codes sont refusés ; `ukunder-4`, la version validée, garde son
   numéro et ses boucles, à l'octet près.
 - **La carte d'identité des genres** (`docs/cartes/`) : sons obligatoires, possibles et interdits, vraie basse, et la source de chacun.

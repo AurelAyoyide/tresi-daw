@@ -138,7 +138,7 @@ fn a_known_mistake_is_refused() {
 fn a_grade_under_the_bar_is_refused() {
     let mut made = loops(&TRAP, 1);
     for (key, notes) in &mut made[0].rhythm.tracks {
-        if *key == TrackKey::Bass808 {
+        if key.is_low() {
             for n in notes.iter_mut() {
                 n.midi += 11;
             }

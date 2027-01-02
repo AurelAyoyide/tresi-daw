@@ -25,7 +25,7 @@ use crate::maker::form::Form;
 use crate::maker::pattern::Pattern;
 use crate::maker::sheet::Sheet;
 use crate::names::same_text;
-use crate::note::{Extras, Rhythm};
+use crate::note::{Extras, Rhythm, TrackKey};
 use crate::settings::Settings;
 use crate::style::Style;
 use crate::styles::common::{groove, rhythm, stream};
@@ -40,6 +40,19 @@ pub const ATTEMPTS: u32 = 8;
 #[must_use]
 pub fn sheet(id: &str, version: u32) -> Option<&'static Sheet> {
     SHEETS.iter().copied().find(|s| s.id == id && s.version == version)
+}
+
+/// Les pistes d'une version, si ce moteur la joue.
+#[must_use]
+pub const fn tracks(id: &str, version: u32) -> Option<&'static [TrackKey]> {
+    let mut i = 0;
+    while i < SHEETS.len() {
+        if same_text(SHEETS[i].id, id) && SHEETS[i].version == version {
+            return Some(SHEETS[i].tracks);
+        }
+        i += 1;
+    }
+    None
 }
 
 /// La plus haute version d'un style jouée ici, `least` s'il n'y en a pas au-dessus ; avec `validated`, seules comptent les

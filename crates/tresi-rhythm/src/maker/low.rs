@@ -7,7 +7,7 @@ use tresi_core::weights::{pick, pick_index};
 
 use crate::maker::pattern::{Hit, Pattern, STEP, on};
 use crate::maker::sheet::{Chances, Sheet};
-use crate::note::TrackKey::{Bass808, Kick};
+use crate::note::TrackKey::Kick;
 use crate::styles::common::{chance, index};
 
 /// Combien de grosses caisses sont tirées avant d'en choisir une.
@@ -105,7 +105,7 @@ pub fn write(rng: &mut Rng, sheet: &Sheet, family: usize, e: f64, cell: &mut Pat
     let drums = kicks(rng, sheet, family, e);
     let line = bass(rng, sheet, &drums, e);
     cell.set(Kick, drums);
-    cell.set(Bass808, line);
+    cell.set(sheet.low_key(), line);
 }
 
 /// Écrit la réponse d'une section B ou C à A : la grosse caisse et sa basse, ou la basse seule. La première mesure de
@@ -136,8 +136,8 @@ pub fn answer(rng: &mut Rng, sheet: &Sheet, from: usize, e: f64, cell: &mut Patt
             first.chain(new.iter().filter(|h| h.at >= BAR)).copied().collect()
         };
         drums = splice(&drums, cell.hits(Kick));
-        line = splice(&line, cell.hits(Bass808));
+        line = splice(&line, cell.hits(sheet.low_key()));
     }
     cell.set(Kick, drums);
-    cell.set(Bass808, line);
+    cell.set(sheet.low_key(), line);
 }

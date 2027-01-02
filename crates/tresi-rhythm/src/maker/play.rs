@@ -19,11 +19,7 @@ const LOOP: u32 = 4 * CELL;
 /// la basse s'appuient sur le 1 ; les autres pistes sur chaque temps.
 pub fn level(key: TrackKey, at: u32) -> usize {
     let step = at / STEP;
-    let beat = if matches!(key, TrackKey::Kick | TrackKey::Bass808) {
-        16
-    } else {
-        4
-    };
+    let beat = if key == TrackKey::Kick || key.is_low() { 16 } else { 4 };
     if step.is_multiple_of(beat) {
         0
     } else {
@@ -45,7 +41,7 @@ fn force(rng: &mut Rng, sheet: &Sheet, key: TrackKey, hit: &Hit) -> u8 {
 /// Une piste de batterie ou de basse, sur toute la boucle.
 fn track(sheet: &Sheet, settings: &Settings, cells: &[Pattern; 4], key: TrackKey, salt: u32) -> Vec<Note> {
     let mut rng = stream(settings, salt);
-    let bass = key == TrackKey::Bass808;
+    let bass = key.is_low();
     let hits: Vec<(u32, Hit)> = (0_u32..)
         .zip(cells)
         .flat_map(|(c, cell)| cell.hits(key).iter().map(move |h| (c * CELL + h.at, *h)))

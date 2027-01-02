@@ -3,7 +3,7 @@
 use tresi_core::rng::Seed;
 use tresi_harmony::plan;
 use tresi_melody::bass::{SAMPLE_TO_PITCH, shared_bass};
-use tresi_rhythm::{Rhythm, TrackKey, generate, parse_code};
+use tresi_rhythm::{Rhythm, generate, parse_code};
 use tresi_session::harmony::Harmony;
 use tresi_session::layer::{Layer, Role};
 use tresi_session::request::{Amount, ChordSource, Request, StartFrom, StyleName};
@@ -52,7 +52,7 @@ fn all() -> Vec<(String, Rhythm, Harmony, Layer)> {
 #[test]
 fn the_bass_keeps_the_rhythm_it_was_validated_with() {
     for (code, rhythm, _, bass) in all() {
-        let hits = rhythm.track(TrackKey::Bass808).unwrap_or_default();
+        let hits = rhythm.low();
         assert_eq!(bass.role(), Role::Bass);
         let timing = |n: &tresi_session::layer::LayerNote| (n.start, n.length, n.velocity);
         let expected: Vec<_> = hits
@@ -84,7 +84,7 @@ fn every_bass_note_is_a_tone_of_the_chord_that_sounds() {
 fn glides_keep_their_origin_within_an_octave() {
     let mut glides = 0;
     for (code, rhythm, _, bass) in all() {
-        let hits = rhythm.track(TrackKey::Bass808).unwrap_or_default();
+        let hits = rhythm.low();
         for (i, (note, hit)) in bass.notes().iter().zip(hits).enumerate() {
             assert_eq!(note.glide_from.is_some(), hit.glide_from.is_some(), "{code} : note {i}");
             if let Some(from) = note.glide_from {
@@ -105,7 +105,7 @@ fn glides_keep_their_origin_within_an_octave() {
 #[test]
 fn the_bass_stays_low_and_close_to_its_figure() {
     for (code, rhythm, _, bass) in all() {
-        let hits = rhythm.track(TrackKey::Bass808).unwrap_or_default();
+        let hits = rhythm.low();
         for (note, hit) in bass.notes().iter().zip(hits) {
             let moved = (i32::from(note.pitch.value()) - SAMPLE_TO_PITCH - hit.midi).abs();
             assert!(moved <= 12, "{code} : la figure bouge de {moved} demi-tons");

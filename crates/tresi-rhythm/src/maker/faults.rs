@@ -4,7 +4,7 @@
 use crate::maker::dimension::Dimension;
 use crate::maker::form::{Echo, Ending, Touch};
 use crate::maker::sheet::{Colour, Proof, Sheet};
-use crate::note::TrackKey::{self, Bass808, Kick};
+use crate::note::TrackKey::{self, Kick};
 
 /// Les fautes d'une fiche, en clair ; aucune si elle peut entrer.
 #[must_use]
@@ -167,12 +167,12 @@ fn story(sheet: &Sheet) -> Vec<String> {
     need(&mut out, !endings.is_empty(), "aucune fin de phrase");
     let retouched = touches.iter().map(|t| match t.0 {
         Touch::Less(key) => key,
-        Touch::Low => Bass808,
+        Touch::Low => sheet.low_key(),
         Touch::Call => sheet.backbeat.value.calls_on.unwrap_or(Kick),
     });
     let ended = endings.iter().flat_map(|e| match e.0 {
         Ending::Fill(key, _) => vec![key],
-        Ending::LowRun(_) => vec![Bass808],
+        Ending::LowRun(_) => vec![sheet.low_key()],
         Ending::Kick(_) => vec![Kick],
         Ending::Mute(keys, _) => keys.to_vec(),
     });

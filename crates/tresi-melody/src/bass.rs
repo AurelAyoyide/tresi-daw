@@ -6,7 +6,7 @@
 //! se cogne plus contre les accords.
 
 use tresi_core::time::STEP_TICKS;
-use tresi_rhythm::{Note, Rhythm, TrackKey};
+use tresi_rhythm::{Note, Rhythm};
 use tresi_session::error::SessionError;
 use tresi_session::groove::Groove;
 use tresi_session::harmony::Harmony;
@@ -26,7 +26,7 @@ pub const SAMPLE_TO_PITCH: i32 = -24;
 pub fn shared_bass(rhythm: &Rhythm, harmony: &Harmony) -> Result<Layer, SessionError> {
     let groove: Groove = rhythm.groove;
     let key = PitchClass::wrap(i32::try_from(rhythm.key).map_err(|_| SessionError::InvalidNote)?);
-    let hits = rhythm.track(TrackKey::Bass808).unwrap_or_default();
+    let hits = rhythm.low();
     let mut notes: Vec<LayerNote> = Vec::with_capacity(hits.len());
     for (index, hit) in hits.iter().enumerate() {
         let chord = chord_at(harmony, hit.start_tick);

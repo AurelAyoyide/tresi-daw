@@ -59,7 +59,7 @@ fn note_track(r: &Rhythm, key: TrackKey, channel: u8) -> Vec<u8> {
     let mut track = TrackWriter::new();
     track.meta_text(0, 0x03, track_name(r.style, key));
     let mut timed = Vec::new();
-    if key == TrackKey::Bass808 {
+    if key.is_low() {
         // Amplitude du pitch bend : 12 demi-tons (RPN 0), puis RPN nul.
         for (cc, value) in [(101, 0), (100, 0), (6, BEND_RANGE), (38, 0), (101, 127), (100, 127)] {
             timed.push(TimedEvent::short(0, 0, 0xb0 | channel, cc, value));

@@ -19,7 +19,7 @@ pub enum TrackKey {
     OpenHat,
     /// Percussion (un shaker pour le boom bap).
     Perc,
-    /// 808 (une basse pour le boom bap, un log drum pour l'amapiano).
+    /// 808 (les styles de `world` y mettent aussi leur basse et leur log drum : `Style::bass_name` dit laquelle).
     Bass808,
     /// Rim (cercle de la caisse claire).
     Rim,
@@ -31,11 +31,15 @@ pub enum TrackKey {
     Tom,
     /// Cloche (cowbell, güira, cloche du kompa).
     Cowbell,
+    /// Basse jouée ou de synthé, qui n'est pas une 808 (moteur unique).
+    Bass,
+    /// Log drum de l'amapiano (moteur unique).
+    LogDrum,
 }
 
 impl TrackKey {
     /// Toutes les pistes.
-    pub const ALL: [Self; 12] = [
+    pub const ALL: [Self; 14] = [
         Self::Kick,
         Self::Clap,
         Self::Snare,
@@ -48,6 +52,8 @@ impl TrackKey {
         Self::Conga,
         Self::Tom,
         Self::Cowbell,
+        Self::Bass,
+        Self::LogDrum,
     ];
 
     /// Clé de la piste dans les codes et les fichiers (`kick`, `openhat`, `bass808`…).
@@ -66,7 +72,15 @@ impl TrackKey {
             Self::Conga => "conga",
             Self::Tom => "tom",
             Self::Cowbell => "cowbell",
+            Self::Bass => "bass",
+            Self::LogDrum => "logdrum",
         }
+    }
+
+    /// Vrai pour une piste grave : 808, basse ou log drum. Une boucle en a une au plus.
+    #[must_use]
+    pub const fn is_low(self) -> bool {
+        matches!(self, Self::Bass808 | Self::Bass | Self::LogDrum)
     }
 
     /// La piste d'une clé.
@@ -160,6 +174,13 @@ impl Rhythm {
             .map(|(_, notes)| notes.as_slice())
     }
 
+    /// Les notes de la piste grave, 808, basse ou log drum ; vide si la boucle n'en a pas.
+    #[must_use]
+    pub fn low(&self) -> &[Note] {
+        let low = self.tracks.iter().find(|(k, _)| k.is_low());
+        low.map_or(&[], |(_, notes)| notes)
+    }
+
     /// Ce que la mélodie entend de la boucle : ses kicks, et ses coups de snare et de clap.
     #[must_use]
     pub fn drums(&self) -> Drums {
@@ -171,5 +192,19 @@ impl Rhythm {
                 .collect()
         };
         Drums::from_ticks(starts(&[TrackKey::Kick]), starts(&[TrackKey::Snare, TrackKey::Clap]))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::TrackKey::{self, Bass, Bass808, LogDrum};
+
+    #[test]
+    fn three_tracks_are_low_and_every_track_has_its_own_id() {
+        let low: Vec<TrackKey> = TrackKey::ALL.into_iter().filter(|k| k.is_low()).collect();
+        assert_eq!(low, [Bass808, Bass, LogDrum]);
+        for key in TrackKey::ALL {
+            assert_eq!(TrackKey::from_id(key.id()), Some(key));
+        }
     }
 }

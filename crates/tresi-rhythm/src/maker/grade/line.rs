@@ -5,14 +5,14 @@ use tresi_core::convert::{narrow, small};
 use crate::maker::grade::Tally;
 use crate::maker::grade::facts::Facts;
 use crate::maker::pattern::STEP;
-use crate::note::TrackKey::{Bass808, Kick};
+use crate::note::TrackKey::Kick;
 
 /// La basse écrite avec le kick : jamais collée à lui sans être dessus, jamais seule là où la fiche ne le permet pas.
 pub fn low(f: &Facts) -> Tally {
     let mut t = Tally::default();
     for (c, cell) in f.cells.iter().enumerate() {
         let (mut close, mut lost) = (0, 0);
-        for h in cell.hits(Bass808).iter().filter(|h| !cell.plays(Kick, h.at)) {
+        for h in cell.hits(f.sheet.low_key()).iter().filter(|h| !cell.plays(Kick, h.at)) {
             if !cell.free(Kick, h.at) {
                 close += 1;
             } else if f.sheet.low.value.alone[narrow::<usize, _>(h.at / STEP)] == 0 {
@@ -36,7 +36,12 @@ pub fn low(f: &Facts) -> Tally {
 /// Les hauteurs : connues, ancrées sur la fondamentale ; une note à la fois ; un glissé à une octave au plus.
 pub fn pitch(f: &Facts) -> Tally {
     let degrees = f.sheet.pitch.value.degrees;
-    let hits: Vec<i32> = f.cells.iter().flat_map(|c| c.hits(Bass808)).map(|h| h.degree).collect();
+    let hits: Vec<i32> = f
+        .cells
+        .iter()
+        .flat_map(|c| c.hits(f.sheet.low_key()))
+        .map(|h| h.degree)
+        .collect();
     let mut t = Tally::default();
     let foreign = hits.iter().filter(|d| !degrees.iter().any(|x| x.0 == **d)).count();
     t.lose(f64::from(small(foreign)) * 8.0, format!("{foreign} hauteurs inconnues"));
@@ -47,7 +52,7 @@ pub fn pitch(f: &Facts) -> Tally {
     if !hits.is_empty() && roots * 5 < hits.len() {
         t.lose(20.0, "la fondamentale est trop rare");
     }
-    let notes = f.notes(Bass808);
+    let notes = f.notes(f.sheet.low_key());
     if notes
         .windows(2)
         .any(|w| w[0].start_tick + w[0].duration_ticks > w[1].start_tick)

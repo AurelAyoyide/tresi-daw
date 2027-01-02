@@ -8,7 +8,7 @@ use crate::maker::form::{Echo, Ending, Form, Touch};
 use crate::maker::pattern::{CELL, Hit, Pattern, STEP, distance, on};
 use crate::maker::sheet::Sheet;
 use crate::maker::{hats, low, rest};
-use crate::note::TrackKey::{self, Bass808, Kick};
+use crate::note::TrackKey::{self, Kick};
 use crate::styles::common::{chance, index};
 
 /// Combien de fois on retire une réponse, une retouche ou une fin qui ne change rien.
@@ -142,13 +142,13 @@ fn more_low(rng: &mut Rng, sheet: &Sheet, cell: &mut Pattern) {
     let weights: Vec<f64> = (0_u32..)
         .zip(&sheet.low.value.alone)
         .map(|(s, &p)| {
-            let free = cell.free(Bass808, s * STEP) && !near_kick(cell, s * STEP);
+            let free = cell.free(sheet.low_key(), s * STEP) && !near_kick(cell, s * STEP);
             if free { f64::from(p) } else { 0.0 }
         })
         .collect();
     if let Some(s) = pick_index(rng, &weights) {
         let note = low::note(rng, sheet, narrow::<u32, _>(s) * STEP);
-        cell.add(Bass808, note);
+        cell.add(sheet.low_key(), note);
     }
 }
 
@@ -201,9 +201,9 @@ fn fill(key: TrackKey, ticks: &[u32], cell: &mut Pattern) {
 fn low_run(rng: &mut Rng, sheet: &Sheet, steps: &[u8], cell: &mut Pattern) {
     for &s in steps {
         let at = SECOND + u32::from(s) * STEP;
-        if cell.free(Bass808, at) && !near_kick(cell, at) {
+        if cell.free(sheet.low_key(), at) && !near_kick(cell, at) {
             let note = low::note(rng, sheet, at);
-            cell.add(Bass808, note);
+            cell.add(sheet.low_key(), note);
         }
     }
 }
@@ -214,11 +214,11 @@ fn turn_kick(rng: &mut Rng, sheet: &Sheet, steps: &[u8], cell: &mut Pattern) {
     let calls = sheet.backbeat.value.calls_on;
     if cell.plays(Kick, at) {
         cell.keep(Kick, |h| h.at != at);
-        cell.keep(Bass808, |h| h.at != at);
+        cell.keep(sheet.low_key(), |h| h.at != at);
     } else if cell.free(Kick, at) && calls.is_none_or(|k| !cell.plays(k, at)) {
         cell.add(Kick, on(at / STEP));
-        cell.keep(Bass808, |h| h.at.abs_diff(at) >= 2 * STEP);
+        cell.keep(sheet.low_key(), |h| h.at.abs_diff(at) >= 2 * STEP);
         let note = low::note(rng, sheet, at);
-        cell.add(Bass808, note);
+        cell.add(sheet.low_key(), note);
     }
 }

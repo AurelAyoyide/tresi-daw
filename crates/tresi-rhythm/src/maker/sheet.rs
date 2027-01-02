@@ -227,3 +227,12 @@ pub struct Sheet {
     /// Les règles propres au style.
     pub rules: Known<&'static [Rule]>,
 }
+
+impl Sheet {
+    /// Sa piste grave : 808, basse ou log drum. Sans piste grave, celle de la 808, que rien n'écrit alors (`faults`).
+    #[must_use]
+    pub fn low_key(&self) -> TrackKey {
+        let low = self.tracks.iter().copied().find(|k| k.is_low());
+        low.unwrap_or(TrackKey::Bass808)
+    }
+}

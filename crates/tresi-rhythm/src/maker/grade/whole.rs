@@ -9,7 +9,7 @@ use crate::maker::grade::facts::Facts;
 use crate::maker::pattern::{CELL, Pattern, STEP, distance};
 use crate::maker::play::level;
 use crate::maker::sheet::Colour;
-use crate::note::TrackKey::{self, Bass808, Hat, Kick};
+use crate::note::TrackKey::{self, Hat, Kick};
 
 /// Ticks d'une mesure.
 const BAR: u32 = 16 * STEP;
@@ -33,7 +33,7 @@ pub fn instruments(f: &Facts) -> Tally {
         Colour::Motif { key, .. } => Some(*key),
         Colour::Spot { .. } => None,
     });
-    for key in [Kick, Bass808, Hat, f.sheet.backbeat.value.key]
+    for key in [Kick, f.sheet.low_key(), Hat, f.sheet.backbeat.value.key]
         .into_iter()
         .chain(motifs)
     {

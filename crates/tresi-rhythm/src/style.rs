@@ -182,6 +182,9 @@ impl Style {
     /// Pistes du style, dans l'ordre de l'export (chacune son canal MIDI).
     #[must_use]
     pub const fn tracks(self, version: u32) -> &'static [TrackKey] {
+        if let Some(tracks) = crate::maker::tracks(self.id(), version) {
+            return tracks;
+        }
         match self {
             Self::UkDrill | Self::BoomBap => FIVE_TRACKS,
             Self::HoodTrap if version == 1 => HOOD_TRACKS,

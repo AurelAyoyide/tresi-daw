@@ -3,7 +3,7 @@
 use crate::midi::{MidiNote, Track};
 use tresi_melody::bass::SAMPLE_TO_PITCH;
 use tresi_melody::play::{bends, legato, range};
-use tresi_rhythm::{Rhythm, Style as RhythmStyle, TrackKey};
+use tresi_rhythm::{Rhythm, Style as RhythmStyle, TrackKey, track_name};
 use tresi_session::groove::Groove;
 use tresi_session::layer::{Layer, Role};
 use tresi_style::play::{Expression, Play};
@@ -25,13 +25,14 @@ const fn drum(key: TrackKey, style: RhythmStyle) -> Option<&'static str> {
         TrackKey::Conga => Some("conga"),
         TrackKey::Tom => Some("tom"),
         TrackKey::Cowbell => Some("cowbell"),
-        TrackKey::Bass808 => None,
+        TrackKey::Bass808 | TrackKey::Bass | TrackKey::LogDrum => None,
     }
 }
 
 /// Le nom de la piste grave : une 808 seulement là où le genre en a une, sinon une basse ou un log drum.
-const fn low(style: RhythmStyle) -> &'static str {
-    match style.bass_name().as_bytes() {
+fn low(rhythm: &Rhythm) -> &'static str {
+    let key = rhythm.tracks.iter().map(|t| t.0).find(|k| k.is_low());
+    match track_name(rhythm.style, key.unwrap_or(TrackKey::Bass808)).as_bytes() {
         b"808" => "808",
         b"Log drum" => "log-drum",
         _ => "basse",
@@ -99,7 +100,7 @@ pub fn all(rhythm: &Rhythm, bass: &Layer, lead: &Layer, layers: &[Layer], play: 
 pub fn bass(rhythm: &Rhythm, layer: &Layer, play: Expression) -> Track {
     let groove = rhythm.groove;
     let (layer, play) = legato_bass(layer, play, groove);
-    layer_track(low(rhythm.style), 1, 38, &layer, -SAMPLE_TO_PITCH, play, groove)
+    layer_track(low(rhythm), 1, 38, &layer, -SAMPLE_TO_PITCH, play, groove)
 }
 
 /// La basse avec ses glissés écrits en notes liées (la note d'où elle glisse passe sous la suivante), et le reste de

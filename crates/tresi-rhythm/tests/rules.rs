@@ -57,7 +57,7 @@ fn drums_play_one_note_and_only_the_bass_glides() {
     for (code, r) in all_loops() {
         for (key, track) in &r.tracks {
             for n in track {
-                if *key == TrackKey::Bass808 {
+                if key.is_low() {
                     if let Some(from) = n.glide_from {
                         assert!(from != n.midi && (from - n.midi).abs() <= 12, "{code} : glissé {n:?}");
                     }
@@ -128,15 +128,15 @@ fn bass_stays_near_the_key() {
     for (code, r) in all_loops() {
         let key = i32::try_from(r.key).unwrap_or_default();
         let root = 60 + if key <= 5 { key } else { key - 12 };
-        for n in notes(&r, TrackKey::Bass808) {
+        for n in r.low() {
             assert!(
                 (root - 12..=root + 24).contains(&n.midi),
                 "{code} : basse {} loin de {root}",
                 n.midi
             );
         }
-        let has_bass = r.style.tracks(r.engine_version).contains(&TrackKey::Bass808);
-        assert_eq!(!notes(&r, TrackKey::Bass808).is_empty(), has_bass, "{code} : la basse");
+        let has_bass = r.style.tracks(r.engine_version).iter().any(|k| k.is_low());
+        assert_eq!(!r.low().is_empty(), has_bass, "{code} : la basse");
     }
 }
 
@@ -200,7 +200,7 @@ fn trap_3_to_5_keep_the_kick_off_the_clap() {
 #[test]
 fn trap_3_to_5_hold_each_808_until_the_next() {
     for (code, r) in loops(Style::Trap, &[3, 4, 5]) {
-        let bass = notes(&r, TrackKey::Bass808);
+        let bass = r.low();
         for w in bass.windows(2) {
             assert!(
                 w[0].start_tick + w[0].duration_ticks <= w[1].start_tick + 1,

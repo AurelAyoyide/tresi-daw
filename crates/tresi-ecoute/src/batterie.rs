@@ -6,7 +6,7 @@ use std::path::{Path, PathBuf};
 
 use tresi_core::time::GLIDE_TICKS;
 use tresi_melody::bass::SAMPLE_TO_PITCH;
-use tresi_rhythm::{Note, Rhythm, RhythmCode, Style, TrackKey, generate, parse_code};
+use tresi_rhythm::{Note, Rhythm, RhythmCode, Style, generate, parse_code};
 use tresi_session::layer::{Layer, LayerNote, Role};
 use tresi_style::play::{Expression, Glide};
 use tresi_theory::pitch::Pitch;
@@ -58,7 +58,7 @@ pub fn risk(style: Style, index: u64, tempo: Option<u32>) -> Result<(u32, Vec<St
 /// La couche de basse à la hauteur que la rythmique lui donne, sans mélodie ni accords ; rien si la boucle n'a pas de
 /// basse.
 fn bass(rhythm: &Rhythm) -> Result<Option<Layer>, String> {
-    let hits = rhythm.track(TrackKey::Bass808).unwrap_or_default();
+    let hits = rhythm.low();
     let notes: Option<Vec<LayerNote>> = hits.iter().map(layer_note).collect();
     let notes = notes.ok_or("une note de basse sort des notes MIDI")?;
     if notes.is_empty() {
@@ -125,7 +125,7 @@ mod tests {
     use crate::midi::MidiNote;
     use crate::tracks;
     use tresi_melody::play::GRACE_TICKS;
-    use tresi_rhythm::{Note, Style, TrackKey};
+    use tresi_rhythm::{Note, Style};
 
     #[test]
     fn every_catalogue_style_writes_its_drums() {
@@ -161,7 +161,7 @@ mod tests {
                     continue;
                 };
                 let track = tracks::bass(&rhythm, &layer, SLIDE);
-                let hits = rhythm.track(TrackKey::Bass808).expect("basse");
+                let hits = rhythm.low();
                 for (i, hit) in hits.iter().enumerate() {
                     let Some(from) = hit
                         .glide_from

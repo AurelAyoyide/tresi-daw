@@ -126,7 +126,7 @@ pub fn issues(r: &Rhythm) -> Vec<String> {
     let mut out: Vec<String> = r
         .tracks
         .iter()
-        .filter(|(key, _)| *key != TrackKey::Bass808 || r.style != Style::BoomBap)
+        .filter(|(key, _)| !key.is_low() || r.style != Style::BoomBap)
         .flat_map(|(key, notes)| track_issues(r, *key, notes))
         .collect();
     if all_cells_alike(r) {

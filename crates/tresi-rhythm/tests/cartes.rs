@@ -9,7 +9,7 @@ use std::path::{Path, PathBuf};
 
 use common::listed;
 use tresi_rhythm::maker::SHEETS;
-use tresi_rhythm::{Style, TrackKey, generate, parse_code};
+use tresi_rhythm::{Style, TrackKey, generate, parse_code, track_name};
 
 /// Les styles validés avant les cartes. Cette liste ne peut que raccourcir.
 const WITHOUT: &str = include_str!("sans_carte.txt");
@@ -105,9 +105,25 @@ fn badly_written(card: &str) -> Vec<String> {
     out
 }
 
-/// Les pistes qui jouent dans chaque boucle de la version par défaut.
+/// La version qu'une carte décrit : la dernière fiche du moteur unique, même pas encore écoutée, sinon celle par défaut.
+fn described(style: Style) -> u32 {
+    let sheets = SHEETS.iter().filter(|s| s.id == style.id());
+    sheets.map(|s| s.version).max().unwrap_or_else(|| style.version())
+}
+
+/// Le nom de la piste grave sur une carte.
+fn low(style: Style) -> &'static str {
+    let key = style.tracks(described(style)).iter().find(|k| k.is_low());
+    match key.map_or("aucune", |k| track_name(style, *k)) {
+        "Bass" => "basse",
+        "Log drum" => "log drum",
+        other => other,
+    }
+}
+
+/// Les pistes qui jouent dans chaque boucle de cette version.
 fn played(style: Style) -> Vec<BTreeSet<&'static str>> {
-    let (id, version, tempo) = (style.id(), style.version(), style.tempo().default);
+    let (id, version, tempo) = (style.id(), described(style), style.tempo().default);
     (1..=LOOPS)
         .map(|i| {
             let code = format!("{id}-{version}-{}-{tempo}-{}-{}", i * 7_919, (i * 13) % 101, i % 12);
@@ -121,11 +137,7 @@ fn played(style: Style) -> Vec<BTreeSet<&'static str>> {
 /// Ce que le moteur joue autrement que la carte ne le dit. Un son est obligatoire s'il joue dans chaque boucle.
 fn contradictions(card: &str, style: Style) -> Vec<String> {
     let mut out = Vec::new();
-    let low = match style.bass_name() {
-        "Bass" => "basse",
-        "Log drum" => "log drum",
-        other => other,
-    };
+    let low = low(style);
     if field(card, "Vraie basse") != Some(low) {
         out.push(format!("vraie basse : le moteur joue « {low} »"));
     }
@@ -134,7 +146,7 @@ fn contradictions(card: &str, style: Style) -> Vec<String> {
         rows.filter_map(|r| track(r[1])).map(TrackKey::id).collect()
     };
     let (must, may, loops) = (with("obligatoire"), with("possible"), played(style));
-    let declared = style.tracks(style.version()).iter().map(|k| k.id());
+    let declared = style.tracks(described(style)).iter().map(|k| k.id());
     let all: BTreeSet<&str> = loops.iter().flatten().copied().chain(declared).collect();
     for key in all.union(&must) {
         let silent = loops.iter().filter(|l| !l.contains(key)).count();
