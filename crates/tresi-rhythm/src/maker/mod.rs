@@ -104,6 +104,7 @@ pub const SHEETS: &[&Sheet] = &[
     &data::techhouse5::SHEET,
     &data::afrohouse4::SHEET,
     &data::afrohouse4::GLIDING,
+    &data::ukgarage5::SHEET,
 ];
 
 /// Combien d'essais sont notés avant d'en garder un.

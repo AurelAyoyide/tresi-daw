@@ -66,6 +66,7 @@ pub mod techhouse5;
 mod tools;
 pub mod trap9;
 mod trap9_drums;
+pub mod ukgarage5;
 pub mod ukunder5;
 mod ukunder5_drums;
 mod usual;

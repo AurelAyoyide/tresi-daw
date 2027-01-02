@@ -16,6 +16,7 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **UK garage, version 5 (à écouter)** : `ukgarage-5`, au moteur unique. La 4 reste celle par défaut.
 - **Afro house, versions 4 et 5 (à écouter)** : `afrohouse-4` et `afrohouse-5` (avec les glissés de basse), au moteur unique. La 3 reste celle par défaut.
 - **Tech house, version 5 (à écouter)** : `techhouse-5`, au moteur unique. La 4 reste celle par défaut.
 - **House, versions 5 et 6 (à écouter)** : `house-5` et `house-6` (avec les glissés de basse), au moteur unique. La 4 reste celle par défaut.

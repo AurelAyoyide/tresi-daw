@@ -7,4 +7,3 @@ jerseyclub
 jerseydrill
 kompa
 threestep
-ukgarage
