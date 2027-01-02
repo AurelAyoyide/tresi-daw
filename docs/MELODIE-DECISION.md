@@ -112,7 +112,7 @@ mesurées sur de vrais beats en MIDI si l'utilisateur en obtient plus tard.
 | `tresi-core` | existe : temps, hasard, MIDI, conversions | rien |
 | `tresi-theory` | gammes, accords, intervalles, conduite des voix ; aucun hasard | `tresi-core` |
 | `tresi-session` | le modèle commun : demande, groove, harmonie, couche, rôle, session | `tresi-core`, `tresi-theory` |
-| `tresi-style` | les fiches de style, une fiche par style dans un seul endroit, vérifiées par des tests | `tresi-session` |
+| `tresi-style` | les fiches de style, une fiche par style dans un seul endroit, vérifiées par des tests | `tresi-core`, `tresi-rhythm`, `tresi-session` |
 | `tresi-harmony` | choisir et placer la suite d'accords, ses couleurs, ses renversements | `tresi-session`, `tresi-style` |
 | `tresi-rhythm` | existe : la batterie ; lira le groove de la session | `tresi-core` |
 | `tresi-melody` | les compositeurs de rôle (un module par rôle) et la basse partagée | `tresi-session`, `tresi-style` |

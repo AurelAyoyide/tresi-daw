@@ -8,7 +8,7 @@ use tresi_session::layer::Role;
 use tresi_theory::chord::ChordKind::{Major, Major7, Minor, Minor7};
 use tresi_theory::scale::ScaleId;
 
-use super::shared::{BASS, COUNTER, UNMEASURED_FEEL, UNMEASURED_PHRASING};
+use super::shared::{BASS, COUNTER, DARK_TURNAROUND, UNMEASURED_FEEL, UNMEASURED_PHRASING};
 use super::steps::{on, role};
 use crate::record::{
     ChordPace, Family, GrooveSpec, Maturity, MelodyFeel, Progression, Provenance, Span, Style, VoicingSpec,
@@ -22,7 +22,7 @@ pub static RAGE: Style = Style {
     label: "Plugg / Rage",
     family: Family::Trap,
     maturity: Maturity::Unfinished,
-    // Tempos de la rythmique rage 1 (pas finie) ; pas de swing.
+    // Pas de swing.
     groove: GrooveSpec {
         rhythm: Rhythm::Rage,
         swing: Span { min: 50, max: 50 },
@@ -38,9 +38,8 @@ pub static RAGE: Style = Style {
         },
         Progression {
             name: "minor_lift",
-            scale: ScaleId::Minor,
-            chords: &[on(0, Minor), on(5, Major), on(2, Major), on(6, Major)],
             weight: 3,
+            ..DARK_TURNAROUND
         },
         Progression {
             name: "climb",

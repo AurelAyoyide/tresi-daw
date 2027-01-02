@@ -4,11 +4,11 @@
 
 use tresi_rhythm::Style as Rhythm;
 use tresi_session::layer::Role;
-use tresi_theory::chord::ChordKind::{Dominant7, Major, Minor};
+use tresi_theory::chord::ChordKind::{Major, Minor};
 use tresi_theory::scale::ScaleId;
 
-use super::shared::DARK_TURNAROUND;
-use super::steps::{borrowed, on, role};
+use super::shared::{DARK_TURNAROUND, MINOR_CADENCE};
+use super::steps::{on, role};
 use crate::record::PhraseForm::{Aaaa, Aabc, AbAbVaried, Abab, Abac, Abcb, Abcd};
 use crate::record::{
     ChordPace, Family, GrooveSpec, Maturity, MelodyFeel, Phrasing, Progression, Provenance, Pulse, Span, Style, Touch,
@@ -23,7 +23,7 @@ pub static UK_DRILL: Style = Style {
     label: "UK drill",
     family: Family::Drill,
     maturity: Maturity::Unfinished,
-    // Tempos de la rythmique drill 2 (validée à l'écoute) ; pas de swing.
+    // Pas de swing.
     groove: GrooveSpec {
         rhythm: Rhythm::UkDrill,
         swing: Span { min: 50, max: 50 },
@@ -53,9 +53,7 @@ pub static UK_DRILL: Style = Style {
         },
         Progression {
             name: "dark_minor_cadence",
-            scale: ScaleId::Minor,
-            chords: &[on(0, Minor), on(6, Major), on(5, Major), borrowed(4, Dominant7)],
-            weight: 1,
+            ..MINOR_CADENCE
         },
     ],
     // « Cold minor shells » du moteur 47 : 2 ou 3 voix, rarement enrichies, souvent à deux notes.

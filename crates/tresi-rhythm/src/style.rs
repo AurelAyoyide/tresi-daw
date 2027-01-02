@@ -154,7 +154,7 @@ impl Style {
         match self {
             Self::UkDrill => bpm(130, 140, 155),
             Self::BoomBap => bpm(80, 90, 100),
-            Self::Trap => bpm(130, 140, 160),
+            Self::Trap => crate::maker::data::trap9::SHEET.tempo.value,
             // Les 10 grooves complets de JayStacks sont à 171 BPM, les 6 boucles audio de JSewell de 158 à 167.
             Self::HoodTrap => bpm(140, 165, 180),
             Self::Rage => bpm(130, 145, 170),

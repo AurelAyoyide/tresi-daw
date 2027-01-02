@@ -9,9 +9,7 @@ use super::shared::{
     ARP, BASS, CHORDS, COUNTER, DARK_TURNAROUND, DOUBLE, LEAD, LYDIAN_LIFT, MINOR_CADENCE, PAD, TRAP_VOICING,
     UNMEASURED_FEEL, UNMEASURED_PHRASING,
 };
-use crate::record::{ChordPace, Family, GrooveSpec, Maturity, Provenance, Span, Style, VoicingSpec};
-
-use Provenance::Convention;
+use crate::record::{ChordPace, Family, GrooveSpec, Maturity, Span, Style};
 
 /// La fiche de la super trap.
 pub static SUPER_TRAP: Style = Style {
@@ -19,7 +17,7 @@ pub static SUPER_TRAP: Style = Style {
     label: "Super trap",
     family: Family::Trap,
     maturity: Maturity::Unfinished,
-    // Tempos de la rythmique super trap 1 (pas encore écoutée) ; pas de swing.
+    // Pas de swing.
     groove: GrooveSpec {
         rhythm: Rhythm::SuperTrap,
         swing: Span { min: 50, max: 50 },
@@ -35,10 +33,7 @@ pub static SUPER_TRAP: Style = Style {
     progressions: &[DARK_TURNAROUND, MINOR_CADENCE, LYDIAN_LIFT],
     // Un accord par mesure de mélodie : convention du moteur 47, pas encore mesurée pour ce style.
     chord_pace: &[(ChordPace::MelodyBar, 1)],
-    voicing: VoicingSpec {
-        provenance: Convention,
-        ..TRAP_VOICING
-    },
+    voicing: TRAP_VOICING,
     melody: UNMEASURED_FEEL,
     // Moteur 47, famille « double croche » : formes de boucle et pulsation de la mélodie (convention, à l'écoute).
     phrasing: UNMEASURED_PHRASING,

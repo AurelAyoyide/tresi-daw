@@ -12,6 +12,7 @@ use super::shared::{
 use crate::record::PhraseForm::{Aaaa, AabaClose, Aabb, Aabc, AbAbVaried, Abab, Abac, Abcb, Abcd};
 use crate::record::{
     ChordPace, Family, GrooveSpec, Maturity, MelodyFeel, Phrasing, Provenance, Pulse, RoleSpec, Span, Style, Touch,
+    VoicingSpec,
 };
 
 use Provenance::Measured;
@@ -22,7 +23,7 @@ pub static TRAP: Style = Style {
     label: "Trap",
     family: Family::Trap,
     maturity: Maturity::Unfinished,
-    // Tempos de la rythmique trap 4 (validée à l'écoute) ; pas de swing.
+    // Pas de swing.
     groove: GrooveSpec {
         rhythm: Rhythm::Trap,
         swing: Span { min: 50, max: 50 },
@@ -48,7 +49,10 @@ pub static TRAP: Style = Style {
         (ChordPace::MelodyBar, 24),
         (ChordPace::Held, 10),
     ],
-    voicing: TRAP_VOICING,
+    voicing: VoicingSpec {
+        provenance: Measured,
+        ..TRAP_VOICING
+    },
     // PAS FINI. Mesuré le 2026-12-26 sur les 34 leads à une note des morceaux de trap titrés du kit Billboard
     // (`docs/mesures/LEADS.md`) : 1,76 attaque par seconde, 0,24 s de durée médiane, 50 % de croches ou moins, aucune
     // note de deux temps. Le moteur 41 suivait les 100 mélodies de JRHITMAKER (1,24 attaque, 0,3 s, 40 %, 6 %), qui

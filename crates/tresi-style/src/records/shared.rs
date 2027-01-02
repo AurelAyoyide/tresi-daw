@@ -7,7 +7,7 @@ use tresi_theory::scale::ScaleId;
 
 use super::steps::{borrowed, on, role};
 use crate::record::PhraseForm::{AaabClose, AabaClose, Aabc, AbAbClose, Abac};
-use crate::record::Provenance::{Convention, Measured};
+use crate::record::Provenance::Convention;
 use crate::record::{MelodyFeel, Phrasing, Progression, Pulse, RoleSpec, Span, Touch, VoicingSpec};
 
 /// i, VI, III, VII.
@@ -34,7 +34,7 @@ pub const LYDIAN_LIFT: Progression = Progression {
     weight: 1,
 };
 
-/// La disposition des accords mesurée pour la trap (moteur 44, voir `trap.rs`).
+/// La disposition des accords mesurée pour la trap (moteur 44, voir `trap.rs`), en convention pour ses cousines.
 pub const TRAP_VOICING: VoicingSpec = VoicingSpec {
     voices: Span { min: 3, max: 5 },
     extension_chance: 0.62,
@@ -43,7 +43,7 @@ pub const TRAP_VOICING: VoicingSpec = VoicingSpec {
     center: 57,
     max_spread: 28,
     held: true,
-    provenance: Measured,
+    provenance: Convention,
 };
 
 /// Le ressenti d'une cousine de la trap dont la mélodie n'est pas mesurée : celui de la trap au moteur 41 (145 BPM).

@@ -12,9 +12,7 @@ use super::shared::{
 };
 use super::steps::{on, role};
 use crate::record::PhraseForm::{AaabClose, AabaClose, AbAbClose, Abac};
-use crate::record::{
-    ChordPace, Family, GrooveSpec, Maturity, Phrasing, Progression, Provenance, Pulse, Span, Style, VoicingSpec,
-};
+use crate::record::{ChordPace, Family, GrooveSpec, Maturity, Phrasing, Progression, Provenance, Pulse, Span, Style};
 
 use Provenance::{Convention, Measured};
 
@@ -24,7 +22,7 @@ pub static HOOD_TRAP: Style = Style {
     label: "Hood trap",
     family: Family::Trap,
     maturity: Maturity::Unfinished,
-    // Tempos de la rythmique hood trap (les boucles audio de JSewell de 158 à 167 BPM) ; pas de swing.
+    // Pas de swing.
     groove: GrooveSpec {
         rhythm: Rhythm::HoodTrap,
         swing: Span { min: 50, max: 50 },
@@ -51,10 +49,7 @@ pub static HOOD_TRAP: Style = Style {
     ],
     // Un accord par mesure de mélodie : convention du moteur 47, pas encore mesurée pour ce style.
     chord_pace: &[(ChordPace::MelodyBar, 1)],
-    voicing: VoicingSpec {
-        provenance: Convention,
-        ..TRAP_VOICING
-    },
+    voicing: TRAP_VOICING,
     melody: UNMEASURED_FEEL,
     // Moteur 47, famille « double croche » : formes de boucle et pulsation de la mélodie (convention, à l'écoute).
     phrasing: Phrasing {
