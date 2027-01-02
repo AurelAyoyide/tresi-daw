@@ -16,6 +16,7 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Sexy drill, version 3 (à écouter)** : `sexydrill-3`, au moteur unique. La 2 reste celle par défaut.
 - **Drill de New York, version 3 (à écouter)** : `nydrill-3`, au moteur unique. La 2 reste celle par défaut.
 - **UK drill, version 6 (à écouter)** : `drill-6`, au moteur unique. La 4 reste celle par défaut.
 - **Super trap, version 5 (à écouter)** : `supertrap-5`, au moteur unique. La 4 reste celle par défaut.

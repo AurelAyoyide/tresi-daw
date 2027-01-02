@@ -7,6 +7,11 @@
 Date : 20 décembre 2026. Page `rythme.html` (onglet Rythmique), moteur `src/rhythm/drill-rhythm.js`,
 export `src/rhythm/rhythm-midi.js`, lecture `src/rhythm/rhythm-audio.js`, test `tests/rhythm/drill-rhythm.test.mjs`.
 
+## Sexy drill, version 3 : au moteur unique (à écouter)
+
+`sexydrill-3` : la même batterie que la version 2, relevée sur 2 000 boucles, avec une histoire sur 8 mesures. Le stomp reste sur la
+piste de la grosse caisse, dont il tient la place. La 2 reste validée et jouée par défaut.
+
 ## Drill de New York, version 3 : au moteur unique (à écouter)
 
 `nydrill-3` : la même batterie que la version 2, avec une histoire sur 8 mesures. La piste `perc` est une contre-snare. La 2 reste
