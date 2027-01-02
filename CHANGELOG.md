@@ -16,6 +16,8 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **La basse du moteur unique a ses propres lignes** et garde ses glissés avec du swing, ce que les anciens moteurs perdaient. Une piste
+  peut jouer un peu en avance ou en retard.
 - **Le moteur unique sort de la trap** : un kick sur tous les temps, des boucles sans grosse caisse ou sans charleston, un contretemps à
   n'importe quelle place et plusieurs percussions. Trap 9 et Memphis 5 gardent leurs boucles, à l'octet près.
 - **Le moteur unique joue dans d'autres mesures que 4/4**, 6/8 d'abord : la grille, les appuis, la forme et le fichier MIDI suivent la mesure

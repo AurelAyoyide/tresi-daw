@@ -9,6 +9,7 @@ la garde. `tests/maker_registre.rs` refuse une dimension sans ligne, une ligne s
 | tempo | le code de la boucle, dans la plage de la fiche | tempos mesurés du style | `every_graded_dimension_is_moved_by_a_damage` |
 | mesure | la fiche ; chaque place se compte dans sa mesure | grilles lues | `every_bar_is_six_eighths_long` |
 | swing | la fiche, appliqué par `play.rs` | grilles lues (50 : droit) | `the_grid_is_kept` |
+| décalages | la fiche ; une piste un peu en avance ou en retard, toujours pareil | grilles lues | `a_pushed_track_keeps_its_place` |
 | densité | les tables de chaque piste ; la fiche en donne les bornes | coups comptés par mesure | `every_sheet_passes_the_gate` |
 | grosse caisse | `low.rs` : douze tirages, choix selon les écarts | places et écarts comptés (trap), quatre grilles lues (Memphis) | `damaged_loops_fail` |
 | basse avec la grosse caisse | `low.rs`, note par note, selon que le kick joue ou non | part des notes sous un kick et sans kick | `damaged_loops_fail` |
@@ -40,7 +41,7 @@ Ces dimensions sont déclarées « non vérifiées » dans la fiche, avec la rai
 - **Une piste prise dans une autre bonne boucle du même style.** Une charleston de trap sur une autre boucle de trap passe : les
   vrais morceaux ne montrent aucun lien entre kick et charleston, la note n'en invente pas.
 - **Le choix des sons** (one-shots, volume, effets) : hors du moteur de rythme.
-- **Le décalage humain de quelques millisecondes** : les kits mesurés sont tous calés sur la grille, le moteur aussi.
+- **Le décalage humain au hasard** : les kits mesurés sont calés sur la grille. Un décalage écrit dans la fiche (`push`), lui, est gardé.
 - **Les vélocités des vrais morceaux** : 29 charlestons sur 32 ont une force constante dans les kits. Les bornes viennent donc
   des versions validées à l'oreille.
 - **L'arrangement au-delà de 8 mesures** (intro, couplet, refrain).

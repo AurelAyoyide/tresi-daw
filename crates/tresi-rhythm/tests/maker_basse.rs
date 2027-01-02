@@ -3,12 +3,16 @@
 mod essai;
 
 use essai::{SHEET, TEST, loops};
+use std::collections::BTreeSet;
+
+use tresi_rhythm::TrackKey;
 use tresi_rhythm::maker::data;
+use tresi_rhythm::maker::faults::faults;
 use tresi_rhythm::maker::gate::refusals;
 use tresi_rhythm::maker::proof::known;
-use tresi_rhythm::maker::sheet::{Line, Low, Pitch, Sheet};
+use tresi_rhythm::maker::sheet::{Line, Low, Pitch, Push, Sheet};
 
-/// /// Une basse swinguée, avec sa propre ligne, glisse encore, et ne joue jamais deux notes à la fois.
+/// Une basse swinguée, avec sa propre ligne, glisse encore, et ne joue jamais deux notes à la fois.
 #[test]
 fn a_swung_bass_keeps_its_glides() {
     const LINES: &[Line] = &[Line {
@@ -45,4 +49,32 @@ fn a_swung_bass_keeps_its_glides() {
         }
     }
     assert!(glides > 300 && late > 300, "{glides} glissés, {late} notes retardées");
+}
+
+/// Une piste décalée joue à côté de la grille, toujours pareil, et la note retrouve où elle était écrite.
+#[test]
+fn a_pushed_track_keeps_its_place() {
+    let late = Push {
+        key: TrackKey::Shaker,
+        ticks: &[0, 30, 0, -15],
+    };
+    let sheet = Sheet {
+        push: known(Box::leak(Box::new([late])), TEST),
+        ..SHEET
+    };
+    let all = loops(&sheet, 300);
+    let found = refusals(&sheet, &all);
+    assert!(found.is_empty(), "{found:#?}");
+    let hits = all.iter().filter_map(|m| m.rhythm.track(TrackKey::Shaker)).flatten();
+    let places: BTreeSet<u32> = hits.map(|n| n.start_tick % 480).collect();
+    assert_eq!(places, BTreeSet::from([0, 150, 240, 345]));
+    let first = Push {
+        key: TrackKey::Shaker,
+        ticks: &[-10],
+    };
+    let early = Sheet {
+        push: known(Box::leak(Box::new([first])), TEST),
+        ..SHEET
+    };
+    assert!(faults(&early).iter().any(|f| f.contains("décalage impossible")));
 }

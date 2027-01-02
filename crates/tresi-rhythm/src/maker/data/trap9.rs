@@ -83,6 +83,7 @@ pub const SHEET: Sheet = Sheet {
     tempo: known(bpm(130, 140, 160), TRAP7),
     meter: known(Meter::FOUR_FOUR, measured(32)),
     swing: known(50, TRAP7),
+    push: known(&[], TRAP7),
     density: known(DENSITY, measured(17)),
     skeleton: known(
         Skeleton {

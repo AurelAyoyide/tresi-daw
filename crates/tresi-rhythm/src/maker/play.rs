@@ -81,20 +81,28 @@ pub fn tracks(sheet: &Sheet, settings: &Settings, cells: &[Pattern; 4], salt: u3
     (0_u32..)
         .zip(sheet.tracks)
         .map(|(i, &key)| (key, track(sheet, settings, cells, key, salt + 1 + i)))
-        .map(|(key, notes)| (key, swing(sheet, notes)))
+        .map(|(key, notes)| (key, place(sheet, key, notes)))
         .collect()
 }
 
-/// Retarde les croches entre les temps, et les doubles croches de moitié, selon le swing de la fiche.
-fn swing(sheet: &Sheet, mut notes: Vec<Note>) -> Vec<Note> {
+/// Où sonne un coup écrit à ce tick : le swing retarde les croches entre les temps, et les doubles croches de moitié ; puis
+/// vient le décalage de la piste.
+pub fn placed(sheet: &Sheet, key: TrackKey, at: u32) -> u32 {
     const BEAT: u32 = 480;
     let late = f64::from(sheet.swing.value.saturating_sub(50)) / 100.0 * f64::from(BEAT);
-    if late > 0.0 {
-        for n in &mut notes {
-            let inside = f64::from(n.start_tick % BEAT) / 240.0;
-            let share = if inside <= 1.0 { inside } else { 2.0 - inside };
-            n.start_tick += tick(clamp(late * share, 0.0, 119.0));
-        }
+    let inside = f64::from(at % BEAT) / 240.0;
+    let share = if inside <= 1.0 { inside } else { 2.0 - inside };
+    let swung = at + tick(clamp(late * share, 0.0, 119.0));
+    let step: usize = narrow(at % sheet.beat() / STEP);
+    let push = sheet.push.value.iter().find(|p| p.key == key);
+    let moved = push.filter(|_| at.is_multiple_of(STEP)).and_then(|p| p.ticks.get(step));
+    swung.saturating_add_signed(moved.map_or(0, |t| i32::from(*t)))
+}
+
+/// Met les coups à leur place, et raccourcit ceux qui déborderaient.
+fn place(sheet: &Sheet, key: TrackKey, mut notes: Vec<Note>) -> Vec<Note> {
+    for n in &mut notes {
+        n.start_tick = placed(sheet, key, n.start_tick);
     }
     // Une note retardée ne déborde jamais sur la suivante : deux notes de basse ne sonnent pas ensemble.
     for i in 1..notes.len() {

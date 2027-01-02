@@ -1,13 +1,14 @@
 //! Ce qui interdit une fiche : son sans source, preuve vide, dimension impossible. Une fiche fautive n'entre pas
 //! (`tests/maker_barrieres.rs`).
 
+mod story;
+
 use tresi_core::convert::narrow;
 
 use crate::maker::dimension::Dimension;
-use crate::maker::form::{Echo, Ending, Touch};
 use crate::maker::pattern::{CELL, STEP};
 use crate::maker::sheet::{Chances, Colour, Proof, Sheet};
-use crate::note::TrackKey::{self, Hat, Kick};
+use crate::note::TrackKey::Hat;
 
 /// Les fautes d'une fiche, en clair ; aucune si elle peut entrer.
 #[must_use]
@@ -18,8 +19,8 @@ pub fn faults(sheet: &Sheet) -> Vec<String> {
     out.extend(drums(sheet));
     out.extend(bass(sheet));
     out.extend(hats(sheet));
-    out.extend(colours(sheet));
-    out.extend(story(sheet));
+    out.extend(story::colours(sheet));
+    out.extend(story::story(sheet));
     out
 }
 
@@ -84,12 +85,24 @@ fn grid(sheet: &Sheet) -> Vec<String> {
         _ => None,
     });
     let tables = tables.chain(grooves.flatten());
+    out.extend(pushes(sheet));
     let late = |t: &Chances| (0_u32..).zip(t).any(|(s, &p)| s * STEP >= cell && p > 0);
     need(
         &mut out,
         !tables.into_iter().any(late),
         "une table joue après la fin de la cellule",
     );
+    out
+}
+
+/// Un décalage reste petit, sur une piste de la fiche, et jamais avant le premier temps.
+fn pushes(sheet: &Sheet) -> Vec<String> {
+    let mut out = Vec::new();
+    for p in sheet.push.value {
+        let small = p.ticks.iter().all(|t| (-60..=90).contains(t)) && p.ticks.first().is_none_or(|t| *t >= 0);
+        let fits = small && sheet.tracks.contains(&p.key) && p.ticks.len() <= narrow(sheet.beat() / STEP);
+        need(&mut out, fits, format!("{} : décalage impossible", p.key.id()));
+    }
     out
 }
 
@@ -168,77 +181,6 @@ fn hats(sheet: &Sheet) -> Vec<String> {
         &mut out,
         !(none && asked),
         "une manière demande un roulement que la fiche n'a pas",
-    );
-    out
-}
-
-/// Les couleurs ont une piste, et jamais la place du contretemps pour une ouverte.
-fn colours(sheet: &Sheet) -> Vec<String> {
-    let mut out = Vec::new();
-    for colour in sheet.colours.value {
-        let (key, fits) = match colour {
-            Colour::Motif { key, ways } => (
-                key,
-                !ways.is_empty()
-                    && ways
-                        .iter()
-                        .all(|w| w.1.iter().all(|s| u32::from(*s) * STEP < 2 * sheet.bar())),
-            ),
-            Colour::Groove { key, ways, .. } => (key, !ways.is_empty()),
-            Colour::Spot {
-                key, places, figures, ..
-            } => {
-                let bars = figures.iter().all(|f| !f.1.is_empty() && f.1.iter().all(|b| *b < 8));
-                let inside = places.iter().all(|p| (0..narrow(sheet.bar() / STEP)).contains(&p.0));
-                (key, bars && inside && !figures.is_empty() && !places.is_empty())
-            }
-        };
-        need(&mut out, fits, format!("{} : places impossibles", key.id()));
-        need(
-            &mut out,
-            sheet.tracks.contains(key),
-            format!("{} : couleur sans piste", key.id()),
-        );
-    }
-    out
-}
-
-/// Les formes commencent par A, une au moins se tire, et l'histoire ne touche que des pistes du style.
-fn story(sheet: &Sheet) -> Vec<String> {
-    let mut out = Vec::new();
-    let forms = sheet.forms.value;
-    need(&mut out, forms.iter().any(|f| f.1 > 0.0), "aucune forme à tirer");
-    let begins = |f: &crate::maker::form::Form| f.places[0].section == 0 && f.places[0].echo == Echo::Same;
-    let sections = |f: &crate::maker::form::Form| f.places.iter().all(|p| p.section < 3);
-    need(
-        &mut out,
-        forms.iter().all(|f| begins(&f.0) && sections(&f.0)),
-        "une forme ne part pas de A",
-    );
-    let (touches, endings) = (sheet.touches.value, sheet.endings.value);
-    need(&mut out, !touches.is_empty(), "aucune retouche");
-    need(&mut out, !endings.is_empty(), "aucune fin de phrase");
-    let retouched = touches.iter().map(|t| match t.0 {
-        Touch::Less(key) => key,
-        Touch::Low => sheet.low_key(),
-        Touch::Call => sheet.backbeat.value.calls_on.unwrap_or(Kick),
-    });
-    let ended = endings.iter().flat_map(|e| match e.0 {
-        Ending::Fill(key, _) => vec![key],
-        Ending::LowRun(_) => vec![sheet.low_key()],
-        Ending::Kick(_) => vec![Kick],
-        Ending::Mute(keys, _) => keys.to_vec(),
-    });
-    let foreign: Vec<TrackKey> = retouched.chain(ended).filter(|k| !sheet.tracks.contains(k)).collect();
-    for key in foreign {
-        out.push(format!("{} : l'histoire joue une piste absente", key.id()));
-    }
-    let (low, high) = sheet.energy.value;
-    need(&mut out, 0.0 < low && low <= high, "énergie impossible");
-    need(
-        &mut out,
-        (0.0..=1.0).contains(&sheet.variety.value),
-        "variété impossible",
     );
     out
 }

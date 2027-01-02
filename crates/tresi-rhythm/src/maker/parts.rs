@@ -93,6 +93,15 @@ pub struct Backbeat {
     pub calls: &'static [(f64, &'static [u8])],
 }
 
+/// Les petits décalages d'une piste : elle joue un peu en avance ou en retard, toujours pareil.
+#[derive(Clone, Copy, Debug)]
+pub struct Push {
+    /// La piste.
+    pub key: TrackKey,
+    /// Les ticks ajoutés à chaque double croche d'un temps, dans l'ordre.
+    pub ticks: &'static [i8],
+}
+
 /// Une manière de jouer la charleston.
 #[derive(Clone, Copy, Debug)]
 pub struct Manner {

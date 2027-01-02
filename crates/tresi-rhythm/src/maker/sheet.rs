@@ -5,8 +5,8 @@ use tresi_session::groove::Meter;
 
 use crate::maker::form::{Ending, Form, Touch};
 pub use crate::maker::parts::{
-    Answer, Backbeat, Band, Chances, Colour, Family, Forces, Line, Link, Low, Manner, Pitch, Rolls, Rule, Skeleton,
-    Sound,
+    Answer, Backbeat, Band, Chances, Colour, Family, Forces, Line, Link, Low, Manner, Pitch, Push, Rolls, Rule,
+    Skeleton, Sound,
 };
 use crate::maker::pattern::STEP;
 pub use crate::maker::proof::{Known, Proof, known};
@@ -32,6 +32,8 @@ pub struct Sheet {
     pub meter: Known<Meter>,
     /// Le swing, en % (50 : droit).
     pub swing: Known<u32>,
+    /// Les petits décalages, en plus du swing ; aucun si tout tombe sur la grille.
+    pub push: Known<&'static [Push]>,
     /// La densité de chaque piste.
     pub density: Known<&'static [Band]>,
     /// La grosse caisse.

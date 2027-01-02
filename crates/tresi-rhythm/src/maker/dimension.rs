@@ -11,6 +11,7 @@ pub enum Dimension {
     Tempo,
     Meter,
     Swing,
+    Push,
     Density,
     Skeleton,
     Low,
@@ -32,11 +33,12 @@ pub enum Dimension {
 
 impl Dimension {
     /// Toutes les dimensions.
-    pub const ALL: [Self; 21] = [
+    pub const ALL: [Self; 22] = [
         Self::Instruments,
         Self::Tempo,
         Self::Meter,
         Self::Swing,
+        Self::Push,
         Self::Density,
         Self::Skeleton,
         Self::Low,
@@ -64,6 +66,7 @@ impl Dimension {
             Self::Tempo => "tempo",
             Self::Meter => "mesure",
             Self::Swing => "swing",
+            Self::Push => "décalages",
             Self::Density => "densité",
             Self::Skeleton => "grosse caisse",
             Self::Low => "basse avec la grosse caisse",
@@ -94,6 +97,7 @@ impl Sheet {
             Dimension::Tempo => self.tempo.proof,
             Dimension::Meter => self.meter.proof,
             Dimension::Swing => self.swing.proof,
+            Dimension::Push => self.push.proof,
             Dimension::Density => self.density.proof,
             Dimension::Skeleton => self.skeleton.proof,
             Dimension::Low => self.low.proof,

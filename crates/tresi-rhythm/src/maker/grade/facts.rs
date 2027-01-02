@@ -4,6 +4,7 @@ use tresi_core::convert::{narrow, tick};
 use tresi_core::num::round_half_up;
 
 use crate::maker::pattern::{Hit, Pattern, STEP};
+use crate::maker::play::placed;
 use crate::maker::sheet::{Colour, Sheet};
 use crate::note::TrackKey::{self, Hat, OpenHat};
 use crate::note::{Note, Rhythm};
@@ -39,13 +40,21 @@ fn straight(at: u32, percent: u32) -> u32 {
     at - at % BEAT + tick(round_half_up(moved))
 }
 
+/// Le tick où une note était écrite : sa double croche si la piste a des décalages, sinon le swing enlevé.
+fn written(sheet: &Sheet, key: TrackKey, at: u32) -> u32 {
+    let near = (at / STEP).saturating_sub(1)..=at / STEP + 1;
+    let pushed = sheet.push.value.iter().any(|p| p.key == key);
+    let found = near.map(|s| s * STEP).find(|&t| pushed && placed(sheet, key, t) == at);
+    found.unwrap_or_else(|| straight(at, sheet.swing.value))
+}
+
 impl<'a> Facts<'a> {
     pub fn read(sheet: &'a Sheet, rhythm: &'a Rhythm) -> Self {
         let (root, long) = (root(rhythm), 2 * sheet.bar());
         let mut cells: [Pattern; 4] = Default::default();
         for (key, notes) in &rhythm.tracks {
             for n in notes {
-                let at = straight(n.start_tick, sheet.swing.value);
+                let at = written(sheet, *key, n.start_tick);
                 let cell = narrow::<usize, _>((at / long).min(3));
                 let hit = Hit {
                     at: at % long,
