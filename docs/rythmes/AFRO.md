@@ -17,6 +17,10 @@ dans `crates/tresi-rhythm/src/world/data/afro.rs` (versions 1), `afro2.rs` (vers
 | Bongo flava | `bongoflava-1-…` | 90 à 108 (98) | plus lent et plus doux, rim syncopé (pas encore relevé) |
 | Champeta | `champeta-1-…` | 105 à 125 (115) | soukous de Carthagène : kick 1 et 3, snare 2 et 4, toms en contretemps (pas encore relevé) |
 
+## Afro trap, version 4 : au moteur unique (à écouter)
+
+`afrotrap-4` : la même batterie que la version 3, avec une histoire sur 8 mesures. La 3 reste validée et jouée par défaut.
+
 ## Afroswing, version 4 : au moteur unique (à écouter)
 
 `afroswing-4` : la même batterie que la version 3, avec une histoire sur 8 mesures. La 3 reste validée et jouée par défaut.

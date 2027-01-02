@@ -97,6 +97,7 @@ pub const SHEETS: &[&Sheet] = &[
     &data::afrobeatsclassique2::SHEET,
     &data::afropop3::SHEET,
     &data::afroswing4::SHEET,
+    &data::afrotrap4::SHEET,
 ];
 
 /// Combien d'essais sont notés avant d'en garder un.
