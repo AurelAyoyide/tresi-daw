@@ -1,5 +1,6 @@
 //! La forme d'une fiche de style.
 
+use tresi_rhythm::{Style as Rhythm, TempoRange};
 use tresi_session::groove::Feel;
 use tresi_session::layer::Role;
 use tresi_theory::chord::ChordKind;
@@ -70,14 +71,24 @@ pub struct Span<T> {
 /// Le groove du style.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct GrooveSpec {
-    /// Les tempos écrits possibles, en BPM.
-    pub tempo: Span<u32>,
-    /// Le tempo proposé par défaut.
-    pub default_tempo: u32,
-    /// Le ressenti.
-    pub feel: Feel,
+    /// Son style de batterie : c'est lui qui donne les tempos et le ressenti, écrits nulle part ailleurs.
+    pub rhythm: Rhythm,
     /// Le swing des croches, en % (50 est droit).
     pub swing: Span<u32>,
+}
+
+impl GrooveSpec {
+    /// Les tempos écrits possibles et celui proposé par défaut, en BPM.
+    #[must_use]
+    pub const fn tempo(&self) -> TempoRange {
+        self.rhythm.tempo()
+    }
+
+    /// Le ressenti.
+    #[must_use]
+    pub const fn feel(&self) -> Feel {
+        self.rhythm.feel()
+    }
 }
 
 /// Un accord d'une suite : son degré dans la gamme, son altération, sa sorte.

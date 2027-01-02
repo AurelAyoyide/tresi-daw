@@ -1,13 +1,14 @@
 //! La trap, pilote du moteur unique. Le numéro 8 reste un code refusé (`fixtures/golden-rhythm.jsonl`) : on passe à 9.
 //! Les chiffres viennent de `docs/mesures/FORMES-ET-LIENS.md` ; les choix validés à l'oreille, de la trap 7.
 
+use crate::maker::data::sound;
 use crate::maker::data::trap9_drums::{
     BACKBEAT, COLOURS, DENSITY, FORCES, GAPS, HATS, KICKS, LINKS, LOW, PITCH, ROLLS,
 };
-use crate::maker::data::{bpm, sound};
 use crate::maker::form::{Echo, Ending, Form, Touch, form};
 use crate::maker::sheet::{Answer, Proof, Rule, Sheet, Skeleton, known};
 use crate::note::{Rhythm, TrackKey};
+use crate::style::bpm;
 use crate::tracks::SEVEN_TRACKS;
 use TrackKey::{Bass808, Clap, Hat, Kick, OpenHat, Perc, Snare};
 

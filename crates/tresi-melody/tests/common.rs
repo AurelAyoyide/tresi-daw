@@ -46,7 +46,7 @@ pub fn groove(style: &Style, tempo: u32) -> Groove {
     Groove::new(
         Tempo::new(tempo).expect("tempo"),
         Meter::FOUR_FOUR,
-        style.groove.feel,
+        style.groove.feel(),
         swing,
         8,
     )
@@ -91,9 +91,9 @@ pub fn cases(energy: u32, seeds: u64) -> Vec<Case> {
     for id in StyleId::ALL {
         let style = id.style();
         let tempos = [
-            style.groove.default_tempo,
-            style.groove.tempo.min,
-            style.groove.tempo.max,
+            style.groove.tempo().default,
+            style.groove.tempo().min,
+            style.groove.tempo().max,
         ];
         for seed in 0..seeds {
             out.push(case(

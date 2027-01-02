@@ -31,6 +31,8 @@ use crate::ticks::{straight, swung};
 
 pub use meta::Meta;
 
+use crate::names::same_text;
+
 /// Un style du moteur commun : sa place dans la table des fiches.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct World(usize);
@@ -47,6 +49,20 @@ impl World {
     #[must_use]
     pub const fn nth(i: usize) -> Self {
         assert!(i < Self::COUNT, "style hors de la table");
+        Self(i)
+    }
+
+    /// Le style de préfixe `id`, connu à la compilation.
+    ///
+    /// # Panics
+    ///
+    /// Si aucun style n'a ce préfixe.
+    #[must_use]
+    pub const fn named(id: &str) -> Self {
+        let mut i = 0;
+        while !same_text(table::TABLE[i].id, id) {
+            i += 1;
+        }
         Self(i)
     }
 

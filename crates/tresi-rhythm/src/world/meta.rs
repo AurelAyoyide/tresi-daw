@@ -3,6 +3,7 @@
 use tresi_session::groove::Feel;
 
 use crate::style::TempoRange;
+pub use crate::style::bpm;
 use crate::world::spec::Spec;
 
 /// La fiche d'identité d'un style.
@@ -53,10 +54,4 @@ impl Meta {
         }
         self.specs[i]
     }
-}
-
-/// Une plage de tempo.
-#[must_use]
-pub const fn bpm(min: u32, default: u32, max: u32) -> TempoRange {
-    TempoRange { min, max, default }
 }

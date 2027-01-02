@@ -8,11 +8,10 @@ publish.workspace = true
 license.workspace = true
 
 [dependencies]
+tresi-core.workspace = true
+tresi-rhythm = { path = "../tresi-rhythm" }
 tresi-session.workspace = true
 tresi-theory.workspace = true
-
-[dev-dependencies]
-tresi-rhythm = { path = "../tresi-rhythm" }
 
 [lints]
 workspace = true

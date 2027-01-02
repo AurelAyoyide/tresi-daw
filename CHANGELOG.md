@@ -16,6 +16,9 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Moins de copies dans la mélodie** : chaque fiche prend ses tempos et son ressenti à son style de batterie ; le temps du
+  glissé de 808 est écrit une fois (90 ticks, aussi dans l'export d'écoute, qui en avait 60) ; la hood trap, la super trap et la
+  rage partagent la base de la trap au lieu de la recopier. Les boucles complètes sont identiques, octet pour octet.
 - **Les règles du projet** (`docs/REGLES.md`) : quinze règles pour tout travail dans le dépôt, avec ce qui tient chacune. La
   vérification refuse une PR de plus de 400 lignes ajoutées et tout type de fichier inconnu. Les anciens codes de boucles pourront
   disparaître une fois leur style passé au moteur unique.

@@ -77,7 +77,8 @@ melodymind/tools/rust-golden/   dans le projet web : le seul pont avec le JavaSc
   frozen-js.json          empreintes du JS gelé ; `npm test` lance `--check`
 ```
 
-Dépendances entre crates : `tresi-rhythm` dépend de `tresi-core` ; `tresi-guard` ne dépend de
+Dépendances entre crates : `tresi-rhythm` dépend de `tresi-core` ; `tresi-style` dépend de
+`tresi-rhythm`, qui lui donne les tempos et le ressenti de chaque style, écrits nulle part ailleurs ; `tresi-guard` ne dépend de
 rien du moteur et rien ne dépend de lui. `tresi-core` n'a aucune dépendance externe. Dépendances externes : `serde_json` et `sha2` pour les tests seulement
 (lecture des références), `syn` et `proc-macro2` dans `tresi-guard` seulement ; `eframe` (fenêtre), `cpal` (son),
 `hound` (WAV), `lewton` (Ogg Vorbis, et son `ogg`) et `midly` (MIDI) dans `tresi-lecteur` seulement, sous licences

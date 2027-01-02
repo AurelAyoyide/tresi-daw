@@ -6,7 +6,6 @@ mod trap9_drums;
 
 use crate::maker::sheet::{Band, Chances, Forces, Proof, Sound};
 use crate::note::TrackKey;
-use crate::style::TempoRange;
 
 /// Les chances écrites par couples (pas, %), 0 ailleurs.
 #[must_use]
@@ -48,9 +47,4 @@ const fn band(key: TrackKey, least: f64, most: f64) -> Band {
 /// Les forces d'une piste : sur les appuis, les croches, les doubles croches.
 const fn forces(key: TrackKey, levels: [(i32, i32); 3]) -> Forces {
     Forces { key, levels }
-}
-
-/// Les tempos du style : le plus lent, celui par défaut, le plus rapide.
-const fn bpm(min: u32, default: u32, max: u32) -> TempoRange {
-    TempoRange { min, max, default }
 }

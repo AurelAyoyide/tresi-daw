@@ -4,7 +4,8 @@
 //! tuto Circus « 2000s swag » (`TQVS2ktgKqM`) et le beat de shonci et Mayze (`docs/rythmes/RAP-2000.md`) ; les
 //! nombres du ressenti de la mélodie sont des conventions, à régler à l'écoute.
 
-use tresi_session::groove::Feel;
+use tresi_rhythm::Style as Rhythm;
+use tresi_rhythm::world::World;
 use tresi_session::layer::Role;
 use tresi_theory::chord::ChordKind::{Major, Minor};
 use tresi_theory::scale::ScaleId;
@@ -27,9 +28,7 @@ pub static SWAG: Style = Style {
     // Tempos de la rythmique swag 3 (six modèles, de 93 à 109 BPM mesurés) ; le swing va de droit (Circus) à 62 %
     // (« 90s swag », swing poussé).
     groove: GrooveSpec {
-        tempo: Span { min: 68, max: 112 },
-        default_tempo: 104,
-        feel: Feel::Normal,
+        rhythm: Rhythm::World(World::named("swag")),
         swing: Span { min: 50, max: 62 },
     },
     // Lu dans le tuto Circus : do dièse mineur naturel, le lead en pentatonique mineure ; shonci : do mineur.

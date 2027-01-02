@@ -10,7 +10,7 @@ use tresi_melody::bass::shared_bass;
 use tresi_melody::ensemble::ensemble;
 use tresi_melody::lead::lead;
 use tresi_melody::support::Ctx;
-use tresi_rhythm::{Rhythm, Style as RhythmStyle, generate, parse_code};
+use tresi_rhythm::{Rhythm, generate, parse_code};
 use tresi_session::request::{Amount, ChordSource, Request, StartFrom, StyleName};
 use tresi_style::StyleId;
 
@@ -18,14 +18,14 @@ fn main() {
     divan::main();
 }
 
-/// Les styles mesurés, chacun avec son moteur de rythme.
-const STYLES: [(StyleId, RhythmStyle); 6] = [
-    (StyleId::UkDrill, RhythmStyle::UkDrill),
-    (StyleId::BoomBap, RhythmStyle::BoomBap),
-    (StyleId::Trap, RhythmStyle::Trap),
-    (StyleId::HoodTrap, RhythmStyle::HoodTrap),
-    (StyleId::SuperTrap, RhythmStyle::SuperTrap),
-    (StyleId::Rage, RhythmStyle::Rage),
+/// Les styles mesurés.
+const STYLES: [StyleId; 6] = [
+    StyleId::UkDrill,
+    StyleId::BoomBap,
+    StyleId::Trap,
+    StyleId::HoodTrap,
+    StyleId::SuperTrap,
+    StyleId::Rage,
 ];
 
 /// Les noms montrés dans les résultats, dans l'ordre de [`STYLES`].
@@ -38,9 +38,15 @@ fn index_of(name: &str) -> usize {
 
 /// Une boucle d'écoute du style : son rythme, sa demande et son harmonie.
 fn setup(index: usize) -> (StyleId, Rhythm, Request, HarmonyPlan) {
-    let (id, rs) = STYLES[index];
+    let id = STYLES[index];
+    let rs = id.style().groove.rhythm;
     let style = id.style();
-    let code = format!("{}-{}-7919-{}-50-5", rs.id(), rs.version(), style.groove.default_tempo);
+    let code = format!(
+        "{}-{}-7919-{}-50-5",
+        rs.id(),
+        rs.version(),
+        style.groove.tempo().default
+    );
     let rhythm = generate(&parse_code(&code).expect("code de rythme"));
     let request = Request {
         style: StyleName::new(style.name).expect("nom"),
@@ -58,8 +64,9 @@ fn setup(index: usize) -> (StyleId, Rhythm, Request, HarmonyPlan) {
 #[divan::bench(args = NAMES)]
 fn rhythm(bencher: Bencher, name: &str) {
     let index = index_of(name);
-    let (id, rs) = STYLES[index];
-    let tempo = id.style().groove.default_tempo;
+    let id = STYLES[index];
+    let rs = id.style().groove.rhythm;
+    let tempo = id.style().groove.tempo().default;
     let code = parse_code(&format!("{}-{}-7919-{tempo}-50-5", rs.id(), rs.version())).expect("code de rythme");
     bencher.bench(|| generate(black_box(&code)));
 }

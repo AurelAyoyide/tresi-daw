@@ -3,6 +3,7 @@
 mod boombap;
 mod hood_trap;
 mod rage;
+mod shared;
 mod steps;
 mod super_trap;
 mod swag;

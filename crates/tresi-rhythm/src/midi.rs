@@ -5,6 +5,7 @@
 use tresi_core::convert::{narrow, tick};
 use tresi_core::midi::{TimedEvent, TrackWriter, smf_type1};
 use tresi_core::num::{clamp, round_half_up as round};
+use tresi_core::time::GLIDE_TICKS;
 
 use crate::error::RhythmError;
 use crate::names::track_name;
@@ -12,7 +13,6 @@ use crate::note::{Note, Rhythm, TrackKey};
 
 /// Amplitude du pitch bend, en demi-tons.
 const BEND_RANGE: u8 = 12;
-const GLIDE_TICKS: f64 = 90.0;
 
 /// Fichier MIDI de type 1 : la piste de tempo, puis les pistes demandées (toutes si `None`) ; le canal de chaque
 /// piste suit l'ordre des pistes du style.
@@ -97,7 +97,7 @@ fn push_note(timed: &mut Vec<TimedEvent>, n: &Note, channel: u8) {
 fn push_glide(timed: &mut Vec<TimedEvent>, n: &Note, glide_from: i32, channel: u8) {
     let offset = clamp(f64::from(glide_from - n.midi) / f64::from(BEND_RANGE), -1.0, 1.0);
     let from = round(8192.0 + offset * 8191.0);
-    let span = GLIDE_TICKS.min(6.0_f64.max(f64::from(n.duration_ticks) - 1.0));
+    let span = f64::from(GLIDE_TICKS).min(6.0_f64.max(f64::from(n.duration_ticks) - 1.0));
     for i in 0..=6 {
         let step = f64::from(i) / 6.0;
         let value = tick(16383.0_f64.min(round(from + (8192.0 - from) * step)));

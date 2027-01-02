@@ -25,12 +25,12 @@ fn grooves_fit_the_session_model() {
     for s in styles() {
         let g = s.groove;
         assert!(
-            g.tempo.min <= g.default_tempo && g.default_tempo <= g.tempo.max,
+            g.tempo().min <= g.tempo().default && g.tempo().default <= g.tempo().max,
             "{}",
             s.name
         );
         assert!(
-            Tempo::new(g.tempo.min).is_ok() && Tempo::new(g.tempo.max).is_ok(),
+            Tempo::new(g.tempo().min).is_ok() && Tempo::new(g.tempo().max).is_ok(),
             "{}",
             s.name
         );
@@ -39,11 +39,11 @@ fn grooves_fit_the_session_model() {
             "{}",
             s.name
         );
-        let half_time = g.feel == Feel::HalfTime;
+        let half_time = g.feel() == Feel::HalfTime;
         assert_eq!(s.melody.half_time_from_bpm.is_some(), half_time, "{}", s.name);
         if let Some(bpm) = s.melody.half_time_from_bpm {
             assert!(
-                bpm <= g.tempo.min,
+                bpm <= g.tempo().min,
                 "{} : toute sa plage se compose à mi-vitesse",
                 s.name
             );

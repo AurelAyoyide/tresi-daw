@@ -36,7 +36,7 @@ pub use midi::rhythm_midi;
 pub use names::{rhythm_file_name, track_name};
 pub use note::{Extras, Note, Rhythm, TrackKey};
 pub use settings::Settings;
-pub use style::Style;
+pub use style::{Style, TempoRange};
 
 /// La boucle d'un code de rythme valide.
 #[must_use]

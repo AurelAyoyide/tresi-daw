@@ -2,11 +2,12 @@
 //! viennent du moteur 47 (profil drill) ; le ressenti de la mélodie est celui du moteur 41, mesuré
 //! (docs du projet web : RAPPORT-RESSENTI-MELODIES.md).
 
-use tresi_session::groove::Feel;
+use tresi_rhythm::Style as Rhythm;
 use tresi_session::layer::Role;
 use tresi_theory::chord::ChordKind::{Dominant7, Major, Minor};
 use tresi_theory::scale::ScaleId;
 
+use super::shared::DARK_TURNAROUND;
 use super::steps::{borrowed, on, role};
 use crate::record::PhraseForm::{Aaaa, Aabc, AbAbVaried, Abab, Abac, Abcb, Abcd};
 use crate::record::{
@@ -24,9 +25,7 @@ pub static UK_DRILL: Style = Style {
     maturity: Maturity::Unfinished,
     // Tempos de la rythmique drill 2 (validée à l'écoute) ; pas de swing.
     groove: GrooveSpec {
-        tempo: Span { min: 130, max: 155 },
-        default_tempo: 140,
-        feel: Feel::HalfTime,
+        rhythm: Rhythm::UkDrill,
         swing: Span { min: 50, max: 50 },
     },
     // Le phrygien est la gamme par défaut du style dans le moteur 47 ; lui donner un poids double est une convention.
@@ -37,12 +36,7 @@ pub static UK_DRILL: Style = Style {
         (ScaleId::Major, 1),
     ],
     progressions: &[
-        Progression {
-            name: "dark_turnaround",
-            scale: ScaleId::Minor,
-            chords: &[on(0, Minor), on(5, Major), on(2, Major), on(6, Major)],
-            weight: 1,
-        },
+        DARK_TURNAROUND,
         Progression {
             name: "cinematic_tension",
             scale: ScaleId::Major,
