@@ -18,13 +18,13 @@ Elles valent pour **tout travail dans ce dépôt** : batterie, mélodie, sons, m
 | 2 | Chercher ce qui existe avant d'écrire, et dire dans la PR pourquoi cela ne suffisait pas | second lecteur |
 | 3 | Un doute devient une question, jamais une supposition ; la question vient avec un conseil | second lecteur |
 | 4 | Un seul chantier à la fois : une seule PR ouverte | étape « Une seule PR ouverte » |
-| 5 | Une idée, un seul endroit ; une fonction a une raison d'exister et quelqu'un qui s'en sert | second lecteur ; à construire |
-| 6 | Remplacer, c'est retirer l'ancien dans le même chantier | second lecteur ; à construire |
+| 5 | Une idée, un seul endroit ; une fonction a une raison d'exister et quelqu'un qui s'en sert | `no_new_copy_and_no_new_unused_function` ; étape « Listes gelées » ; second lecteur |
+| 6 | Remplacer, c'est retirer l'ancien dans le même chantier | étape « Listes gelées » ; second lecteur |
 | 7 | Une leçon apprise devient un test, pas seulement une note | second lecteur |
 | 8 | De petits morceaux : 40 lignes par fonction, 250 par fichier, 400 lignes ajoutées par PR, Rust seulement | `every_function_and_file_stays_small` ; `only_known_file_types_enter` ; étape « Taille de la PR » |
 | 9 | Chaque genre a sa carte d'identité : sons obligatoires, possibles, interdits, vraie basse, source de chacun | à construire |
 | 10 | Aucun son ajouté ou retiré sans source ; « pas vu » ne prouve rien | `an_instrument_without_a_source_is_refused` (moteur unique) ; second lecteur |
-| 11 | Un seul moteur de batterie ; aucun nouveau genre avant la fin de la migration | `a_new_style_comes_through_the_maker` et `the_frozen_list_only_shrinks` (un nouveau style passe par le moteur unique) ; utilisateur ; à construire |
+| 11 | Un seul moteur de batterie ; aucun nouveau genre avant la fin de la migration | `a_new_style_comes_through_the_maker` (un nouveau style passe par le moteur unique) ; étape « Listes gelées » ; utilisateur ; à construire |
 | 12 | Seul l'utilisateur valide un style, à l'oreille | `only_listed_styles_are_validated` ; étape « Styles validés » ; utilisateur |
 | 13 | Rien de fusionné, d'effacé ni de téléchargé sans le oui de l'utilisateur, même la nuit | utilisateur |
 | 14 | L'état des genres est une page écrite par le programme | `the_state_page_is_up_to_date` |

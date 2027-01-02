@@ -1,6 +1,6 @@
 [package]
 name = "tresi-guard"
-description = "Gardes du workspace : les règles de taille du code, vérifiées par cargo test."
+description = "Gardes du workspace : tailles, copies et fonctions inutilisées, vérifiées par cargo test."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -10,6 +10,7 @@ license.workspace = true
 [dependencies]
 syn = { version = "2", default-features = false, features = ["full", "parsing", "visit", "printing"] }
 proc-macro2 = { version = "1", features = ["span-locations"] }
+quote = "1"
 
 [lints]
 workspace = true
