@@ -186,7 +186,7 @@ pub const GQOM_META: Meta = Meta {
     id: "gqom",
     label: "gqom",
     tempo: bpm(118, 126, 134),
-    specs: &[&GQOM, &gqom2::BASE, &gqom3::BASE],
+    specs: &[&GQOM, &gqom2::BASE, &gqom3::BASE, &crate::world::data::sons4::GQOM_BASE],
     bass_name: "Bass",
     validated_on: None,
     missing: "écoute de l'utilisateur (recette mesurée sur de vrais morceaux) ; arrangement ; sons",

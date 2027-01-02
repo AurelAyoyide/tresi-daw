@@ -59,7 +59,12 @@ pub const GARAGE_META: Meta = Meta {
     id: "ukgarage",
     label: "UK garage (2-step)",
     tempo: bpm(130, 132, 138),
-    specs: &[&GARAGE, &ukgarage2::BASE, &uk3::GARAGE_BASE],
+    specs: &[
+        &GARAGE,
+        &ukgarage2::BASE,
+        &uk3::GARAGE_BASE,
+        &crate::world::data::club4::GARAGE_BASE,
+    ],
     missing: "écoute de l'utilisateur (recette mesurée sur de vrais morceaux) ; arrangement ; sons",
     ..BASE
 };
@@ -161,7 +166,7 @@ pub const DNB_META: Meta = Meta {
     id: "dnb",
     label: "drum and bass",
     tempo: bpm(165, 174, 178),
-    specs: &[&DNB, &dnb2::BASE, &uk3::DNB_BASE],
+    specs: &[&DNB, &dnb2::BASE, &uk3::DNB_BASE, &crate::world::data::club4::DNB_BASE],
     missing: "écoute de l'utilisateur (recette mesurée sur de vrais morceaux) ; arrangement ; sons",
     ..BASE
 };
