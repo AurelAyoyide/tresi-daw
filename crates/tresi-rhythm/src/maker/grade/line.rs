@@ -52,7 +52,7 @@ pub fn pitch(f: &Facts) -> Tally {
     if !hits.is_empty() && roots * 5 < hits.len() {
         t.lose(20.0, "la fondamentale est trop rare");
     }
-    let notes = f.notes(f.sheet.low_key());
+    let notes = f.rhythm.track(f.sheet.low_key()).unwrap_or_default();
     if notes
         .windows(2)
         .any(|w| w[0].start_tick + w[0].duration_ticks > w[1].start_tick)

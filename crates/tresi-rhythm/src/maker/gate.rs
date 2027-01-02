@@ -9,7 +9,7 @@ use crate::critic;
 use crate::maker::Made;
 use crate::maker::faults::faults;
 use crate::maker::form::misfit;
-use crate::maker::grade::PASS;
+use crate::maker::grade::{PASS, flat};
 use crate::maker::sheet::Sheet;
 use crate::note::TrackKey::Kick;
 
@@ -37,7 +37,7 @@ fn one(sheet: &Sheet, made: &Made) -> Option<String> {
     if away > 0 {
         return Some(format!("forme {} non respectée, {away} coups", made.form.name));
     }
-    if let Some(issue) = critic::issues(&made.rhythm).into_iter().next() {
+    if let Some(issue) = critic::issues(&flat(sheet, &made.rhythm)).into_iter().next() {
         return Some(issue);
     }
     let worst = made

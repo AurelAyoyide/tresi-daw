@@ -119,13 +119,13 @@ pub fn write(rng: &mut Rng, sheet: &Sheet, family: usize, e: f64, cell: &mut Pat
 }
 
 /// Écrit la réponse d'une section B ou C à A : la grosse caisse et sa basse, ou la basse seule. La première mesure de
-/// A reste ou non.
-pub fn answer(rng: &mut Rng, sheet: &Sheet, from: usize, e: f64, cell: &mut Pattern) {
+/// A reste ou non. Rend la famille jouée.
+pub fn answer(rng: &mut Rng, sheet: &Sheet, from: usize, e: f64, cell: &mut Pattern) -> usize {
     let (plan, bar) = (&sheet.answer.value, sheet.bar());
     let percent = |rng: &mut Rng, p: u8| chance(rng, f64::from(p) / 100.0);
     let moves = percent(rng, plan.kick);
     if !moves && !percent(rng, plan.low) {
-        return;
+        return from;
     }
     // Une fiche à familles sûres ne change de grosse caisse qu'en changeant de famille, et de basse seule qu'en prenant la ligne
     // d'une famille au même kick. Une boucle sans grosse caisse le reste.
@@ -155,4 +155,5 @@ pub fn answer(rng: &mut Rng, sheet: &Sheet, from: usize, e: f64, cell: &mut Patt
     }
     cell.set(Kick, drums);
     cell.set(sheet.low_key(), line);
+    other
 }

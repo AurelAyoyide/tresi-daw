@@ -42,10 +42,15 @@ pub fn faults(
 pub fn skeleton(f: &Facts) -> Tally {
     let plan = &f.sheet.skeleton.value;
     let mut t = Tally::default();
+    // Une boucle joue une famille muette en entier, ou pas du tout.
+    if f.notes(Kick).is_empty() && plan.families.iter().any(Family::silent) {
+        return t;
+    }
     for (c, cell) in f.cells.iter().enumerate() {
         for bar in 0..2 {
             let of = |family: &Chances| faults(cell, Kick, family, (bar, f.sheet.bar()), &|_| false);
-            let lost = plan.families.iter().map(|x| of(&x.kick)).fold(f64::MAX, f64::min);
+            let lost = plan.families.iter().filter(|x| !x.silent());
+            let lost = lost.map(|x| of(&x.kick)).fold(32.0, f64::min);
             // La fin de phrase peut déplacer un kick ou couper la mesure.
             let free = if c == 3 && bar == 1 { 2.0 } else { 0.5 };
             t.lose(
@@ -54,9 +59,6 @@ pub fn skeleton(f: &Facts) -> Tally {
             );
         }
         let many = cell.hits(Kick).len();
-        if many == 0 && plan.families.iter().any(Family::silent) {
-            continue;
-        }
         let (least, most) = plan.count;
         // La fin de phrase peut ajouter ou couper deux kicks.
         let room = if c == 3 { 2 } else { 1 };

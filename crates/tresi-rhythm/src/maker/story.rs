@@ -56,13 +56,16 @@ fn pose(rng: &mut Rng, sheet: &Sheet, idea: &Idea) -> Pattern {
     cell
 }
 
+/// Une section, et la famille de grosses caisses qu'elle joue.
+type Section = (Pattern, usize);
+
 /// Une section qui répond à A et qui diffère de toutes celles déjà écrites.
-fn reply(rng: &mut Rng, sheet: &Sheet, idea: &Idea, written: &[Pattern]) -> Pattern {
+fn reply(rng: &mut Rng, sheet: &Sheet, idea: &Idea, written: &[Section]) -> Section {
     let plan = &sheet.answer.value;
-    let mut cell = written[0].clone();
+    let (mut cell, mut family) = written[0].clone();
     for _ in 0..TRIES {
-        cell = written[0].clone();
-        low::answer(rng, sheet, idea.family, idea.energy, &mut cell);
+        cell.clone_from(&written[0].0);
+        family = low::answer(rng, sheet, idea.family, idea.energy, &mut cell);
         let beat = &sheet.backbeat.value;
         let clash = |c: &Pattern, k: TrackKey| !beat.over_kick && c.hits(k).iter().any(|h| c.plays(Kick, h.at));
         if chance(rng, f64::from(plan.calls) / 100.0) || beat.calls_on.is_some_and(|k| clash(&cell, k)) {
@@ -77,35 +80,39 @@ fn reply(rng: &mut Rng, sheet: &Sheet, idea: &Idea, written: &[Pattern]) -> Patt
         }
         if chance(rng, f64::from(plan.motif) / 100.0) {
             rest::motifs(rng, sheet, &mut cell);
+            // L'ouverte change de places : la fermée qu'elle faisait taire revient.
+            if rest::opens(sheet) {
+                hats::write(rng, sheet, idea.manner, idea.energy, &mut cell);
+            }
             rest::percussion(rng, sheet, idea, &mut cell);
         }
-        if written.iter().all(|w| distance(w, &cell, 0..CELL) > 0) {
+        if written.iter().all(|w| distance(&w.0, &cell, 0..CELL) > 0) {
             break;
         }
     }
-    cell
+    (cell, family)
 }
 
 /// Les quatre cellules de la boucle.
 pub fn tell(rng: &mut Rng, sheet: &Sheet, idea: &Idea) -> [Pattern; 4] {
-    let mut sections = vec![pose(rng, sheet, idea)];
+    let mut sections = vec![(pose(rng, sheet, idea), idea.family)];
     for _ in 0..2 {
         let next = reply(rng, sheet, idea, &sections);
         sections.push(next);
     }
     let mut touched: Vec<Pattern> = Vec::new();
     idea.form.places.map(|place| {
-        let cell = &sections[place.section];
+        let (cell, family) = &sections[place.section];
         match place.echo {
             Echo::Same => cell.clone(),
             Echo::Ending => end(rng, sheet, cell),
             Echo::Touched => {
-                let mut out = touch(rng, sheet, idea, cell);
+                let mut out = touch(rng, sheet, *family, cell);
                 for _ in 0..TRIES {
                     if touched.iter().all(|t| distance(t, &out, 0..CELL) > 0) {
                         break;
                     }
-                    out = touch(rng, sheet, idea, cell);
+                    out = touch(rng, sheet, *family, cell);
                 }
                 touched.push(out.clone());
                 out
@@ -115,14 +122,14 @@ pub fn tell(rng: &mut Rng, sheet: &Sheet, idea: &Idea) -> [Pattern; 4] {
 }
 
 /// Une section qui revient : une retouche, qui change toujours quelque chose.
-fn touch(rng: &mut Rng, sheet: &Sheet, idea: &Idea, cell: &Pattern) -> Pattern {
+fn touch(rng: &mut Rng, sheet: &Sheet, family: usize, cell: &Pattern) -> Pattern {
     let touches = sheet.touches.value;
     let weights: Vec<f64> = touches.iter().map(|t| t.1).collect();
     let mut out = cell.clone();
     for _ in 0..TRIES {
         match touches[pick_index(rng, &weights).unwrap_or_default()].0 {
             Touch::Less(key) => less(rng, sheet, key, &mut out),
-            Touch::Low => more_low(rng, sheet, idea, &mut out),
+            Touch::Low => more_low(rng, sheet, family, &mut out),
             Touch::Call => rest::calls(rng, sheet, &mut out),
         }
         if distance(cell, &out, 0..CELL) > 0 {
@@ -147,8 +154,8 @@ fn less(rng: &mut Rng, sheet: &Sheet, key: TrackKey, cell: &mut Pattern) {
 }
 
 /// Une note de basse de plus, à une place permise et libre.
-fn more_low(rng: &mut Rng, sheet: &Sheet, idea: &Idea, cell: &mut Pattern) {
-    let line = sheet.skeleton.value.families[idea.family].line;
+fn more_low(rng: &mut Rng, sheet: &Sheet, family: usize, cell: &mut Pattern) {
+    let line = sheet.skeleton.value.families[family].line;
     let alone = sheet.low.value.lines.get(line).map_or([0; 32], |l| l.alone);
     let weights: Vec<f64> = (0_u32..)
         .zip(&alone)
@@ -222,6 +229,9 @@ fn low_run(rng: &mut Rng, sheet: &Sheet, steps: &[u8], cell: &mut Pattern) {
 /// Un kick de la dernière mesure part ou arrive, avec sa basse.
 fn turn_kick(rng: &mut Rng, sheet: &Sheet, steps: &[u8], cell: &mut Pattern) {
     let at = sheet.bar() + u32::from(steps[index(rng, steps.len())]) * STEP;
+    if cell.hits(Kick).is_empty() {
+        return;
+    }
     let beat = &sheet.backbeat.value;
     let taken = |c: &Pattern| c.plays(beat.key, at) || beat.calls_on.is_some_and(|k| c.plays(k, at));
     if cell.plays(Kick, at) {
@@ -229,8 +239,12 @@ fn turn_kick(rng: &mut Rng, sheet: &Sheet, steps: &[u8], cell: &mut Pattern) {
         cell.keep(sheet.low_key(), |h| h.at != at);
     } else if cell.free(Kick, at) && (beat.over_kick || !taken(cell)) {
         cell.add(Kick, on(at / STEP));
-        cell.keep(sheet.low_key(), |h| h.at.abs_diff(at) >= 2 * STEP);
-        let note = low::note(rng, sheet, at);
-        cell.add(sheet.low_key(), note);
+        let low = &sheet.low.value;
+        let room = if low.near { STEP } else { 2 * STEP };
+        cell.keep(sheet.low_key(), |h| h.at.abs_diff(at) >= room);
+        if !low.lines.is_empty() {
+            let note = low::note(rng, sheet, at);
+            cell.add(sheet.low_key(), note);
+        }
     }
 }

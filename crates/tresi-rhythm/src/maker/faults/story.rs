@@ -69,6 +69,7 @@ pub fn story(sheet: &Sheet) -> Vec<String> {
     for key in foreign {
         out.push(format!("{} : l'histoire joue une piste absente", key.id()));
     }
+    need(&mut out, inside(sheet), "une fin de phrase sort de la mesure");
     let (low, high) = sheet.energy.value;
     need(&mut out, 0.0 < low && low <= high, "énergie impossible");
     need(
@@ -77,4 +78,16 @@ pub fn story(sheet: &Sheet) -> Vec<String> {
         "variété impossible",
     );
     out
+}
+
+/// Vrai si chaque fin de phrase joue quelque chose et reste dans la dernière mesure.
+fn inside(sheet: &Sheet) -> bool {
+    let (bar, beat) = (sheet.bar(), sheet.beat());
+    sheet.endings.value.iter().all(|e| match e.0 {
+        Ending::Fill(_, ticks) => !ticks.is_empty() && ticks.iter().all(|t| *t < beat),
+        Ending::LowRun(steps) | Ending::Kick(steps) => {
+            !steps.is_empty() && steps.iter().all(|s| u32::from(*s) * STEP < bar)
+        }
+        Ending::Mute(_, from) => from * STEP < bar,
+    })
 }

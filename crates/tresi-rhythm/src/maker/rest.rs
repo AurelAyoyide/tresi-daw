@@ -81,9 +81,21 @@ pub fn percussion(rng: &mut Rng, sheet: &Sheet, idea: &Idea, cell: &mut Pattern)
     choke(sheet, cell);
 }
 
-/// Une ouverte qui joue tout au long fait taire la fermée au même endroit.
+/// Vrai si une ouverte joue tout au long.
+pub fn opens(sheet: &Sheet) -> bool {
+    grooves_of(sheet).any(|g| g.0 == OpenHat)
+}
+
+/// Une ouverte qui joue tout au long fait taire la fermée au même endroit, mais laisse un roulement entier.
 pub fn choke(sheet: &Sheet, cell: &mut Pattern) {
-    if grooves_of(sheet).any(|g| g.0 == OpenHat) {
+    if opens(sheet) {
+        let rolled: Vec<u32> = cell
+            .hits(Hat)
+            .iter()
+            .filter(|h| h.force.is_some())
+            .map(|h| h.at)
+            .collect();
+        cell.keep(OpenHat, |h| !rolled.contains(&h.at));
         let open: Vec<u32> = cell.hits(OpenHat).iter().map(|h| h.at).collect();
         cell.keep(Hat, |h| !open.contains(&h.at));
     }

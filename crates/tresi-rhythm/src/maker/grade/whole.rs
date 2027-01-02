@@ -154,10 +154,7 @@ pub fn endings(f: &Facts) -> Tally {
 pub fn rules(f: &Facts) -> Tally {
     let mut t = Tally::default();
     // Les roulements ont déjà leur dimension.
-    for issue in critic::issues(f.rhythm)
-        .into_iter()
-        .filter(|i| !i.contains("roulement"))
-    {
+    for issue in critic::issues(&f.flat).into_iter().filter(|i| !i.contains("roulement")) {
         t.lose(
             if issue.starts_with("les quatre cellules") {
                 PLAIN
@@ -167,7 +164,7 @@ pub fn rules(f: &Facts) -> Tally {
             issue,
         );
     }
-    for rule in f.sheet.rules.value.iter().filter(|r| !(r.holds)(f.rhythm)) {
+    for rule in f.sheet.rules.value.iter().filter(|r| !(r.holds)(&f.flat)) {
         t.lose(50.0, format!("règle rompue : {}", rule.name));
     }
     t

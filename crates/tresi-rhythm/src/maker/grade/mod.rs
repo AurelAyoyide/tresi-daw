@@ -14,6 +14,7 @@ use tresi_core::convert::small;
 
 use crate::maker::dimension::Dimension;
 use crate::maker::grade::facts::Facts;
+pub use crate::maker::grade::facts::flat;
 use crate::maker::sheet::Sheet;
 use crate::note::Rhythm;
 

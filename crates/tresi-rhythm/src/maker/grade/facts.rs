@@ -1,5 +1,7 @@
 //! Ce qu'on lit dans une boucle finie : ses quatre cellules, sur la grille droite.
 
+use std::borrow::Cow;
+
 use tresi_core::convert::{narrow, tick};
 use tresi_core::num::round_half_up;
 
@@ -21,6 +23,8 @@ pub struct Roll {
 pub struct Facts<'a> {
     pub sheet: &'a Sheet,
     pub rhythm: &'a Rhythm,
+    /// La même boucle sans swing ni décalage, pour lire ses places.
+    pub flat: Cow<'a, Rhythm>,
     /// Les cellules, toutes pistes.
     pub cells: [Pattern; 4],
     /// Les cellules sans les coups rares, pour lire la forme.
@@ -40,6 +44,21 @@ fn straight(at: u32, percent: u32) -> u32 {
     at - at % BEAT + tick(round_half_up(moved))
 }
 
+/// La boucle telle qu'elle était écrite : sans son swing ni ses décalages.
+#[must_use]
+pub fn flat<'a>(sheet: &Sheet, rhythm: &'a Rhythm) -> Cow<'a, Rhythm> {
+    if sheet.swing.value == 50 && sheet.push.value.is_empty() {
+        return Cow::Borrowed(rhythm);
+    }
+    let mut out = rhythm.clone();
+    for (key, notes) in &mut out.tracks {
+        for n in notes {
+            n.start_tick = written(sheet, *key, n.start_tick);
+        }
+    }
+    Cow::Owned(out)
+}
+
 /// Le tick où une note était écrite : sa double croche si la piste a des décalages, sinon le swing enlevé.
 fn written(sheet: &Sheet, key: TrackKey, at: u32) -> u32 {
     let near = (at / STEP).saturating_sub(1)..=at / STEP + 1;
@@ -51,10 +70,11 @@ fn written(sheet: &Sheet, key: TrackKey, at: u32) -> u32 {
 impl<'a> Facts<'a> {
     pub fn read(sheet: &'a Sheet, rhythm: &'a Rhythm) -> Self {
         let (root, long) = (root(rhythm), 2 * sheet.bar());
+        let flat = flat(sheet, rhythm);
         let mut cells: [Pattern; 4] = Default::default();
-        for (key, notes) in &rhythm.tracks {
+        for (key, notes) in &flat.tracks {
             for n in notes {
-                let at = written(sheet, *key, n.start_tick);
+                let at = n.start_tick;
                 let cell = narrow::<usize, _>((at / long).min(3));
                 let hit = Hit {
                     at: at % long,
@@ -68,14 +88,15 @@ impl<'a> Facts<'a> {
         Self {
             sheet,
             rhythm,
+            flat,
             cells,
             story,
         }
     }
 
-    /// Les notes d'une piste.
+    /// Les notes d'une piste, là où elles étaient écrites.
     pub fn notes(&self, key: TrackKey) -> &[Note] {
-        self.rhythm.track(key).unwrap_or_default()
+        self.flat.track(key).unwrap_or_default()
     }
 
     /// Les roulements d'une piste, dans toute la boucle.

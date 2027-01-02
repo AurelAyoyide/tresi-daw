@@ -6,7 +6,9 @@ mod story;
 use tresi_core::convert::narrow;
 
 use crate::maker::dimension::Dimension;
+use crate::maker::form::Ending;
 use crate::maker::pattern::{CELL, STEP};
+use crate::maker::play::placed;
 use crate::maker::sheet::{Chances, Colour, Proof, Sheet};
 use crate::note::TrackKey::Hat;
 
@@ -86,6 +88,8 @@ fn grid(sheet: &Sheet) -> Vec<String> {
     });
     let tables = tables.chain(grooves.flatten());
     out.extend(pushes(sheet));
+    let straight = sheet.swing.value == 50 || (sheet.beat() == 4 * STEP && sheet.bar().is_multiple_of(4 * STEP));
+    need(&mut out, straight, "swing sur une mesure sans croches égales");
     let late = |t: &Chances| (0_u32..).zip(t).any(|(s, &p)| s * STEP >= cell && p > 0);
     need(
         &mut out,
@@ -98,10 +102,27 @@ fn grid(sheet: &Sheet) -> Vec<String> {
 /// Un décalage reste petit, sur une piste de la fiche, et jamais avant le premier temps.
 fn pushes(sheet: &Sheet) -> Vec<String> {
     let mut out = Vec::new();
+    let cell = 2 * sheet.bar();
     for p in sheet.push.value {
         let small = p.ticks.iter().all(|t| (-60..=90).contains(t)) && p.ticks.first().is_none_or(|t| *t >= 0);
         let fits = small && sheet.tracks.contains(&p.key) && p.ticks.len() <= narrow(sheet.beat() / STEP);
-        need(&mut out, fits, format!("{} : décalage impossible", p.key.id()));
+        let fits = fits && sheet.bar().is_multiple_of(sheet.beat());
+        // Swing compris, aucun coup ne passe devant le suivant ni après la fin.
+        let at: Vec<u32> = (0..cell / STEP).map(|s| placed(sheet, p.key, s * STEP)).collect();
+        let ordered = at.windows(2).all(|w| w[0] < w[1]) && at.last().is_none_or(|t| *t < cell);
+        need(
+            &mut out,
+            fits && ordered,
+            format!("{} : décalage impossible", p.key.id()),
+        );
+        let fine = |e: &Ending| matches!(e, Ending::Fill(k, t) if *k == p.key && t.iter().any(|t| t % STEP != 0));
+        let rolled = p.key == Hat && !sheet.rolls.value.kinds.is_empty();
+        let rolled = rolled || sheet.endings.value.iter().any(|e| fine(&e.0));
+        need(
+            &mut out,
+            !rolled,
+            format!("{} : décalage et roulement ensemble", p.key.id()),
+        );
     }
     out
 }
@@ -173,7 +194,10 @@ fn hats(sheet: &Sheet) -> Vec<String> {
             format!("roulement impossible : {every} ticks sur {span} pas"),
         );
     }
-    let starts = rolls.starts.iter().all(|s| s.0 % 2 == 0 && (0..=14).contains(&s.0));
+    let starts = rolls
+        .starts
+        .iter()
+        .all(|s| s.0 % 2 == 0 && (0..narrow(sheet.bar() / STEP)).contains(&s.0));
     need(&mut out, starts, "un roulement part hors d'une croche");
     let none = rolls.kinds.is_empty() || rolls.starts.is_empty();
     let asked = sheet.hats.value.iter().any(|m| m.roll > 0.0);
