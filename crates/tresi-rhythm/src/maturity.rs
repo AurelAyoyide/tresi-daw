@@ -100,7 +100,7 @@ pub(crate) const fn of(style: Style) -> Maturity {
             later: &[ARRANGEMENT, "sons intégrés réglés à l'oreille, pas mesurés"],
         },
         Style::Trap => Maturity::Finished {
-            validated_on: "2026-12-26",
+            validated_on: "2027-01-02",
             later: &[ARRANGEMENT, "sons intégrés"],
         },
         Style::HoodTrap => Maturity::Finished {
