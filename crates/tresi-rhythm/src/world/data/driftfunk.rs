@@ -154,7 +154,8 @@ pub const DRIFTFUNK_META: Meta = Meta {
     tempo: bpm(120, 130, 140),
     feel: Feel::Normal,
     specs: &[&BASE],
-    missing: "écoute de l'utilisateur",
+    missing: "arrangement ; sons",
+    validated_on: Some("2027-01-02"),
     doc: "docs/rythmes/DRIFT-PHONK.md",
     ..trapvar::BASE
 };
