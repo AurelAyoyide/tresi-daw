@@ -73,6 +73,7 @@ pub const SHEETS: &[&Sheet] = &[
     &data::boombap4::SHEET,
     &data::funkcarioca4::SHEET,
     &data::funkcent5::SHEET,
+    &data::mandelao5::SHEET,
 ];
 
 /// Combien d'essais sont notés avant d'en garder un.

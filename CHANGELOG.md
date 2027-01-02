@@ -16,6 +16,7 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Mandelão, version 5 (à écouter)** : `mandelao-5`, au moteur unique. La 4 reste celle par défaut.
 - **Funk 150, version 5 (à écouter)** : `funkcent-5`, au moteur unique. La 4 reste celle par défaut.
 - **Funk carioca, version 4 (à écouter)** : `funkcarioca-4`, au moteur unique. La 3 reste celle par défaut.
 - **Boom bap, version 4 (à écouter)** : `boombap-4`, au moteur unique. La 2 reste celle par défaut.

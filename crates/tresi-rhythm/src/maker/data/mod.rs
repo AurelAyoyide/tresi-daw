@@ -21,6 +21,7 @@ mod hoodtrap7_drums;
 pub mod hyphy5;
 pub mod jerk5;
 pub mod lofi5;
+pub mod mandelao5;
 pub mod memphis5;
 pub mod neptunes7;
 pub mod newwest4;
