@@ -16,6 +16,7 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Afrobeats, version 5 (à écouter)** : `afrobeats-5`, au moteur unique. La 4 reste celle par défaut.
 - **Afro-dancehall, version 3 (à écouter)** : `afrodancehall-3`, au moteur unique. La 2 reste celle par défaut.
 - **Shatta, version 2 (à écouter)** : `shatta-2`, au moteur unique. La 1 reste celle par défaut.
 - **Dancehall trap, version 4 (à écouter)** : `dancehalltrap-4`, au moteur unique. La 3 reste celle par défaut.

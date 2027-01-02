@@ -17,6 +17,10 @@ dans `crates/tresi-rhythm/src/world/data/afro.rs` (versions 1), `afro2.rs` (vers
 | Bongo flava | `bongoflava-1-…` | 90 à 108 (98) | plus lent et plus doux, rim syncopé (pas encore relevé) |
 | Champeta | `champeta-1-…` | 105 à 125 (115) | soukous de Carthagène : kick 1 et 3, snare 2 et 4, toms en contretemps (pas encore relevé) |
 
+## Afrobeats, version 5 : au moteur unique (à écouter)
+
+`afrobeats-5` : la même batterie que la version 4, avec une histoire sur 8 mesures. La 4 reste validée et jouée par défaut.
+
 ## Le zouglou (2026-12-27), source maigre
 
 Le zouglou (Côte d'Ivoire, années 90 : Magic System, Espoir 2000) précède le coupé-décalé, avec « un rythme moins
