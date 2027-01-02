@@ -111,6 +111,24 @@ jobs:
           done
           [ "$ajouts" = 0 ]
 
+      # `docs/REGLES.md`, règle 11. Les genres codés sont lus dans la page d'état, qu'un test garde à jour. Le contrôle s'arrête
+      # de lui-même quand la liste des styles hors du moteur unique est vide : la migration est finie.
+      - name: Aucun nouveau genre
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          liste=crates/tresi-rhythm/tests/hors_moteur.txt
+          [ -n "$(git ls-tree HEAD^1 "$liste")" ] || { echo "Plus de liste dans main : la migration est finie"; exit 0; }
+          reste=$(git show "HEAD^1:$liste" | sed '/^#/d;/^$/d' | wc -l)
+          [ "$reste" -gt 0 ] || { echo "La migration est finie"; exit 0; }
+          genres() { git show "$1:docs/ETAT-DES-GENRES.md" | sed -nE 's/^\| .* \| `([^`]*)-[0-9]+` \| (ancien|unique) \|.*/\1/p' | sort; }
+          genres HEAD^1 > "$RUNNER_TEMP/avant.txt"
+          genres HEAD > "$RUNNER_TEMP/apres.txt"
+          nouveaux=$(comm -13 "$RUNNER_TEMP/avant.txt" "$RUNNER_TEMP/apres.txt")
+          echo "$(wc -l < "$RUNNER_TEMP/apres.txt") genres, $reste à migrer"
+          [ -s "$RUNNER_TEMP/apres.txt" ] || { echo "::error::Aucun genre lu dans la page d'état"; exit 1; }
+          [ -z "$nouveaux" ] || { echo "::error::Nouveau genre avant la fin de la migration : $nouveaux"; exit 1; }
+
       - name: Chaîne Rust de rust-toolchain.toml
         run: rustup show active-toolchain || rustup toolchain install
 
