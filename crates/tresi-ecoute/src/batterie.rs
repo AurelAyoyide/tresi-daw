@@ -61,7 +61,7 @@ pub fn risk(style: Style, index: u64, tempo: Option<u32>) -> Result<(u32, Vec<St
 fn bass(rhythm: &Rhythm) -> Result<Option<Layer>, String> {
     let hits = rhythm.track(TrackKey::Bass808).unwrap_or_default();
     let notes: Option<Vec<LayerNote>> = hits.iter().map(layer_note).collect();
-    let notes = notes.ok_or("une note de basse sort du clavier MIDI")?;
+    let notes = notes.ok_or("une note de basse sort des notes MIDI")?;
     if notes.is_empty() {
         return Ok(None);
     }
@@ -70,7 +70,7 @@ fn bass(rhythm: &Rhythm) -> Result<Option<Layer>, String> {
         .map_err(|e| e.to_string())
 }
 
-/// Un coup de basse de la rythmique, à sa hauteur réelle ; rien s'il sort du clavier MIDI.
+/// Un coup de basse de la rythmique, à sa hauteur réelle ; rien si elle sort des notes MIDI.
 fn layer_note(hit: &Note) -> Option<LayerNote> {
     let pitch = |midi: i32| Pitch::from_i32(midi + SAMPLE_TO_PITCH);
     Some(LayerNote {
@@ -179,11 +179,11 @@ mod tests {
             })
     }
 
-    /// Chaque glissé de la batterie seule s'entend, même après un silence.
+    /// Dans chaque style, un glissé d'une note de plus de [`GRACE_TICKS`] s'entend, même après un silence.
     #[test]
     fn every_glide_overlaps_the_pitch_it_slides_from() {
         let (mut glides, mut after_silence) = (0, 0);
-        for style in Style::ALL.into_iter().filter(|s| matches!(s, Style::World(_))) {
+        for style in Style::ALL {
             for index in 0..6 {
                 let (code, rhythm) = loop_of(style, index, None).expect("boucle");
                 let Some(layer) = bass(&rhythm).expect("basse") else {
