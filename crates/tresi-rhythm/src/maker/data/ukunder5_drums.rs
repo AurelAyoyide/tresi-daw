@@ -1,16 +1,14 @@
 //! Les grilles du rap UK underground, prises dans la version 4 (`world/data/ukunder4.rs`, `docs/rythmes/UK-UNDERGROUND.md`).
 
-use crate::maker::data::{band, cross, eighths, forces, steps, sure};
+use crate::maker::data::{SILENT, band, cross, eighths, forces, groove, manner, steps, sure};
 use crate::maker::sheet::{Band, Chances, Colour, Family, Forces, Line, Manner};
-use crate::note::TrackKey::{self, Bass808, Clap, Cowbell, Hat, Kick, OpenHat, Snare, Stomp, Triangle, Voice};
-
-const NONE: Chances = [0; 32];
+use crate::note::TrackKey::{Bass808, Clap, Cowbell, Hat, Kick, OpenHat, Snare, Stomp, Triangle, Voice};
 
 /// Sept morceaux sur onze n'ont pas de grosse caisse : la 808 tient le grave. Kick et ligne se tirent à part, avec les poids de
 /// la version 4.
 pub const KICKS: &[Family] = &cross::<36>(
     &[
-        (55.0, NONE),
+        (55.0, SILENT),
         (10.0, sure(&[0, 20])),
         (10.0, steps(&[(0, 100), (14, 70), (20, 100)])),
         (10.0, sure(&[0, 12, 18, 26])),
@@ -91,14 +89,6 @@ const CLUSTERS: Chances = steps(&[
     (29, 50),
 ]);
 
-const fn manner(weight: f64, steps: Chances, roll: f64) -> Manner {
-    Manner {
-        weight: (weight, weight),
-        steps,
-        roll,
-    }
-}
-
 /// Une croche sur deux mesures, avec une double croche de temps en temps.
 const EIGHTHS: Chances = {
     let mut out = eighths(0);
@@ -108,20 +98,15 @@ const EIGHTHS: Chances = {
 
 /// Absente une fois sur deux, sinon en croches, en doubles croches ou en grappes trouées.
 pub const HATS: &[Manner] = &[
-    manner(50.0, NONE, 0.0),
+    manner(50.0, SILENT, 0.0),
     manner(18.0, EIGHTHS, 0.2),
     manner(10.0, [100; 32], 0.2),
     manner(22.0, CLUSTERS, 0.2),
 ];
 
-/// Un petit son qui joue tout au long d'une partie des boucles.
-const fn part(key: TrackKey, presence: u8, ways: &'static [(f64, Chances)]) -> Colour {
-    Colour::Groove { key, presence, ways }
-}
-
 pub const COLOURS: &[Colour] = &[
-    part(Snare, 100, SNARES),
-    part(
+    groove(Snare, 100, SNARES),
+    groove(
         OpenHat,
         20,
         &[
@@ -129,7 +114,7 @@ pub const COLOURS: &[Colour] = &[
             (1.0, steps(&[(20, 100), (28, 30)])),
         ],
     ),
-    part(
+    groove(
         Stomp,
         25,
         &[
@@ -137,7 +122,7 @@ pub const COLOURS: &[Colour] = &[
             (12.0, steps(&[(16, 100), (24, 100), (26, 35), (29, 35)])),
         ],
     ),
-    part(
+    groove(
         Voice,
         60,
         &[
@@ -146,7 +131,7 @@ pub const COLOURS: &[Colour] = &[
             (15.0, steps(&[(20, 100), (28, 30)])),
         ],
     ),
-    part(
+    groove(
         Triangle,
         25,
         &[
@@ -154,7 +139,7 @@ pub const COLOURS: &[Colour] = &[
             (12.0, steps(&[(8, 100), (16, 100), (18, 30), (24, 100)])),
         ],
     ),
-    part(Cowbell, 10, &[(1.0, sure(&[16, 22, 28]))]),
+    groove(Cowbell, 10, &[(1.0, sure(&[16, 22, 28]))]),
 ];
 
 const LOUD: [(i32, i32); 3] = [(105, 122), (105, 122), (85, 105)];

@@ -1,9 +1,9 @@
 //! Le rap UK underground (`EsDeeKid`, Fakemink) au moteur unique : les façons de faire de la version 4, validée à l'écoute le
 //! 2027-01-01, lues dans onze partitions et quatre tutos (`docs/rythmes/UK-UNDERGROUND.md`). Aucun morceau n'est rejoué.
 
-use crate::maker::data::sound;
 use crate::maker::data::ukunder5_drums::{COLOURS, DENSITY, FORCES, HATS, KICKS, LINES};
-use crate::maker::form::{Echo, Ending, Form, Touch, form};
+use crate::maker::data::{sound, usual};
+use crate::maker::form::{Ending, Touch};
 use crate::maker::sheet::{Answer, Backbeat, Low, Pitch, Proof, Rolls, Sheet, Skeleton, known};
 use crate::note::TrackKey::{Bass808, Clap, Cowbell, Hat, Kick, OpenHat, Snare, Stomp, Triangle, Voice};
 use crate::style::bpm;
@@ -11,16 +11,6 @@ use tresi_session::groove::Meter;
 
 const READ: Proof = Proof::Read("onze partitions de « Rebel » et quatre tutos (docs/rythmes/UK-UNDERGROUND.md)");
 const HEARD: Proof = Proof::Heard("ukunder 4 validée (docs/rythmes/UK-UNDERGROUND.md)");
-
-const S: Echo = Echo::Same;
-const T: Echo = Echo::Touched;
-const E: Echo = Echo::Ending;
-const FORMS: &[(Form, f64)] = &[
-    (form("A B A B′", [(0, S), (1, S), (0, S), (1, E)]), 3.0),
-    (form("A B A′ B′", [(0, S), (1, S), (0, T), (1, E)]), 2.0),
-    (form("A A′ B B′", [(0, S), (0, T), (1, S), (1, E)]), 2.0),
-    (form("A B A C", [(0, S), (1, S), (0, S), (2, E)]), 2.0),
-];
 
 const ANSWER: Answer = Answer {
     kick: 50,
@@ -119,7 +109,7 @@ pub const SHEET: Sheet = Sheet {
     links: known(&[], READ),
     forces: known(FORCES, HEARD),
     forms: known(
-        FORMS,
+        usual::FORMS,
         Proof::Unverified("les partitions font 8 mesures, mais leur forme n'a pas été comptée"),
     ),
     answer: known(

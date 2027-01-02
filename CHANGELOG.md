@@ -16,6 +16,7 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Jerk, version 5 (à écouter)** : `jerk-5`, au moteur unique. La 4 reste celle par défaut.
 - **Rap UK underground, version 5 (à écouter)** : `ukunder-5`, premier genre migré vers le moteur unique. La 4 reste celle par défaut.
 - **La basse du moteur unique a ses propres lignes** et garde ses glissés avec du swing, ce que les anciens moteurs perdaient. Une piste
   peut jouer un peu en avance ou en retard.

@@ -1,11 +1,15 @@
 //! Les fiches du moteur unique, une par style et par version.
 
+pub mod jerk5;
 pub mod memphis5;
+mod tools;
 pub mod trap9;
 mod trap9_drums;
 pub mod ukunder5;
 mod ukunder5_drums;
+mod usual;
 
+use crate::maker::data::tools::{ON_KICKS, SILENT, bars, groove, manner, often};
 use crate::maker::sheet::{Band, Chances, Family, Forces, Proof, Sound};
 use crate::note::TrackKey;
 

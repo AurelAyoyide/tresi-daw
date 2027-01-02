@@ -33,7 +33,12 @@ use crate::style::Style;
 use crate::styles::common::{groove_in, rhythm, stream};
 
 /// Les fiches du moteur unique. Un style de plus s'ajoute ici.
-pub const SHEETS: &[&Sheet] = &[&data::trap9::SHEET, &data::memphis5::SHEET, &data::ukunder5::SHEET];
+pub const SHEETS: &[&Sheet] = &[
+    &data::trap9::SHEET,
+    &data::memphis5::SHEET,
+    &data::ukunder5::SHEET,
+    &data::jerk5::SHEET,
+];
 
 /// Combien d'essais sont notés avant d'en garder un.
 pub const ATTEMPTS: u32 = 8;

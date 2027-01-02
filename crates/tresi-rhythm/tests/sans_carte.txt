@@ -34,7 +34,6 @@ gqom
 hoodtrap
 house
 hyphy
-jerk
 jerseyclub
 jerseydrill
 kompa

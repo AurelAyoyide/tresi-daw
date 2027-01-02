@@ -4,6 +4,12 @@ Fiche de la version 2 (2026-12-31), dans `crates/tresi-rhythm/src/world/data/jer
 (`trapvar.rs`, moyennes de kits) reste pour les anciens codes. Références choisies par l'utilisateur : LEGION
 « JERK », JayStacks « HOODTRAP JERK », l'album « Rebel » d'EsDeeKid.
 
+## Jerk, version 5 : au moteur unique (à écouter)
+
+`jerk-5` : les ingrédients de la version 4, tirés à part comme avant. Le tambourin et le tom, qui partageaient la piste `perc`, ont
+chacun la leur. Chaque boucle finit maintenant par un remplissage de caisse claire ou un petit changement. La 4 reste validée et jouée
+par défaut.
+
 ## Ce que les sources disent ensemble
 
 - La caisse claire tient la signature, sur deux mesures : 0, 6, 12 puis 2, 4, 10 (ou 4, 10).
