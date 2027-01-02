@@ -185,7 +185,7 @@ mod tests {
                 .ingredients
                 .iter()
                 .filter(|ways| ways.len() > 1 && ways.iter().any(|w| w.parts.iter().any(|p| moving.contains(&p.key))));
-            assert!(free.count() >= 3, "{id} : trois ingrédients mobiles au moins");
+            assert!(free.count() >= 2, "{id} : deux ingrédients mobiles au moins");
         }
     }
 

@@ -51,9 +51,15 @@ pub const JERK_META: Meta = Meta {
     label: "jerk",
     tempo: bpm(130, 150, 155),
     feel: Feel::Normal,
-    specs: &[&JERK, &super::jerk2::LEGION, &super::jerk2::LEGION],
+    specs: &[
+        &JERK,
+        &super::jerk2::LEGION,
+        &super::jerk2::LEGION,
+        &crate::world::data::jerk2::LEGION,
+    ],
     doc: "docs/rythmes/JERK.md",
-    validated_on: Some("2027-01-01"),
+    missing: "écoute de la version avec une forme (la version d'avant est validée)",
+    validated_on: None,
     ..BASE
 };
 
@@ -152,9 +158,15 @@ pub const MEMPHIS_META: Meta = Meta {
     id: "phonk",
     label: "phonk sombre",
     tempo: bpm(104, 112, 140),
-    specs: &[&MEMPHIS, &super::phonkus::LULLABY, &super::phonkus::LULLABY],
+    specs: &[
+        &MEMPHIS,
+        &super::phonkus::LULLABY,
+        &super::phonkus::LULLABY,
+        &crate::world::data::phonk4::DARK_BASE,
+    ],
     doc: "docs/rythmes/MEMPHIS.md",
-    validated_on: Some("2027-01-01"),
+    missing: "écoute de la version avec une forme (la version d'avant est validée)",
+    validated_on: None,
     ..BASE
 };
 
@@ -185,8 +197,10 @@ pub const BRAZIL_META: Meta = Meta {
         &super::phonk2::XONADA,
         &super::phonk2::XONADA,
         &super::phonk2::XONADA,
+        &crate::world::data::phonk2::XONADA,
     ],
-    validated_on: Some("2027-01-02"),
+    missing: "écoute de la version avec une forme (la version d'avant est validée)",
+    validated_on: None,
     ..BASE
 };
 

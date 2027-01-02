@@ -15,7 +15,7 @@ const TRACKS: &[TrackKey] = &[Kick, Clap, Hat, OpenHat, Rim, Shaker, Perc, Bass8
 /// Les doubles croches impaires sont retardées de 30 ticks : le rebond du 2-step.
 const SWUNG: [i8; 4] = [0, 25, 0, 25];
 /// Une piste au swing du 2-step.
-const fn swung(part: Part) -> Part {
+pub(super) const fn swung(part: Part) -> Part {
     Part { push: SWUNG, ..part }
 }
 

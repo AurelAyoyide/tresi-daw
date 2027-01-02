@@ -63,3 +63,9 @@ première « sonnait trap » et il dit ne pas connaître le genre) : à corriger
 `memphis-4` : les quatre grosses caisses, les charlestons et les deux phrases de cloche déjà lues, avec une forme
 (`FORME.md`). Deux cloches de plus sont écrites d'après ces phrases (une mesure, puis une réponse plus courte). Pas de
 roulement. La version 3, validée, répétait ses deux mesures.
+
+## Phonk sombre, version 4 (bêta, 2027-01-02)
+
+`phonk-4` : les cinq grosses caisses et les charlestons lues, avec une forme (`FORME.md`). Une ouverte en accent et une cloche
+rare (une boucle sur cinq) s'ajoutent : les sources `$uicideboy$` n'ont pas de cloche, le reste du genre en est plein. La
+version 3, validée, ne changeait que son kick.

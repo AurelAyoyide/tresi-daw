@@ -173,7 +173,7 @@ pub const STEPHEN_META: Meta = Meta {
     id: "dancehallmcgregor",
     label: "dancehall génération McGregor",
     tempo: bpm(90, 100, 110),
-    specs: &[&STEPHEN, &super::mcgregor2::BASE],
+    specs: &[&STEPHEN, &super::mcgregor2::BASE, &crate::world::data::mcgregor3::BASE],
     missing: "écoute de la version avec une forme (la version d'avant est validée)",
     validated_on: None,
     ..BASE
