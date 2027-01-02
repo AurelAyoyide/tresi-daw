@@ -41,6 +41,7 @@ Ces dimensions sont déclarées « non vérifiées » dans la fiche, avec la rai
 - `driftphonk-7` : basse avec la grosse caisse, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 - `driftfunk-2` : forme sur 8 mesures, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 - `brphonk-6` : contretemps et appels, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
+- `rage-4` : grosse caisse, roulements, forme sur 8 mesures, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 
 ## Ce qu'aucun test ne garde
 

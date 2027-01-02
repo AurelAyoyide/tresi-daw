@@ -20,6 +20,11 @@ la distingue de la trap tient surtout aux **sons** (kick et 808 saturés, 808 lo
 la place des coups. Elle n'est **pas** rangée dans la trap de base : elle a son propre moteur
 (`src/rhythm/rage-rhythm.js`) et son propre kit de sons.
 
+## Rage, version 4 : au moteur unique (à écouter)
+
+`rage-4` : la même batterie que la version 2, relevée sur 2 000 boucles et jouée par le moteur commun, avec une histoire sur 8 mesures.
+Les frisés de charleston vont deux fois moins vite. La 2 reste validée et jouée par défaut.
+
 ## Kits mesurés
 
 | # | Kit | Date | Ce qu'on en a tiré | Licence |

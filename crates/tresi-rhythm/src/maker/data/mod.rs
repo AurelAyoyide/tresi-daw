@@ -8,6 +8,8 @@ pub mod jerk5;
 pub mod memphis5;
 pub mod phonk5;
 pub mod pluggnb5;
+pub mod rage4;
+mod rage4_drums;
 mod tools;
 pub mod trap9;
 mod trap9_drums;
@@ -15,7 +17,7 @@ pub mod ukunder5;
 mod ukunder5_drums;
 mod usual;
 
-use crate::maker::data::tools::{ON_KICKS, SILENT, bars, groove, manner, often, own_line};
+use crate::maker::data::tools::{ALL, ON_KICKS, SILENT, bars, each, groove, line, manner, often, own_line};
 use crate::maker::sheet::{Band, Chances, Family, Forces, Proof, Sound};
 use crate::note::TrackKey;
 

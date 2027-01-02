@@ -1,6 +1,6 @@
 //! Les raccourcis qui gardent les fiches courtes : une grille, une ligne de basse, une percussion, une charleston.
 
-use crate::maker::sheet::{Chances, Colour, Line, Manner};
+use crate::maker::sheet::{Chances, Colour, Family, Line, Manner};
 use crate::note::TrackKey;
 
 /// Rien à jouer.
@@ -54,4 +54,31 @@ pub const fn manner(weight: f64, steps: Chances, roll: f64) -> Manner {
         steps,
         roll,
     }
+}
+
+/// Une basse sous chaque kick.
+pub const ALL: Chances = [100; 32];
+
+/// Une ligne de basse : ses chances sous un kick, et seule.
+pub const fn line(with: Chances, alone: Chances) -> Line {
+    Line { with, alone }
+}
+
+/// Des grosses caisses qui ont chacune leur ligne de basse, dans le même ordre.
+pub const fn each<const N: usize>(kicks: &[(f64, Chances)]) -> [Family; N] {
+    let mut out = [Family {
+        weight: 0.0,
+        kick: SILENT,
+        line: 0,
+    }; N];
+    let mut i = 0;
+    while i < N {
+        out[i] = Family {
+            weight: kicks[i].0,
+            kick: kicks[i].1,
+            line: i,
+        };
+        i += 1;
+    }
+    out
 }
