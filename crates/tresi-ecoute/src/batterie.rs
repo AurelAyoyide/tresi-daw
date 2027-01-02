@@ -5,7 +5,7 @@
 use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
 
-use tresi_rhythm::{Rhythm, Style, generate, parse_code};
+use tresi_rhythm::{Rhythm, RhythmCode, Style, generate, parse_code};
 
 use crate::midi::{self, MidiNote, Track};
 use crate::tracks;
@@ -15,23 +15,23 @@ const ENERGIES: [u32; 3] = [30, 50, 80];
 
 /// La boucle numéro `index` du style, au tempo donné (celui du style sinon) : son code et sa batterie.
 fn loop_of(style: Style, index: u64, tempo: Option<u32>) -> Result<(String, Rhythm), String> {
-    let (text, code) = code_of(style, index, tempo)?;
+    let (text, code) = code_of(style, style.version(), index, tempo)?;
     Ok((text, generate(&code)))
 }
 
-/// Le code de la boucle numéro `index`, en texte et lu.
-fn code_of(style: Style, index: u64, tempo: Option<u32>) -> Result<(String, tresi_rhythm::RhythmCode), String> {
+/// Le code de la boucle numéro `index` d'une version, en texte et lu.
+pub fn code_of(style: Style, version: u32, index: u64, tempo: Option<u32>) -> Result<(String, RhythmCode), String> {
     let energy = ENERGIES[usize::try_from(index % 3).map_err(|e| e.to_string())?];
     let tempo = tempo.unwrap_or(style.tempo().default);
     let (seed, key) = (1_000 + index * 7_919, (index * 5) % 12);
-    let text = format!("{}-{}-{seed}-{tempo}-{energy}-{key}", style.id(), style.version());
+    let text = format!("{}-{version}-{seed}-{tempo}-{energy}-{key}", style.id());
     let code = parse_code(&text).map_err(|e| format!("{text} : {e}"))?;
     Ok((text, code))
 }
 
 /// Le modèle que tire la boucle numéro `index` (`tresi_rhythm::model_of`), s'il y en a.
 pub fn model(style: Style, index: u64, tempo: Option<u32>) -> Option<usize> {
-    code_of(style, index, tempo)
+    code_of(style, style.version(), index, tempo)
         .ok()
         .and_then(|(_, code)| tresi_rhythm::model_of(&code))
 }
@@ -88,20 +88,26 @@ pub fn write(style: Style, index: u64, folder: &Path, tempo: Option<u32>) -> Res
         rhythm.energy,
         tracks::key_name(u64::from(rhythm.key))
     );
-    let mut all = tracks::drums(&rhythm);
-    all.extend(bass(&rhythm));
     let dir = folder.join(name);
+    export(&rhythm, &dir)?;
+    let path = dir.join("code.txt");
+    std::fs::write(&path, format!("{code}\n")).map_err(|e| format!("{} : {e}", path.display()))?;
+    Ok(dir)
+}
+
+/// Écrit la batterie et la basse d'une boucle dans `dir` : `complet.mid`, puis un fichier par instrument.
+pub fn export(rhythm: &Rhythm, dir: &Path) -> Result<(), String> {
+    let mut all = tracks::drums(rhythm);
+    all.extend(bass(rhythm));
     let fail = |path: &Path, e: std::io::Error| format!("{} : {e}", path.display());
-    std::fs::create_dir_all(&dir).map_err(|e| fail(&dir, e))?;
+    std::fs::create_dir_all(dir).map_err(|e| fail(dir, e))?;
     let complete = dir.join("complet.mid");
     std::fs::write(&complete, midi::file(rhythm.tempo, &all)).map_err(|e| fail(&complete, e))?;
     for (i, track) in all.iter().enumerate() {
         let path = dir.join(format!("{:02}-{}.mid", i + 1, track.name));
         std::fs::write(&path, midi::single(rhythm.tempo, track)).map_err(|e| fail(&path, e))?;
     }
-    let path = dir.join("code.txt");
-    std::fs::write(&path, format!("{code}\n")).map_err(|e| fail(&path, e))?;
-    Ok(dir)
+    Ok(())
 }
 
 /// Le tableau des styles du catalogue pour `docs/ARCHITECTURE.md` : une ligne par style, avec son état.
