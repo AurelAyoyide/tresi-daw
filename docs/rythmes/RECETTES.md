@@ -11,7 +11,9 @@ C'est la forme à utiliser pour un nouveau style.
 
 En bêta depuis le 2027-01-02, à écouter : `crunk-3`, `lofi-3`, `threestep-3`, `house-3`, `afrohouse-3`, `techhouse-3`,
 `gqom-3`, `ukgarage-3`, `dnb-3` et `kompa-3`. Elles ont une forme (`FORME.md`) : des sections A, B, C au lieu des mêmes deux
-mesures. Les versions 1 et 2 de chacun restent jouables avec leur code.
+mesures. Les versions 1 et 2 de chacun restent jouables avec leur code. Six styles validés ont aussi une nouvelle version en
+bêta avec une forme : `memphis-4`, `pluggnb-4`, `swag-5`, `driftphonk-5`, `dancehallmcgregor-2`, `coupedecale-2`.
+Les sons permis par style sont dans `INSTRUMENTS.md`.
 
 Piège appris avec elles : si aucune façon tirée n'a de coup non sûr (poids sous 99), les huit mesures se répètent à
 l'identique et le contrôleur le refuse. Chaque combinaison doit garder au moins une petite variation.

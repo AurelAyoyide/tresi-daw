@@ -32,6 +32,9 @@ Le UK garage suit Reason : clap sur le 2 et le 4, ouvertes et fermées séparée
 
 ## Version 3 du UK garage et de la drum and bass (bêta, 2027-01-02)
 
+Sons revus (`INSTRUMENTS.md`) : les percussions vagues sont retirées, et les notes fantômes de la drum and bass passent du rim
+à la caisse claire.
+
 `ukgarage-3` et `dnb-3` : les recettes de la version 2 avec une forme (`FORME.md`). Revérifié coup par coup : tempos,
 caisse claire 4 et 12, charleston, fantômes de la drum and bass sur 7 et 9. Le kick du garage est souvent brouillé par la
 basse : il repose surtout sur le tuto. Non vérifié : la basse.

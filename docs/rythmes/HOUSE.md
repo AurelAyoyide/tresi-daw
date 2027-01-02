@@ -29,6 +29,8 @@ n'est confirmé par aucune grille de tuto est dit « non vérifié ».
 
 ## Version 3 des trois recettes (bêta, 2027-01-02)
 
+Sons revus (`INSTRUMENTS.md`) : les percussions vagues de la house et de la tech house sont retirées, faute de source.
+
 `house-3`, `afrohouse-3` et `techhouse-3` : les recettes de la version 2 avec une forme (`FORME.md`). Revérifié coup par
 coup sur les 20 mesures de morceaux, en cherchant le tempo de 62 à 180 BPM : les tempos tiennent, le kick est sur les
 quatre temps, le clap sur le 4 et le 12, la charleston sur 2, 6, 10, 14. Non vérifié : la basse.

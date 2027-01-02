@@ -57,3 +57,9 @@ Love » 114 (les MIDI disent 108 à 115). La version 1 (`phonk-1-…`, moyennes 
 `memphis-2` est validé à l'écoute : l'utilisateur, après avoir comparé avec des « type beats » sur YouTube, le juge
 « très proche, sinon c'est ça ». La phonk sombre (`phonk-2`) est validée le même jour sur décision de l'utilisateur, sans nouvelle écoute (la
 première « sonnait trap » et il dit ne pas connaître le genre) : à corriger sur les retours des utilisateurs.
+
+## Version 4 (bêta, 2027-01-02)
+
+`memphis-4` : les quatre grosses caisses, les charlestons et les deux phrases de cloche déjà lues, avec une forme
+(`FORME.md`). Deux cloches de plus sont écrites d'après ces phrases (une mesure, puis une réponse plus courte). Pas de
+roulement. La version 3, validée, répétait ses deux mesures.

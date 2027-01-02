@@ -3,7 +3,7 @@
 Règle de l'utilisateur (2027-01-02) : une boucle peut suivre plusieurs formes (A B A′ C et d'autres), mais jamais un
 motif ennuyeux répété du début à la fin.
 
-## Comment le moteur la fait (`world/form.rs`)
+## Comment le moteur la fait (`world/form.rs`, joué par `world/phrase.rs`)
 
 - La boucle a quatre cellules de deux mesures, rangées dans une forme tirée : A B A′ C, A A′ B C, A B B′ C, A B A′ B′,
   A B C A′, A B C B′ ou A A′ B A″.
@@ -12,9 +12,10 @@ motif ennuyeux répété du début à la fin.
 - Une section qui revient est retouchée : un coup de moins, ou un coup doux juste avant un autre.
 - La phrase finit sur un événement : remplissage, charleston coupée, kick retiré ou arrêt.
 - La basse garde sa première mesure et change sa réponse.
+- Une boucle sortie plate malgré tout (une sur quelques milliers) est retirée au sort (`phrase::compose`).
 
 `tests/formes.rs` refuse une boucle où deux cellules sont identiques, ou qui change moins de deux pistes.
-Un nouveau style en recette s'ajoute à `form::SHAPED`.
+Un nouveau style en recette s'ajoute à `shaped::SHAPED` (`world/shaped.rs`).
 
 ## La mesure sur tout le catalogue (2027-01-02)
 
@@ -35,6 +36,12 @@ premières mesures et la suite.
 
 Styles **validés** à l'écoute et pourtant souvent plats : Memphis (100 %), dancehall McGregor (50 %), pluggnb (49 %), coupé-décalé
 (49 %), 2000s swag (38 %), drift phonk (32 %), jersey club (27 %), R&B West Coast (26 %). Les autres validés sont sous 25 %.
-Ils n'ont pas bougé : leur donner une forme demande une nouvelle version et une nouvelle écoute.
+Les six premiers ont maintenant une version avec une forme, en bêta jusqu'à l'écoute : `memphis-4`, `dancehallmcgregor-2`,
+`pluggnb-4`, `coupedecale-2`, `swag-5`, `driftphonk-5`. Plus aucune de leurs boucles ne répète deux mesures. Les versions
+validées rejouent toujours leurs boucles.
+
+Une autre façon de compter (moins de deux pistes qui changent en huit mesures, 200 boucles) montre d'autres validés à
+reprendre : phonk sombre (100 %, seul le kick change), brega funk (46 %), jerk (40 %), funk 150 (36 %), hyphy (31 %), phonk
+brésilien (28 %), mandelão (25 %), Neptunes (23 %), G-funk (22 %). Ils n'ont pas bougé.
 
 Cette mesure compte les coups, pas le plaisir : un style peut être volontairement répétitif (la cloche du Memphis).

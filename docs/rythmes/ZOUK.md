@@ -113,7 +113,12 @@ Scratch » (`WFkFo--5-2E`, 64 pas) :
 - une phrase de huit mesures, avec une coupe ou un remplissage au bout (la charleston de « 4 Kampé » se coupe aux
   mesures 8, 10 et 12).
 
-**Vérifié** : tempo, kick, rim, tom, « kale », cloche, congas. **Non vérifié** : la basse, le shaker.
+**La basse.** Le kompa a une basse (guitare basse, ou grave de synthé), pas une 808 de trap : notes courtes, sans glissé.
+Guto Keys (`-xdOMP6yZUs`, 80 BPM, rack complet) joue 0, 6, 10, 14, avec le 13 en plus une mesure sur deux. Samy Beatz joue
+un grave rare : 0, puis 14. Dans les morceaux mesurés le grave s'entend aussi sur le 6 et le 14, mais le tom y tombe en même
+temps. La première ligne de `kompa-3` (0, 6, 8…) a été remplacée.
+
+**Vérifié** : tempo, kick, rim, tom, « kale », cloche, congas, basse (deux tutos). **Retiré** : le shaker, absent des quatre tutos.
 
 | Élément | Kompa 3 |
 | --- | --- |
@@ -122,9 +127,9 @@ Scratch » (`WFkFo--5-2E`, 64 pas) :
 | Rim, caisse | 14 / 15 |
 | Charleston | 13 / 15 |
 | Petits sons | 13 / 15 |
-| Basse | 10 / 15 |
+| Basse | 12 / 15 |
 | Variété | 9 / 10 |
-| **Total** | **88** |
+| **Total** | **90** |
 
 Cette note juge la batterie sur le papier : `kompa-2` avait eu la même et elle était fausse. Seule l'écoute tranche.
 

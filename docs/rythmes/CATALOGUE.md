@@ -16,7 +16,8 @@ aucune source en main, à apprendre sur des vidéos longues de producteurs.
 Légende de l'état : ✅ validé à l'écoute · 🟡 bêta (fait ou sources en main, pas encore validé à l'écoute) · ⬜ aucune source
 
 Les recettes mélangées des styles déjà validés ont été écoutées et validées (`RECETTES.md`). Le drift phonk et le
-drift funk ont été validés le 2027-01-02 (`DRIFT-PHONK.md`).
+drift funk ont été validés le 2027-01-02 (`DRIFT-PHONK.md`). Six styles validés ont une nouvelle version avec une forme, pas encore
+écoutée (`memphis-4`, `pluggnb-4`, `swag-5`, `driftphonk-5`, `dancehallmcgregor-2`, `coupedecale-2`, voir `FORME.md`).
 
 ## A. Moteurs qui existent déjà
 
