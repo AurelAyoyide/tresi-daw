@@ -16,6 +16,7 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Afro-drill, version 3 (à écouter)** : `afrodrill-3`, au moteur unique. La 2 reste celle par défaut.
 - **Drill de Chicago, version 3 (à écouter)** : `chicagodrill-3`, au moteur unique. La 2 reste celle par défaut.
 - **Sexy drill, version 3 (à écouter)** : `sexydrill-3`, au moteur unique. La 2 reste celle par défaut.
 - **Drill de New York, version 3 (à écouter)** : `nydrill-3`, au moteur unique. La 2 reste celle par défaut.

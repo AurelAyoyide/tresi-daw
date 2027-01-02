@@ -7,6 +7,11 @@
 Date : 20 décembre 2026. Page `rythme.html` (onglet Rythmique), moteur `src/rhythm/drill-rhythm.js`,
 export `src/rhythm/rhythm-midi.js`, lecture `src/rhythm/rhythm-audio.js`, test `tests/rhythm/drill-rhythm.test.mjs`.
 
+## Afro-drill, version 3 : au moteur unique (à écouter)
+
+`afrodrill-3` : la même batterie que la version 2, avec une histoire sur 8 mesures. Les bongos sortent de la piste `perc`. La 2 reste
+validée et jouée par défaut.
+
 ## Drill de Chicago, version 3 : au moteur unique (à écouter)
 
 `chicagodrill-3` : la même batterie que la version 2, avec une histoire sur 8 mesures. La cymbale sort de la piste `perc` et prend son
