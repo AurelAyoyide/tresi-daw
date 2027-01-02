@@ -16,6 +16,7 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Phonk sombre, version 5 (à écouter)** : `phonk-5`, au moteur unique. La 4 reste celle par défaut.
 - **Pluggnb, version 5 (à écouter)** : `pluggnb-5`, au moteur unique. La 4 reste celle par défaut.
 - **Jerk, version 5 (à écouter)** : `jerk-5`, au moteur unique. La 4 reste celle par défaut.
 - **Rap UK underground, version 5 (à écouter)** : `ukunder-5`, premier genre migré vers le moteur unique. La 4 reste celle par défaut.

@@ -2,6 +2,7 @@
 
 pub mod jerk5;
 pub mod memphis5;
+pub mod phonk5;
 pub mod pluggnb5;
 mod tools;
 pub mod trap9;

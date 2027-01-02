@@ -10,6 +10,10 @@ Le nom « phonk de Memphis » couvre deux sons ; l'utilisateur a demandé les de
 Dans les deux : mi-vitesse, clap seul sur le 3, charleston en croches, 808 sur la grosse caisse. Des rafales seulement
 dans la phonk sombre.
 
+## Phonk sombre, version 5 : au moteur unique (à écouter)
+
+`phonk-5` : les ingrédients de la version 4, tirés à part comme avant, avec une vraie fin de phrase. La 4 reste validée et jouée par défaut.
+
 ## Memphis rap (années 90)
 
 Grilles lues à l'image (piano roll ou channel rack), un modèle par grille. Pas sur 16 : le pas 0 est le 1.
