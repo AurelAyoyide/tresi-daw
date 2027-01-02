@@ -16,6 +16,7 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **R&B drill, version 2 (à écouter)** : `rnbdrill-2`, au moteur unique. La 1 reste celle par défaut.
 - **Winners Circle drill, version 2 (à écouter)** : `winnersdrill-2`, au moteur unique. La 1 reste celle par défaut.
 - **Drill française, version 2 (à écouter)** : `drillfr-2`, au moteur unique. La 1 reste celle par défaut.
 - **Afro-drill, version 3 (à écouter)** : `afrodrill-3`, au moteur unique. La 2 reste celle par défaut.

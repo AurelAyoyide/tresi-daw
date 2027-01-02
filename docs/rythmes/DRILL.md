@@ -7,6 +7,11 @@
 Date : 20 décembre 2026. Page `rythme.html` (onglet Rythmique), moteur `src/rhythm/drill-rhythm.js`,
 export `src/rhythm/rhythm-midi.js`, lecture `src/rhythm/rhythm-audio.js`, test `tests/rhythm/drill-rhythm.test.mjs`.
 
+## R&B drill, version 2 : au moteur unique (à écouter)
+
+`rnbdrill-2` : la même batterie que la version 1, avec une histoire sur 8 mesures. La cymbale sort de la piste `perc` et prend son nom.
+La 1 reste validée et jouée par défaut.
+
 ## Winners Circle drill, version 2 : au moteur unique (à écouter)
 
 `winnersdrill-2` : la même batterie que la version 1, avec une histoire sur 8 mesures. La cymbale sort de la piste `perc` et prend son
