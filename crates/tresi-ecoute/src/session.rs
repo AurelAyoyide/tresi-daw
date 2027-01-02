@@ -8,7 +8,7 @@ use tresi_melody::bass::shared_bass;
 use tresi_melody::duo::pair;
 use tresi_melody::ensemble::ensemble;
 use tresi_melody::support::Ctx;
-use tresi_rhythm::{Rhythm, RhythmCode, Style as RhythmStyle, generate, parse_code};
+use tresi_rhythm::{Rhythm, RhythmCode, generate, parse_code};
 use tresi_session::layer::Layer;
 use tresi_session::request::{Amount, ChordSource, Request, StartFrom, StyleName};
 use tresi_style::StyleId;
@@ -18,17 +18,6 @@ use crate::{midi, tracks};
 
 /// Les Énergies essayées, l'une après l'autre.
 const ENERGIES: [u32; 3] = [30, 50, 80];
-
-/// La rythmique du style `id` : celle de même préfixe de code (`drill` pour la UK drill, le préfixe d'avant les
-/// sous-genres).
-fn rhythm_style(id: StyleId) -> Result<RhythmStyle, String> {
-    let prefix = if id == StyleId::UkDrill {
-        "drill"
-    } else {
-        id.style().name
-    };
-    RhythmStyle::from_prefix(prefix).ok_or_else(|| format!("{prefix} : aucune rythmique"))
-}
 
 /// La demande d'une boucle d'écoute, dans l'ordre `start` : accords automatiques, ambiance moyenne.
 fn request(style: &str, seed: u64, key: u64, energy: u32, start: StartFrom) -> Result<Request, String> {
@@ -46,7 +35,7 @@ fn request(style: &str, seed: u64, key: u64, energy: u32, start: StartFrom) -> R
 /// Le code de rythme du style `id`, pour la version actuelle de son moteur : c'est elle qu'on écoute (les
 /// anciennes sont gardées par les tests).
 fn code(id: StyleId, seed: u64, tempo: u32, energy: u32, key: u64) -> Result<RhythmCode, String> {
-    let rhythm_style = rhythm_style(id)?;
+    let rhythm_style = id.style().groove.rhythm;
     let text = format!(
         "{}-{}-{seed}-{tempo}-{energy}-{key}",
         rhythm_style.id(),
@@ -71,7 +60,7 @@ const fn order(index: u64) -> (StartFrom, &'static str) {
 pub fn risk(id: StyleId, index: u64, tempo: Option<u32>) -> Result<(u32, Vec<String>), String> {
     let style = id.style();
     let energy = ENERGIES[usize::try_from(index % 3).map_err(|e| e.to_string())?];
-    let tempo = tempo.unwrap_or(style.groove.default_tempo);
+    let tempo = tempo.unwrap_or(style.groove.tempo().default);
     let (seed, key) = (1_000 + index * 7_919, (index * 5) % 12);
     let code = code(id, seed, tempo, energy, key)?;
     let (start, _) = order(index);
@@ -89,7 +78,7 @@ pub fn risk(id: StyleId, index: u64, tempo: Option<u32>) -> Result<(u32, Vec<Str
 pub fn write(id: StyleId, index: u64, folder: &Path, tempo: Option<u32>) -> Result<PathBuf, String> {
     let style = id.style();
     let energy = ENERGIES[usize::try_from(index % 3).map_err(|e| e.to_string())?];
-    let tempo = tempo.unwrap_or(style.groove.default_tempo);
+    let tempo = tempo.unwrap_or(style.groove.tempo().default);
     let (seed, key) = (1_000 + index * 7_919, (index * 5) % 12);
     let code = code(id, seed, tempo, energy, key)?;
     let (start, said) = order(index);

@@ -3,16 +3,15 @@
 //! tempo viennent du moteur 47 (profil plugg / rage, tempo jusqu'à 170 BPM au moteur 47) ; le ressenti de la mélodie
 //! est celui du moteur 41, mesuré à 150 BPM (RAPPORT-RESSENTI-MELODIES.md du projet web).
 
-use tresi_session::groove::Feel;
+use tresi_rhythm::Style as Rhythm;
 use tresi_session::layer::Role;
 use tresi_theory::chord::ChordKind::{Major, Major7, Minor, Minor7};
 use tresi_theory::scale::ScaleId;
 
+use super::shared::{BASS, COUNTER, DARK_TURNAROUND, UNMEASURED_FEEL, UNMEASURED_PHRASING};
 use super::steps::{on, role};
-use crate::record::PhraseForm::{AaabClose, AabaClose, Aabc, AbAbClose, Abac};
 use crate::record::{
-    ChordPace, Family, GrooveSpec, Maturity, MelodyFeel, Phrasing, Progression, Provenance, Pulse, Span, Style, Touch,
-    VoicingSpec,
+    ChordPace, Family, GrooveSpec, Maturity, MelodyFeel, Progression, Provenance, Span, Style, VoicingSpec,
 };
 
 use Provenance::{Convention, Measured};
@@ -23,11 +22,9 @@ pub static RAGE: Style = Style {
     label: "Plugg / Rage",
     family: Family::Trap,
     maturity: Maturity::Unfinished,
-    // Tempos de la rythmique rage 1 (pas finie) ; pas de swing.
+    // Pas de swing.
     groove: GrooveSpec {
-        tempo: Span { min: 130, max: 170 },
-        default_tempo: 145,
-        feel: Feel::HalfTime,
+        rhythm: Rhythm::Rage,
         swing: Span { min: 50, max: 50 },
     },
     // Moteur 47 : des suites majeures et mineures à poids égal ; la pentatonique mineure est une convention.
@@ -41,9 +38,8 @@ pub static RAGE: Style = Style {
         },
         Progression {
             name: "minor_lift",
-            scale: ScaleId::Minor,
-            chords: &[on(0, Minor), on(5, Major), on(2, Major), on(6, Major)],
             weight: 3,
+            ..DARK_TURNAROUND
         },
         Progression {
             name: "climb",
@@ -85,37 +81,21 @@ pub static RAGE: Style = Style {
         median_seconds: 0.47,
         short_percent: 14,
         long_percent: 20,
-        // PAS FINI : pas de trait, ses phrases ont trop peu de notes (un trait en laisse au moins deux libres) ;
-        // toutes les vraies mélodies mesurées en enchaînent, à revoir avec une source sûre de ce style
-        run_percent: 0,
-        half_time_from_bpm: Some(115),
-        // pas mesuré : la réponse et la phrase nouvelle tirent leur propre rythme, comme avant
-        rhythm_loop_percent: 0,
-        kept_rhythm_percent: 0,
-        // pas mesuré : une reprise sur d'autres accords recale ses appuis, comme avant
-        literal_repeat_percent: 0,
-        transposed_repeat_percent: 0,
-        held_tension_percent: 0,
-        touch: Touch::STEADY,
         provenance: Measured,
+        ..UNMEASURED_FEEL
     },
     // Moteur 47, famille « double croche » : comme la trap (convention, à l'écoute).
-    phrasing: Phrasing {
-        forms: &[(AaabClose, 3), (AabaClose, 2), (AbAbClose, 2), (Aabc, 1), (Abac, 1)],
-        pulse: Pulse::Sixteenth,
-        ostinato_percent: 0,
-        provenance: Convention,
-    },
+    phrasing: UNMEASURED_PHRASING,
     // Moteur 47 : le plugg et la rage sont dans le profil de jeu « dry » (mélodie droite), la 808 glisse.
     play: crate::play::RAP,
     roles: &[
         role(Role::Lead, 1.0, (67, 91), (1.0, 2.5), Convention),
         role(Role::Chords, 1.0, (50, 77), (0.5, 1.0), Convention),
-        role(Role::Counter, 0.5, (60, 84), (0.5, 2.0), Convention),
+        COUNTER,
         role(Role::Pad, 0.6, (52, 81), (0.25, 1.0), Convention),
         role(Role::Arp, 0.4, (64, 88), (4.0, 8.0), Convention),
         role(Role::Double, 0.4, (79, 103), (1.0, 2.5), Convention),
-        role(Role::Bass, 1.0, (24, 52), (1.0, 6.0), Convention),
+        BASS,
     ],
     doc: "docs/rythmes/RAGE.md",
 };

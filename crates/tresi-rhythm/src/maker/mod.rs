@@ -24,6 +24,7 @@ use tresi_session::groove::Swing;
 use crate::maker::form::Form;
 use crate::maker::pattern::Pattern;
 use crate::maker::sheet::Sheet;
+use crate::names::same_text;
 use crate::note::{Extras, Rhythm};
 use crate::settings::Settings;
 use crate::style::Style;
@@ -44,18 +45,7 @@ pub fn sheet(id: &str, version: u32) -> Option<&'static Sheet> {
 /// Combien de versions d'un style du catalogue sont jouées ici plutôt que par `world`.
 #[must_use]
 pub const fn pilots(id: &str) -> usize {
-    let (id, pilot) = (id.as_bytes(), data::memphis5::SHEET.id.as_bytes());
-    if id.len() != pilot.len() {
-        return 0;
-    }
-    let mut i = 0;
-    while i < id.len() {
-        if id[i] != pilot[i] {
-            return 0;
-        }
-        i += 1;
-    }
-    1
+    if same_text(id, data::memphis5::SHEET.id) { 1 } else { 0 }
 }
 
 /// Une boucle composée, avec ce qu'il faut pour la vérifier.

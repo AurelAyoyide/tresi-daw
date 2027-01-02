@@ -7,6 +7,8 @@
 //!
 //! Les valeurs viennent des profils de jeu du moteur 47 ; elles se confirment à l'oreille.
 
+use tresi_core::time::GLIDE_TICKS;
+
 use crate::record::Provenance;
 
 /// Le glissé : le temps pour rejoindre la note écrite depuis la note d'où elle glisse.
@@ -72,11 +74,11 @@ pub struct Play {
 }
 
 /// Le jeu de la drill, de la trap et du boom bap : une mélodie droite (profil « dry » du moteur 47), une basse qui
-/// glisse en 90 ticks quand la rythmique le demande (le glissé de la 808 du moteur de rythme).
+/// glisse quand la rythmique le demande (le glissé de la 808 du moteur de rythme).
 pub const RAP: Play = Play {
     lead: Expression::DRY,
     bass: Expression {
-        glide: Some(Glide { ticks: 90 }),
+        glide: Some(Glide { ticks: GLIDE_TICKS }),
         scoop: None,
         vibrato: None,
     },

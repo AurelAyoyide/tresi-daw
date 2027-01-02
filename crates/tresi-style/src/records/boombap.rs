@@ -2,7 +2,7 @@
 //! suit la fondamentale. Les suites, les gammes et la disposition des accords viennent de la fiche du moteur 47
 //! (boom bap mélodique) ; le ressenti de la mélodie est celui du moteur 41 (RAPPORT-RESSENTI-MELODIES.md).
 
-use tresi_session::groove::Feel;
+use tresi_rhythm::Style as Rhythm;
 use tresi_session::layer::Role;
 use tresi_theory::chord::ChordKind::{Dominant7, Major7, Minor7, Minor9};
 use tresi_theory::scale::ScaleId;
@@ -22,11 +22,9 @@ pub static BOOM_BAP: Style = Style {
     label: "Boom bap",
     family: Family::BoomBap,
     maturity: Maturity::Unfinished,
-    // Tempos et swing de la rythmique boom bap 2 (validée à l'écoute) : 51 à 58 % selon la graine.
+    // Le swing de la rythmique boom bap 2 : 51 à 58 % selon la graine.
     groove: GrooveSpec {
-        tempo: Span { min: 80, max: 100 },
-        default_tempo: 90,
-        feel: Feel::Normal,
+        rhythm: Rhythm::BoomBap,
         swing: Span { min: 51, max: 58 },
     },
     // Chaque gamme pèse autant que ses suites d'accords dans la fiche du moteur 47 (trois en mineur).

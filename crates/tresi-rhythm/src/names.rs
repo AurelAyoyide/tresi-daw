@@ -40,3 +40,19 @@ pub fn rhythm_file_name(rhythm: &Rhythm, key: Option<TrackKey>) -> String {
         rhythm.tempo
     )
 }
+
+/// Vrai si deux textes sont les mêmes : `==` n'est pas permis à la compilation.
+pub(crate) const fn same_text(a: &str, b: &str) -> bool {
+    let (a, b) = (a.as_bytes(), b.as_bytes());
+    if a.len() != b.len() {
+        return false;
+    }
+    let mut i = 0;
+    while i < a.len() {
+        if a[i] != b[i] {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}

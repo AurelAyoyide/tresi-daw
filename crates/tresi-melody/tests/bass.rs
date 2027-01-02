@@ -3,7 +3,7 @@
 use tresi_core::rng::Seed;
 use tresi_harmony::plan;
 use tresi_melody::bass::{SAMPLE_TO_PITCH, shared_bass};
-use tresi_rhythm::{Rhythm, Style as RhythmStyle, TrackKey, generate, parse_code};
+use tresi_rhythm::{Rhythm, TrackKey, generate, parse_code};
 use tresi_session::harmony::Harmony;
 use tresi_session::layer::{Layer, Role};
 use tresi_session::request::{Amount, ChordSource, Request, StartFrom, StyleName};
@@ -11,16 +11,17 @@ use tresi_style::StyleId;
 use tresi_theory::pitch::PitchClass;
 
 /// Une boucle de chaque version de rythme du style, avec l'harmonie de sa fiche sur la même tonalité.
-fn sessions(id: StyleId, rhythm_style: RhythmStyle) -> Vec<(String, Rhythm, Harmony, Layer)> {
+fn sessions(id: StyleId) -> Vec<(String, Rhythm, Harmony, Layer)> {
     let style = id.style();
     let mut out = Vec::new();
-    for &version in rhythm_style.accepted_versions() {
+    for &version in id.style().groove.rhythm.accepted_versions() {
         for seed in 0..60_u32 {
             let (key, energy) = (seed % 12, (seed * 17) % 101);
-            let tempo = style.groove.tempo.min + (seed * 3) % (style.groove.tempo.max - style.groove.tempo.min + 1);
+            let tempo =
+                style.groove.tempo().min + (seed * 3) % (style.groove.tempo().max - style.groove.tempo().min + 1);
             let code = format!(
                 "{}-{version}-{}-{tempo}-{energy}-{key}",
-                rhythm_style.id(),
+                id.style().groove.rhythm.id(),
                 seed * 7_919 + 11
             );
             let rhythm = generate(&parse_code(&code).unwrap_or_else(|e| panic!("{code} : {e}")));
@@ -42,14 +43,10 @@ fn sessions(id: StyleId, rhythm_style: RhythmStyle) -> Vec<(String, Rhythm, Harm
 }
 
 fn all() -> Vec<(String, Rhythm, Harmony, Layer)> {
-    [
-        (StyleId::UkDrill, RhythmStyle::UkDrill),
-        (StyleId::BoomBap, RhythmStyle::BoomBap),
-        (StyleId::Trap, RhythmStyle::Trap),
-    ]
-    .into_iter()
-    .flat_map(|(id, rhythm)| sessions(id, rhythm))
-    .collect()
+    [StyleId::UkDrill, StyleId::BoomBap, StyleId::Trap]
+        .into_iter()
+        .flat_map(sessions)
+        .collect()
 }
 
 #[test]

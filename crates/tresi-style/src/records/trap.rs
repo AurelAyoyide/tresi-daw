@@ -3,19 +3,19 @@
 //! des accords a été mesurée au moteur 44 sur 8 boucles de trap (RAPPORT-MIDI-ACCORDS.md du projet web) ; le ressenti
 //! de la mélodie est celui du moteur 41 (RAPPORT-RESSENTI-MELODIES.md).
 
-use tresi_session::groove::Feel;
-use tresi_session::layer::Role;
-use tresi_theory::chord::ChordKind::{Dominant7, Major, Minor};
+use tresi_rhythm::Style as Rhythm;
 use tresi_theory::scale::ScaleId;
 
-use super::steps::{borrowed, on, role};
+use super::shared::{
+    ARP, BASS, CHORDS, COUNTER, DARK_TURNAROUND, DOUBLE, LEAD, LYDIAN_LIFT, MINOR_CADENCE, PAD, TRAP_VOICING,
+};
 use crate::record::PhraseForm::{Aaaa, AabaClose, Aabb, Aabc, AbAbVaried, Abab, Abac, Abcb, Abcd};
 use crate::record::{
-    ChordPace, Family, GrooveSpec, Maturity, MelodyFeel, Phrasing, Progression, Provenance, Pulse, Span, Style, Touch,
+    ChordPace, Family, GrooveSpec, Maturity, MelodyFeel, Phrasing, Provenance, Pulse, RoleSpec, Span, Style, Touch,
     VoicingSpec,
 };
 
-use Provenance::{Convention, Measured};
+use Provenance::Measured;
 
 /// La fiche de la trap.
 pub static TRAP: Style = Style {
@@ -23,11 +23,9 @@ pub static TRAP: Style = Style {
     label: "Trap",
     family: Family::Trap,
     maturity: Maturity::Unfinished,
-    // Tempos de la rythmique trap 4 (validée à l'écoute) ; pas de swing.
+    // Pas de swing.
     groove: GrooveSpec {
-        tempo: Span { min: 130, max: 160 },
-        default_tempo: 140,
-        feel: Feel::HalfTime,
+        rhythm: Rhythm::Trap,
         swing: Span { min: 50, max: 50 },
     },
     // Mesuré le 2026-12-24 sur les 100 mélodies du kit Infrared de JRHITMAKER (trap d'Atlanta, 140 BPM,
@@ -40,27 +38,7 @@ pub static TRAP: Style = Style {
         (ScaleId::MinPenta, 1),
         (ScaleId::Major, 3),
     ],
-    progressions: &[
-        Progression {
-            name: "dark_turnaround",
-            scale: ScaleId::Minor,
-            chords: &[on(0, Minor), on(5, Major), on(2, Major), on(6, Major)],
-            weight: 1,
-        },
-        Progression {
-            name: "minor_cadence",
-            scale: ScaleId::Minor,
-            chords: &[on(0, Minor), on(6, Major), on(5, Major), borrowed(4, Dominant7)],
-            weight: 1,
-        },
-        // Le II majeur emprunté au lydien.
-        Progression {
-            name: "lydian_lift",
-            scale: ScaleId::Major,
-            chords: &[on(0, Major), borrowed(1, Major), on(3, Major), on(0, Major)],
-            weight: 1,
-        },
-    ],
+    progressions: &[DARK_TURNAROUND, MINOR_CADENCE, LYDIAN_LIFT],
     // Mesuré au moteur 44 : 3 à 5 voix sur une vingtaine de demi-tons, une septième ou une neuvième dans environ deux
     // accords sur trois, tenus (une attaque par accord).
     // Mesuré le 2026-12-24 sur les 100 mélodies de JRHITMAKER (docs/mesures/MELODIES-REPRISES.md) : la suite revient
@@ -72,14 +50,8 @@ pub static TRAP: Style = Style {
         (ChordPace::Held, 10),
     ],
     voicing: VoicingSpec {
-        voices: Span { min: 3, max: 5 },
-        extension_chance: 0.62,
-        omit_chance: 0.08,
-        dyad_chance: 0.03,
-        center: 57,
-        max_spread: 28,
-        held: true,
         provenance: Measured,
+        ..TRAP_VOICING
     },
     // PAS FINI. Mesuré le 2026-12-26 sur les 34 leads à une note des morceaux de trap titrés du kit Billboard
     // (`docs/mesures/LEADS.md`) : 1,76 attaque par seconde, 0,24 s de durée médiane, 50 % de croches ou moins, aucune
@@ -140,13 +112,19 @@ pub static TRAP: Style = Style {
     },
     play: crate::play::RAP,
     roles: &[
-        role(Role::Lead, 1.0, (67, 91), (1.5, 3.0), Measured),
-        role(Role::Chords, 1.0, (43, 71), (0.5, 1.0), Measured),
-        role(Role::Counter, 0.5, (60, 84), (0.5, 2.0), Convention),
-        role(Role::Pad, 0.4, (48, 79), (0.25, 1.0), Convention),
-        role(Role::Arp, 0.3, (64, 88), (4.0, 8.0), Convention),
-        role(Role::Double, 0.5, (79, 103), (1.5, 3.0), Convention),
-        role(Role::Bass, 1.0, (24, 52), (1.0, 6.0), Convention),
+        RoleSpec {
+            provenance: Measured,
+            ..LEAD
+        },
+        RoleSpec {
+            provenance: Measured,
+            ..CHORDS
+        },
+        COUNTER,
+        PAD,
+        ARP,
+        DOUBLE,
+        BASS,
     ],
     doc: "docs/rythmes/TRAP.md",
 };

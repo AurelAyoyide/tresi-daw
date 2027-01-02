@@ -5,19 +5,19 @@ use tresi_core::rng::Seed;
 use tresi_core::time::STEP_TICKS;
 use tresi_harmony::plan;
 use tresi_melody::lead::lead;
-use tresi_rhythm::{Rhythm, Style as RhythmStyle, TrackKey, generate, parse_code};
+use tresi_rhythm::{Rhythm, TrackKey, generate, parse_code};
 use tresi_session::drums::Drums;
 use tresi_session::layer::Layer;
 use tresi_session::request::{Amount, ChordSource, Request, StartFrom, StyleName};
 use tresi_style::StyleId;
 
-const STYLES: [(StyleId, RhythmStyle); 6] = [
-    (StyleId::UkDrill, RhythmStyle::UkDrill),
-    (StyleId::BoomBap, RhythmStyle::BoomBap),
-    (StyleId::Trap, RhythmStyle::Trap),
-    (StyleId::HoodTrap, RhythmStyle::HoodTrap),
-    (StyleId::SuperTrap, RhythmStyle::SuperTrap),
-    (StyleId::Rage, RhythmStyle::Rage),
+const STYLES: [StyleId; 6] = [
+    StyleId::UkDrill,
+    StyleId::BoomBap,
+    StyleId::Trap,
+    StyleId::HoodTrap,
+    StyleId::SuperTrap,
+    StyleId::Rage,
 ];
 
 /// Les pas où frappe une piste de `rhythm`.
@@ -53,14 +53,15 @@ fn request(name: &str, seed: u64) -> Request {
 /// Les attaques sur un kick et sur une snare, avec la batterie puis sans, sur 12 boucles de chaque style.
 fn tally() -> [usize; 4] {
     let mut out = [0; 4];
-    for (id, rs) in STYLES {
+    for id in STYLES {
         let style = id.style();
+        let rs = style.groove.rhythm;
         for seed in 0..12_u64 {
             let code = format!(
                 "{}-{}-{seed}-{}-50-0",
                 rs.id(),
                 rs.version(),
-                style.groove.default_tempo
+                style.groove.tempo().default
             );
             let rhythm = generate(&parse_code(&code).expect("code"));
             let request = request(style.name, seed);

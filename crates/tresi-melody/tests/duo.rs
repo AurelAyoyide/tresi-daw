@@ -5,31 +5,32 @@ use tresi_core::rng::Seed;
 use tresi_harmony::{HarmonyPlan, plan};
 use tresi_melody::duo::{fit, pair};
 use tresi_melody::lead::lead;
-use tresi_rhythm::{Rhythm, RhythmCode, Style as RhythmStyle, generate, parse_code};
+use tresi_rhythm::{Rhythm, RhythmCode, generate, parse_code};
 use tresi_session::layer::Layer;
 use tresi_session::request::{Amount, ChordSource, Request, StartFrom, StyleName};
 use tresi_style::StyleId;
 
-const STYLES: [(StyleId, RhythmStyle); 6] = [
-    (StyleId::UkDrill, RhythmStyle::UkDrill),
-    (StyleId::BoomBap, RhythmStyle::BoomBap),
-    (StyleId::Trap, RhythmStyle::Trap),
-    (StyleId::HoodTrap, RhythmStyle::HoodTrap),
-    (StyleId::SuperTrap, RhythmStyle::SuperTrap),
-    (StyleId::Rage, RhythmStyle::Rage),
+const STYLES: [StyleId; 6] = [
+    StyleId::UkDrill,
+    StyleId::BoomBap,
+    StyleId::Trap,
+    StyleId::HoodTrap,
+    StyleId::SuperTrap,
+    StyleId::Rage,
 ];
 
 /// Une boucle de chaque style et de chaque graine : son code, sa demande dans l'ordre `start`, son harmonie.
 fn cases(start: StartFrom) -> Vec<(StyleId, RhythmCode, Request, HarmonyPlan)> {
     let mut out = Vec::new();
-    for (id, rs) in STYLES {
+    for id in STYLES {
         let style = id.style();
+        let rs = style.groove.rhythm;
         for seed in 1..9_u64 {
             let text = format!(
                 "{}-{}-{seed}-{}-50-0",
                 rs.id(),
                 rs.version(),
-                style.groove.default_tempo
+                style.groove.tempo().default
             );
             let code = parse_code(&text).expect("code");
             let request = Request {

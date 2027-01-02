@@ -6,6 +6,8 @@ pub const PPQ: u32 = 480;
 pub const STEP_TICKS: u32 = PPQ / 4;
 /// Pas par mesure de 4/4.
 pub const STEPS_PER_BAR: u32 = 16;
+/// Le temps d'un glissé de basse, de la note d'avant à la note écrite.
+pub const GLIDE_TICKS: u32 = 90;
 /// Hauteur des sons d'un coup : C5 (60), comme les kits pour FL Studio (le son joue à sa hauteur).
 pub const ONE_SHOT_NOTE: i32 = 60;
 

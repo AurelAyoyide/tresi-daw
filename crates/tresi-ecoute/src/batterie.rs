@@ -5,6 +5,7 @@
 use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
 
+use tresi_core::time::GLIDE_TICKS;
 use tresi_rhythm::{Rhythm, RhythmCode, Style, generate, parse_code};
 
 use crate::midi::{self, MidiNote, Track};
@@ -55,7 +56,7 @@ fn bass(rhythm: &Rhythm) -> Option<Track> {
         .map(|(i, n)| {
             let glides = notes.get(i + 1).is_some_and(|m| m.glide_from.is_some());
             let length = if glides {
-                n.duration_ticks + 60
+                n.duration_ticks + GLIDE_TICKS
             } else {
                 n.duration_ticks
             };

@@ -9,7 +9,7 @@ use tresi_melody::bass::shared_bass;
 use tresi_melody::ensemble::ensemble;
 use tresi_melody::lead::lead;
 use tresi_melody::support::Ctx;
-use tresi_rhythm::{Style as RhythmStyle, generate, parse_code};
+use tresi_rhythm::{generate, parse_code};
 use tresi_session::layer::Layer;
 use tresi_session::request::{Amount, ChordSource, Request, StartFrom, StyleName};
 use tresi_style::StyleId;
@@ -26,25 +26,12 @@ struct Draw {
     tempo: u32,
 }
 
-/// Le moteur de rythme du style.
-fn rhythm_style(id: StyleId) -> RhythmStyle {
-    match id {
-        StyleId::UkDrill => RhythmStyle::UkDrill,
-        StyleId::BoomBap => RhythmStyle::BoomBap,
-        StyleId::Trap => RhythmStyle::Trap,
-        StyleId::HoodTrap => RhythmStyle::HoodTrap,
-        StyleId::SuperTrap => RhythmStyle::SuperTrap,
-        StyleId::Rage => RhythmStyle::Rage,
-        StyleId::Swag => RhythmStyle::from_prefix("swag").expect("la rythmique swag"),
-    }
-}
-
 fn draw() -> impl Strategy<Value = Draw> {
     let key = prop_oneof![Just(None), (0..12_u8).prop_map(Some)];
     (0..StyleId::ALL.len(), 0..=SEED_MAX, 0..=100_u32, 0..=100_u32, key).prop_flat_map(
         |(style, seed, energy, ambiance, key)| {
             let id = StyleId::ALL[style];
-            let range = rhythm_style(id).tempo();
+            let range = id.style().groove.tempo();
             (range.min..=range.max).prop_map(move |tempo| Draw {
                 id,
                 seed,
@@ -60,7 +47,7 @@ fn draw() -> impl Strategy<Value = Draw> {
 /// La basse, la mélodie et les couches d'une demande, ou la première erreur.
 fn session(d: &Draw) -> Result<(Layer, Layer, Vec<Layer>, u32), String> {
     let style = d.id.style();
-    let rs = rhythm_style(d.id);
+    let rs = d.id.style().groove.rhythm;
     let key = d.key.unwrap_or(0);
     let code = format!("{}-{}-{}-{}-{}-{key}", rs.id(), rs.version(), d.seed, d.tempo, d.energy);
     let rhythm = generate(&parse_code(&code).map_err(|e| format!("{code} : {e}"))?);

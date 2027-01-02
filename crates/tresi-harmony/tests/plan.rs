@@ -18,10 +18,10 @@ const SEEDS: u64 = 300;
 fn groove(style: &Style) -> Groove {
     let g = style.groove;
     let (tempo, swing) = (
-        Tempo::new(g.default_tempo).expect("tempo"),
+        Tempo::new(g.tempo().default).expect("tempo"),
         Swing::new(g.swing.min).expect("swing"),
     );
-    Groove::new(tempo, Meter::FOUR_FOUR, g.feel, swing, 8).expect("groove")
+    Groove::new(tempo, Meter::FOUR_FOUR, g.feel(), swing, 8).expect("groove")
 }
 
 fn request(style: &Style, seed: u64, ambiance: u32, key: Option<u8>, chords: ChordSource) -> Request {

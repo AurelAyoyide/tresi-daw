@@ -49,6 +49,12 @@ pub struct TempoRange {
     pub default: u32,
 }
 
+/// Une plage de tempo : le plus lent, celui par défaut, le plus rapide.
+#[must_use]
+pub const fn bpm(min: u32, default: u32, max: u32) -> TempoRange {
+    TempoRange { min, max, default }
+}
+
 impl Style {
     /// Tous les styles, dans l'ordre de la page : les six premiers, puis ceux du catalogue.
     pub const ALL: [Self; 6 + World::COUNT] = {
@@ -146,38 +152,14 @@ impl Style {
     #[must_use]
     pub const fn tempo(self) -> TempoRange {
         match self {
-            Self::UkDrill => TempoRange {
-                min: 130,
-                max: 155,
-                default: 140,
-            },
-            Self::BoomBap => TempoRange {
-                min: 80,
-                max: 100,
-                default: 90,
-            },
-            Self::Trap => TempoRange {
-                min: 130,
-                max: 160,
-                default: 140,
-            },
+            Self::UkDrill => bpm(130, 140, 155),
+            Self::BoomBap => bpm(80, 90, 100),
+            Self::Trap => crate::maker::data::trap9::SHEET.tempo.value,
             // Les 10 grooves complets de JayStacks sont à 171 BPM, les 6 boucles audio de JSewell de 158 à 167.
-            Self::HoodTrap => TempoRange {
-                min: 140,
-                max: 180,
-                default: 165,
-            },
-            Self::Rage => TempoRange {
-                min: 130,
-                max: 170,
-                default: 145,
-            },
+            Self::HoodTrap => bpm(140, 165, 180),
+            Self::Rage => bpm(130, 145, 170),
             // Les fichiers du kit vont de 105 à 200 BPM ; ses charlestons sont presque toutes à 144, ses claps à 156.
-            Self::SuperTrap => TempoRange {
-                min: 130,
-                max: 170,
-                default: 144,
-            },
+            Self::SuperTrap => bpm(130, 144, 170),
             Self::World(w) => w.meta().tempo,
         }
     }
