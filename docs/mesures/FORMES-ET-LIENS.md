@@ -1,7 +1,7 @@
 # Comment de vraies batteries tiennent ensemble : liens, formes, fins de phrase
 
 Mesuré le 2027-01-02 pour le moteur unique. Les fichiers restent hors du dépôt (`tresi-sources`) ; seuls les chiffres sont
-ici. Scripts : `scripts/mesures_batterie/` (`mes.py`, `cond.py`, `tab.py`).
+ici.
 
 ## Les sources
 

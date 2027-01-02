@@ -65,7 +65,8 @@ recette écrite, `driftphonk-4`, et un style voisin, le drift funk (`driftfunk-1
 5. **Dans un mélange** : clap et caisse claire ensemble, les deux charlestons ensemble ; la basse, le swing et le
    micro-placement viennent de la source du kick (un retard venu d'ailleurs sort de la grille) ; retirer au sort
    s'il n'y a plus rien de variable (sinon les huit mesures se répètent).
-6. Après un « oui » à l'écoute : `python scripts/valider_recette.py <style> <date>`.
+6. Après un « oui » à l'écoute : poser `validated_on` et `missing` dans la fiche, ajouter
+   le style à `VALIDATED` (`tests/world.rs`), puis mettre à jour `ARCHITECTURE.md` et `CATALOGUE.md`.
 7. **Dire ce qui est vérifié et ce qui ne l'est pas.** Les contrôles automatiques ne remplacent pas l'oreille.
 8. **Jamais une boucle plate** : un style en recette prend une forme (`form::SHAPED`, `FORME.md`).
 9. **Chercher le tempo sans limite** (62 à 180 BPM) et le comparer à celui qu'affichent les tutos : une plage trop étroite

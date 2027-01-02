@@ -27,7 +27,7 @@ Ce qui n'est pas vérifié : les poids sont des jugements tirés de peu de sourc
 ## Version 3 : les morceaux rejoués (validée à l'écoute le 2027-01-01)
 
 Code `ukunder-3-…`. Les boucles sans kick sont fidèles à la partition du kit : la 808 y tient le grave. Fiches dans
-`crates/tresi-rhythm/src/world/data/ukunder3.rs` et `ukunder3b.rs`, écrites par `scripts/gen_ukunder.py`.
+`crates/tresi-rhythm/src/world/data/ukunder3.rs` et `ukunder3b.rs`.
 
 Le son visé : EsDeeKid, album « Rebel » (2025). Le reste de la scène (Fakemink, par exemple) n'est pas étudié.
 
