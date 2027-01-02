@@ -27,7 +27,7 @@ Elles valent pour **tout travail dans ce dépôt** : batterie, mélodie, sons, m
 | 11 | Un seul moteur de batterie ; aucun nouveau genre avant la fin de la migration | `a_new_style_comes_through_the_maker` et `the_frozen_list_only_shrinks` (un nouveau style passe par le moteur unique) ; utilisateur ; à construire |
 | 12 | Seul l'utilisateur valide un style, à l'oreille | `only_listed_styles_are_validated` ; étape « Styles validés » ; utilisateur |
 | 13 | Rien de fusionné, d'effacé ni de téléchargé sans le oui de l'utilisateur, même la nuit | utilisateur |
-| 14 | L'état des genres est une page écrite par le programme | à construire |
+| 14 | L'état des genres est une page écrite par le programme | `the_state_page_is_up_to_date` |
 | 15 | Rappeler : chaque décision et chaque question ouverte est notée, puis redite au bon moment | second lecteur |
 
 Le **second lecteur** n'a pas écrit le code. Il lit toute la PR, rouvre les sources citées et cherche ce qui est faux. Il peut

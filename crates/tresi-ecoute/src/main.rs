@@ -10,9 +10,12 @@
 //!
 //! `tresi-ecoute <dossier neuf> <paires> aveugle:trap:7:9 <corrigé>` mêle deux versions sous des noms neutres et écrit qui
 //! est qui dans le fichier `corrigé`. Rien n'est effacé.
+//!
+//! `tresi-ecoute etat` écrit la page d'état des genres (`docs/ETAT-DES-GENRES.md`).
 
 mod aveugle;
 mod batterie;
+mod etat;
 mod midi;
 mod session;
 mod tracks;
@@ -45,14 +48,13 @@ comme le veut le style.
 ";
 
 fn main() -> ExitCode {
+    if std::env::args().nth(1).as_deref() == Some("etat") {
+        return etat::run();
+    }
     let mut args = std::env::args().skip(1);
     let folder = PathBuf::from(args.next().unwrap_or_else(|| "ecoute".to_owned()));
     let loops: u64 = args.next().and_then(|n| n.parse().ok()).unwrap_or(6);
     let name = args.next();
-    if name.as_deref() == Some("fiches") {
-        print!("{}", batterie::rows());
-        return ExitCode::SUCCESS;
-    }
     if let Some(blind) = name.as_deref().and_then(|n| n.strip_prefix("aveugle:")) {
         return aveugle::run(&folder, loops, blind, args.next().as_deref());
     }
