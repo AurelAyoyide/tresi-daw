@@ -8,6 +8,7 @@ pub mod brphonk6;
 pub mod chicagodrill3;
 pub mod compton3;
 pub mod crunk5;
+pub mod dancehall3;
 pub mod dembow3;
 pub mod driftfunk2;
 pub mod driftphonk7;

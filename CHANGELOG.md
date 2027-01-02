@@ -16,6 +16,7 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Dancehall, versions 3 et 4 (à écouter)** : `dancehall-3` et `dancehall-4` (avec les glissés de basse), au moteur unique. La 2 reste celle par défaut.
 - **Moombahton, version 3 (à écouter)** : `moombahton-3`, au moteur unique. La 2 reste celle par défaut.
 - **Dembow dominicain, version 3 (à écouter)** : `dembow-3`, au moteur unique. La 2 reste celle par défaut.
 - **Neoperreo, version 2 (à écouter)** : `neoperreo-2`, au moteur unique. La 1 reste celle par défaut.
