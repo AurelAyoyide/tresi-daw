@@ -9,6 +9,7 @@ on:
   push:
     branches: [main]
   pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
 
 permissions:
   contents: read
@@ -70,6 +71,23 @@ jobs:
           lignes=$(git diff --numstat HEAD^1 HEAD -- . ':!Cargo.lock' | awk '{ n += $1 } END { print n + 0 }')
           echo "$lignes lignes ajoutées (au plus $LIGNES_MAX)"
           [ "$lignes" -le "$LIGNES_MAX" ]
+
+      # `docs/REGLES.md`, règle 12. Les étiquettes sont lues sur la PR au moment du contrôle : en poser une le relance.
+      - name: Styles validés
+        if: github.event_name == 'pull_request'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPOT: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          LISTE: docs/STYLES-VALIDES.txt
+        run: |
+          ecart=$(git diff HEAD^1 HEAD -- "$LISTE")
+          changes=$(grep -E '^[-+][a-z]' <<< "$ecart" || true)
+          [ -n "$changes" ] || { echo "La liste des styles validés ne change pas"; exit 0; }
+          echo "$changes"
+          accord=$(gh pr view "$PR" --repo "$DEPOT" --json labels --jq 'any(.labels[]; .name == "oreille-ok")')
+          [ "$accord" = true ] || { echo "::error::$LISTE change : l'utilisateur doit poser l'étiquette oreille-ok"; exit 1; }
 
       - name: Chaîne Rust de rust-toolchain.toml
         run: rustup show active-toolchain || rustup toolchain install

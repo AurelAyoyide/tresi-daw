@@ -3,7 +3,7 @@
 
 use tresi_rhythm::critic::issues;
 use tresi_rhythm::world::spec::Bass;
-use tresi_rhythm::{Maturity, Rhythm, Style, TrackKey, generate, parse_code, rhythm_midi};
+use tresi_rhythm::{Rhythm, Style, TrackKey, generate, parse_code, rhythm_midi};
 
 /// Les styles du catalogue.
 fn catalogue() -> impl Iterator<Item = Style> {
@@ -25,75 +25,8 @@ fn loop_of(style: Style, seed: u64, energy: u32) -> Rhythm {
     generate(&parse_code(&c).unwrap_or_else(|e| panic!("{c} : {e}")))
 }
 
-/// Les styles validés à l'écoute : le bouyon, le shatta, les dancehalls, la famille dembow et la famille afro (sauf le
-/// zouglou et l'azonto).
-const VALIDATED: [&str; 62] = [
-    "kompa",
-    "crunk",
-    "lofi",
-    "threestep",
-    "house",
-    "afrohouse",
-    "techhouse",
-    "gqom",
-    "ukgarage",
-    "dnb",
-    "memphis",
-    "pluggnb",
-    "swag",
-    "driftphonk",
-    "dancehallmcgregor",
-    "coupedecale",
-    "phonk",
-    "brphonk",
-    "funkcent",
-    "mandelao",
-    "bregafunk",
-    "jerk",
-    "hyphy",
-    "neptunes",
-    "gfunk",
-    "driftfunk",
-    "funkcarioca",
-    "jerseydrill",
-    "jerseyclub",
-    "rnbwest",
-    "newwest",
-    "ratchet",
-    "westcoast",
-    "ukunder",
-    "bouyon",
-    "shatta",
-    "dancehall",
-    "afrodancehall",
-    "dancehallclassique",
-    "dancehallrim",
-    "dancehalltrap",
-    "reggaeton",
-    "reggaetonrich",
-    "reggaetonoldschool",
-    "reggaetonmoderne",
-    "neoperreo",
-    "dembow",
-    "moombahton",
-    "afroswing",
-    "afrobeats",
-    "afrobeatsclassique",
-    "afrotrap",
-    "afropop",
-    "drillfr",
-    "nydrill",
-    "sexydrill",
-    "chicagodrill",
-    "afrodrill",
-    "winnersdrill",
-    "rnbdrill",
-    "compton",
-    "westbounce",
-];
-
 #[test]
-fn every_style_has_a_unique_code_prefix_and_an_unfinished_state() {
+fn every_style_has_a_unique_code_prefix() {
     let mut ids: Vec<&str> = Style::ALL.iter().map(|s| s.id()).collect();
     ids.sort_unstable();
     let count = ids.len();
@@ -101,12 +34,6 @@ fn every_style_has_a_unique_code_prefix_and_an_unfinished_state() {
     assert_eq!(ids.len(), count, "deux styles ont le même préfixe");
     for style in catalogue() {
         assert!(style.id().chars().all(|c| c.is_ascii_lowercase()), "{}", style.id());
-        assert_eq!(
-            matches!(style.maturity(), Maturity::Finished { .. }),
-            VALIDATED.contains(&style.id()),
-            "{} : seuls les styles de VALIDATED, écoutés, sont validés",
-            style.id()
-        );
         let t = style.tempo();
         assert!(t.min <= t.default && t.default <= t.max, "{}", style.id());
     }
