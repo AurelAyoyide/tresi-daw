@@ -56,6 +56,7 @@ Ces dimensions sont déclarées « non vérifiées » dans la fiche, avec la rai
 - `crunk-5` : contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 - `gfunk-4` : contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 - `gfunk-5` : hauteurs et glissés, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
+- `hyphy-5` : contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 
 ## Ce qu'aucun test ne garde
 

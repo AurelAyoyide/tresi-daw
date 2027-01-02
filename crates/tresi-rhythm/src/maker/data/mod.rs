@@ -14,6 +14,7 @@ pub mod drillfr2;
 pub mod gfunk4;
 pub mod hoodtrap7;
 mod hoodtrap7_drums;
+pub mod hyphy5;
 pub mod jerk5;
 pub mod memphis5;
 pub mod nydrill3;
