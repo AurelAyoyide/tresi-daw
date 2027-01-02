@@ -1,5 +1,7 @@
 //! La liste gelée des styles hors du moteur unique, et la place des pilotes.
 
+mod common;
+
 use std::collections::BTreeSet;
 
 use tresi_rhythm::Style;
@@ -7,13 +9,6 @@ use tresi_rhythm::maker::SHEETS;
 
 /// Les styles encore joués par les anciens moteurs. Cette liste ne peut que raccourcir.
 const OUTSIDE: &str = include_str!("hors_moteur.txt");
-
-fn names(list: &str) -> BTreeSet<&str> {
-    list.lines()
-        .map(str::trim)
-        .filter(|l| !l.is_empty() && !l.starts_with('#'))
-        .collect()
-}
 
 /// Les styles dont la version jouée par défaut ne vient pas du moteur unique.
 fn outside() -> BTreeSet<&'static str> {
@@ -23,7 +18,7 @@ fn outside() -> BTreeSet<&'static str> {
 
 #[test]
 fn a_new_style_comes_through_the_maker() {
-    let frozen = names(OUTSIDE);
+    let frozen = common::listed(OUTSIDE).collect::<BTreeSet<_>>();
     let new: Vec<_> = outside().into_iter().filter(|id| !frozen.contains(id)).collect();
     assert!(
         new.is_empty(),

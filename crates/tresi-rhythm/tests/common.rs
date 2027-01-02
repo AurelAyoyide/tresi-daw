@@ -38,3 +38,10 @@ pub fn text<'a>(line: &'a Value, key: &str) -> &'a str {
         .as_str()
         .unwrap_or_else(|| panic!("champ {key} absent : {line}"))
 }
+
+/// Les lignes d'une liste (`*.txt`), sans les commentaires ni les lignes vides.
+pub fn listed(list: &str) -> impl Iterator<Item = &str> {
+    list.lines()
+        .map(str::trim)
+        .filter(|l| !l.is_empty() && !l.starts_with('#'))
+}
