@@ -32,6 +32,7 @@ pub const fn bars(places: &[usize], maybe: &[(usize, u8)]) -> Chances {
 pub const ON_KICKS: Line = Line {
     with: [100; 32],
     alone: SILENT,
+    longest: None,
 };
 
 /// Une ligne de basse à elle, la même avec ou sans kick.
@@ -39,6 +40,7 @@ pub const fn own_line(steps: Chances) -> Line {
     Line {
         with: steps,
         alone: steps,
+        longest: None,
     }
 }
 
@@ -61,7 +63,11 @@ pub const ALL: Chances = [100; 32];
 
 /// Une ligne de basse : ses chances sous un kick, et seule.
 pub const fn line(with: Chances, alone: Chances) -> Line {
-    Line { with, alone }
+    Line {
+        with,
+        alone,
+        longest: None,
+    }
 }
 
 /// Des grosses caisses qui ont chacune leur ligne de basse, dans le même ordre.

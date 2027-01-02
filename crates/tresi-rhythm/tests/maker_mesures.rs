@@ -108,6 +108,7 @@ const SHEET: Sheet = Sheet {
                     (22, 100),
                 ]),
                 alone: [0; 32],
+                longest: None,
             }],
             near: false,
             longest: 12,

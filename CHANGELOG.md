@@ -16,6 +16,7 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Moteur unique** : chaque ligne de basse peut avoir sa propre durée de note, au lieu d'une seule pour tout le genre.
 - **Moteur unique** : un son peut remplacer le contretemps dans les mesures où il se tait (le rim du lo-fi).
 - **R&B drill, version 2 (à écouter)** : `rnbdrill-2`, au moteur unique. La 1 reste celle par défaut.
 - **Winners Circle drill, version 2 (à écouter)** : `winnersdrill-2`, au moteur unique. La 1 reste celle par défaut.

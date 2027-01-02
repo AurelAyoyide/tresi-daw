@@ -56,6 +56,8 @@ pub struct Line {
     pub with: Chances,
     /// Chance d'une note de basse sans kick.
     pub alone: Chances,
+    /// Sa plus longue note, en pas ; sans elle, celle de la basse ([`Low::longest`]).
+    pub longest: Option<u32>,
 }
 
 /// La basse, écrite avec la grosse caisse.

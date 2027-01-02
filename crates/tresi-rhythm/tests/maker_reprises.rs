@@ -87,7 +87,11 @@ const fn family(line: usize) -> Family {
 }
 
 const fn line(alone: Chances) -> Line {
-    Line { with: [100; 32], alone }
+    Line {
+        with: [100; 32],
+        alone,
+        longest: None,
+    }
 }
 
 const TWO: Sheet = Sheet {

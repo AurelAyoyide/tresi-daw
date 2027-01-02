@@ -116,6 +116,7 @@ pub fn write(rng: &mut Rng, sheet: &Sheet, family: usize, e: f64, cell: &mut Pat
     let line = bass(rng, sheet, family, &drums, e);
     cell.set(Kick, drums);
     cell.set(sheet.low_key(), line);
+    cell.lines = [sheet.skeleton.value.families[family].line; 2];
 }
 
 /// Écrit la réponse d'une section B ou C à A : la grosse caisse et sa basse, ou la basse seule. La première mesure de
@@ -145,7 +146,9 @@ pub fn answer(rng: &mut Rng, sheet: &Sheet, from: usize, e: f64, cell: &mut Patt
         drums = kicks(rng, sheet, other, e);
     }
     let mut line = bass(rng, sheet, other, &drums, e);
+    let mut lines = [families[other].line; 2];
     if percent(rng, plan.keeps_first_bar) {
+        lines[0] = cell.lines[0];
         let splice = |new: &[Hit], old: &[Hit]| -> Vec<Hit> {
             let first = old.iter().filter(|h| h.at < bar);
             first.chain(new.iter().filter(|h| h.at >= bar)).copied().collect()
@@ -155,5 +158,6 @@ pub fn answer(rng: &mut Rng, sheet: &Sheet, from: usize, e: f64, cell: &mut Patt
     }
     cell.set(Kick, drums);
     cell.set(sheet.low_key(), line);
+    cell.lines = lines;
     other
 }

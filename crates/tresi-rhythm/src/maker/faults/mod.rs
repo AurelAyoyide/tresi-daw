@@ -181,6 +181,12 @@ fn bass(sheet: &Sheet) -> Vec<String> {
         (low == 0) == (lines == 0),
         "basse sans ligne, ou ligne sans basse",
     );
+    let mut held = sheet.low.value.lines.iter().filter_map(|l| l.longest);
+    need(
+        &mut out,
+        held.all(|n| (1..=sheet.low.value.longest).contains(&n)),
+        "durée d'une ligne de basse impossible",
+    );
     let linked = lines == 0 || sheet.skeleton.value.families.iter().all(|f| f.line < lines);
     need(&mut out, linked, "une grosse caisse sans sa ligne de basse");
     let pitch = &sheet.pitch.value;

@@ -26,6 +26,7 @@ const fn line(table: Chances) -> Line {
     Line {
         with: table,
         alone: table,
+        longest: None,
     }
 }
 

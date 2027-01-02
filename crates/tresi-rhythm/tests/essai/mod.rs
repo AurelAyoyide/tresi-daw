@@ -96,6 +96,7 @@ pub const SHEET: Sheet = Sheet {
             lines: &[Line {
                 with: [100; 32],
                 alone: data::steps(&[(0, 100), (8, 50), (14, 50), (22, 50)]),
+                longest: None,
             }],
             near: false,
             longest: 4,

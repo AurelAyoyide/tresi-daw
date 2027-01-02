@@ -34,6 +34,9 @@ pub const fn on(step: u32) -> Hit {
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Pattern {
     tracks: Vec<(TrackKey, Vec<Hit>)>,
+    /// La ligne de basse de chaque mesure, dans [`crate::maker::sheet::Low::lines`] ; elle dit combien de temps ses notes
+    /// tiennent.
+    pub lines: [usize; 2],
 }
 
 impl Pattern {

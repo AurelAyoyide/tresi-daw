@@ -39,18 +39,34 @@ fn force(rng: &mut Rng, sheet: &Sheet, key: TrackKey, hit: &Hit) -> u8 {
     narrow(vel(rng, low, high))
 }
 
+/// La plus longue durée d'un coup, en ticks : pour la basse, celle de la ligne de sa mesure, sinon celle de la fiche.
+fn held(sheet: &Sheet, key: TrackKey, cell: &Pattern, at: u32) -> u32 {
+    if !key.is_low() {
+        return STEP;
+    }
+    let low = &sheet.low.value;
+    let line = low
+        .lines
+        .get(cell.lines[usize::from(at >= sheet.bar())])
+        .and_then(|l| l.longest);
+    line.unwrap_or(low.longest) * STEP
+}
+
 /// Une piste de batterie ou de basse, sur toute la boucle.
 fn track(sheet: &Sheet, settings: &Settings, cells: &[Pattern; 4], key: TrackKey, salt: u32) -> Vec<Note> {
     let mut rng = stream(settings, salt);
     let bass = key.is_low();
-    let hits: Vec<(u32, Hit)> = (0_u32..)
+    let hits: Vec<(u32, Hit, u32)> = (0_u32..)
         .zip(cells)
-        .flat_map(|(c, cell)| cell.hits(key).iter().map(move |h| (c * 2 * sheet.bar() + h.at, *h)))
+        .map(|(c, cell)| (c * 2 * sheet.bar(), cell))
+        .flat_map(|(from, cell)| {
+            let hits = cell.hits(key).iter();
+            hits.map(move |h| (from + h.at, *h, held(sheet, key, cell, h.at)))
+        })
         .collect();
     let mut out: Vec<Note> = Vec::with_capacity(hits.len());
-    for (i, (at, hit)) in hits.iter().enumerate() {
+    for (i, (at, hit, longest)) in hits.iter().enumerate() {
         let next = hits.get(i + 1).map_or(8 * sheet.bar(), |n| n.0);
-        let longest = if bass { sheet.low.value.longest * STEP } else { STEP };
         let midi = if bass {
             settings.root() + hit.degree
         } else {
@@ -59,7 +75,7 @@ fn track(sheet: &Sheet, settings: &Settings, cells: &[Pattern; 4], key: TrackKey
         let before = out.last().map(|n| n.midi);
         out.push(Note {
             start_tick: *at,
-            duration_ticks: (next - at).min(longest),
+            duration_ticks: (next - at).min(*longest),
             midi,
             velocity: force(&mut rng, sheet, key, hit),
             open: key == TrackKey::OpenHat,

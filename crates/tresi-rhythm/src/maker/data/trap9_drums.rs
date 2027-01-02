@@ -64,6 +64,7 @@ pub const LOW: Low = Low {
             (28, 28),
             (30, 17),
         ]),
+        longest: None,
     }],
     near: false,
     longest: 16,

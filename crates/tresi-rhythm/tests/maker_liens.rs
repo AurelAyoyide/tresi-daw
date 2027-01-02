@@ -38,6 +38,7 @@ const APART: Sheet = Sheet {
             lines: &[Line {
                 with: [100; 32],
                 alone: [0; 32],
+                longest: None,
             }],
             near: false,
             longest: 4,
