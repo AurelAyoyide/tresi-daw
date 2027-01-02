@@ -62,7 +62,13 @@ const HATS: &[Manner] = &[
 const COLOURS: &[Colour] = &[
     Colour::Motif {
         key: Cowbell,
-        ways: &[(1.0, &[0, 4, 7, 10, 14, 16, 20, 22, 30]), (1.0, &[0, 6, 12, 18, 24])],
+        ways: &[
+            (1.0, &[0, 4, 7, 10, 14, 16, 20, 22, 30]),
+            (1.0, &[0, 6, 12, 18, 24]),
+            // Les deux réponses courtes de la version 4, validées à l'oreille : admises, jamais tirées (poids 0).
+            (0.0, &[0, 4, 7, 10, 14, 16, 20, 23, 26]),
+            (0.0, &[0, 6, 12, 16, 22, 28]),
+        ],
     },
     Colour::Spot {
         key: OpenHat,
