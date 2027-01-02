@@ -8,6 +8,12 @@ Date : 20 décembre 2026. Page `rythme.html` (onglet Rythmique, style Boom bap),
 styles `src/rhythm/rhythm-styles.js`, export `src/rhythm/rhythm-midi.js`, lecture `src/rhythm/rhythm-audio.js`,
 test `tests/rhythm/boom-bap-rhythm.test.mjs`.
 
+## Boom bap, version 4 : au moteur unique (à écouter)
+
+`boombap-4` : la même batterie que la version 2, relevée sur 2 000 boucles et jouée par le moteur commun, avec une histoire sur 8
+mesures. Le shaker sort de la piste `perc` et prend son nom. Le swing est le même pour toutes les boucles (53, la médiane mesurée) : la
+version 2 le tirait entre 51 et 58. La 2 reste validée et jouée par défaut.
+
 ## Ce que fait la page
 
 - Le menu Style propose UK drill et Boom bap. Une boucle de boom bap fait 8 mesures (cellules de deux mesures A, B, A, B',

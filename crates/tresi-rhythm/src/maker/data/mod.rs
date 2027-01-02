@@ -1,6 +1,8 @@
 //! Les fiches du moteur unique, une par style et par version.
 
 pub mod afrodrill3;
+pub mod boombap4;
+mod boombap4_drums;
 pub mod brphonk6;
 pub mod chicagodrill3;
 pub mod compton3;

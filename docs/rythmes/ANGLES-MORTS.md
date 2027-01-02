@@ -68,6 +68,7 @@ Ces dimensions sont déclarées « non vérifiées » dans la fiche, avec la rai
 - `westbounce-4` : forme sur 8 mesures, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 - `westcoast-4` : swing, basse avec la grosse caisse, forme sur 8 mesures, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 - `westcoast-5` : swing, basse avec la grosse caisse, hauteurs et glissés, forme sur 8 mesures, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
+- `boombap-4` : basse avec la grosse caisse, forme sur 8 mesures, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 
 ## Ce qu'aucun test ne garde
 
