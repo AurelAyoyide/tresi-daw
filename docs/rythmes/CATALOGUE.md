@@ -15,8 +15,8 @@ aucune source en main, à apprendre sur des vidéos longues de producteurs.
 
 Légende de l'état : ✅ validé à l'écoute · 🟡 bêta (fait ou sources en main, pas encore validé à l'écoute) · ⬜ aucune source
 
-Les recettes mélangées des styles déjà validés ont été écoutées et validées (`RECETTES.md`). Le drift phonk reste
-en bêta.
+Les recettes mélangées des styles déjà validés ont été écoutées et validées (`RECETTES.md`). Le drift phonk et le
+drift funk sont en bêta (`DRIFT-PHONK.md`).
 
 ## A. Moteurs qui existent déjà
 
@@ -32,7 +32,7 @@ en bêta.
 | 6 | Pluggnb | États-Unis | 4 tutos lus (yngkane, silo/vvsmalibu…, v2, `PLUGGNB.md`) ; Fxel « 90s Pluggnb » (9), mayze (accords), Smash29k (99) | ✅ validé le 2026-12-31 (`pluggnb-2`, six modèles, 140 BPM) ; ma note 85 |
 | 7 | Plugg | États-Unis | Smash29k (probable) | 🟡 à confirmer |
 | 8 | Phonk sombre (de Memphis, son `$uicideboy$`) | États-Unis | 3 MIDI du kit `raw-phonk`, 2 tutos, 4 instrumentales mesurées (`MEMPHIS.md`) | ✅ |
-| 9 | Drift phonk (cloche, 808) | Russie, monde | 3 morceaux mesurés (Kordhell, Interworld), voir `PHONK-BRESILIEN.md` | 🟡 `driftphonk-2`, PAS FINI (ma note 65) |
+| 9 | Drift phonk (cloche, 808) | Russie, monde | 13 morceaux mesurés, 2 projets FL lus, 120 cloches MIDI du kit `raw-phonk` (`DRIFT-PHONK.md`) | 🟡 `driftphonk-4`, PAS FINI (ma note 88) |
 | 10 | Rap UK underground (cloud, trap, jerk) | Royaume-Uni | album « Rebel » d'EsDeeKid (262), 2 tutos EsDeeKid, 2 tutos Fakemink | ✅ `ukunder-4` (recette) validé le 2027-01-01 |
 | 11 | Trap mélodique | États-Unis | Billboard (par titre) | 🟡 contrôle |
 | 12 | Trap « jeune » (mist, pxnk0r) | États-Unis | 600+ mélodies, peu de batterie | 🟡 mélodie surtout |
@@ -324,16 +324,17 @@ taper, et distinct du simple « stomp », le bruit de pas qu'on pose ailleurs co
 | 149 | **Logobi** : la danse et le rythme d'Abidjan, cousin du coupé-décalé (ligne 49) et du zouglou (ligne 50) | Côte d'Ivoire | à chercher ; demander à l'utilisateur 2 ou 3 morceaux de référence | ⬜ |
 | 150 | **R&B West Coast** : beat R&B californien d'aujourd'hui (façon Blxst, Kalan.FrFr) ; code `rnbwest-` | États-Unis | tuto `IIInfinite` (avec Lucid Beats), deux autres tutos, instrumentales et chansons mesurées (`RNB-WESTCOAST.md`) | ✅ ; ma note 80 |
 | 151 | **Memphis rap des années 90** (Three 6 Mafia, Tommy Wright III) ; code `memphis-` | États-Unis | 3 projets de tutos, 7 instrumentales mesurées (`MEMPHIS.md`) | ✅ |
+| 152 | **Drift funk** : le drift phonk sur la clave du funk brésilien (Eternxlkz, S3BZS, NUEKI) ; code `driftfunk-` | Russie, Brésil, monde | 8 morceaux mesurés, 3 projets FL lus, 4 cloches MIDI (`DRIFT-PHONK.md`) | 🟡 `driftfunk-1`, PAS FINI (ma note 88) |
 
 ## Le compte
 
-- **151 styles** dans cette liste (122, puis 13 du rap et de la pop des États-Unis, 6 du rock, l'afro-pop
-  française, 4 du Brésil, le glam stomp, le rythme de « Black Skinhead », la tektonik, le logobi, le R&B West Coast et le Memphis des années 90). Elle n'est pas exhaustive au sens strict : Spotify compte des milliers de genres.
+- **152 styles** dans cette liste (122, puis 13 du rap et de la pop des États-Unis, 6 du rock, l'afro-pop
+  française, 4 du Brésil, le glam stomp, le rythme de « Black Skinhead », la tektonik, le logobi, le R&B West Coast, le Memphis des années 90 et le drift funk). Elle n'est pas exhaustive au sens strict : Spotify compte des milliers de genres.
   Mais les autres sont des cousins de ceux-ci (une langue ou une scène de plus, le même rythme).
 - **Environ 20 moteurs** de batterie électronique (3 qui existent, 14 nouveaux de B1 à B14, plus 3 qui pourraient
   devenir des moteurs à part : dembow dominicain, hardstyle, footwork), et **environ 10 moteurs de groupe** (partie C).
-- Fait (au 2027-01-01) : **49 lignes sur 151** validées (certaines lignes en couvrent plusieurs : 4 reggaeton, 4
-  dancehall), 71 en bêta (dont la plupart écrits PAS FINIS dans le moteur commun, ci-dessous), 32 sans rien (surtout la
+- Fait (au 2027-01-01) : **49 lignes sur 152** validées (certaines lignes en couvrent plusieurs : 4 reggaeton, 4
+  dancehall), 72 en bêta (dont la plupart écrits PAS FINIS dans le moteur commun, ci-dessous), 32 sans rien (surtout la
   pop, le rock et les musiques de groupe).
 
 ## Où en est chaque style (nuit du 26 décembre 2026)
@@ -341,7 +342,7 @@ taper, et distinct du simple « stomp », le bruit de pas qu'on pose ailleurs co
 **108 styles écrits dans le moteur commun, tous PAS FINIS** (rien n'est encore écouté). Par famille :
 
 - **drill** : drill de New York (`nydrill`), sexy drill (`sexydrill`), drill de Chicago (`chicagodrill`), afro-drill (Asakaa) (`afrodrill`), drill française (`drillfr`).
-- **trap** : jerk (`jerk`), pluggnb (`pluggnb`), plugg (`plugg`), phonk de Memphis (`phonk`), Memphis rap (`memphis`), drift phonk (`driftphonk`), phonk brésilien (`brphonk`), rap UK underground (`ukunder`).
+- **trap** : jerk (`jerk`), pluggnb (`pluggnb`), plugg (`plugg`), phonk de Memphis (`phonk`), Memphis rap (`memphis`), drift phonk (`driftphonk`), drift funk (`driftfunk`), phonk brésilien (`brphonk`), rap UK underground (`ukunder`).
 - **rap 2000** : Neptunes (boom bap léger et futuriste des années 2000) (`neptunes`), 2000s swag (son prodbycircus, Lil Tecca) (`swag`), 2000s West Coast (`compton`), West Coast d'aujourd'hui (Shoreline Mafia, Larry June) (`westcoast`), G-funk (`gfunk`), West Coast club (ratchet) (`ratchet`), West Coast bounce (`westbounce`), West Coast trap (new west) (`newwest`), West Coast hyphy (Bay Area) (`hyphy`).
 - **dembow** : reggaeton classique (`reggaeton`), rich (`reggaetonrich`), old school (`reggaetonoldschool`), moderne
   (`reggaetonmoderne`), neoperreo (`neoperreo`), dembow dominicain (`dembow`), moombahton (`moombahton`).

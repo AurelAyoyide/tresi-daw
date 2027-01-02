@@ -1,5 +1,8 @@
 # Le phonk brésilien (version 3, VALIDÉ le 2026-12-31) et le drift phonk (version 2, PAS FINI)
 
+**Le drift phonk a été repris le 2027-01-02 dans `DRIFT-PHONK.md` : ce qui suit sur lui (kick, triolets, 105 à 132 BPM)
+est dépassé, gardé pour l'histoire de la version 2.**
+
 Fichier `crates/tresi-rhythm/src/world/data/phonk2.rs`, un modèle par morceau (`world/model.rs`), même méthode que
 le funk brésilien (`FUNK-BRESILIEN.md`) : le son de la page YouTube enregistré (tm3.js), l'énergie en trois bandes
 (grave sous 100 Hz, médium vers 1,8 kHz, aigu au-dessus de 7 kHz) repliée sur 32 pas ; le tempo est celui où le
