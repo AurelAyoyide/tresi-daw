@@ -2,17 +2,15 @@
 //! jour. Le code doit dire la même chose, et l'étape « Styles validés » de la vérification refuse que la liste change
 //! sans l'étiquette posée par l'utilisateur.
 
+mod common;
+
 use tresi_rhythm::{Maturity, Style};
 
 const LIST: &str = include_str!("../../../docs/STYLES-VALIDES.txt");
 
 /// Les lignes de la liste, sans les commentaires.
 fn lines(list: &str) -> Vec<String> {
-    list.lines()
-        .map(str::trim)
-        .filter(|l| !l.is_empty() && !l.starts_with('#'))
-        .map(str::to_owned)
-        .collect()
+    common::listed(list).map(str::to_owned).collect()
 }
 
 /// Les styles que le code dit validés : `préfixe version date`, triés.
