@@ -2,14 +2,13 @@
 //! les grilles sont lues dans des projets de tutos, et l'histoire sur 8 mesures est déclarée non vérifiée
 //! (`docs/rythmes/MEMPHIS.md`, `docs/mesures/FORMES-ET-LIENS.md`).
 
-use crate::maker::data::{band, eighths, forces, sound};
+use crate::maker::data::{band, bpm, eighths, forces, sound};
 use crate::maker::form::{Echo, Ending, Form, Touch, form};
 use crate::maker::sheet::{
     Answer, Backbeat, Band, Chances, Colour, Family, Forces, Link, Low, Manner, Pitch, Proof, Rolls, Rule, Sheet,
     Skeleton, known,
 };
 use crate::note::{Rhythm, TrackKey};
-use crate::world::meta::bpm;
 use TrackKey::{Bass808, Clap, Cowbell, Hat, Kick, OpenHat};
 
 const READ: Proof = Proof::Read("projets lus dans docs/rythmes/MEMPHIS.md");
