@@ -1,4 +1,4 @@
-//! Les cousines de la trap : jerk, pluggnb, plugg, phonk, drift phonk, phonk brésilien, rap UK underground.
+//! Les cousines de la trap : jerk, pluggnb, plugg, phonk (le drift phonk est dans `drift.rs`), phonk brésilien, rap UK underground.
 //! Sources : mesures des kits locaux « LEGION JERK » (130 à 152 BPM, la plupart vers 150), `raw-phonk` (221 MIDI,
 //! groupés par artiste : `$UICIDEBOY$` 108 à 135 BPM, drift 118 à 130, phonk brésilien 125 à 142), l'album « Rebel »
 //! d'`EsDeeKid` (262 MIDI) : moyennes par pas ; plugg et pluggnb v1 : guides. `TRAP-COUSINES.md`.
@@ -149,28 +149,6 @@ pub const MEMPHIS_META: Meta = Meta {
     specs: &[&MEMPHIS, &super::phonkus::LULLABY, &super::phonkus::LULLABY],
     doc: "docs/rythmes/MEMPHIS.md",
     validated_on: Some("2027-01-01"),
-    ..BASE
-};
-
-const DRIFT: Spec = Spec {
-    tracks: &[Kick, Clap, Hat, Cowbell, Bass808],
-    parts: &[
-        part(Kick, [100, 0, 0, 0, 0, 0, 60, 0, 0, 0, 70, 0, 0, 0, 40, 0], LOUD, MID),
-        part(Clap, THREE, LOUD, MID),
-        part(Hat, EIGHTHS, MID, SOFT),
-        part(Cowbell, plus(at(&[0, 6], 100), &[2, 8, 10, 12, 14], 70), LOUD, MID),
-    ],
-    bass: Bass::OnKicks { most: 4, glide: 25 },
-    swing: 50,
-    degrees: &[0, 0, 1, 3, 7, -2],
-};
-
-/// Le drift phonk (Russie, monde).
-pub const DRIFT_META: Meta = Meta {
-    id: "driftphonk",
-    label: "drift phonk",
-    tempo: bpm(105, 118, 132),
-    specs: &[&DRIFT, &super::phonk2::MURDER, &super::phonk2::MURDER],
     ..BASE
 };
 

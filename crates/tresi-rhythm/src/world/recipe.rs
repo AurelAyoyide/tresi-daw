@@ -9,7 +9,7 @@ use crate::note::TrackKey;
 use crate::settings::Settings;
 use crate::styles::common::stream;
 use crate::world::data::brasil2::off;
-use crate::world::data::ukunder4;
+use crate::world::data::{drift4, driftfunk, ukunder4};
 use crate::world::meta::Meta;
 use crate::world::spec::{Bass, Fill, Part};
 
@@ -48,7 +48,11 @@ pub struct Recipe {
 }
 
 /// Les recettes : (style, version, recette).
-pub const RECIPES: &[(&str, u32, &Recipe)] = &[("ukunder", 4, &ukunder4::RECIPE)];
+pub const RECIPES: &[(&str, u32, &Recipe)] = &[
+    ("ukunder", 4, &ukunder4::RECIPE),
+    ("driftphonk", 4, &drift4::RECIPE),
+    ("driftfunk", 1, &driftfunk::RECIPE),
+];
 
 /// La recette d'une version, s'il y en a une.
 #[must_use]

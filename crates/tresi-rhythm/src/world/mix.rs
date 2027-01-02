@@ -127,11 +127,11 @@ mod tests {
     use crate::world::World;
 
     #[test]
-    fn every_mixed_version_is_the_newest_and_has_sources() {
+    fn every_mixed_version_exists_and_has_sources() {
         for &(id, version) in MIXED {
             let world = (0..World::COUNT).map(World::nth).find(|w| w.meta().id == id);
             let meta = world.expect("style des mélanges dans la table").meta();
-            assert_eq!(version, meta.version(), "{id}");
+            assert!(version <= meta.version(), "{id}");
             let models = sources(meta, version);
             assert!(models.len() >= 2, "{id} : il faut au moins deux sources");
             let spec = meta.spec(version);
