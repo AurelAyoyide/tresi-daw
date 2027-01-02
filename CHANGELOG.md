@@ -16,6 +16,7 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Neoperreo, version 2 (à écouter)** : `neoperreo-2`, au moteur unique. La 1 reste celle par défaut.
 - **Reggaeton moderne, version 3 (à écouter)** : `reggaetonmoderne-3`, au moteur unique. La 2 reste celle par défaut.
 - **Reggaeton old school, version 3 (à écouter)** : `reggaetonoldschool-3`, au moteur unique. La 2 reste celle par défaut.
 - **Reggaeton « Rich », version 2 (à écouter)** : `reggaetonrich-2`, au moteur unique. La 1 reste celle par défaut.
