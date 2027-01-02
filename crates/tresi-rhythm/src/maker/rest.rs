@@ -6,15 +6,22 @@ use tresi_core::weights::pick_index;
 
 use crate::maker::low::draw;
 use crate::maker::pattern::{Hit, Pattern, STEP, on};
-use crate::maker::sheet::{Chances, Colour, Sheet};
+use crate::maker::sheet::{Chances, Colour, Link, Sheet};
 use crate::maker::story::Idea;
 use crate::note::TrackKey::{self, Hat, Kick, OpenHat};
 use crate::styles::common::chance;
 
-/// Le contretemps des deux mesures ; rien n'est tiré quand la fiche n'en connaît qu'un.
+/// Le contretemps des deux mesures ; rien n'est tiré quand la fiche n'en connaît qu'un. Si elle le sépare de la grosse caisse, il
+/// prend d'abord une façon qui n'en touche aucune.
 pub fn backbeat(rng: &mut Rng, sheet: &Sheet, cell: &mut Pattern) {
     let beat = &sheet.backbeat.value;
-    let weights: Vec<f64> = beat.ways.iter().map(|w| w.0).collect();
+    let apart = |l: &Link| l.of == Kick && l.with == beat.key && l.share.1 <= 0.0;
+    let apart = sheet.links.value.iter().any(apart);
+    let free = |steps: &[u8]| !apart || steps.iter().all(|&s| !cell.plays(Kick, u32::from(s) * STEP));
+    let mut weights: Vec<f64> = beat.ways.iter().map(|w| if free(w.1) { w.0 } else { 0.0 }).collect();
+    if weights.iter().all(|w| *w <= 0.0) {
+        weights = beat.ways.iter().map(|w| w.0).collect();
+    }
     let way = if weights.len() > 1 {
         pick_index(rng, &weights)
     } else {
@@ -93,6 +100,27 @@ pub fn percussion(rng: &mut Rng, sheet: &Sheet, idea: &Idea, cell: &mut Pattern)
         }
     }
     choke(sheet, cell);
+}
+
+/// Les liens entiers de la fiche. Deux pistes toujours ensemble : la première du lien, si ce n'est ni le kick ni la basse,
+/// prend les places de la seconde. Deux pistes jamais ensemble : la première s'efface, et la basse avec son kick.
+pub fn bind(sheet: &Sheet, cell: &mut Pattern) {
+    let tied = |l: &&Link| l.share.0 >= 1.0 && l.of != Kick && !l.of.is_low();
+    for link in sheet.links.value.iter().filter(tied) {
+        let rolled = cell.hits(link.of).iter().filter(|h| h.force.is_some()).copied();
+        let same = cell.hits(link.with).iter().map(|h| on(h.at / STEP));
+        let hits = rolled.chain(same).collect();
+        cell.set(link.of, hits);
+    }
+    for link in sheet.links.value.iter().filter(|l| l.share.1 <= 0.0) {
+        let busy: Vec<u32> = cell.hits(link.with).iter().map(|h| h.at).collect();
+        let gone = |h: &Hit| busy.contains(&h.at);
+        if link.of == Kick {
+            let lost: Vec<u32> = cell.hits(Kick).iter().filter(|h| gone(h)).map(|h| h.at).collect();
+            cell.keep(sheet.low_key(), |h| !lost.contains(&h.at));
+        }
+        cell.keep(link.of, |h| !gone(h));
+    }
 }
 
 /// Vrai si une ouverte joue tout au long.

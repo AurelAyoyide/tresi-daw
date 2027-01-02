@@ -25,6 +25,7 @@ pub fn touch(rng: &mut Rng, sheet: &Sheet, family: usize, cell: &Pattern) -> Pat
             Touch::Low => more_low(rng, sheet, family, &mut out),
             Touch::Call => rest::calls(rng, sheet, &mut out),
         }
+        rest::bind(sheet, &mut out);
         if distance(cell, &out, 0..CELL) > 0 {
             break;
         }
@@ -76,6 +77,7 @@ pub fn end(rng: &mut Rng, sheet: &Sheet, cell: &Pattern) -> Pattern {
     for _ in 0..TRIES {
         match endings[pick_index(rng, &weights).unwrap_or_default()].0 {
             Ending::Fill(key, ticks) => fill(sheet, key, ticks, &mut out),
+            Ending::Lead(key, span, every) => lead(sheet, key, span * STEP, every, &mut out),
             Ending::LowRun(steps) => low_run(rng, sheet, steps, &mut out),
             Ending::Kick(steps) => turn_kick(rng, sheet, steps, &mut out),
             Ending::Mute(keys, from) => {
@@ -84,6 +86,7 @@ pub fn end(rng: &mut Rng, sheet: &Sheet, cell: &Pattern) -> Pattern {
                 }
             }
         }
+        rest::bind(sheet, &mut out);
         if distance(cell, &out, 0..CELL) > 0 {
             break;
         }
@@ -105,6 +108,20 @@ fn fill(sheet: &Sheet, key: TrackKey, ticks: &[u32], cell: &mut Pattern) {
                 degree: 0,
             },
         );
+    }
+}
+
+/// Un roulement qui mène au dernier coup de la piste posé sur un temps, et prend la place des coups qu'il couvre.
+fn lead(sheet: &Sheet, key: TrackKey, span: u32, every: u32, cell: &mut Pattern) {
+    let goal = |h: &&Hit| h.at.is_multiple_of(sheet.beat()) && h.at >= sheet.bar() + span;
+    let Some(to) = cell.hits(key).iter().filter(goal).map(|h| h.at).max() else {
+        return;
+    };
+    cell.keep(key, |h| !(to - span..to).contains(&h.at));
+    for i in 0..span / every {
+        let force = Some(narrow(28 + 62 * i * every / span));
+        let at = to - span + i * every;
+        cell.add(key, Hit { at, force, degree: 0 });
     }
 }
 

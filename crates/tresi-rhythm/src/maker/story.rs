@@ -50,6 +50,7 @@ fn pose(rng: &mut Rng, sheet: &Sheet, idea: &Idea) -> Pattern {
     hats::write(rng, sheet, idea.manner, idea.energy, &mut cell);
     rest::motifs(rng, sheet, &mut cell);
     rest::percussion(rng, sheet, idea, &mut cell);
+    rest::bind(sheet, &mut cell);
     cell
 }
 
@@ -88,6 +89,7 @@ fn reply(rng: &mut Rng, sheet: &Sheet, idea: &Idea, written: &[Section]) -> Sect
             }
             rest::percussion(rng, sheet, &idea, &mut cell);
         }
+        rest::bind(sheet, &mut cell);
         if written.iter().all(|w| distance(&w.0, &cell, 0..CELL) > 0) {
             break;
         }

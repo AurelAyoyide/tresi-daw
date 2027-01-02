@@ -76,7 +76,7 @@ fn foreign(sheet: &Sheet) -> Vec<TrackKey> {
         Touch::Call => sheet.backbeat.value.calls_on.unwrap_or(Kick),
     });
     let ended = sheet.endings.value.iter().flat_map(|e| match e.0 {
-        Ending::Fill(key, _) => vec![key],
+        Ending::Fill(key, _) | Ending::Lead(key, ..) => vec![key],
         Ending::LowRun(_) => vec![sheet.low_key()],
         Ending::Kick(_) => vec![Kick],
         Ending::Mute(keys, _) => keys.to_vec(),
@@ -91,6 +91,9 @@ fn inside(sheet: &Sheet) -> bool {
     let (bar, beat) = (sheet.bar(), sheet.beat());
     sheet.endings.value.iter().all(|e| match e.0 {
         Ending::Fill(_, ticks) => !ticks.is_empty() && ticks.iter().all(|t| *t < beat),
+        Ending::Lead(_, span, every) => {
+            every >= STEP / 2 && matches!(span, 2 | 4) && (span * STEP).is_multiple_of(every)
+        }
         Ending::LowRun(steps) | Ending::Kick(steps) => {
             !steps.is_empty() && steps.iter().all(|s| u32::from(*s) * STEP < bar)
         }

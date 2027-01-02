@@ -115,7 +115,11 @@ fn pushes(sheet: &Sheet) -> Vec<String> {
             fits && ordered,
             format!("{} : décalage impossible", p.key.id()),
         );
-        let fine = |e: &Ending| matches!(e, Ending::Fill(k, t) if *k == p.key && t.iter().any(|t| t % STEP != 0));
+        let fine = |e: &Ending| match e {
+            Ending::Fill(k, ticks) => *k == p.key && ticks.iter().any(|t| t % STEP != 0),
+            Ending::Lead(k, _, every) => *k == p.key && every % STEP != 0,
+            _ => false,
+        };
         let rolled = p.key == Hat && !sheet.rolls.value.kinds.is_empty();
         let rolled = rolled || sheet.endings.value.iter().any(|e| fine(&e.0));
         need(

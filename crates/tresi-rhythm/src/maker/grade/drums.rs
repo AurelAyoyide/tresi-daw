@@ -77,8 +77,7 @@ pub fn backbeat(f: &Facts) -> Tally {
     let mut t = Tally::default();
     for (c, cell) in f.cells.iter().enumerate() {
         // Un remplissage ou une coupure de fin de phrase peut changer ces deux pistes.
-        let tail = 2 * f.sheet.bar() - f.sheet.beat();
-        let ending = |key, at: u32| c == 3 && at >= tail && fills(f, key);
+        let ending = |key, at: u32| c == 3 && fills(f, key, at);
         let away = |way: &[u8]| {
             let wanted = |at: u32| way.iter().any(|&s| u32::from(s) * STEP == at);
             let missing = |s: &&u8| {
@@ -119,13 +118,16 @@ fn mutes(f: &Facts, key: TrackKey, at: u32) -> bool {
     f.sheet.endings.value.iter().any(|(e, _)| silences(e))
 }
 
-/// Vrai si la fiche permet un remplissage de cette piste en fin de phrase.
-pub fn fills(f: &Facts, key: TrackKey) -> bool {
-    f.sheet
-        .endings
-        .value
-        .iter()
-        .any(|(e, _)| matches!(e, Ending::Fill(k, _) if *k == key))
+/// Vrai si une fin de phrase de la fiche peut poser ou remplacer des coups de cette piste à ce tick : un remplissage, dans le
+/// dernier temps ; un roulement qui mène à un temps, dans la dernière mesure.
+pub fn fills(f: &Facts, key: TrackKey, at: u32) -> bool {
+    let tail = 2 * f.sheet.bar() - f.sheet.beat();
+    let fills = |e: &Ending| match e {
+        Ending::Fill(k, _) => *k == key && at >= tail,
+        Ending::Lead(k, ..) => *k == key && at >= f.sheet.bar(),
+        _ => false,
+    };
+    f.sheet.endings.value.iter().any(|(e, _)| fills(e))
 }
 
 /// La charleston : chaque cellule suit une manière, hors de ses roulements.

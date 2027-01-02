@@ -68,6 +68,9 @@ pub enum Touch {
 pub enum Ending {
     /// Un remplissage qui monte : la piste et ses ticks dans le dernier temps.
     Fill(TrackKey, &'static [u32]),
+    /// Un roulement qui monte jusqu'au dernier coup de la piste posé sur un temps : les pas qu'il couvre avant ce coup, les
+    /// ticks entre deux coups.
+    Lead(TrackKey, u32, u32),
     /// Des notes de basse en plus à ces pas, là où elle se tait.
     LowRun(&'static [u8]),
     /// Un kick change dans la seconde moitié de la mesure, avec sa basse.

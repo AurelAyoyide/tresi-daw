@@ -165,7 +165,8 @@ pub struct Link {
     pub of: TrackKey,
     /// La piste qu'elle suit ou qu'elle évite.
     pub with: TrackKey,
-    /// La part permise dans une boucle, de 0 à 1.
+    /// La part permise dans une boucle, de 0 à 1. À 0 au plus, les deux pistes ne tombent jamais ensemble ;
+    /// à 1 au moins, la première suit la seconde, sauf le kick et la basse, écrits avant.
     pub share: (f64, f64),
 }
 
