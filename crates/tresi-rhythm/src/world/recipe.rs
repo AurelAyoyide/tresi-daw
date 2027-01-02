@@ -9,9 +9,10 @@ use crate::note::TrackKey;
 use crate::settings::Settings;
 use crate::styles::common::stream;
 use crate::world::data::brasil2::off;
+use crate::world::data::grid::{LOUD, MID, SOFT};
 use crate::world::data::{drift4, driftfunk, ukunder4};
 use crate::world::meta::Meta;
-use crate::world::spec::{Bass, Fill, Part};
+use crate::world::spec::{Bass, Fill, Part, cell};
 
 /// Une façon de faire un ingrédient : son poids au tirage et les pistes qu'elle joue (aucune : l'ingrédient est
 /// absent de la boucle).
@@ -45,6 +46,30 @@ pub struct Recipe {
     pub basses: &'static [(u8, Bass)],
     /// Les fins de phrase.
     pub endings: &'static [Ending],
+}
+
+/// Une façon de faire.
+#[must_use]
+pub const fn way(weight: u8, parts: &'static [Part]) -> Choice {
+    Choice { weight, parts }
+}
+
+/// Un coup de grosse caisse, de clap ou de cloche.
+#[must_use]
+pub const fn hard(key: TrackKey, steps: [u8; 32]) -> Part {
+    cell(key, steps, LOUD, MID)
+}
+
+/// Une charleston ou un petit son.
+#[must_use]
+pub const fn light(key: TrackKey, steps: [u8; 32]) -> Part {
+    cell(key, steps, MID, SOFT)
+}
+
+/// Une fin de phrase.
+#[must_use]
+pub const fn ending(weight: u8, key: TrackKey, fill: Fill) -> Ending {
+    Ending { weight, key, fill }
 }
 
 /// Les recettes : (style, version, recette).
@@ -103,9 +128,10 @@ impl Recipe {
 
 #[cfg(test)]
 mod tests {
-    use super::RECIPES;
+    use super::{RECIPES, ending, hard, light, way};
     use crate::note::TrackKey;
     use crate::world::World;
+    use crate::world::spec::Fill;
 
     #[test]
     fn every_recipe_matches_the_spec_of_its_version() {
@@ -136,5 +162,16 @@ mod tests {
                 taken.extend(own);
             }
         }
+    }
+
+    #[test]
+    fn the_helpers_build_what_they_name() {
+        let parts = Box::leak(Box::new([
+            hard(TrackKey::Clap, [0; 32]),
+            light(TrackKey::Perc, [0; 32]),
+        ]));
+        assert_eq!(way(3, parts).weight, 3);
+        assert_eq!((parts[0].key, parts[1].key), (TrackKey::Clap, TrackKey::Perc));
+        assert_eq!(ending(5, TrackKey::Clap, Fill::None).key, TrackKey::Clap);
     }
 }
