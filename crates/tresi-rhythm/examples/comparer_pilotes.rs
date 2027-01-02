@@ -58,6 +58,17 @@ fn kick_gap(all: &[Rhythm]) -> f64 {
     REAL_KICK.iter().map(|(s, p)| (played(*s) - p).abs()).sum::<f64>() / 12.0
 }
 
+/// Les boucles d'une version.
+fn loops(style: Style, version: &str) -> Vec<Rhythm> {
+    (0..LOOPS)
+        .map(|i| {
+            let (tempo, energy) = (style.tempo().default, [30, 50, 80][(i % 3) as usize]);
+            let code = format!("{}-{version}-{}-{tempo}-{energy}-0", style.id(), i * 7_919 + 1_000);
+            generate(&parse_code(&code).unwrap_or_else(|e| panic!("{code} : {e}")))
+        })
+        .collect()
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let style = args
@@ -65,13 +76,7 @@ fn main() {
         .and_then(|s| Style::from_prefix(s))
         .expect("un style, puis des versions");
     for version in &args[1..] {
-        let all: Vec<Rhythm> = (0..LOOPS)
-            .map(|i| {
-                let (tempo, energy) = (style.tempo().default, [30, 50, 80][(i % 3) as usize]);
-                let code = format!("{}-{version}-{}-{tempo}-{energy}-0", style.id(), i * 7_919 + 1_000);
-                generate(&parse_code(&code).unwrap_or_else(|e| panic!("{code} : {e}")))
-            })
-            .collect();
+        let all = loops(style, version);
         println!("## {}-{version}", style.id());
         for key in [Kick, Bass808, Snare, Hat, OpenHat, Perc] {
             let mean = per_loop(&all, |r| many(hits(r, key, 0, 8 * BAR).len())) / 4.0;
