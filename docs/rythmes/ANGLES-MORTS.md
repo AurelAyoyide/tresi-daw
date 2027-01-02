@@ -63,6 +63,8 @@ Ces dimensions sont déclarées « non vérifiées » dans la fiche, avec la rai
 - `newwest-4` : forme sur 8 mesures, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 - `ratchet-4` : forme sur 8 mesures, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 - `rnbwest-3` : basse avec la grosse caisse, forme sur 8 mesures, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
+- `swag-7` : contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
+- `swag-8` : hauteurs et glissés, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 
 ## Ce qu'aucun test ne garde
 
