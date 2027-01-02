@@ -1,6 +1,7 @@
 //! Les règles musicales de chaque style, vérifiées sur des centaines de boucles. Les sorties de référence disent
 //! « le MIDI diffère » ; ces tests disent quelle règle est cassée.
 
+use tresi_rhythm::world::recipe;
 use tresi_rhythm::{Extras, Note, Rhythm, Style, TrackKey, generate, parse_code};
 
 const BAR: u32 = 16 * 120;
@@ -23,17 +24,12 @@ fn loops(style: Style, versions: &[u32]) -> Vec<(String, Rhythm)> {
     out
 }
 
-/// La fiche d'un style du moteur commun, à la version de la boucle.
-fn spec(r: &Rhythm) -> Option<&'static tresi_rhythm::world::spec::Spec> {
-    match r.style {
-        Style::World(w) => Some(w.meta().spec(r.engine_version)),
-        _ => None,
-    }
-}
-
-/// Vrai si la fiche promet un kick sur le premier pas (un poids de 100).
+/// Vrai si la version du moteur commun promet un kick sur le premier pas ; les moteurs historiques le promettent tous.
 fn kick_on_one(r: &Rhythm) -> bool {
-    spec(r).is_none_or(|s| s.parts.iter().any(|p| p.key == TrackKey::Kick && p.steps[0] == 100))
+    match r.style {
+        Style::World(w) => recipe::promises_kick_on_one(w.meta(), r.engine_version),
+        _ => true,
+    }
 }
 
 fn all_loops() -> Vec<(String, Rhythm)> {

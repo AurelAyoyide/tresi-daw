@@ -9,6 +9,12 @@ Chaque ingrédient a ses façons de faire et leurs poids, écrits dans la fiche 
 drift funk 1, `DRIFT-PHONK.md`).
 C'est la forme à utiliser pour un nouveau style.
 
+En bêta depuis le 2027-01-02, à écouter : `crunk-2`, `lofi-2`, `threestep-2`, `house-2`, `afrohouse-2`,
+`techhouse-2`, `gqom-2`, `ukgarage-2`, `dnb-2` et `kompa-2`. La version 1 de chacun reste jouable avec son code.
+
+Piège appris avec elles : si aucune façon tirée n'a de coup non sûr (poids sous 99), les huit mesures se répètent à
+l'identique et le contrôleur le refuse. Chaque combinaison doit garder au moins une petite variation.
+
 ## Recette tirée des modèles (`world/mix.rs`)
 
 Pour les styles bâtis sur un modèle par source : chaque rôle vient d'un modèle tiré à part. Le clap et la caisse claire

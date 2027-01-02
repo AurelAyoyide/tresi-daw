@@ -4,10 +4,10 @@ Moteur commun, fiches dans `crates/tresi-rhythm/src/world/data/uk.rs`.
 
 | Style | Code | Tempo | Ce qui le distingue |
 | --- | --- | --- | --- |
-| UK garage (2-step) | `ukgarage-1-…` | 130 à 138 (134) | le kick saute le 2 et le 4 (1 et « et » du 3), swing 60 %, shaker |
+| UK garage (2-step) | `ukgarage-2-…` (recette) | 130 à 138 (132) | le kick saute le 2 et le 4 (1 et « et » du 3), swing 60 %, shaker |
 | Grime | `grime-1-…` | 136 à 144 (140) | mi-vitesse, snare sur le 3, kick rare, 808 |
 | Dubstep | `dubstep-1-…` | 138 à 142 (140) | mi-vitesse, snare sur le 3, basse tenue qui glisse |
-| Drum and bass | `dnb-1-…` | 165 à 178 (174) | kick sur le 1 et le « et » du 3, snare 2 et 4, notes fantômes |
+| Drum and bass | `dnb-2-…` (recette) | 165 à 178 (174) | kick sur le 1 et le « et » du 3, snare 2 et 4, notes fantômes |
 | Jungle | `jungle-1-…` | 155 à 175 (165) | la snare d'un break découpé, beaucoup de notes fantômes, basse longue |
 | UK funky | `ukfunky-1-…` | 126 à 134 (130) | kick à chaque temps, rim et toms syncopés |
 
@@ -29,3 +29,52 @@ qui l'imite.
 - MusicRadar : kick 0 et 10, rim 2 et 4, swing de 50 à 60 %.
 
 Le UK garage suit Reason : clap sur le 2 et le 4, ouvertes et fermées séparées, snares douces, swing 58 % (avant : 60).
+
+## UK garage 2-step : la recette `ukgarage-2-…` (bêta, 2027-01-02)
+
+Mesuré dans le son le 2027-01-02 : 40 secondes par morceau à partir de la 60e, six bandes de fréquences, repliées
+sur une grille de 32 pas (un pas = une double croche). Les petits sons se lisent mal dans un morceau complet : ce qui
+n'est confirmé par aucune grille de tuto est dit « non vérifié ».
+
+| Morceau | Tempo mesuré |
+| --- | --- |
+| Artful Dodger « Re-Rewind » `M0wv_cQv8As` | 130 |
+| Sweet Female Attitude « Flowers » `iR2tIyj8_y8` | 132 |
+| MJ Cole « Sincere » `02KRAshCG0w` | 133 |
+| Craig David « Fill Me In » `E75XqsG9dAs` | 132 |
+| Wookie « Battle » `fonXU_H46pk` | 135 |
+| Shanks & Bigfoot « Sweet Like Chocolate » `OQCQnARnKbc` | 131 |
+| MJ Cole « Sincere », autre version `DXCtYUtjDYU` | 130 |
+
+Tuto lu dans l'image (`S2tZsjo4GxE`, grilles complètes) : kick 0, 3, 10 ou 0, 10 ; caisse 4 et 12 ; ouverte 2, 6, 10,
+14 ; fermée 0, 1, 4, 5, 8, 9, 12, 13 ; rim 7 et 9.
+
+**Vérifié** : tempo (132 par défaut), kick sans les temps 2 et 4, caisse, charlestons, rim. **Non vérifié** : la force
+exacte du swing, la basse, le shaker.
+
+## Drum and bass : la recette `dnb-2-…` (bêta, 2027-01-02)
+
+| Morceau | Tempo mesuré |
+| --- | --- |
+| Pendulum « Tarantula » `zVch_PK7SOY` | 174 |
+| Roni Size « Brown Paper Bag » `cwI0gbGEyuI` | 170 |
+| High Contrast « If We Ever » `Pz1W1OLkw14` | 173 |
+| Chase & Status « Baddadan » `rkjNL4dX-U4` | 175 |
+| Netsky « Memory Lane » `cG7cRDcPY3k` | 175 |
+| Origin Unknown « Valley of the Shadows » `a5meT63flnM` | 160 |
+
+Tuto des motifs lu dans l'image (`zXGz-M1Fo3g`) : kick 0 et 10 ou 0, 6, 10 ; caisse claire 4 et 12.
+
+**Vérifié** : tempo (174), kick, caisse, charleston en croches. **Non vérifié** : les places des notes fantômes, la
+basse.
+
+| Élément | UK garage | Drum and bass |
+| --- | --- | --- |
+| Tempo | 10 / 10 | 10 / 10 |
+| Kick | 19 / 20 | 19 / 20 |
+| Clap, caisse | 15 / 15 | 15 / 15 |
+| Charleston | 14 / 15 | 13 / 15 |
+| Petits sons | 12 / 15 | 12 / 15 |
+| Basse | 12 / 15 | 12 / 15 |
+| Variété | 10 / 10 | 10 / 10 |
+| **Total** | **92** | **91** |

@@ -5,27 +5,12 @@
 
 use crate::note::TrackKey::{self, Bass808, Clap, Cowbell, Hat, Kick, OpenHat, Perc, Snare};
 use crate::world::data::brasil2::{off, same};
-use crate::world::data::grid::{BACKBEAT, EIGHTHS, FOUR, GHOST, LOUD, MID, OFFBEATS, SOFT, TRESILLO, at, plus};
-use crate::world::recipe::{Choice, Ending, Recipe};
+use crate::world::data::grid::{BACKBEAT, EIGHTHS, FOUR, GHOST, OFFBEATS, SOFT, TRESILLO, at, plus};
+use crate::world::recipe::{Choice, Ending, Recipe, ending, hard, light, way};
 use crate::world::spec::{Bass, Fill, Part, Spec, cell, two};
 
 /// Les pistes.
 const TRACKS: &[TrackKey] = &[Kick, Clap, Snare, Hat, OpenHat, Perc, Cowbell, Bass808];
-
-/// Une façon de faire.
-pub(super) const fn way(weight: u8, parts: &'static [Part]) -> Choice {
-    Choice { weight, parts }
-}
-
-/// Un coup de grosse caisse, de clap ou de cloche.
-pub(super) const fn hard(key: TrackKey, steps: [u8; 32]) -> Part {
-    cell(key, steps, LOUD, MID)
-}
-
-/// Une charleston ou un petit son.
-pub(super) const fn light(key: TrackKey, steps: [u8; 32]) -> Part {
-    cell(key, steps, MID, SOFT)
-}
 
 /// Une charleston fermée tout doux, qui remplit sans se montrer.
 const fn faint(steps: [u8; 32]) -> Part {
@@ -171,11 +156,6 @@ const BASSES: &[(u8, Bass)] = &[
 
 const ON_BEATS: Bass = Bass::OnKicks { most: 4, glide: 15 };
 
-/// Une fin de phrase.
-pub(super) const fn ending(weight: u8, key: TrackKey, fill: Fill) -> Ending {
-    Ending { weight, key, fill }
-}
-
 /// Les fins de phrase : rien le plus souvent, un roulement de clap (Dope Track), parfois la charleston.
 const ENDINGS: &[Ending] = &[
     ending(55, Clap, Fill::None),
@@ -217,16 +197,12 @@ pub const BASE: Spec = Spec {
 
 #[cfg(test)]
 mod tests {
-    use super::{KICKS, RECIPE, ending, faint, hard, light, way};
-    use crate::note::TrackKey::{Clap, Cowbell, Hat, Kick, Perc};
-    use crate::world::spec::Fill;
+    use super::{KICKS, RECIPE, faint};
+    use crate::note::TrackKey::{Cowbell, Hat, Kick};
 
     #[test]
-    fn the_helpers_build_what_they_name() {
-        let parts = Box::leak(Box::new([hard(Clap, [0; 32]), light(Perc, [0; 32]), faint([0; 32])]));
-        assert_eq!(way(3, parts).weight, 3);
-        assert_eq!((parts[0].key, parts[1].key, parts[2].key), (Clap, Perc, Hat));
-        assert_eq!(ending(5, Clap, Fill::None).key, Clap);
+    fn a_faint_hat_is_a_closed_hat() {
+        assert_eq!(faint([0; 32]).key, Hat);
     }
 
     /// Le squelette mesuré dans les treize morceaux ne dépend d'aucun tirage.

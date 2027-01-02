@@ -8,8 +8,8 @@ pour l'amapiano : c'est une basse jouée comme une percussion.
 | Amapiano | `amapiano-2-…` | 108 à 118 (113 ; Kooldrink : 110 à 115) | kick doux à chaque temps, percussion grave sur 12, percussions sur 6, rims espacés de trois doubles croches (4, 7, 10), shaker continu, ouvertes entre les temps, roulement 12 à 15 une mesure sur deux, log drum syncopé |
 | Private school | `privateschool-1-…` | 106 à 116 (112) | doux et jazzy, peu de log drum, rim et shaker |
 | Bacardi | `bacardi-1-…` | 112 à 124 (118) | house de Pretoria : kick à chaque temps, log drum court |
-| 3-step | `threestep-1-…` | 110 à 122 (116) | kick groupé par trois (pas 0, 6, 12 puis 2, 8, 14) |
-| Gqom | `gqom-1-…` | 118 à 130 (124) | pas de kick à chaque temps : kick cassé, toms en 3 + 3 + 2 |
+| 3-step | `threestep-2-…` (recette) | 110 à 122 (118) | kick groupé par trois (pas 0, 6, 12 puis 2, 8, 14) |
+| Gqom | `gqom-2-…` (recette) | 118 à 134 (126) | pas de kick à chaque temps : kick cassé, toms en 3 + 3 + 2 |
 | Kwaito | `kwaito-1-…` | 98 à 116 (108) | une house ralentie |
 
 ## Sources
@@ -74,3 +74,57 @@ batterie est faite de clips audio dans la playlist et la caméra filme surtout l
 lisible, et la vidéo n'a pas de transcription. <https://www.youtube.com/watch?v=GYeQ-2h3Jx4>
 
 La plage du gqom passe de 118-130 à 118-134 pour garder le tempo de DJ Lag à l'intérieur ; le défaut reste 124.
+
+## 3-step : la recette `threestep-2-…` (bêta, 2027-01-02)
+
+Mesuré dans le son le 2027-01-02 : 40 secondes par morceau à partir de la 60e, six bandes de fréquences, repliées
+sur une grille de 32 pas (un pas = une double croche). Les petits sons se lisent mal dans un morceau complet : ce qui
+n'est confirmé par aucune grille de tuto est dit « non vérifié ».
+
+Les huit morceaux sont tous à **118,0 BPM**.
+
+| Morceau | Tempo mesuré |
+| --- | --- |
+| Dlala Thukzin « iPlan » `IiD7CA5TFjQ` | 118 |
+| Oscar Mbo et Jazzworx « Vuka » `tVscvvGAk-Q` | 118 |
+| Ciza « Isaka (6am) » `sel1mCYFJ8U` | 118 |
+| Jazzwrld, GL_Ceejay « Tholukuthi » `Cmx50Kh1lVQ` | 118 |
+| MaWhoo, GL Ceejay « Bengicela » `t2_Y3Vq5yd4` | 118 |
+| Thakzin « Mele Bakuzwe » `SN2JALXpSV8` | 118 |
+| Thakzin « The Magnificent » `PIwBHNlZ8uk` | 118 |
+| Kabza De Small et Dlala Thukzin « Uzwele » `jeLIuEWeqjk` | 118 |
+
+Tuto FL Studio lu dans l'image (`4dH7tdQIElk`) : kick et clap sur 0, 4, 8 ; rim sur 11 et 14.
+
+**Vérifié** : le tempo, trois kicks par mesure, le shaker en doubles croches.
+**Un désaccord à connaître** : dans les morceaux, le temps qui manque est le 3 (lecture calée sur le clap du 2 et du
+4) ; dans le tuto, c'est le 4. La recette joue les deux, le premier plus souvent.
+**Non vérifié** : les congas, la ligne de log drum.
+
+## Gqom : la recette `gqom-2-…` (bêta, 2027-01-02)
+
+| Morceau | Tempo mesuré |
+| --- | --- |
+| DJ Lag « Ice Drop » `9ycr4BI8I94` | 127 |
+| Babes Wodumo « Wololo » `hlkybvVEQ4g` | 126 |
+| Distruction Boyz « Omunye » `lYE2tQxJ1mQ` | 126 |
+| DJ Lag et Moses Boyd « Drumming » `8qC7PljPZ4Q` | 127 |
+| Rudeboyz « Let It Flow » `1GkAIXg61qg` | 124 |
+| DJ Lag « Hade Boss » `a3OPZga_Nh0` | 129 |
+
+Tuto FL Studio lu dans l'image (`xio5RjvVISs`) : kick 0, 4, 8, 11, 14 ; caisse, tom et shaker sur 8, 11, 14 ; voix
+sur 2, 6, 10, 14. Le tuto de DJ Lag (`GYeQ-2h3Jx4`) montre des fins de phrase en coups doux puis forts.
+
+**Vérifié** : le tempo (126 par défaut), la figure 3 + 3 + 2, les deux familles de kick (« cassé » et presque sur les
+quatre temps). **Non vérifié** : le dosage entre ces familles (six morceaux seulement), la charleston, la basse.
+
+| Élément | 3-step | Gqom |
+| --- | --- | --- |
+| Tempo | 10 / 10 | 10 / 10 |
+| Kick | 18 / 20 | 18 / 20 |
+| Clap, caisse | 13 / 15 | 13 / 15 |
+| Charleston | 13 / 15 | 12 / 15 |
+| Petits sons | 12 / 15 | 13 / 15 |
+| Basse | 12 / 15 | 12 / 15 |
+| Variété | 10 / 10 | 10 / 10 |
+| **Total** | **88** | **88** |

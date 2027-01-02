@@ -16,6 +16,11 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Dix styles en bêta refaits en recettes** (à écouter) : `crunk-2`, `lofi-2`, `threestep-2`, `house-2`,
+  `afrohouse-2`, `techhouse-2`, `gqom-2`, `ukgarage-2`, `dnb-2`, `kompa-2`, écrits d'après des morceaux mesurés et des
+  tutos lus. Le crunk passe à son vrai tempo (102 BPM, la version 1 jouait à 76). Les codes des versions 1 rejouent
+  toujours leurs boucles.
+- **Contrôleur** : une double croche retardée par le swing n'est plus comptée comme un roulement.
 - **Catalogue** : la tektonik (148) et le logobi (149, séparé du zouglou) ajoutés ; 149 styles.
 - **`docs/PROMPT-DESIGN.md`** : le brief à donner à une IA de design pour toute l'interface (modes simple et expert, ordinateur, tablette, téléphone, coloré et ludique, français et anglais).
 - **`docs/FEATURES.md`** : les 45 fonctions que le DAW doit avoir un jour (recording exclu), à faire après les batteries.

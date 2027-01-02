@@ -14,12 +14,16 @@ const LOUD: u8 = 90;
 /// Le plus long roulement, en pas (une noire).
 const LONGEST_ROLL: u32 = 4;
 
+/// Deux coups plus serrés que les trois quarts d'une double croche font un roulement (triples croches à 60, triolets à
+/// 80) ; une double croche retardée par le swing du 2-step (90) n'en fait pas un.
+const ROLL_GAP: u32 = STEP * 3 / 4;
+
 /// Vrai si le tick tombe sur la grille des doubles croches.
 const fn on_grid(t: u32) -> bool {
     t.is_multiple_of(STEP)
 }
 
-/// Les roulements d'une piste : les suites d'au moins deux coups à moins d'une double croche l'un de l'autre qui en
+/// Les roulements d'une piste : les suites d'au moins deux coups plus serrés que `ROLL_GAP` qui en
 /// comptent au moins un hors de la grille (un coup seul, joué un peu en avance ou en retard, n'en est pas un) ; pour
 /// chacun, le tick où il part et celui de son dernier coup.
 fn rolls(notes: &[Note]) -> Vec<(u32, u32)> {
@@ -27,7 +31,7 @@ fn rolls(notes: &[Note]) -> Vec<(u32, u32)> {
     let mut i = 0;
     while i < notes.len() {
         let mut j = i;
-        while j + 1 < notes.len() && notes[j + 1].start_tick - notes[j].start_tick < STEP {
+        while j + 1 < notes.len() && notes[j + 1].start_tick - notes[j].start_tick < ROLL_GAP {
             j += 1;
         }
         if j > i && notes[i..=j].iter().any(|n| !on_grid(n.start_tick)) {
@@ -148,4 +152,36 @@ pub fn risk(r: &Rhythm) -> u32 {
             off + 4 * rolled + opens
         })
         .sum()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::rolls;
+    use crate::note::Note;
+
+    fn hats(ticks: &[u32]) -> Vec<Note> {
+        ticks
+            .iter()
+            .map(|&start_tick| Note {
+                start_tick,
+                duration_ticks: 10,
+                midi: 60,
+                velocity: 80,
+                open: false,
+                glide_from: None,
+            })
+            .collect()
+    }
+
+    #[test]
+    fn a_swung_sixteenth_is_not_a_roll() {
+        // Le swing du 2-step retarde une double croche de 30 ticks : il reste 90 ticks jusqu'à la suivante.
+        assert_eq!(rolls(&hats(&[0, 150, 240, 390])), []);
+    }
+
+    #[test]
+    fn triplets_and_thirty_seconds_are_rolls() {
+        assert_eq!(rolls(&hats(&[0, 60, 120])), [(0, 120)]);
+        assert_eq!(rolls(&hats(&[240, 320, 400])), [(240, 400)]);
+    }
 }

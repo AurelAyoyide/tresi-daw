@@ -9,9 +9,13 @@ use crate::note::TrackKey;
 use crate::settings::Settings;
 use crate::styles::common::stream;
 use crate::world::data::brasil2::off;
-use crate::world::data::{drift4, driftfunk, ukunder4};
+use crate::world::data::grid::{LOUD, MID, SOFT};
+use crate::world::data::{
+    afrohouse2, crunk2, dnb2, drift4, driftfunk, gqom2, house2, kompa2, lofi2, techhouse2, threestep2, ukgarage2,
+    ukunder4,
+};
 use crate::world::meta::Meta;
-use crate::world::spec::{Bass, Fill, Part};
+use crate::world::spec::{Bass, Fill, Part, cell};
 
 /// Une façon de faire un ingrédient : son poids au tirage et les pistes qu'elle joue (aucune : l'ingrédient est
 /// absent de la boucle).
@@ -47,11 +51,45 @@ pub struct Recipe {
     pub endings: &'static [Ending],
 }
 
+/// Une façon de faire.
+#[must_use]
+pub const fn way(weight: u8, parts: &'static [Part]) -> Choice {
+    Choice { weight, parts }
+}
+
+/// Un coup de grosse caisse, de clap ou de cloche.
+#[must_use]
+pub const fn hard(key: TrackKey, steps: [u8; 32]) -> Part {
+    cell(key, steps, LOUD, MID)
+}
+
+/// Une charleston ou un petit son.
+#[must_use]
+pub const fn light(key: TrackKey, steps: [u8; 32]) -> Part {
+    cell(key, steps, MID, SOFT)
+}
+
+/// Une fin de phrase.
+#[must_use]
+pub const fn ending(weight: u8, key: TrackKey, fill: Fill) -> Ending {
+    Ending { weight, key, fill }
+}
+
 /// Les recettes : (style, version, recette).
 pub const RECIPES: &[(&str, u32, &Recipe)] = &[
     ("ukunder", 4, &ukunder4::RECIPE),
     ("driftphonk", 4, &drift4::RECIPE),
     ("driftfunk", 1, &driftfunk::RECIPE),
+    ("crunk", 2, &crunk2::RECIPE),
+    ("lofi", 2, &lofi2::RECIPE),
+    ("threestep", 2, &threestep2::RECIPE),
+    ("gqom", 2, &gqom2::RECIPE),
+    ("house", 2, &house2::RECIPE),
+    ("afrohouse", 2, &afrohouse2::RECIPE),
+    ("techhouse", 2, &techhouse2::RECIPE),
+    ("ukgarage", 2, &ukgarage2::RECIPE),
+    ("dnb", 2, &dnb2::RECIPE),
+    ("kompa", 2, &kompa2::RECIPE),
 ];
 
 /// La recette d'une version, s'il y en a une.
@@ -62,6 +100,24 @@ pub fn of(meta: &Meta, version: u32) -> Option<&'static Recipe> {
         .iter()
         .find(|(id, v, _)| *id == meta.id && *v == version)
         .map(|(_, _, recipe)| *recipe)
+}
+
+/// Vrai si la version promet un kick sur le premier pas (un poids de 100) : sa fiche le dit et, quand elle se compose
+/// en recette, aucune façon du kick ne le retire.
+#[must_use]
+pub fn promises_kick_on_one(meta: &Meta, version: u32) -> bool {
+    let on_one = |p: &Part| p.key != TrackKey::Kick || p.steps[0] == 100;
+    let ways_keep_it = of(meta, version).is_none_or(|recipe| {
+        recipe
+            .ingredients
+            .iter()
+            .copied()
+            .flatten()
+            .flat_map(|c| c.parts)
+            .all(on_one)
+    });
+    let parts = meta.spec(version).parts;
+    ways_keep_it && parts.iter().any(|p| p.key == TrackKey::Kick && p.steps[0] == 100)
 }
 
 /// Le numéro tiré parmi des poids.
@@ -103,9 +159,10 @@ impl Recipe {
 
 #[cfg(test)]
 mod tests {
-    use super::RECIPES;
+    use super::{RECIPES, ending, hard, light, way};
     use crate::note::TrackKey;
     use crate::world::World;
+    use crate::world::spec::Fill;
 
     #[test]
     fn every_recipe_matches_the_spec_of_its_version() {
@@ -136,5 +193,16 @@ mod tests {
                 taken.extend(own);
             }
         }
+    }
+
+    #[test]
+    fn the_helpers_build_what_they_name() {
+        let parts = Box::leak(Box::new([
+            hard(TrackKey::Clap, [0; 32]),
+            light(TrackKey::Perc, [0; 32]),
+        ]));
+        assert_eq!(way(3, parts).weight, 3);
+        assert_eq!((parts[0].key, parts[1].key), (TrackKey::Clap, TrackKey::Perc));
+        assert_eq!(ending(5, TrackKey::Clap, Fill::None).key, TrackKey::Clap);
     }
 }
