@@ -49,6 +49,7 @@ pub mod rnbdrill2;
 pub mod rnbwest3;
 mod rnbwest3_drums;
 pub mod sexydrill3;
+pub mod shatta2;
 pub mod supertrap5;
 mod supertrap5_drums;
 pub mod swag7;

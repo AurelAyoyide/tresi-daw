@@ -91,6 +91,7 @@ pub const SHEETS: &[&Sheet] = &[
     &data::dancehallrim2::SHEET,
     &data::dancehallrim2::GLIDING,
     &data::dancehalltrap4::SHEET,
+    &data::shatta2::SHEET,
 ];
 
 /// Combien d'essais sont notés avant d'en garder un.

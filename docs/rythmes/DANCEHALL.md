@@ -15,6 +15,10 @@ kick qui joue le 1 et le 3. Moteur commun, fiches dans `crates/tresi-rhythm/src/
 | Gengetone | `gengetone-1-…` | 95 à 115 (104) | le dancehall de Nairobi, clap sur le 2 et le 4 |
 | Reggae one drop | `reggae-1-…` | 66 à 90 (76) | kick et rim ensemble sur le 3 seulement, charleston en croches swinguées |
 
+## Shatta, version 2 : au moteur unique (à écouter)
+
+`shatta-2` : la même batterie que la version 1, avec une histoire sur 8 mesures. La 1 reste validée et jouée par défaut.
+
 ## Dancehall trap, version 4 : au moteur unique (à écouter)
 
 `dancehalltrap-4` : la même batterie que la version 3, relevée sur 2 000 boucles et jouée par le moteur commun, avec une histoire sur 8
