@@ -19,7 +19,7 @@ Les 18 versions ci-dessous passent les mêmes contrôles automatiques que les au
 (`memphis-3`), phonk sombre (`phonk-3`), jerk (`jerk-3`), pluggnb (`pluggnb-3`), phonk brésilien (`brphonk-4`), Neptunes (`neptunes-5`), 2000s swag (`swag-4`), West Coast d'aujourd'hui (`westcoast-3`), West Coast club (`ratchet-3`), West Coast trap (`newwest-3`), R&B West Coast (`rnbwest-2`), jersey club (`jerseyclub-4`), jersey drill (`jerseydrill-4`), funk carioca (`funkcarioca-3`), funk 150 (`funkcent-3`), mandelão, automotivo (`mandelao-3`), brega funk (`bregafunk-3`), West Coast hyphy (`hyphy-3`).** La version d'avant de chacune reste jouable avec son code.
 
 Le drift phonk (`driftphonk-3`, mélange de `driftphonk-2`), écouté le 2027-01-02, n'était pas bon : remplacé par une
-recette écrite, `driftphonk-4`, et un style voisin, le drift funk (`driftfunk-1`), tous deux en bêta (`DRIFT-PHONK.md`).
+recette écrite, `driftphonk-4`, et un style voisin, le drift funk (`driftfunk-1`), tous deux validés le 2027-01-02 (`DRIFT-PHONK.md`).
 
 | Style | Recette | Version d'avant, validée |
 | --- | --- | --- |
