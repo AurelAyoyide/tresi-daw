@@ -12,6 +12,8 @@ use tresi_style::play::{Expression, Play};
 const fn drum(key: TrackKey, style: RhythmStyle) -> Option<&'static str> {
     match key {
         TrackKey::Perc if matches!(style, RhythmStyle::HoodTrap) => Some("fx"),
+        // Le gqom et le crunk y mettent leurs voix (« hey »).
+        TrackKey::Perc if matches!(style.id().as_bytes(), b"gqom" | b"crunk") => Some("voix"),
         TrackKey::Kick => Some("kick"),
         TrackKey::Snare => Some("snare"),
         TrackKey::Clap => Some("clap"),
@@ -24,6 +26,15 @@ const fn drum(key: TrackKey, style: RhythmStyle) -> Option<&'static str> {
         TrackKey::Tom => Some("tom"),
         TrackKey::Cowbell => Some("cowbell"),
         TrackKey::Bass808 => None,
+    }
+}
+
+/// Le nom de la piste grave : une 808 seulement là où le genre en a une, sinon une basse ou un log drum.
+pub const fn low(style: RhythmStyle) -> &'static str {
+    match style.bass_name().as_bytes() {
+        b"808" => "808",
+        b"Log drum" => "log-drum",
+        _ => "basse",
     }
 }
 
@@ -68,11 +79,7 @@ pub fn key_name(key: u64) -> &'static str {
 /// basse est écrite pour un échantillon accordé sur do (une 808, ou la basse du boom bap) ; la basse, la mélodie et sa
 /// doublure sont jouées avec le jeu `play` du style.
 pub fn all(rhythm: &Rhythm, bass: &Layer, lead: &Layer, layers: &[Layer], play: Play) -> Vec<Track> {
-    let bass_name = if rhythm.style == RhythmStyle::BoomBap {
-        "basse"
-    } else {
-        "808"
-    };
+    let bass_name = low(rhythm.style);
     let groove = rhythm.groove;
     let mut tracks = drums(rhythm);
     let (bass, bass_play) = legato_bass(bass, play.bass, groove);
