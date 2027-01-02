@@ -16,6 +16,7 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Coupé-décalé, version 3 (à écouter)** : `coupedecale-3`, au moteur unique. La 2 reste celle par défaut.
 - **Afro trap, version 4 (à écouter)** : `afrotrap-4`, au moteur unique. La 3 reste celle par défaut.
 - **Afroswing, version 4 (à écouter)** : `afroswing-4`, au moteur unique. La 3 reste celle par défaut.
 - **Afro-pop française, version 3 (à écouter)** : `afropop-3`, au moteur unique. La 2 reste celle par défaut.

@@ -13,6 +13,7 @@ pub mod bregafunk5;
 pub mod brphonk6;
 pub mod chicagodrill3;
 pub mod compton3;
+pub mod coupedecale3;
 pub mod crunk5;
 pub mod dancehall3;
 pub mod dancehallclassique2;
