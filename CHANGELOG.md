@@ -16,6 +16,7 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **West Coast bounce, version 4 (à écouter)** : `westbounce-4`, au moteur unique. La 3 reste celle par défaut.
 - **2000s swag, versions 7 et 8 (à écouter)** : `swag-7` et `swag-8` (avec les glissés de basse), au moteur unique. La 6 reste celle par défaut.
 - **R&B West Coast, version 3 (à écouter)** : `rnbwest-3`, au moteur unique. La 2 reste celle par défaut.
 - **Ratchet, version 4 (à écouter)** : `ratchet-4`, au moteur unique. La 3 reste celle par défaut.

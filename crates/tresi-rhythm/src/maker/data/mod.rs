@@ -39,6 +39,7 @@ mod trap9_drums;
 pub mod ukunder5;
 mod ukunder5_drums;
 mod usual;
+pub mod westbounce4;
 pub mod winnersdrill2;
 
 use crate::maker::data::tools::{ALL, ON_KICKS, SILENT, bars, each, groove, held, line, manner, often, own_line};
