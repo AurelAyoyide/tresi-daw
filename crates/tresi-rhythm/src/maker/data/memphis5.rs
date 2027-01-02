@@ -1,4 +1,4 @@
-//! Le rap de Memphis des années 90, pilote du moteur unique. Aucune batterie MIDI complète n'existe dans les sources :
+//! Le rap de Memphis des années 90, validé à l'écoute le 2027-01-02. Aucune batterie MIDI complète n'existe dans les sources :
 //! les grilles sont lues dans des projets de tutos, et l'histoire sur 8 mesures est déclarée non vérifiée
 //! (`docs/rythmes/MEMPHIS.md`, `docs/mesures/FORMES-ET-LIENS.md`).
 
@@ -158,6 +158,7 @@ fn no_burst(r: &Rhythm) -> bool {
 pub const SHEET: Sheet = Sheet {
     id: "memphis",
     version: 5,
+    validated_on: Some("2027-01-02"),
     tracks: &[Kick, Clap, Hat, OpenHat, Cowbell, Bass808],
     sounds: &[
         sound(Kick, READ),

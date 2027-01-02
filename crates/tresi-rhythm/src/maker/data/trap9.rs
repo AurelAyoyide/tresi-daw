@@ -68,6 +68,7 @@ fn open_off_the_clap(r: &Rhythm) -> bool {
 pub const SHEET: Sheet = Sheet {
     id: "trap",
     version: 9,
+    validated_on: Some("2027-01-02"),
     tracks: SEVEN_TRACKS,
     sounds: &[
         sound(Kick, measured(32)),

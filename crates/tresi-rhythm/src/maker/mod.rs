@@ -42,10 +42,19 @@ pub fn sheet(id: &str, version: u32) -> Option<&'static Sheet> {
     SHEETS.iter().copied().find(|s| s.id == id && s.version == version)
 }
 
-/// Combien de versions d'un style du catalogue sont jouées ici plutôt que par `world`.
+/// La plus haute version d'un style jouée ici, `least` s'il n'y en a pas au-dessus ; avec `validated`, seules comptent les
+/// fiches validées à l'écoute.
 #[must_use]
-pub const fn pilots(id: &str) -> usize {
-    if same_text(id, data::memphis5::SHEET.id) { 1 } else { 0 }
+pub const fn newest(id: &str, least: u32, validated: bool) -> u32 {
+    let (mut best, mut i) = (least, 0);
+    while i < SHEETS.len() {
+        let s = SHEETS[i];
+        if same_text(s.id, id) && s.version > best && (s.validated_on.is_some() || !validated) {
+            best = s.version;
+        }
+        i += 1;
+    }
+    best
 }
 
 /// Une boucle composée, avec ce qu'il faut pour la vérifier.

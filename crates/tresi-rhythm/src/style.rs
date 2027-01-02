@@ -127,7 +127,7 @@ impl Style {
             Self::Trap => 9,
             Self::HoodTrap => 6,
             Self::BoomBap | Self::Rage => 2,
-            Self::World(w) => w.meta().version(),
+            Self::World(w) => crate::maker::newest(w.meta().id, w.meta().version(), true),
         }
     }
 
@@ -139,11 +139,10 @@ impl Style {
             Self::Trap => &[1, 2, 3, 4, 5, 6, 7, 9], // 9 : moteur unique, 8 reste refusé
             Self::HoodTrap => &[1, 2, 3, 4, 5, 6],
             Self::BoomBap | Self::Rage => &[1, 2],
-            // 5 : pilote du moteur unique (`crate::maker`), pas une fiche de `world`.
+            // Après les fiches de `world`, celles du moteur unique, même pas encore validées : il faut pouvoir les écouter.
             Self::World(w) => {
-                VERSIONS
-                    .split_at(w.meta().specs.len() + crate::maker::pilots(w.meta().id))
-                    .0
+                let newest = crate::maker::newest(w.meta().id, w.meta().version(), false);
+                VERSIONS.split_at(newest as usize).0
             }
         }
     }

@@ -4,7 +4,7 @@ Le nom « phonk de Memphis » couvre deux sons ; l'utilisateur a demandé les de
 
 | Style | Code | Tempo | Le son |
 | --- | --- | --- | --- |
-| Memphis rap (années 90) | `memphis-2-…` | 130 à 160 (144) | Three 6 Mafia, Tommy Wright III, DJ Squeeky |
+| Memphis rap (années 90) | `memphis-5-…` | 130 à 160 (144) | Three 6 Mafia, Tommy Wright III, DJ Squeeky |
 | Phonk sombre | `phonk-2-…` | 104 à 140 (112) | `$uicideboy$` |
 
 Dans les deux : mi-vitesse, clap seul sur le 3, charleston en croches, 808 sur la grosse caisse. Des rafales seulement
@@ -64,12 +64,12 @@ première « sonnait trap » et il dit ne pas connaître le genre) : à corriger
 (`FORME.md`). Deux cloches de plus sont écrites d'après ces phrases (une mesure, puis une réponse plus courte). Pas de
 roulement. La version 3, validée, répétait ses deux mesures.
 
-## Version 5 (pilote du moteur unique, pas encore écoutée)
+## Version 5 : le moteur unique (validée à l'écoute le 2027-01-02, version par défaut)
 
 `memphis-5` est composée par le moteur unique (`MOTEUR-UNIQUE.md`) : mêmes grosses caisses, mêmes cloches et mêmes sons que la
 version 3. La grosse caisse répond en B, la charleston ou le kick se coupe en fin de phrase. **Cette histoire sur 8 mesures est
 supposée** : aucune batterie Memphis complète n'existe dans les sources. Une version 5 écrite dans `world` prendrait ce numéro :
-un test le refuse.
+un test le refuse. Les codes `memphis-1-…` à `memphis-4-…` rejouent toujours leur boucle.
 
 ## Phonk sombre, version 4 (validée le 2027-01-02)
 

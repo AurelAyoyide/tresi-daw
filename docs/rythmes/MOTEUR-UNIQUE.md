@@ -1,9 +1,8 @@
 # Le moteur unique
 
 Un seul moteur (`crates/tresi-rhythm/src/maker/`) compose comme un beatmaker, dans un ordre fixe. Décidé le 2027-01-02. Il joue
-la trap (`trap-9`, validée à l'écoute le 2027-01-02, version par défaut) et un pilote en bêta, `memphis-5`, qui attend l'écoute face à
-la Memphis 4. Les anciens moteurs jouent tout le reste. La migration des autres styles est décidée ; son ordre est dans
-`docs/REGLES.md`.
+la trap (`trap-9`) et la Memphis (`memphis-5`), validées à l'écoute le 2027-01-02 et versions par défaut. Les anciens moteurs
+jouent tout le reste. La migration des autres styles est décidée ; son ordre est dans `docs/REGLES.md`.
 
 ## Comment il compose
 
@@ -24,9 +23,10 @@ Le hasard vient toujours de la graine et ne choisit qu'entre des options de la f
 Écrire une fiche `Sheet` dans `src/maker/data/`, puis l'ajouter à `SHEETS`. Chaque champ est obligatoire et porte sa preuve
 (`Measured`, `Read`, `Heard` ou `Unverified` avec la raison) : en oublier un ne compile pas. La porte (`maker/gate.rs`) refuse
 ensuite un son sans source, une preuve vide, une forme non tenue, une erreur connue, une note sous 85 et trop peu de variété.
-`tests/maker_barrieres.rs` essaie chaque refus sur un mauvais cas.
+`tests/maker_barrieres.rs` essaie chaque refus sur un mauvais cas. Une fiche sans `validated_on` s'écoute
+avec son code, mais n'est jamais la version par défaut.
 
-Un nouveau style ne peut pas passer à côté : `tests/hors_moteur.txt` gèle les 131 styles des anciens moteurs, et la CI compare
+Un nouveau style ne peut pas passer à côté : `tests/hors_moteur.txt` gèle les 130 styles des anciens moteurs, et la CI compare
 cette liste à celle de `main`. Elle ne peut que raccourcir.
 
 ## La note
@@ -67,7 +67,7 @@ note est un garde-fou, pas une preuve de qualité.**
 La trap 9 est plus proche des morceaux mesurés, mais sa fiche vient de ces mêmes morceaux : c'est attendu, et cela ne dit pas
 qu'elle sonne mieux. Elle est un peu moins variée que la trap 7. L'utilisateur l'a validée à l'écoute le 2027-01-02.
 
-| Memphis | memphis 3 (validée) | memphis 4 (validée) | memphis 5 |
+| Memphis | memphis 3 (validée) | memphis 4 (validée) | memphis 5 (validée) |
 | --- | --- | --- | --- |
 | mesures différentes sur 8 | 3,3 | 7,5 | 5,1 |
 | la grosse caisse change de A à B | 0 % | 41 % | 50 % |
@@ -77,5 +77,5 @@ qu'elle sonne mieux. Elle est un peu moins variée que la trap 7. L'utilisateur 
 **Face à la Memphis 4, sa vraie référence, les mesures ne montrent rien de mieux.** La 5 joue un peu plus de lignes de kick (223
 contre 199), mais moins de mesures différentes dans une boucle (5,1 contre 7,5). Les deux ont la même densité et les mêmes
 sources. Aucune batterie Memphis complète n'existe pour dire laquelle est la plus fidèle, et les guides lus disent que ces
-boucles se répètent beaucoup. Si l'oreille n'entend pas de différence, la 4 reste la bonne version. L'écoute à l'aveugle
-compare donc la 4 et la 5.
+boucles se répètent beaucoup. L'utilisateur a écouté la 5 et l'a validée le 2027-01-02 (« c'est bon ») : elle devient la version
+par défaut.

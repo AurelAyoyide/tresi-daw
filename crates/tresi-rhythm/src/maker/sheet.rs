@@ -182,6 +182,8 @@ pub struct Sheet {
     pub id: &'static str,
     /// La version que cette fiche joue.
     pub version: u32,
+    /// Le jour où l'utilisateur l'a validée à l'écoute. Sans lui, la fiche s'écoute mais n'est pas la version par défaut.
+    pub validated_on: Option<&'static str>,
     /// Ses pistes, dans l'ordre de l'export.
     pub tracks: &'static [TrackKey],
     /// Ses sons et leurs preuves.
