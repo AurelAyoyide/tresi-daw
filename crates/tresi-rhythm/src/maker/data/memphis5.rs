@@ -9,7 +9,7 @@ use crate::maker::sheet::{
     Skeleton, known,
 };
 use crate::note::{Rhythm, TrackKey};
-use crate::style::TempoRange;
+use crate::world::meta::bpm;
 use TrackKey::{Bass808, Clap, Cowbell, Hat, Kick, OpenHat};
 
 const READ: Proof = Proof::Read("projets lus dans docs/rythmes/MEMPHIS.md");
@@ -167,14 +167,7 @@ pub const SHEET: Sheet = Sheet {
         sound(Cowbell, READ),
         sound(Bass808, READ),
     ],
-    tempo: known(
-        TempoRange {
-            min: 130,
-            max: 160,
-            default: 144,
-        },
-        READ,
-    ),
+    tempo: known(bpm(130, 144, 160), READ),
     swing: known(50, READ),
     density: known(DENSITY, READ),
     skeleton: known(
