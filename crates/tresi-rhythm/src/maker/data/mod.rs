@@ -3,6 +3,8 @@
 pub mod memphis5;
 pub mod trap9;
 mod trap9_drums;
+pub mod ukunder5;
+mod ukunder5_drums;
 
 use crate::maker::sheet::{Band, Chances, Family, Forces, Proof, Sound};
 use crate::note::TrackKey;
@@ -49,6 +51,24 @@ const fn family(kick: Chances) -> Family {
         kick,
         line: 0,
     }
+}
+
+/// Chaque grosse caisse avec chaque ligne de basse, tirées à part : les poids se multiplient.
+const fn cross<const N: usize>(kicks: &[(f64, Chances)], lines: &[f64]) -> [Family; N] {
+    assert!(N == kicks.len() * lines.len(), "une famille par couple");
+    let mut out = [family([0; 32]); N];
+    let mut i = 0;
+    while i < N {
+        let (weight, kick) = kicks[i / lines.len()];
+        let line = i % lines.len();
+        out[i] = Family {
+            weight: weight * lines[line],
+            kick,
+            line,
+        };
+        i += 1;
+    }
+    out
 }
 
 /// Un son et sa preuve.

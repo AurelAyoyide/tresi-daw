@@ -128,11 +128,11 @@ pub fn answer(rng: &mut Rng, sheet: &Sheet, from: usize, e: f64, cell: &mut Patt
         return from;
     }
     // Une fiche à familles sûres ne change de grosse caisse qu'en changeant de famille, et de basse seule qu'en prenant la ligne
-    // d'une famille au même kick. Une boucle sans grosse caisse le reste.
+    // d'une famille au même kick. Une boucle sans grosse caisse le reste, et change de ligne.
     let families = sheet.skeleton.value.families;
     let others: Vec<usize> = (1..families.len())
         .map(|i| (from + i) % families.len())
-        .filter(|&i| (families[i].kick != families[from].kick) == moves)
+        .filter(|&i| (families[i].kick != families[from].kick) == (moves && !families[from].silent()))
         .filter(|&i| families[i].silent() == families[from].silent())
         .collect();
     let other = if others.is_empty() {

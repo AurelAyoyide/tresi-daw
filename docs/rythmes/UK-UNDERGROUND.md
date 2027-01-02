@@ -2,6 +2,15 @@
 
 Code `ukunder-4-…`, 135 à 195 BPM (140 par défaut), famille trap.
 
+## Version 5 : au moteur unique (à écouter)
+
+`ukunder-5-…` reprend les grilles de la version 4 dans le moteur unique. Les sons ont leur vrai nom (`stomp`, `voice`, `triangle`) ; les
+boucles sans grosse caisse le restent jusqu'au bout. La cloche ne vient que d'un morceau sur onze. La 4 reste validée et jouée par défaut.
+
+Ce qui change, et qu'il faut écouter : deux socles où la caisse claire remplace le clap (17 boucles sur 100) n'y sont pas ; chaque
+boucle finit par un remplissage ou une levée de 808, alors que la version 4 finissait sans rien six fois sur dix ; les roulements de
+caisse claire ne sont plus dispersés dans la boucle.
+
 ## Version 4 : la recette (validée à l'écoute le 2027-01-01)
 
 La batterie n'est plus une fiche toute faite : `world/recipe.rs` l'assemble ingrédient par ingrédient, chacun tiré à
