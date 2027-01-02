@@ -12,8 +12,10 @@ pub mod form;
 mod meta;
 pub mod mix;
 pub mod model;
+mod phrase;
 mod play;
 pub mod recipe;
+pub mod shaped;
 pub mod spec;
 mod table;
 
@@ -81,23 +83,19 @@ fn choke(tracks: &mut [(TrackKey, Vec<Draft>)]) {
     }
 }
 
-/// La batterie d'une boucle avant d'être jouée : les pistes d'une fiche ou d'une recette, ou un plan en sections.
+/// La batterie d'une boucle avant d'être jouée : les pistes d'une fiche ou d'une recette, ou une boucle en sections.
 enum Kit {
     /// Les mêmes pistes d'un bout à l'autre, variées cellule par cellule.
     Parts(Vec<spec::Part>),
-    /// Des sections (`form.rs`).
-    Shaped(form::Plan),
+    /// Des sections (`form.rs`) déjà jouées, et leur ordre.
+    Shaped(Vec<(TrackKey, Vec<Draft>)>, play::Order),
 }
 
 /// Les pistes en pas : la batterie, puis la basse posée sur ses kicks.
 fn drafts(spec: &spec::Spec, kit: &Kit, settings: &Settings) -> Vec<(TrackKey, Vec<Draft>)> {
     let e = settings.e();
     let (mut tracks, order, tune) = match kit {
-        Kit::Shaped(plan) => (
-            form::drums(plan, settings),
-            plan.order,
-            bass::Form::Answered(plan.order),
-        ),
+        Kit::Shaped(tracks, order) => (tracks.clone(), *order, bass::Form::Answered(*order)),
         Kit::Parts(parts) => {
             let order = play::order(&mut stream(settings, 0x570f));
             let played = parts.iter().enumerate().map(|(i, part)| {
@@ -132,9 +130,9 @@ pub fn generate(world: World, settings: &Settings) -> Rhythm {
     let mixed = mix::mix(mix::sources(meta, settings.version), settings);
     let (kit, spec) = match (recipe::of(meta, settings.version), mixed) {
         (Some(recipe), _) => {
-            let (kit, low) = if let Some(moving) = form::of(meta, settings.version) {
-                let (plan, low) = form::plan(recipe, moving, settings);
-                (Kit::Shaped(plan), low)
+            let (kit, low) = if let Some(moving) = shaped::of(meta, settings.version) {
+                let made = phrase::compose(recipe, moving, settings);
+                (Kit::Shaped(made.tracks, made.order), made.low)
             } else {
                 let (parts, low) = recipe.compose(settings);
                 (Kit::Parts(parts), low)

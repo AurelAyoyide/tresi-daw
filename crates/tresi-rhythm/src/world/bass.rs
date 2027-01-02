@@ -71,6 +71,20 @@ fn held(rng: &mut Rng, starts: &[f64], spec: &Spec, root: i32, most: f64, glide:
     out
 }
 
+/// La partie d'une ligne de basse écrite en poids.
+const fn own(steps: [u8; 32]) -> Part {
+    Part {
+        key: crate::note::TrackKey::Bass808,
+        steps,
+        strong: (100, 118),
+        weak: (90, 110),
+        vary: 25,
+        fill: Fill::None,
+        presence: 100,
+        push: [0; 4],
+    }
+}
+
 /// La basse de la boucle, d'après les kicks déjà joués. `form` dit si ses notes changent avec les sections.
 pub fn line(
     rng: &mut Rng,
@@ -97,17 +111,7 @@ pub fn line(
             })
             .collect(),
         Bass::Own { steps, len, glide } => {
-            let own = Part {
-                key: crate::note::TrackKey::Bass808,
-                steps,
-                strong: (100, 118),
-                weak: (90, 110),
-                vary: 25,
-                fill: Fill::None,
-                presence: 100,
-                push: [0; 4],
-            };
-            let mut starts: Vec<f64> = play::track(rng, &own, e, order).iter().map(|n| n.step).collect();
+            let mut starts: Vec<f64> = play::track(rng, &own(steps), e, order).iter().map(|n| n.step).collect();
             starts.sort_by(f64::total_cmp);
             held(rng, &starts, spec, root, f64::from(len), glide, form)
         }

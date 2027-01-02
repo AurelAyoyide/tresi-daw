@@ -10,7 +10,7 @@ use tresi_session::groove::Feel;
 use crate::note::TrackKey::{Bass808, Clap, Hat, Kick, OpenHat, Rim, Snare, Tom};
 use crate::world::data::dnb2;
 use crate::world::data::grid::{BACKBEAT, EIGHTHS, FOUR, GHOST, LOUD, MID, SOFT, THREE, at, plus};
-use crate::world::data::ukgarage2;
+use crate::world::data::{uk3, ukgarage2};
 use crate::world::meta::{Meta, bpm};
 use crate::world::spec::{Bass, Fill, Part, Spec, cell, part, two};
 
@@ -59,7 +59,7 @@ pub const GARAGE_META: Meta = Meta {
     id: "ukgarage",
     label: "UK garage (2-step)",
     tempo: bpm(130, 132, 138),
-    specs: &[&GARAGE, &ukgarage2::BASE, &ukgarage2::BASE],
+    specs: &[&GARAGE, &ukgarage2::BASE, &uk3::GARAGE_BASE],
     missing: "écoute de l'utilisateur (recette mesurée sur de vrais morceaux) ; arrangement ; sons",
     ..BASE
 };
@@ -161,7 +161,7 @@ pub const DNB_META: Meta = Meta {
     id: "dnb",
     label: "drum and bass",
     tempo: bpm(165, 174, 178),
-    specs: &[&DNB, &dnb2::BASE, &dnb2::BASE],
+    specs: &[&DNB, &dnb2::BASE, &uk3::DNB_BASE],
     missing: "écoute de l'utilisateur (recette mesurée sur de vrais morceaux) ; arrangement ; sons",
     ..BASE
 };

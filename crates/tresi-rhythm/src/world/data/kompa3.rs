@@ -1,19 +1,19 @@
 //! Le kompa, version 3 : une recette avec une forme (`world/form.rs`), au vrai tempo du genre, 84 BPM (la version 2
 //! jouait à 112, soit 84 × 4/3). Le squelette ne bouge pas : kick sur chaque temps, rim en 3 + 3 + 2, tom grave sur le
 //! 6 et le 14. Autour, tout vit : la charleston (le « kale ») appuie le 3 + 3 + 2 et adoucit le reste, la conga grave
-//! lance une descente toutes les deux mesures, la cloche et le shaker entrent et sortent.
+//! lance une descente toutes les deux mesures, la cloche entre et sort. Aucun shaker : les quatre tutos n'en ont pas.
 //!
 //! Lu dans quatre tutos FL Studio et mesuré sur trois batteries seules et des morceaux (T-Vice, Klass, Joé Dwèt Filé).
 //! Voir `docs/rythmes/ZOUK.md`.
 
-use crate::note::TrackKey::{self, Bass808, Conga, Cowbell, Hat, Kick, OpenHat, Rim, Shaker, Tom};
+use crate::note::TrackKey::{self, Bass808, Conga, Cowbell, Hat, Kick, OpenHat, Rim, Tom};
 use crate::world::data::brasil2::same;
 use crate::world::data::grid::{FOUR, GHOST, LOUD, MID, SOFT, TRESILLO, at, plus};
 use crate::world::recipe::{Choice, Ending, Recipe, ending, hard, light, way};
 use crate::world::spec::{Bass, Fill, Part, Spec, cell, two};
 
 /// Les pistes.
-const TRACKS: &[TrackKey] = &[Kick, Rim, Tom, Hat, OpenHat, Cowbell, Conga, Shaker, Bass808];
+const TRACKS: &[TrackKey] = &[Kick, Rim, Tom, Hat, OpenHat, Cowbell, Conga, Bass808];
 
 /// Le kick : chaque temps, avec une levée de temps en temps.
 const FLOOR: Part = hard(Kick, two(FOUR, plus(FOUR, &[14], 25)));
@@ -147,52 +147,31 @@ const CONGAS: &[Choice] = &[
     ),
 ];
 
-/// Le shaker, une boucle sur deux : les doubles croches, avec des trous, ou les croches.
-const SHAKERS: &[Choice] = &[
-    way(50, &[]),
-    way(
-        30,
-        &[cell(
-            Shaker,
-            same([99, 60, 100, 60, 99, 60, 100, 60, 99, 60, 100, 60, 99, 60, 100, 60]),
-            SOFT,
-            GHOST,
-        )],
-    ),
-    way(
-        20,
-        &[cell(
-            Shaker,
-            same([99, 0, 100, 0, 99, 0, 100, 40, 99, 0, 100, 0, 99, 0, 100, 40]),
-            SOFT,
-            GHOST,
-        )],
-    ),
-];
-
-/// La basse du kompa : sur le 1, l'avant du 3 et le 3, avec une marche qui change.
+/// La basse, jouée comme à la guitare basse, sans glissé : 0, 6, 10, 14 (tuto de Guto Keys), chaque note courte.
 const WALKING: Bass = Bass::Own {
-    steps: two(
-        plus(at(&[0, 6, 8], 100), &[12, 14], 60),
-        plus(at(&[0, 6, 8], 100), &[4, 11, 14], 55),
-    ),
+    steps: two(at(&[0, 6, 10, 14], 100), plus(at(&[0, 6, 10, 14], 100), &[13], 60)),
     len: 3,
-    glide: 10,
+    glide: 0,
 };
+/// Les autres lignes : la même plus aérée (les morceaux appuient surtout le 6 et le 14), et le grave rare de Samy Beatz.
 const BASSES: &[(u8, Bass)] = &[
-    (55, WALKING),
+    (50, WALKING),
     (
         30,
         Bass::Own {
-            steps: two(
-                plus(at(&[0, 3, 6], 100), &[8, 12], 60),
-                plus(at(&[0, 6, 8], 100), &[11, 14], 70),
-            ),
+            steps: two(at(&[0, 6, 14], 100), plus(at(&[0, 6, 14], 100), &[10], 60)),
             len: 3,
             glide: 0,
         },
     ),
-    (15, Bass::OnKicks { most: 4, glide: 10 }),
+    (
+        20,
+        Bass::Own {
+            steps: two(at(&[0, 14], 100), plus(at(&[0], 100), &[8, 14], 60)),
+            len: 3,
+            glide: 0,
+        },
+    ),
 ];
 
 /// Les pistes qui peuvent finir la phrase par un remplissage.
@@ -205,7 +184,7 @@ const ENDINGS: &[Ending] = &[
 /// La recette.
 pub const RECIPE: Recipe = Recipe {
     tracks: TRACKS,
-    ingredients: &[KICKS, RIMS, TOMS, HATS, BELLS, CONGAS, SHAKERS],
+    ingredients: &[KICKS, RIMS, TOMS, HATS, BELLS, CONGAS],
     basses: BASSES,
     endings: ENDINGS,
 };
@@ -221,7 +200,6 @@ pub const BASE: Spec = Spec {
         OPEN,
         light(Cowbell, same(at(&[0, 3, 4, 8, 10, 12], 100))),
         light(Conga, same(at(&[0, 1, 15], 100))),
-        crate::world::data::brasil2::off(Shaker),
     ],
     bass: WALKING,
     swing: 50,

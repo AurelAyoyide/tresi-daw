@@ -13,7 +13,7 @@ const TRACKS: &[TrackKey] = &[Kick, Snare, Rim, Hat, OpenHat, Perc, Bass808];
 
 /// Les doubles croches impaires retardées : le swing mou du genre.
 const LAZY: [i8; 4] = [0, 25, 0, 25];
-const fn lazy(part: Part) -> Part {
+pub(super) const fn lazy(part: Part) -> Part {
     Part { push: LAZY, ..part }
 }
 

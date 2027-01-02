@@ -29,9 +29,9 @@ pub const DRIFT_META: Meta = Meta {
     label: "drift phonk",
     tempo: bpm(105, 124, 140),
     feel: Feel::Normal,
-    specs: &[&DRIFT, &phonk2::MURDER, &phonk2::MURDER, &drift4::BASE],
-    missing: "arrangement ; sons",
-    validated_on: Some("2027-01-02"),
+    specs: &[&DRIFT, &phonk2::MURDER, &phonk2::MURDER, &drift4::BASE, &drift4::BASE],
+    missing: "écoute de la version avec une forme (la version d'avant est validée)",
+    validated_on: None,
     doc: "docs/rythmes/DRIFT-PHONK.md",
     ..BASE
 };

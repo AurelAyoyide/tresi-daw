@@ -81,9 +81,15 @@ pub const PLUGGNB_META: Meta = Meta {
     id: "pluggnb",
     label: "pluggnb",
     tempo: bpm(127, 140, 160),
-    specs: &[&PLUGGNB, &super::pluggnb2::YNGKANE, &super::pluggnb2::YNGKANE],
+    specs: &[
+        &PLUGGNB,
+        &super::pluggnb2::YNGKANE,
+        &super::pluggnb2::YNGKANE,
+        &super::pluggnb4::BASE,
+    ],
     doc: "docs/rythmes/PLUGGNB.md",
-    validated_on: Some("2027-01-02"),
+    missing: "écoute de la version avec une forme (la version d'avant est validée)",
+    validated_on: None,
     ..BASE
 };
 

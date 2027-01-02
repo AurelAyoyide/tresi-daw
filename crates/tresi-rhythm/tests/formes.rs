@@ -4,7 +4,7 @@
 
 use std::collections::BTreeSet;
 
-use tresi_rhythm::world::form::SHAPED;
+use tresi_rhythm::world::shaped::SHAPED;
 use tresi_rhythm::{Rhythm, Style, TrackKey, generate, parse_code};
 
 /// Ticks d'une cellule de deux mesures.

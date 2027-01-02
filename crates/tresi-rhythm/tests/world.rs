@@ -27,8 +27,7 @@ fn loop_of(style: Style, seed: u64, energy: u32) -> Rhythm {
 
 /// Les styles validés à l'écoute : le bouyon, le shatta, les dancehalls, la famille dembow et la famille afro (sauf le
 /// zouglou et l'azonto).
-const VALIDATED: [&str; 52] = [
-    "driftphonk",
+const VALIDATED: [&str; 46] = [
     "driftfunk",
     "hyphy",
     "bregafunk",
@@ -41,20 +40,16 @@ const VALIDATED: [&str; 52] = [
     "newwest",
     "ratchet",
     "westcoast",
-    "swag",
     "neptunes",
     "brphonk",
-    "pluggnb",
     "jerk",
     "phonk",
-    "memphis",
     "ukunder",
     "bouyon",
     "shatta",
     "dancehall",
     "afrodancehall",
     "dancehallclassique",
-    "dancehallmcgregor",
     "dancehallrim",
     "dancehalltrap",
     "reggaeton",
@@ -69,7 +64,6 @@ const VALIDATED: [&str; 52] = [
     "afrobeatsclassique",
     "afrotrap",
     "afropop",
-    "coupedecale",
     "drillfr",
     "nydrill",
     "sexydrill",

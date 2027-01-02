@@ -10,8 +10,8 @@ use tresi_session::groove::Feel;
 use crate::note::TrackKey::{Bass808, Clap, Conga, Hat, Kick, OpenHat, Rim, Shaker, Snare, Tom};
 use crate::world::data::afrohouse2;
 use crate::world::data::grid::{BACKBEAT, FOUR, GHOST, LOUD, MID, OFFBEATS, SHAKER, SOFT, at, plus};
-use crate::world::data::house2;
 use crate::world::data::techhouse2;
+use crate::world::data::{house2, house3};
 use crate::world::meta::{Meta, bpm};
 use crate::world::spec::{Bass, Fill, Part, Spec, part, two};
 
@@ -61,7 +61,7 @@ pub const HOUSE_META: Meta = Meta {
     id: "house",
     label: "house",
     tempo: bpm(118, 121, 130),
-    specs: &[&HOUSE, &house2::BASE, &house2::BASE],
+    specs: &[&HOUSE, &house2::BASE, &house3::BASE],
     missing: "écoute de l'utilisateur (recette mesurée sur de vrais morceaux) ; arrangement ; sons",
     ..BASE
 };
@@ -153,7 +153,7 @@ pub const TECH_META: Meta = Meta {
     id: "techhouse",
     label: "tech house",
     tempo: bpm(122, 125, 130),
-    specs: &[&TECH, &techhouse2::BASE, &techhouse2::BASE],
+    specs: &[&TECH, &techhouse2::BASE, &house3::TECH_BASE],
     missing: "écoute de l'utilisateur (recette mesurée sur de vrais morceaux) ; arrangement ; sons",
     ..BASE
 };

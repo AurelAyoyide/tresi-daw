@@ -11,8 +11,8 @@ use crate::styles::common::stream;
 use crate::world::data::brasil2::off;
 use crate::world::data::grid::{LOUD, MID, SOFT};
 use crate::world::data::{
-    afrohouse2, crunk2, dnb2, drift4, driftfunk, gqom2, gqom3, house2, kompa2, kompa3, lofi2, techhouse2, threestep2,
-    threestep3, ukgarage2, ukunder4,
+    afrohouse2, coupedecale2, crunk2, crunk3, dnb2, drift4, driftfunk, gqom2, gqom3, house2, house3, kompa2, kompa3,
+    lofi2, lofi3, mcgregor2, memphis4, pluggnb4, swag5, techhouse2, threestep2, threestep3, uk3, ukgarage2, ukunder4,
 };
 use crate::world::meta::Meta;
 use crate::world::spec::{Bass, Fill, Part, cell};
@@ -90,16 +90,22 @@ pub const RECIPES: &[(&str, u32, &Recipe)] = &[
     ("ukgarage", 2, &ukgarage2::RECIPE),
     ("dnb", 2, &dnb2::RECIPE),
     ("kompa", 2, &kompa2::RECIPE),
-    ("crunk", 3, &crunk2::RECIPE),
-    ("lofi", 3, &lofi2::RECIPE),
+    ("crunk", 3, &crunk3::RECIPE),
+    ("lofi", 3, &lofi3::RECIPE),
     ("threestep", 3, &threestep3::RECIPE),
     ("gqom", 3, &gqom3::RECIPE),
-    ("house", 3, &house2::RECIPE),
+    ("house", 3, &house3::RECIPE),
     ("afrohouse", 3, &afrohouse2::RECIPE),
-    ("techhouse", 3, &techhouse2::RECIPE),
-    ("ukgarage", 3, &ukgarage2::RECIPE),
-    ("dnb", 3, &dnb2::RECIPE),
+    ("techhouse", 3, &house3::TECH_RECIPE),
+    ("ukgarage", 3, &uk3::GARAGE_RECIPE),
+    ("dnb", 3, &uk3::DNB_RECIPE),
     ("kompa", 3, &kompa3::RECIPE),
+    ("memphis", 4, &memphis4::RECIPE),
+    ("pluggnb", 4, &pluggnb4::RECIPE),
+    ("swag", 5, &swag5::RECIPE),
+    ("driftphonk", 5, &drift4::RECIPE),
+    ("dancehallmcgregor", 2, &mcgregor2::RECIPE),
+    ("coupedecale", 2, &coupedecale2::RECIPE),
 ];
 
 /// La recette d'une version, s'il y en a une.

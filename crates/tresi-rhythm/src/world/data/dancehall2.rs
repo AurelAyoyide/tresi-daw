@@ -173,9 +173,9 @@ pub const STEPHEN_META: Meta = Meta {
     id: "dancehallmcgregor",
     label: "dancehall génération McGregor",
     tempo: bpm(90, 100, 110),
-    specs: &[&STEPHEN],
-    missing: "positions d'un seul projet (`TrackStar`)",
-    validated_on: Some("2026-12-26"),
+    specs: &[&STEPHEN, &super::mcgregor2::BASE],
+    missing: "écoute de la version avec une forme (la version d'avant est validée)",
+    validated_on: None,
     ..BASE
 };
 
