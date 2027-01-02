@@ -112,6 +112,7 @@ pub const SHEETS: &[&Sheet] = &[
     &data::threestep4::SHEET,
     &data::threestep4::GLIDING,
     &data::bouyon2::SHEET,
+    &data::kompa5::SHEET,
 ];
 
 /// Combien d'essais sont notés avant d'en garder un.

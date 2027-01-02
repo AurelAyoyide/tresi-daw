@@ -110,6 +110,7 @@ Ces dimensions sont déclarées « non vérifiées » dans la fiche, avec la rai
 - `threestep-4` : basse avec la grosse caisse, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 - `threestep-5` : basse avec la grosse caisse, hauteurs et glissés, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 - `bouyon-2` : forme sur 8 mesures, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
+- `kompa-5` : contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 
 ## Ce qu'aucun test ne garde
 

@@ -10,6 +10,10 @@ Lente et roulée : la cloche ou le rim tiennent le motif, le kick sur le 1 et le
 | Kizomba, ghetto zouk | `kizomba-1-…` | 80 à 98 (88) | kick 0, 6, 8 ; rim en 3 + 3 + 2 ; 808 |
 | Kadans | `kadans-1-…` | 108 à 126 (116) | cloche, snare 2 et 4, plus rapide |
 
+## Kompa, version 5 : au moteur unique (à écouter)
+
+`kompa-5` : les ingrédients de la version 4, tirés à part comme avant. La 4 reste validée et jouée par défaut.
+
 ## Sources
 
 - SongBPM (« Magie Nan Caille » de 100 % Konpa : 115 BPM), Shazam (« Kompa Dance » : 109), Melodigging, « Compas ».

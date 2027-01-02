@@ -42,6 +42,8 @@ pub mod hyphy5;
 pub mod jerk5;
 pub mod jerseyclub5;
 pub mod jerseydrill5;
+pub mod kompa5;
+mod kompa5_drums;
 pub mod lofi5;
 pub mod mandelao5;
 pub mod memphis5;
