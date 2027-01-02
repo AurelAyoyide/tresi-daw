@@ -82,8 +82,7 @@ jobs:
           PR: ${{ github.event.pull_request.number }}
           LISTE: docs/STYLES-VALIDES.txt
         run: |
-          ecart=$(git diff HEAD^1 HEAD -- "$LISTE")
-          changes=$(grep -E '^[-+][a-z]' <<< "$ecart" || true)
+          changes=$(git diff HEAD^1 HEAD -- "$LISTE")
           [ -n "$changes" ] || { echo "La liste des styles validés ne change pas"; exit 0; }
           echo "$changes"
           accord=$(gh pr view "$PR" --repo "$DEPOT" --json labels --jq 'any(.labels[]; .name == "oreille-ok")')

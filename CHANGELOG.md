@@ -16,8 +16,8 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
-- **La liste des styles validés** (`docs/STYLES-VALIDES.txt`) : 68 styles, leur version et le jour de leur validation. Le code doit
-  dire la même chose, et la vérification refuse que la liste change sans l'étiquette `oreille-ok` de l'utilisateur.
+- **La liste des styles validés** (`docs/STYLES-VALIDES.txt`) : 68 styles, leur version et le jour de leur validation. Le code
+  doit dire la même chose, et la vérification refuse que la liste change sans l'étiquette `oreille-ok` de l'utilisateur.
 - **Une seule PR ouverte à la fois** : la vérification refuse une PR tant qu'une plus ancienne est ouverte (`docs/REGLES.md`,
   règle 4).
 - **Les glissés de basse après un silence s'entendent** dans les écoutes de batterie seule (shatta et UK garage surtout) : la
