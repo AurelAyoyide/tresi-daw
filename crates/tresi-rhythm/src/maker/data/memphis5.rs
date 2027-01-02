@@ -2,14 +2,13 @@
 //! les grilles sont lues dans des projets de tutos, et l'histoire sur 8 mesures est déclarée non vérifiée
 //! (`docs/rythmes/MEMPHIS.md`, `docs/mesures/FORMES-ET-LIENS.md`).
 
-use crate::maker::data::{band, eighths, forces, sound};
+use crate::maker::data::{band, bpm, eighths, forces, sound};
 use crate::maker::form::{Echo, Ending, Form, Touch, form};
 use crate::maker::sheet::{
     Answer, Backbeat, Band, Chances, Colour, Family, Forces, Link, Low, Manner, Pitch, Proof, Rolls, Rule, Sheet,
     Skeleton, known,
 };
 use crate::note::{Rhythm, TrackKey};
-use crate::style::TempoRange;
 use TrackKey::{Bass808, Clap, Cowbell, Hat, Kick, OpenHat};
 
 const READ: Proof = Proof::Read("projets lus dans docs/rythmes/MEMPHIS.md");
@@ -62,7 +61,13 @@ const HATS: &[Manner] = &[
 const COLOURS: &[Colour] = &[
     Colour::Motif {
         key: Cowbell,
-        ways: &[(1.0, &[0, 4, 7, 10, 14, 16, 20, 22, 30]), (1.0, &[0, 6, 12, 18, 24])],
+        ways: &[
+            (1.0, &[0, 4, 7, 10, 14, 16, 20, 22, 30]),
+            (1.0, &[0, 6, 12, 18, 24]),
+            // Les deux réponses courtes de la version 4, validées à l'oreille : admises, jamais tirées (poids 0).
+            (0.0, &[0, 4, 7, 10, 14, 16, 20, 23, 26]),
+            (0.0, &[0, 6, 12, 16, 22, 28]),
+        ],
     },
     Colour::Spot {
         key: OpenHat,
@@ -161,14 +166,7 @@ pub const SHEET: Sheet = Sheet {
         sound(Cowbell, READ),
         sound(Bass808, READ),
     ],
-    tempo: known(
-        TempoRange {
-            min: 130,
-            max: 160,
-            default: 144,
-        },
-        READ,
-    ),
+    tempo: known(bpm(130, 144, 160), READ),
     swing: known(50, READ),
     density: known(DENSITY, READ),
     skeleton: known(

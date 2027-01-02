@@ -38,7 +38,12 @@ boucle. Elle se calcule sur la boucle finie, donc aussi sur les anciennes versio
 | trap 7, les quatre boucles jugées « c'est carré » | 4 sur 4 |
 | trap 7, 200 graines | 146 sur 200 |
 | Memphis 3, 200 graines | 200 sur 200 |
-| onze dégâts volontaires, 100 graines chacun, sur trap 7, trap 9, Memphis 3 et Memphis 5 | 2 sur 100 au plus |
+| Memphis 4, 200 graines | 180 sur 200 |
+| onze dégâts volontaires, 100 graines chacun, sur trap 7, trap 9, Memphis 3, 4 et 5 | 2 sur 100 au plus |
+
+Avant sa validation, la Memphis 4 ne passait que 90 fois sur 200 : la note refusait deux réponses de cloche qu'elle ne
+connaissait pas. L'oreille les a validées, la fiche les admet donc, sans les jouer. **La note apprend de l'oreille, elle ne la
+devance pas.**
 
 Les coûts ont été réglés pour que les boucles validées passent : ce tableau montre que la note sépare les deux groupes, pas
 qu'elle les a devinés. Les trap 7 refusées jouent surtout 7 ou 8 kicks en deux mesures (les morceaux : 3 à 5) ou des roulements
@@ -68,5 +73,8 @@ qu'elle sonne mieux. Elle est un peu moins variée que la trap 7.
 | la grosse caisse change à la fin | 0 % | 67 % | 69 % |
 | lignes de kick différentes sur 600 | 4 | 199 | 223 |
 
-La Memphis 5 n'est plus plate et varie bien plus que la 3. **Rien ne prouve qu'elle est plus fidèle** : aucune batterie Memphis
-complète n'existe dans les sources, et les guides lus disent que ces boucles se répètent beaucoup. L'oreille tranchera.
+**Face à la Memphis 4, sa vraie référence, les mesures ne montrent rien de mieux.** La 5 joue un peu plus de lignes de kick (223
+contre 199), mais moins de mesures différentes dans une boucle (5,1 contre 7,5). Les deux ont la même densité et les mêmes
+sources. Aucune batterie Memphis complète n'existe pour dire laquelle est la plus fidèle, et les guides lus disent que ces
+boucles se répètent beaucoup. Si l'oreille n'entend pas de différence, la 4 reste la bonne version. L'écoute à l'aveugle
+compare donc la 4 et la 5.

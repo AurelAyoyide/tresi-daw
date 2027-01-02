@@ -8,8 +8,8 @@ use tresi_rhythm::maker::data::{memphis5, trap9};
 use tresi_rhythm::maker::grade::{Grade, PASS, grade};
 use tresi_rhythm::maker::sheet::Sheet;
 
-/// Une fiche, et la version que l'utilisateur a validée à l'oreille.
-const HEARD: [(&Sheet, u32); 2] = [(&trap9::SHEET, 7), (&memphis5::SHEET, 3)];
+/// Une fiche, et les versions que l'utilisateur a validées à l'oreille.
+const HEARD: [(&Sheet, u32); 3] = [(&trap9::SHEET, 7), (&memphis5::SHEET, 3), (&memphis5::SHEET, 4)];
 
 fn grades(sheet: &Sheet, version: u32, many: u64) -> Vec<Grade> {
     (0..many)
@@ -17,11 +17,18 @@ fn grades(sheet: &Sheet, version: u32, many: u64) -> Vec<Grade> {
         .collect()
 }
 
-/// Les quatre boucles de trap 7 jugées « c'est carré », et les seize boucles d'une écoute de Memphis.
+/// Les quatre boucles de trap 7 jugées « c'est carré », et les boucles de Memphis 3 et 4 posées dans `ecoute/`.
 #[test]
 fn the_loops_the_user_validated_pass() {
-    for (sheet, version, many) in [(&trap9::SHEET, 7, 4), (&memphis5::SHEET, 3, 16)] {
-        for (n, g) in grades(sheet, version, many).iter().enumerate() {
+    let memphis = &memphis5::SHEET;
+    let heard = [
+        (&trap9::SHEET, 7, [0, 1, 2, 3]),
+        (memphis, 3, [0, 1, 8, 15]),
+        (memphis, 4, [0, 1, 8, 15]),
+    ];
+    for (sheet, version, loops) in heard {
+        for n in loops {
+            let g = grade(sheet, &loop_of(sheet.id, version, n));
             assert!(
                 g.total >= PASS,
                 "{}-{version} {n} : {:.1} {:?}",
