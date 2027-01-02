@@ -16,6 +16,7 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Moombahton, version 3 (à écouter)** : `moombahton-3`, au moteur unique. La 2 reste celle par défaut.
 - **Dembow dominicain, version 3 (à écouter)** : `dembow-3`, au moteur unique. La 2 reste celle par défaut.
 - **Neoperreo, version 2 (à écouter)** : `neoperreo-2`, au moteur unique. La 1 reste celle par défaut.
 - **Reggaeton moderne, version 3 (à écouter)** : `reggaetonmoderne-3`, au moteur unique. La 2 reste celle par défaut.
