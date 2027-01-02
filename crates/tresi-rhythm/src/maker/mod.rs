@@ -1,0 +1,120 @@
+//! Le moteur unique (« le beatmaker ») : il compose une boucle dans un ordre fixe, chaque décision lisant les
+//! précédentes : l'idée (forme, famille de kick, manière de charleston), la grosse caisse et la basse ensemble, le
+//! contretemps et ses appels, la charleston, les couleurs dans les trous, l'histoire sur 8 mesures. Il fait plusieurs
+//! essais, les note (`grade`) et garde le meilleur. Le hasard, toujours à graine, ne choisit qu'entre des options de la
+//! fiche (`sheet`), chacune avec sa preuve. Voir `docs/rythmes/MOTEUR-UNIQUE.md`.
+
+pub mod data;
+pub mod dimension;
+pub mod faults;
+pub mod form;
+pub mod grade;
+mod hats;
+mod low;
+pub mod pattern;
+mod play;
+mod rest;
+pub mod sheet;
+mod story;
+
+use tresi_session::groove::Swing;
+
+use crate::maker::form::Form;
+use crate::maker::pattern::Pattern;
+use crate::maker::sheet::Sheet;
+use crate::note::{Extras, Rhythm};
+use crate::settings::Settings;
+use crate::style::Style;
+use crate::styles::common::{groove, rhythm, stream};
+
+/// Les fiches du moteur unique. Un style de plus s'ajoute ici.
+pub const SHEETS: &[&Sheet] = &[&data::trap9::SHEET, &data::memphis5::SHEET];
+
+/// Combien d'essais sont notés avant d'en garder un.
+pub const ATTEMPTS: u32 = 8;
+
+/// La fiche d'une version, si ce moteur la joue.
+#[must_use]
+pub fn sheet(id: &str, version: u32) -> Option<&'static Sheet> {
+    SHEETS.iter().copied().find(|s| s.id == id && s.version == version)
+}
+
+/// Combien de versions d'un style du catalogue sont jouées ici plutôt que par `world`.
+#[must_use]
+pub const fn pilots(id: &str) -> usize {
+    let (id, pilot) = (id.as_bytes(), data::memphis5::SHEET.id.as_bytes());
+    if id.len() != pilot.len() {
+        return 0;
+    }
+    let mut i = 0;
+    while i < id.len() {
+        if id[i] != pilot[i] {
+            return 0;
+        }
+        i += 1;
+    }
+    1
+}
+
+/// Une boucle composée, avec ce qu'il faut pour la vérifier.
+#[derive(Clone, Debug)]
+pub struct Made {
+    /// La boucle.
+    pub rhythm: Rhythm,
+    /// La forme choisie.
+    pub form: Form,
+    /// Ses quatre cellules, avant les coups rares posés sur toute la boucle.
+    pub cells: [Pattern; 4],
+    /// Sa note.
+    pub grade: grade::Grade,
+}
+
+/// Un essai.
+fn attempt(style: Style, sheet: &Sheet, settings: &Settings, number: u32) -> Made {
+    let salt = 0x006d_0000 + (number << 8);
+    let mut rng = stream(settings, salt);
+    let idea = story::idea(&mut rng, sheet, settings.e());
+    let cells = story::tell(&mut rng, sheet, &idea);
+    let mut full = cells.clone();
+    rest::spots(&mut rng, sheet, &mut full);
+    let swing = Swing::new(sheet.swing.value).expect("swing de la fiche entre 50 et 75 (`faults`)");
+    let extras = if matches!(style, Style::World(_)) {
+        Extras::World
+    } else {
+        Extras::Trap
+    };
+    let tracks = play::tracks(sheet, settings, &full, salt);
+    let rhythm = rhythm(style, settings, groove(style, settings, swing), extras, tracks);
+    let grade = grade::grade(sheet, &rhythm);
+    Made {
+        rhythm,
+        form: idea.form,
+        cells,
+        grade,
+    }
+}
+
+/// Compose une boucle : le meilleur de [`ATTEMPTS`] essais ; à note égale, le premier.
+#[must_use]
+pub fn compose(style: Style, sheet: &Sheet, settings: &Settings) -> Made {
+    let mut best = attempt(style, sheet, settings, 0);
+    for number in 1..ATTEMPTS {
+        let next = attempt(style, sheet, settings, number);
+        if next.grade.total > best.grade.total {
+            best = next;
+        }
+    }
+    best
+}
+
+#[cfg(test)]
+mod tests {
+    use super::SHEETS;
+
+    #[test]
+    fn a_style_has_one_sheet_per_version() {
+        for (i, a) in SHEETS.iter().enumerate() {
+            assert!(SHEETS[..i].iter().all(|b| (a.id, a.version) != (b.id, b.version)));
+        }
+    }
+}

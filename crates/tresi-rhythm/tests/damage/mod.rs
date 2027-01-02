@@ -1,0 +1,130 @@
+//! Des boucles abîmées exprès : ce que la note du moteur unique doit refuser.
+
+use tresi_rhythm::{Note, Rhythm, TrackKey, generate, parse_code};
+
+pub const STEP: u32 = 120;
+pub const BAR: u32 = 16 * STEP;
+
+/// Une boucle, et une autre du même style pour lui voler des pistes.
+pub type Damage = fn(&Rhythm, &Rhythm) -> Rhythm;
+
+pub fn loop_of(style: &str, version: u32, n: u64) -> Rhythm {
+    let energy = [15, 50, 85][usize::try_from(n % 3).unwrap_or(0)];
+    let code = format!("{style}-{version}-{}-144-{energy}-{}", n * 7_919 + 3, n % 12);
+    generate(&parse_code(&code).unwrap_or_else(|e| panic!("{code} : {e}")))
+}
+
+fn with(r: &Rhythm, key: TrackKey, change: impl Fn(&[Note]) -> Vec<Note>) -> Rhythm {
+    let mut out = r.clone();
+    for (k, notes) in &mut out.tracks {
+        if *k == key {
+            *notes = change(notes);
+            notes.sort_by_key(|n| n.start_tick);
+        }
+    }
+    out
+}
+
+/// Toutes les pistes, chaque mesure prise à la mesure que `from` donne pour cette piste.
+fn bars(r: &Rhythm, from: impl Fn(usize, u32) -> u32) -> Rhythm {
+    let mut out = r.clone();
+    for (i, (_, notes)) in out.tracks.iter_mut().enumerate() {
+        let old = notes.clone();
+        *notes = (0..8)
+            .flat_map(|bar| {
+                let source = from(i, bar);
+                old.iter()
+                    .filter(move |n| n.start_tick / BAR == source)
+                    .map(move |n| Note {
+                        start_tick: n.start_tick % BAR + bar * BAR,
+                        ..*n
+                    })
+            })
+            .collect();
+    }
+    out
+}
+
+fn shift(r: &Rhythm, key: TrackKey, steps: u32) -> Rhythm {
+    with(r, key, |notes| {
+        let moved = |n: &Note| Note {
+            start_tick: (n.start_tick + steps * STEP) % r.loop_ticks,
+            ..*n
+        };
+        notes.iter().map(moved).collect()
+    })
+}
+
+fn one_bar(r: &Rhythm, _: &Rhythm) -> Rhythm {
+    bars(r, |_, _| 0)
+}
+
+fn shuffled(r: &Rhythm, _: &Rhythm) -> Rhythm {
+    bars(r, |track, bar| (bar * 3 + 1 + u32::try_from(track).unwrap_or(0) * 2) % 8)
+}
+
+fn late_kick(r: &Rhythm, _: &Rhythm) -> Rhythm {
+    shift(r, TrackKey::Kick, 1)
+}
+
+fn moved_clap(r: &Rhythm, _: &Rhythm) -> Rhythm {
+    shift(r, TrackKey::Clap, 4)
+}
+
+fn late_hats(r: &Rhythm, _: &Rhythm) -> Rhythm {
+    shift(r, TrackKey::Hat, 1)
+}
+
+fn stolen_bass(r: &Rhythm, other: &Rhythm) -> Rhythm {
+    with(r, TrackKey::Bass808, |_| other.track(TrackKey::Bass808).unwrap_or_default().to_vec())
+}
+
+fn foreign_sound(r: &Rhythm, _: &Rhythm) -> Rhythm {
+    let mut out = r.clone();
+    let hats = r.track(TrackKey::Hat).unwrap_or_default().to_vec();
+    out.tracks.push((TrackKey::Conga, hats));
+    out
+}
+
+fn flat(r: &Rhythm, _: &Rhythm) -> Rhythm {
+    let mut out = r.clone();
+    out.tracks.iter_mut().flat_map(|t| &mut t.1).for_each(|n| n.velocity = 100);
+    out
+}
+
+fn steady_kick(r: &Rhythm, _: &Rhythm) -> Rhythm {
+    with(r, TrackKey::Kick, |notes| {
+        let on = |beat: u32| Note {
+            start_tick: beat * 4 * STEP,
+            ..notes[0]
+        };
+        (0..32).map(on).collect()
+    })
+}
+
+fn wrong_key(r: &Rhythm, _: &Rhythm) -> Rhythm {
+    with(r, TrackKey::Bass808, |notes| {
+        notes.iter().map(|n| Note { midi: n.midi + 11, ..*n }).collect()
+    })
+}
+
+fn kick_and_hats_swapped(r: &Rhythm, _: &Rhythm) -> Rhythm {
+    let (kick, hat) = (TrackKey::Kick, TrackKey::Hat);
+    let out = with(r, kick, |_| r.track(hat).unwrap_or_default().to_vec());
+    with(&out, hat, |_| r.track(kick).unwrap_or_default().to_vec())
+}
+
+/// Chaque dégât, et la part de boucles abîmées que la note doit refuser.
+pub const DAMAGES: &[(&str, Damage, f64)] = &[
+    ("une mesure copiée partout", one_bar, 1.0),
+    ("mesures mélangées piste par piste", shuffled, 1.0),
+    ("grosse caisse en retard d'une double croche", late_kick, 1.0),
+    ("clap déplacé d'un temps", moved_clap, 1.0),
+    ("charleston en retard d'une double croche", late_hats, 1.0),
+    ("basse d'une autre boucle", stolen_bass, 1.0),
+    ("son étranger", foreign_sound, 1.0),
+    ("vélocités plates", flat, 1.0),
+    ("grosse caisse sur chaque temps", steady_kick, 1.0),
+    ("basse fausse", wrong_key, 1.0),
+    ("kick et charleston échangés", kick_and_hats_swapped, 1.0),
+];
