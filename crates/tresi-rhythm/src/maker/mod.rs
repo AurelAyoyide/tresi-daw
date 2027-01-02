@@ -88,6 +88,8 @@ pub const SHEETS: &[&Sheet] = &[
     &data::dancehallclassique2::GLIDING,
     &data::dancehallmcgregor4::SHEET,
     &data::dancehallmcgregor4::GLIDING,
+    &data::dancehallrim2::SHEET,
+    &data::dancehallrim2::GLIDING,
 ];
 
 /// Combien d'essais sont notés avant d'en garder un.
