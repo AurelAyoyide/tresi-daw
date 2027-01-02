@@ -16,6 +16,8 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Le moteur unique sort de la trap** : un kick sur tous les temps, des boucles sans grosse caisse ou sans charleston, un contretemps à
+  n'importe quelle place et plusieurs percussions. Trap 9 et Memphis 5 gardent leurs boucles, à l'octet près.
 - **Le moteur unique joue dans d'autres mesures que 4/4**, 6/8 d'abord : la grille, les appuis, la forme et le fichier MIDI suivent la mesure
   de la fiche. Aucun style ne s'en sert encore.
 - **Chaque percussion nommée par une source a sa piste** (claquement, timbal, bongo, triangle, tambourin, crash, stomp, voix, effet) ; `perc` ne

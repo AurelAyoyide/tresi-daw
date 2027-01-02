@@ -6,6 +6,8 @@ use tresi_core::weights::pick_index;
 
 use crate::maker::form::{Echo, Ending, Form, Touch};
 use crate::maker::pattern::{CELL, Hit, Pattern, STEP, distance, on};
+#[cfg(doc)]
+use crate::maker::sheet::Colour;
 use crate::maker::sheet::Sheet;
 use crate::maker::{hats, low, rest};
 use crate::note::TrackKey::{self, Kick};
@@ -15,7 +17,7 @@ use crate::styles::common::{chance, index};
 const TRIES: u32 = 24;
 
 /// L'idée de la boucle, décidée avant la première note : tout le reste la suit.
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Debug)]
 pub struct Idea {
     /// La forme.
     pub form: Form,
@@ -23,6 +25,8 @@ pub struct Idea {
     pub family: usize,
     /// La manière de la charleston.
     pub manner: usize,
+    /// La manière de chaque percussion de la fiche ([`Colour::Groove`]) ; rien si la boucle n'en joue pas.
+    pub grooves: Vec<Option<usize>>,
     /// L'énergie, de 0 à 1.
     pub energy: f64,
 }
@@ -35,6 +39,7 @@ pub fn idea(rng: &mut Rng, sheet: &Sheet, energy: f64) -> Idea {
         form: forms[pick_index(rng, &weights).unwrap_or_default()].0,
         family: low::family(rng, sheet),
         manner: hats::manner(rng, sheet, energy),
+        grooves: rest::grooves(rng, sheet),
         energy,
     }
 }
@@ -47,6 +52,7 @@ fn pose(rng: &mut Rng, sheet: &Sheet, idea: &Idea) -> Pattern {
     rest::calls(rng, sheet, &mut cell);
     hats::write(rng, sheet, idea.manner, idea.energy, &mut cell);
     rest::motifs(rng, sheet, &mut cell);
+    rest::percussion(rng, sheet, idea, &mut cell);
     cell
 }
 
@@ -67,9 +73,11 @@ fn reply(rng: &mut Rng, sheet: &Sheet, idea: &Idea, written: &[Pattern]) -> Patt
         }
         if chance(rng, f64::from(plan.hats) / 100.0) {
             hats::write(rng, sheet, idea.manner, idea.energy, &mut cell);
+            rest::choke(sheet, &mut cell);
         }
         if chance(rng, f64::from(plan.motif) / 100.0) {
             rest::motifs(rng, sheet, &mut cell);
+            rest::percussion(rng, sheet, idea, &mut cell);
         }
         if written.iter().all(|w| distance(w, &cell, 0..CELL) > 0) {
             break;

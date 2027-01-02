@@ -29,7 +29,7 @@ pub fn instruments(f: &Facts) -> Tally {
     }
     let motifs = f.sheet.colours.value.iter().filter_map(|c| match c {
         Colour::Motif { key, .. } => Some(*key),
-        Colour::Spot { .. } => None,
+        Colour::Groove { .. } | Colour::Spot { .. } => None,
     });
     let density = f.sheet.density.value;
     let sure = |key: &TrackKey| density.iter().any(|b| b.key == *key && b.hits.0 > 0.0);

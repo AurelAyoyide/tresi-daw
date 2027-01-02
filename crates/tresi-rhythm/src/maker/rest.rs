@@ -4,8 +4,10 @@ use tresi_core::convert::narrow;
 use tresi_core::rng::Rng;
 use tresi_core::weights::pick_index;
 
+use crate::maker::low::draw;
 use crate::maker::pattern::{Hit, Pattern, STEP, on};
-use crate::maker::sheet::{Colour, Sheet};
+use crate::maker::sheet::{Chances, Colour, Sheet};
+use crate::maker::story::Idea;
 use crate::note::TrackKey::{self, Hat, Kick, OpenHat};
 use crate::styles::common::chance;
 
@@ -46,6 +48,44 @@ pub fn motifs(rng: &mut Rng, sheet: &Sheet, cell: &mut Pattern) {
             let steps = pick_index(rng, &weights).map_or(&[][..], |i| ways[i].1);
             cell.set(*key, steps.iter().map(|&s| on(s.into())).collect());
         }
+    }
+}
+
+/// Les percussions de la fiche, dans l'ordre : leur piste, leur présence et leurs manières.
+fn grooves_of(sheet: &Sheet) -> impl Iterator<Item = (TrackKey, u8, &'static [(f64, Chances)])> {
+    sheet.colours.value.iter().filter_map(|c| match *c {
+        Colour::Groove { key, presence, ways } => Some((key, presence, ways)),
+        _ => None,
+    })
+}
+
+/// La manière de chaque percussion, pour toute la boucle.
+pub fn grooves(rng: &mut Rng, sheet: &Sheet) -> Vec<Option<usize>> {
+    grooves_of(sheet)
+        .map(|(_, presence, ways)| {
+            let weights: Vec<f64> = ways.iter().map(|w| w.0).collect();
+            let way = pick_index(rng, &weights);
+            way.filter(|_| chance(rng, f64::from(presence) / 100.0))
+        })
+        .collect()
+}
+
+/// Écrit les percussions d'une cellule, chacune selon sa manière.
+pub fn percussion(rng: &mut Rng, sheet: &Sheet, idea: &Idea, cell: &mut Pattern) {
+    for ((key, _, ways), way) in grooves_of(sheet).zip(&idea.grooves) {
+        if let Some(way) = way {
+            let steps = draw(rng, sheet, &ways[*way].1, idea.energy);
+            cell.set(key, steps.into_iter().map(on).collect());
+        }
+    }
+    choke(sheet, cell);
+}
+
+/// Une ouverte qui joue tout au long fait taire la fermée au même endroit.
+pub fn choke(sheet: &Sheet, cell: &mut Pattern) {
+    if grooves_of(sheet).any(|g| g.0 == OpenHat) {
+        let open: Vec<u32> = cell.hits(OpenHat).iter().map(|h| h.at).collect();
+        cell.keep(Hat, |h| !open.contains(&h.at));
     }
 }
 

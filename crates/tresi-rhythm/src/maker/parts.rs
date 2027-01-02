@@ -114,6 +114,15 @@ pub enum Colour {
         /// Les phrases et leurs poids.
         ways: &'static [(f64, &'static [u8])],
     },
+    /// Une percussion qui joue tout au long : une manière pour la boucle, tirée pas par pas. Une ouverte fait taire la fermée.
+    Groove {
+        /// La piste.
+        key: TrackKey,
+        /// Chance que la boucle en joue, en %.
+        presence: u8,
+        /// Les manières et leurs poids.
+        ways: &'static [(f64, Chances)],
+    },
     /// Un coup rare, à une seule place pour toute la boucle, dans les trous des autres pistes.
     Spot {
         /// La piste.

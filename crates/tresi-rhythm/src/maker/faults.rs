@@ -78,6 +78,11 @@ fn grid(sheet: &Sheet) -> Vec<String> {
     let drums = sheet.skeleton.value.families.iter().map(|f| &f.kick);
     let low = [&sheet.low.value.with, &sheet.low.value.alone];
     let tables = drums.chain(low).chain(sheet.hats.value.iter().map(|m| &m.steps));
+    let grooves = sheet.colours.value.iter().filter_map(|c| match c {
+        Colour::Groove { ways, .. } => Some(ways.iter().map(|w| &w.1)),
+        _ => None,
+    });
+    let tables = tables.chain(grooves.flatten());
     let late = |t: &Chances| (0_u32..).zip(t).any(|(s, &p)| s * STEP >= cell && p > 0);
     need(
         &mut out,
@@ -162,6 +167,7 @@ fn colours(sheet: &Sheet) -> Vec<String> {
                         .iter()
                         .all(|w| w.1.iter().all(|s| u32::from(*s) * STEP < 2 * sheet.bar())),
             ),
+            Colour::Groove { key, ways, .. } => (key, !ways.is_empty()),
             Colour::Spot {
                 key, places, figures, ..
             } => {

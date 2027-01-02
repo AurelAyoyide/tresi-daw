@@ -1,4 +1,4 @@
-//! Les notes de la grosse caisse, du contretemps, de la charleston et des couleurs.
+//! Les notes de la grosse caisse, du contretemps et de la charleston.
 
 use tresi_core::convert::{narrow, small};
 
@@ -6,14 +6,20 @@ use crate::maker::form::Ending;
 use crate::maker::grade::Tally;
 use crate::maker::grade::facts::Facts;
 use crate::maker::pattern::{Hit, Pattern, STEP};
-use crate::maker::sheet::{Chances, Colour, Family};
+use crate::maker::sheet::{Chances, Family};
 use crate::note::TrackKey::{self, Hat, Kick, OpenHat};
 
 /// Une place aussi peu probable, en %, compte pour une demi-faute.
 const RARE: u8 = 8;
 
 /// Les fautes d'une piste dans une mesure d'une cellule, face à une table : coup interdit, coup sûr manquant.
-fn faults(cell: &Pattern, key: TrackKey, table: &Chances, (bar, long): (u32, u32), skip: &dyn Fn(u32) -> bool) -> f64 {
+pub fn faults(
+    cell: &Pattern,
+    key: TrackKey,
+    table: &Chances,
+    (bar, long): (u32, u32),
+    skip: &dyn Fn(u32) -> bool,
+) -> f64 {
     let mut lost = 0.0;
     for h in cell.hits(key).iter().filter(|h| h.at / long == bar && !skip(h.at)) {
         let p = table[narrow::<usize, _>(h.at / STEP)];
@@ -112,7 +118,7 @@ fn mutes(f: &Facts, key: TrackKey, at: u32) -> bool {
 }
 
 /// Vrai si la fiche permet un remplissage de cette piste en fin de phrase.
-fn fills(f: &Facts, key: TrackKey) -> bool {
+pub fn fills(f: &Facts, key: TrackKey) -> bool {
     f.sheet
         .endings
         .value
@@ -129,7 +135,7 @@ pub fn hats(f: &Facts) -> Tally {
     let rolls = f.rolls(Hat);
     for (c, cell) in f.story.iter().enumerate() {
         let from = narrow::<u32, _>(c) * 2 * f.sheet.bar();
-        let skip = |at: u32| rolls.iter().any(|r| (r.start..=r.last).contains(&(from + at)));
+        let skip = |at: u32| cell.plays(OpenHat, at) || rolls.iter().any(|r| (r.start..=r.last).contains(&(from + at)));
         let of = |table: &Chances| -> f64 {
             (0..2)
                 .map(|b| faults(cell, Hat, table, (b, f.sheet.bar()), &skip))
@@ -163,69 +169,4 @@ pub fn rolls(f: &Facts) -> Tally {
     let extra = found.len().saturating_sub(plan.most);
     t.lose(f64::from(small(extra)) * 2.0, format!("{} roulements", found.len()));
     t
-}
-
-/// Les couleurs : une phrase connue, ou un coup rare à une seule place, dans un trou.
-pub fn colours(f: &Facts) -> Tally {
-    let mut t = Tally::default();
-    for colour in f.sheet.colours.value {
-        match colour {
-            Colour::Motif { key, ways } => motif(f, *key, ways, &mut t),
-            Colour::Spot {
-                key,
-                places,
-                figures,
-                avoid,
-                ..
-            } => {
-                let most = figures.iter().map(|x| x.1.len()).max().unwrap_or_default();
-                let found: Vec<u32> = f
-                    .notes(*key)
-                    .iter()
-                    .map(|n| n.start_tick % f.sheet.bar() / STEP)
-                    .collect();
-                let id = key.id();
-                let many = found.len().saturating_sub(most);
-                t.lose(f64::from(small(many)) * 10.0, format!("{id} : {} coups", found.len()));
-                if found.windows(2).any(|w| w[0] != w[1]) {
-                    t.lose(20.0, format!("{id} change de place"));
-                }
-                let known = |s: u32| places.iter().any(|p| narrow::<u32, _>(p.0) == s);
-                if !found.iter().all(|&s| known(s)) {
-                    t.lose(20.0, format!("{id} hors des places connues"));
-                }
-                let covered = covered(f, *key, avoid);
-                t.lose(f64::from(small(covered)) * 4.0, format!("{id} sur une autre piste"));
-            }
-        }
-    }
-    t
-}
-
-/// Combien de coups rares tombent sur une piste à éviter.
-fn covered(f: &Facts, key: TrackKey, avoid: &[TrackKey]) -> usize {
-    let on = |cell: &Pattern, at: u32| avoid.iter().any(|&k| k != OpenHat && cell.plays(k, at));
-    let count = |cell: &Pattern| cell.hits(key).iter().filter(|h| on(cell, h.at)).count();
-    f.cells.iter().map(count).sum()
-}
-
-/// Chaque cellule joue une des phrases, à un coup près.
-fn motif(f: &Facts, key: TrackKey, ways: &[(f64, &'static [u8])], t: &mut Tally) {
-    for (c, cell) in f.cells.iter().enumerate() {
-        let played = cell.hits(key);
-        let away = |way: &[u8]| {
-            let missing = way.iter().filter(|&&s| !cell.plays(key, u32::from(s) * STEP)).count();
-            let extra = played
-                .iter()
-                .filter(|h| !way.iter().any(|&s| u32::from(s) * STEP == h.at))
-                .count();
-            missing + extra
-        };
-        let least = ways.iter().map(|w| away(w.1)).min().unwrap_or_default();
-        let lost = least.saturating_sub(1);
-        t.lose(
-            f64::from(small(lost)) * 12.0,
-            format!("{} : phrase inconnue, cellule {}", key.id(), c + 1),
-        );
-    }
 }

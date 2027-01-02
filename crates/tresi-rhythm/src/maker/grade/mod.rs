@@ -4,6 +4,7 @@
 //!
 //! Une bonne note dit qu'une boucle tient sa fiche et n'a aucune erreur connue. Elle ne dit pas qu'elle plaît.
 
+mod colours;
 mod drums;
 mod facts;
 mod line;
@@ -88,7 +89,7 @@ const CHECKS: &[Check] = &[
     (Dimension::Backbeat, drums::backbeat),
     (Dimension::Hats, drums::hats),
     (Dimension::Rolls, drums::rolls),
-    (Dimension::Colours, drums::colours),
+    (Dimension::Colours, colours::colours),
     (Dimension::Links, line::links),
     (Dimension::Forces, whole::forces),
     (Dimension::Forms, whole::forms),
