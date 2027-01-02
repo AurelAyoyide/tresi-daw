@@ -10,6 +10,7 @@ pub mod hoodtrap7;
 mod hoodtrap7_drums;
 pub mod jerk5;
 pub mod memphis5;
+pub mod nydrill3;
 pub mod phonk5;
 pub mod pluggnb5;
 pub mod rage4;

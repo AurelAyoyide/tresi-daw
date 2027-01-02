@@ -7,6 +7,11 @@
 Date : 20 décembre 2026. Page `rythme.html` (onglet Rythmique), moteur `src/rhythm/drill-rhythm.js`,
 export `src/rhythm/rhythm-midi.js`, lecture `src/rhythm/rhythm-audio.js`, test `tests/rhythm/drill-rhythm.test.mjs`.
 
+## Drill de New York, version 3 : au moteur unique (à écouter)
+
+`nydrill-3` : la même batterie que la version 2, avec une histoire sur 8 mesures. La piste `perc` est une contre-snare. La 2 reste
+validée et jouée par défaut.
+
 ## UK drill, version 6 : au moteur unique (à écouter)
 
 `drill-6` : la même batterie que la version 4, relevée sur 2 000 boucles et jouée par le moteur commun, avec une histoire sur 8

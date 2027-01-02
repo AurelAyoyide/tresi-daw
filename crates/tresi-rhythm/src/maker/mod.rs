@@ -47,6 +47,7 @@ pub const SHEETS: &[&Sheet] = &[
     &data::hoodtrap7::SHEET,
     &data::supertrap5::SHEET,
     &data::drill6::SHEET,
+    &data::nydrill3::SHEET,
 ];
 
 /// Combien d'essais sont notés avant d'en garder un.
