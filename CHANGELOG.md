@@ -16,7 +16,7 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
-- **Plus de copie ni de fonction inutile** : la vérification refuse une fonction recopiée mot pour mot et une fonction que seuls
+- **Aucune copie ni fonction inutile de plus** : la vérification refuse une fonction recopiée mot pour mot et une fonction que seuls
   des tests appellent. Les 25 copies et les 18 fonctions d'avant sont dans des listes qui ne peuvent que raccourcir.
 - **La page d'état des genres** (`docs/ETAT-DES-GENRES.md`) : validés, en attente, pas commencés, et quel moteur joue chacun.
   Le programme l'écrit (`tresi-ecoute etat`) ; elle remplace le tableau tenu à la main dans `ARCHITECTURE.md` et la commande

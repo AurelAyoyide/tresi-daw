@@ -1,7 +1,7 @@
 //! Le relevé des fonctions du moteur : celles que personne n'appelle hors des tests, et celles qui sont des copies.
 //!
-//! Il compare des noms et des textes : deux fonctions du même nom se confondent (une fonction inutile peut passer), et une
-//! copie dont on a changé un mot n'est pas vue. Le second lecteur cherche celles-là.
+//! Il compare des noms et des textes : un champ ou une fonction du même nom ailleurs cache une fonction inutile, et une copie
+//! dont on a changé un mot n'est pas vue. Le second lecteur cherche celles-là.
 
 use std::collections::BTreeMap;
 
@@ -18,6 +18,8 @@ struct Function {
     name: String,
     body: String,
     size: usize,
+    /// Combien de fois elle se nomme elle-même : s'appeler ne compte pas comme servir.
+    own: usize,
     /// Imposée par un trait : c'est lui qui l'appelle.
     from_trait: bool,
 }
@@ -61,8 +63,11 @@ impl Survey {
     /// Les fonctions que personne n'appelle hors des tests : `fichier nom`, triées.
     #[must_use]
     pub fn unused(&self) -> Vec<String> {
-        let written = |name: &str| self.functions.iter().filter(|f| f.name == name).count();
-        let called = |f: &Function| self.words.get(&f.name).is_some_and(|n| *n > written(&f.name));
+        let inside = |name: &str| -> usize {
+            let same = self.functions.iter().filter(|f| f.name == name);
+            same.map(|f| 1 + f.own).sum()
+        };
+        let called = |f: &Function| self.words.get(&f.name).is_some_and(|n| *n > inside(&f.name));
         let idle = self.functions.iter().filter(|f| !f.from_trait && f.name != "main");
         listed(idle.filter(|f| !called(f)))
     }
@@ -81,7 +86,16 @@ impl Survey {
 fn listed<'a>(functions: impl Iterator<Item = &'a Function>) -> Vec<String> {
     let mut out: Vec<String> = functions.map(|f| format!("{} {}", f.file, f.name)).collect();
     out.sort_unstable();
-    out
+    // La deuxième du même nom dans le même fichier s'écrit « nom (2) » : elle ne se cache pas derrière la première.
+    let rank = |i: usize| out[..i].iter().filter(|o| **o == out[i]).count() + 1;
+    let numbered = |i: usize| {
+        if rank(i) > 1 {
+            format!("{} ({})", out[i], rank(i))
+        } else {
+            out[i].clone()
+        }
+    };
+    (0..out.len()).map(numbered).collect()
 }
 
 /// Un test, ou un `use` : citer un nom n'est pas l'appeler.
@@ -108,14 +122,26 @@ struct Finder<'a> {
 impl Finder<'_> {
     fn keep(&mut self, signature: &syn::Signature, block: &syn::Block) {
         let body = block.to_token_stream();
+        let name = signature.ident.to_string();
         self.found.push(Function {
             file: self.file.to_owned(),
-            name: signature.ident.to_string(),
+            own: count(body.clone(), &name),
+            name,
             size: size(body.clone()),
             body: body.to_string(),
             from_trait: self.from_trait,
         });
     }
+}
+
+/// Combien de fois un nom est écrit dans ce code.
+fn count(tokens: TokenStream, name: &str) -> usize {
+    let one = |t| match t {
+        TokenTree::Group(g) => count(g.stream(), name),
+        TokenTree::Ident(i) => usize::from(i == name),
+        TokenTree::Punct(_) | TokenTree::Literal(_) => 0,
+    };
+    tokens.into_iter().map(one).sum()
 }
 
 fn size(tokens: TokenStream) -> usize {

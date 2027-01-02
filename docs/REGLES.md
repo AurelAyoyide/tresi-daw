@@ -19,7 +19,7 @@ Elles valent pour **tout travail dans ce dépôt** : batterie, mélodie, sons, m
 | 3 | Un doute devient une question, jamais une supposition ; la question vient avec un conseil | second lecteur |
 | 4 | Un seul chantier à la fois : une seule PR ouverte | étape « Une seule PR ouverte » |
 | 5 | Une idée, un seul endroit ; une fonction a une raison d'exister et quelqu'un qui s'en sert | `no_new_copy_and_no_new_unused_function` ; étape « Listes gelées » ; second lecteur |
-| 6 | Remplacer, c'est retirer l'ancien dans le même chantier | étape « Listes gelées » ; second lecteur |
+| 6 | Remplacer, c'est retirer l'ancien dans le même chantier | `no_new_copy_and_no_new_unused_function` (l'ancien code que plus rien n'appelle) ; second lecteur |
 | 7 | Une leçon apprise devient un test, pas seulement une note | second lecteur |
 | 8 | De petits morceaux : 40 lignes par fonction, 250 par fichier, 400 lignes ajoutées par PR, Rust seulement | `every_function_and_file_stays_small` ; `only_known_file_types_enter` ; étape « Taille de la PR » |
 | 9 | Chaque genre a sa carte d'identité : sons obligatoires, possibles, interdits, vraie basse, source de chacun | à construire |

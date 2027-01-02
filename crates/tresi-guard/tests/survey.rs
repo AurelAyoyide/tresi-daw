@@ -88,6 +88,13 @@ fn a_function_only_tests_call_is_found() {
 }
 
 #[test]
+fn a_function_cannot_hide() {
+    let recursive = "fn main() {}\nfn down(n: u8) { down(n - 1); }";
+    assert_eq!(survey_of(&[("a.rs", recursive)]).unused(), ["a.rs down"]);
+    let twice = "fn main() {}\nimpl A { fn idle() {} }\nimpl B { fn idle() {} }";
+    assert_eq!(survey_of(&[("a.rs", twice)]).unused(), ["a.rs idle", "a.rs idle (2)"]);
+}
+#[test]
 fn a_copy_under_another_name_is_found() {
     let body = "{ let a = x + 1; let b = a * 2; a + b }";
     let (one, two) = (
