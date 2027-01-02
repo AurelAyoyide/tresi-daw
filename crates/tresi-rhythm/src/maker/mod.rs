@@ -64,6 +64,7 @@ pub const SHEETS: &[&Sheet] = &[
     &data::neptunes7::SHEET,
     &data::newwest4::SHEET,
     &data::ratchet4::SHEET,
+    &data::rnbwest3::SHEET,
 ];
 
 /// Combien d'essais sont notés avant d'en garder un.

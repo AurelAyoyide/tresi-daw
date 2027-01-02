@@ -4,6 +4,10 @@ Fiche de la version 1 (2026-12-31), dans `crates/tresi-rhythm/src/world/data/rnb
 Références données par l'utilisateur : « prod by iiinfinite » et « rya » (R&B façon Blxst). Aucun projet de `rya`
 n'a été lu (sa vidéo avec `IIInfinite` ne montre pas de batterie lisible).
 
+## R&B West Coast, version 3 : au moteur unique (à écouter)
+
+`rnbwest-3` : les ingrédients de la version 2, tirés à part comme avant. La 2 reste validée et jouée par défaut.
+
 ## Ce que les sources disent ensemble
 
 - Un claquement de doigts ou un clap sur les temps 2 et 4 : deux projets et les quatre instrumentales mesurées.

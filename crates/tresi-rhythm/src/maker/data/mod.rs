@@ -27,6 +27,8 @@ pub mod rage4;
 mod rage4_drums;
 pub mod ratchet4;
 pub mod rnbdrill2;
+pub mod rnbwest3;
+mod rnbwest3_drums;
 pub mod sexydrill3;
 pub mod supertrap5;
 mod supertrap5_drums;
