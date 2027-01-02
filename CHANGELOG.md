@@ -16,6 +16,7 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Bouyon, version 2 (à écouter)** : `bouyon-2`, au moteur unique. La 1 reste celle par défaut.
 - **3-step, versions 4 et 5 (à écouter)** : `threestep-4` et `threestep-5` (avec les glissés de basse), au moteur unique. La 3 reste celle par défaut.
 - **Gqom, version 5 (à écouter)** : `gqom-5`, au moteur unique. La 4 reste celle par défaut.
 - **Jersey drill, version 5 (à écouter)** : `jerseydrill-5`, au moteur unique. La 4 reste celle par défaut.

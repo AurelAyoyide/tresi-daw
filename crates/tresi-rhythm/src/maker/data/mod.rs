@@ -10,6 +10,7 @@ pub mod afroswing4;
 pub mod afrotrap4;
 pub mod boombap4;
 mod boombap4_drums;
+pub mod bouyon2;
 pub mod bregafunk5;
 pub mod brphonk6;
 pub mod chicagodrill3;

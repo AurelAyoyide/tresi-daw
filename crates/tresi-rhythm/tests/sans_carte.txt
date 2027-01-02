@@ -1,4 +1,3 @@
 # Les styles validés qui n'ont pas encore leur carte d'identité dans docs/cartes (tests/cartes.rs).
 # Cette liste ne peut que raccourcir : un style validé de plus arrive avec sa carte.
-bouyon
 kompa

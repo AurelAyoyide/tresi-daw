@@ -10,6 +10,10 @@ Le kick à chaque temps qui court, la snare et la cloche qui poussent les contre
 | Groovy soca | `groovysoca-1-…` | 110 à 135 (120) | plus lente : snare en 3 + 3 + 2, basse en tresillo |
 | Kuduro | `kuduro-1-…` | 128 à 140 (134) | kick cassé (0, 3, 6, 8, 11, 14), toms, Angola |
 
+## Bouyon, version 2 : au moteur unique (à écouter)
+
+`bouyon-2` : la même batterie que la version 1, avec une histoire sur 8 mesures. La 1 reste validée et jouée par défaut.
+
 ## Sources
 
 - Billboard France, « Shatta, bouyon : les Antilles influencent les plus gros hits du moment » : bouyon de la
