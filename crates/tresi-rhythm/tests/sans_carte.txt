@@ -2,4 +2,3 @@
 # Cette liste ne peut que raccourcir : un style validé de plus arrive avec sa carte.
 bouyon
 kompa
-threestep

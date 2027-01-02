@@ -109,6 +109,8 @@ pub const SHEETS: &[&Sheet] = &[
     &data::jerseyclub5::SHEET,
     &data::jerseydrill5::SHEET,
     &data::gqom5::SHEET,
+    &data::threestep4::SHEET,
+    &data::threestep4::GLIDING,
 ];
 
 /// Combien d'essais sont notés avant d'en garder un.
