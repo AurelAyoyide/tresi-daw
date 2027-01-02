@@ -11,7 +11,7 @@ use crate::styles::common::stream;
 use crate::world::data::brasil2::off;
 use crate::world::data::grid::{LOUD, MID, SOFT};
 use crate::world::data::{
-    afrohouse2, dnb2, drift4, driftfunk, gqom2, house2, techhouse2, threestep2, ukgarage2, ukunder4,
+    afrohouse2, crunk2, dnb2, drift4, driftfunk, gqom2, house2, lofi2, techhouse2, threestep2, ukgarage2, ukunder4,
 };
 use crate::world::meta::Meta;
 use crate::world::spec::{Bass, Fill, Part, cell};
@@ -79,6 +79,8 @@ pub const RECIPES: &[(&str, u32, &Recipe)] = &[
     ("ukunder", 4, &ukunder4::RECIPE),
     ("driftphonk", 4, &drift4::RECIPE),
     ("driftfunk", 1, &driftfunk::RECIPE),
+    ("crunk", 2, &crunk2::RECIPE),
+    ("lofi", 2, &lofi2::RECIPE),
     ("threestep", 2, &threestep2::RECIPE),
     ("gqom", 2, &gqom2::RECIPE),
     ("house", 2, &house2::RECIPE),
