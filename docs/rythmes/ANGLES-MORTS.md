@@ -78,6 +78,7 @@ Ces dimensions sont déclarées « non vérifiées » dans la fiche, avec la rai
 - `reggaetonoldschool-3` : forme sur 8 mesures, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 - `reggaetonmoderne-3` : forme sur 8 mesures, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 - `neoperreo-2` : grosse caisse, contretemps et appels, charleston, forme sur 8 mesures, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
+- `dembow-3` : forme sur 8 mesures, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 
 ## Ce qu'aucun test ne garde
 
