@@ -7,6 +7,10 @@
 Date : 20 décembre 2026. Page `rythme.html` (onglet Rythmique), moteur `src/rhythm/drill-rhythm.js`,
 export `src/rhythm/rhythm-midi.js`, lecture `src/rhythm/rhythm-audio.js`, test `tests/rhythm/drill-rhythm.test.mjs`.
 
+## Drill française, version 2 : au moteur unique (à écouter)
+
+`drillfr-2` : la même batterie que la version 1, avec une histoire sur 8 mesures. La 1 reste validée et jouée par défaut.
+
 ## Afro-drill, version 3 : au moteur unique (à écouter)
 
 `afrodrill-3` : la même batterie que la version 2, avec une histoire sur 8 mesures. Les bongos sortent de la piste `perc`. La 2 reste
