@@ -6,13 +6,23 @@ use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
 
 use tresi_core::time::GLIDE_TICKS;
-use tresi_rhythm::{Rhythm, RhythmCode, Style, generate, parse_code};
+use tresi_melody::bass::SAMPLE_TO_PITCH;
+use tresi_rhythm::{Note, Rhythm, RhythmCode, Style, TrackKey, generate, parse_code};
+use tresi_session::layer::{Layer, LayerNote, Role};
+use tresi_style::play::{Expression, Glide};
+use tresi_theory::pitch::Pitch;
 
-use crate::midi::{self, MidiNote, Track};
+use crate::midi;
 use crate::tracks;
 
 /// Les Énergies essayées, l'une après l'autre.
 const ENERGIES: [u32; 3] = [30, 50, 80];
+
+/// Le jeu de la basse sans mélodie : le glissé, rien d'autre.
+const SLIDE: Expression = Expression {
+    glide: Some(Glide { ticks: GLIDE_TICKS }),
+    ..Expression::DRY
+};
 
 /// La boucle numéro `index` du style, au tempo donné (celui du style sinon) : son code et sa batterie.
 fn loop_of(style: Style, index: u64, tempo: Option<u32>) -> Result<(String, Rhythm), String> {
@@ -46,35 +56,32 @@ pub fn risk(style: Style, index: u64, tempo: Option<u32>) -> Result<(u32, Vec<St
     ))
 }
 
-/// La basse en notes MIDI : une note qui glisse vers la suivante se prolonge sous elle, comme dans FL Studio
-/// (canal en mono, Porta coché).
-fn bass(rhythm: &Rhythm) -> Option<Track> {
-    let notes = rhythm.track(tresi_rhythm::TrackKey::Bass808)?;
-    let midi: Vec<MidiNote> = notes
-        .iter()
-        .enumerate()
-        .map(|(i, n)| {
-            let glides = notes.get(i + 1).is_some_and(|m| m.glide_from.is_some());
-            let length = if glides {
-                n.duration_ticks + GLIDE_TICKS
-            } else {
-                n.duration_ticks
-            };
-            MidiNote {
-                start: n.start_tick,
-                length,
-                pitch: u8::try_from(n.midi.clamp(0, 127)).unwrap_or(48),
-                velocity: n.velocity,
-            }
-        })
-        .collect();
-    (!midi.is_empty()).then(|| Track {
-        name: tracks::low(rhythm.style).into(),
-        channel: 1,
-        program: Some(38),
-        notes: midi,
-        bends: Vec::new(),
-        bend_range: 2,
+/// La couche de basse à la hauteur que la rythmique lui donne, sans mélodie ni accords ; rien si la boucle n'a pas de
+/// basse.
+fn bass(rhythm: &Rhythm) -> Result<Option<Layer>, String> {
+    let hits = rhythm.track(TrackKey::Bass808).unwrap_or_default();
+    let notes: Option<Vec<LayerNote>> = hits.iter().map(layer_note).collect();
+    let notes = notes.ok_or("une note de basse sort du clavier MIDI")?;
+    if notes.is_empty() {
+        return Ok(None);
+    }
+    Layer::new(rhythm.groove, Role::Bass, notes)
+        .map(Some)
+        .map_err(|e| e.to_string())
+}
+
+/// Un coup de basse de la rythmique, à sa hauteur réelle ; rien s'il sort du clavier MIDI.
+fn layer_note(hit: &Note) -> Option<LayerNote> {
+    let pitch = |midi: i32| Pitch::from_i32(midi + SAMPLE_TO_PITCH);
+    Some(LayerNote {
+        start: hit.start_tick,
+        length: hit.duration_ticks,
+        pitch: pitch(hit.midi)?,
+        velocity: hit.velocity,
+        glide_from: match hit.glide_from {
+            Some(from) => Some(pitch(from)?),
+            None => None,
+        },
     })
 }
 
@@ -99,7 +106,9 @@ pub fn write(style: Style, index: u64, folder: &Path, tempo: Option<u32>) -> Res
 /// Écrit la batterie et la basse d'une boucle dans `dir` : `complet.mid`, puis un fichier par instrument.
 pub fn export(rhythm: &Rhythm, dir: &Path) -> Result<(), String> {
     let mut all = tracks::drums(rhythm);
-    all.extend(bass(rhythm));
+    if let Some(layer) = bass(rhythm)? {
+        all.push(tracks::bass(rhythm, &layer, SLIDE));
+    }
     let fail = |path: &Path, e: std::io::Error| format!("{} : {e}", path.display());
     std::fs::create_dir_all(dir).map_err(|e| fail(dir, e))?;
     let complete = dir.join("complet.mid");
@@ -141,8 +150,11 @@ pub fn rows() -> String {
 
 #[cfg(test)]
 mod tests {
-    use super::write;
-    use tresi_rhythm::Style;
+    use super::{SLIDE, bass, loop_of, write};
+    use crate::midi::MidiNote;
+    use crate::tracks;
+    use tresi_melody::play::GRACE_TICKS;
+    use tresi_rhythm::{Note, Style, TrackKey};
 
     #[test]
     fn every_catalogue_style_writes_its_drums() {
@@ -152,5 +164,50 @@ mod tests {
             assert!(dir.join("complet.mid").is_file() && dir.join("code.txt").is_file());
         }
         let _ = std::fs::remove_dir_all(&folder);
+    }
+
+    /// Vrai si la hauteur d'où `hit` glisse sonne encore quand sa propre hauteur commence, au plus [`GRACE_TICKS`]
+    /// après le coup : c'est ce chevauchement qu'un canal en mono avec portamento joue en glissé.
+    fn slides(hit: &Note, from: i32, notes: &[MidiNote]) -> bool {
+        let at = |n: &MidiNote, midi: i32| i32::from(n.pitch) == midi;
+        notes
+            .iter()
+            .filter(|n| at(n, hit.midi) && (hit.start_tick..=hit.start_tick + GRACE_TICKS).contains(&n.start))
+            .any(|n| {
+                let under = |p: &MidiNote| at(p, from) && p.start < n.start && p.start + p.length > n.start;
+                notes.iter().any(under)
+            })
+    }
+
+    /// Chaque glissé de la batterie seule s'entend, même après un silence.
+    #[test]
+    fn every_glide_overlaps_the_pitch_it_slides_from() {
+        let (mut glides, mut after_silence) = (0, 0);
+        for style in Style::ALL.into_iter().filter(|s| matches!(s, Style::World(_))) {
+            for index in 0..6 {
+                let (code, rhythm) = loop_of(style, index, None).expect("boucle");
+                let Some(layer) = bass(&rhythm).expect("basse") else {
+                    continue;
+                };
+                let track = tracks::bass(&rhythm, &layer, SLIDE);
+                let hits = rhythm.track(TrackKey::Bass808).expect("basse");
+                for (i, hit) in hits.iter().enumerate() {
+                    let Some(from) = hit
+                        .glide_from
+                        .filter(|&f| f != hit.midi && hit.duration_ticks > GRACE_TICKS)
+                    else {
+                        continue;
+                    };
+                    assert!(slides(hit, from, &track.notes), "{code} : coup {i} sans glissé");
+                    glides += 1;
+                    let silent = i == 0 || hits[i - 1].start_tick + hits[i - 1].duration_ticks < hit.start_tick;
+                    after_silence += u32::from(silent);
+                }
+            }
+        }
+        assert!(
+            glides > 50 && after_silence > 10,
+            "{glides} glissés, {after_silence} après un silence"
+        );
     }
 }

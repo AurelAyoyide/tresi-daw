@@ -16,6 +16,8 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Les glissés de basse après un silence s'entendent** dans les écoutes de batterie seule (shatta et UK garage surtout) : la
+  basse y est écrite par le même code que dans les boucles avec mélodie. Les codes et les boucles avec mélodie ne changent pas.
 - **La Memphis 5 est validée à l'écoute** le 2027-01-02 et devient la version par défaut : deuxième style joué par le moteur
   unique. Les codes `memphis-1-…` à `memphis-4-…` rejouent toujours leur boucle.
 - **Moins de copies dans la mélodie** : chaque fiche prend ses tempos et son ressenti à son style de batterie ; le temps du
