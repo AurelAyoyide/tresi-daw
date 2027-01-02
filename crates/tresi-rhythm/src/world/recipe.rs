@@ -89,6 +89,24 @@ pub fn of(meta: &Meta, version: u32) -> Option<&'static Recipe> {
         .map(|(_, _, recipe)| *recipe)
 }
 
+/// Vrai si la version promet un kick sur le premier pas (un poids de 100) : sa fiche le dit et, quand elle se compose
+/// en recette, aucune façon du kick ne le retire.
+#[must_use]
+pub fn promises_kick_on_one(meta: &Meta, version: u32) -> bool {
+    let on_one = |p: &Part| p.key != TrackKey::Kick || p.steps[0] == 100;
+    let ways_keep_it = of(meta, version).is_none_or(|recipe| {
+        recipe
+            .ingredients
+            .iter()
+            .copied()
+            .flatten()
+            .flat_map(|c| c.parts)
+            .all(on_one)
+    });
+    let parts = meta.spec(version).parts;
+    ways_keep_it && parts.iter().any(|p| p.key == TrackKey::Kick && p.steps[0] == 100)
+}
+
 /// Le numéro tiré parmi des poids.
 fn draw(rng: &mut Rng, weights: impl Iterator<Item = u8>) -> usize {
     let weights: Vec<f64> = weights.map(f64::from).collect();
