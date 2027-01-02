@@ -80,6 +80,9 @@ résumé.
 
 ## Règles du code
 
+Les règles de travail, les décisions prises et l'ordre de la migration sont dans [`docs/REGLES.md`](docs/REGLES.md) : à lire
+avant tout changement.
+
 - Une fonction fait au plus 40 lignes, un fichier au plus 250 : `tresi-guard` fait échouer les tests sinon.
 - Clippy en mode strict (`pedantic`), avertissements bloquants, aucun `unsafe`.
 - Aucune conversion `as` entre nombres hors de `tresi_core::convert`.

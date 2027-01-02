@@ -1,0 +1,62 @@
+# Les règles de Tresi
+
+Elles valent pour **tout travail dans ce dépôt** : batterie, mélodie, sons, mixage, interface. Validées le 2027-01-02.
+« Je » désigne celui qui écrit le code. Une règle ne change qu'avec l'accord de l'utilisateur.
+
+## Au début et à la fin de chaque travail
+
+- Avant : lire cette page, regarder ce qui existe déjà, écrire un plan court, poser les questions, attendre le oui.
+- Après : dire ce qui est fait, ce qui n'est pas vérifié, et **ce que l'utilisateur a pu oublier**.
+
+## Les règles
+
+« À construire » veut dire : la règle vaut déjà, mais aucune machine ne la tient encore.
+
+| N° | Règle | Tenue par |
+| --- | --- | --- |
+| 1 | Un plan court, puis le oui de l'utilisateur, avant de coder : pourquoi, ce que ça touche, ce qui sera supprimé | utilisateur |
+| 2 | Chercher ce qui existe avant d'écrire, et dire dans la PR pourquoi cela ne suffisait pas | second lecteur |
+| 3 | Un doute devient une question, jamais une supposition ; la question vient avec un conseil | second lecteur |
+| 4 | Un seul chantier à la fois : une seule PR ouverte | à construire |
+| 5 | Une idée, un seul endroit ; une fonction a une raison d'exister et quelqu'un qui s'en sert | second lecteur ; à construire |
+| 6 | Remplacer, c'est retirer l'ancien dans le même chantier | `the_frozen_list_only_shrinks` ; second lecteur |
+| 7 | Une leçon apprise devient un test, pas seulement une note | second lecteur |
+| 8 | De petits morceaux : 40 lignes par fonction, 250 par fichier, 400 lignes ajoutées par PR, Rust seulement | `every_function_and_file_stays_small` ; `only_known_file_types_enter` ; étape « Taille de la PR » |
+| 9 | Chaque genre a sa carte d'identité : sons obligatoires, possibles, interdits, vraie basse, source de chacun | à construire |
+| 10 | Aucun son ajouté ou retiré sans source ; « pas vu » ne prouve rien | `an_instrument_without_a_source_is_refused` (moteur unique) ; second lecteur |
+| 11 | Un seul moteur de batterie ; aucun nouveau genre avant la fin de la migration | `a_new_style_comes_through_the_maker` ; utilisateur |
+| 12 | Seul l'utilisateur valide un style, à l'oreille | utilisateur ; à construire |
+| 13 | Rien de fusionné, d'effacé ni de téléchargé sans le oui de l'utilisateur, même la nuit | utilisateur ; à construire |
+| 14 | L'état des genres est une page écrite par le programme | à construire |
+| 15 | Rappeler : chaque décision et chaque question ouverte est notée, puis redite au bon moment | second lecteur |
+
+Le **second lecteur** n'a pas écrit le code. Il lit toute la PR, rouvre les sources citées et cherche ce qui est faux. Il peut
+se tromper ; il ne remplace ni les tests ni l'oreille.
+
+## Avant chaque fonction
+
+1. Pourquoi existe-t-elle ? Qui l'appelle ?
+2. Existe-t-elle déjà ailleurs, même sous un autre nom ?
+3. Que fait-elle si l'entrée est vide, fausse ou extrême ?
+4. Quel test tomberait si elle était fausse ?
+
+Une réponse manque : on ne l'écrit pas, ou on demande.
+
+## Les décisions de l'utilisateur
+
+- **La rythmique se fait sans la mélodie** (2027-01-02). Le moteur de batterie ne reçoit ni accord ni air. Une cloche, une voix
+  ou un tom garde sa place rythmique sur une seule note ; l'air qu'il pourrait jouer appartient à la mélodie.
+- **La basse est partagée** (2026-12-23, `MELODIE-DECISION.md`) : la rythmique décide quand elle frappe et glisse, l'harmonie
+  décidera quelle note elle joue.
+- **Le moteur de mélodie ne bouge pas pendant la migration**, sauf pour suivre un nom qui change.
+- **Les anciens codes de boucles peuvent disparaître** : rien n'est en ligne. Une version validée du moteur unique ne change plus.
+- **Un style validé reste celui joué par défaut** jusqu'à ce que l'utilisateur valide sa version migrée.
+
+## La migration vers le moteur unique
+
+1. Supprimer ce qui recopie un morceau note par note (`ukunder3`).
+2. Donner un vrai nom et un vrai son à chaque instrument : basse, 808 et log drum séparés, plus de « percussion » vague.
+3. Écrire la carte d'identité des 68 genres validés, sources rouvertes.
+4. Élargir le moteur unique, qui ne connaît que la trap et ses cousines.
+5. Migrer famille par famille : contrôles, second lecteur, écoute de l'utilisateur, puis suppression de l'ancien code.
+6. Supprimer les anciens moteurs, puis seulement reprendre les genres en bêta et ceux pas commencés.
