@@ -31,12 +31,3 @@ pub struct Known<T> {
 pub const fn known<T: Copy>(value: T, proof: Proof) -> Known<T> {
     Known { value, proof }
 }
-
-/// Un son du style, et la preuve qu'il lui appartient.
-#[derive(Clone, Copy, Debug)]
-pub struct Sound {
-    /// La piste.
-    pub key: crate::note::TrackKey,
-    /// La preuve : jamais `Unverified` (`faults`).
-    pub proof: Proof,
-}

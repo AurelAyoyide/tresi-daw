@@ -117,12 +117,16 @@ pub fn answer(rng: &mut Rng, sheet: &Sheet, from: usize, e: f64, cell: &mut Patt
     if !moves && !percent(rng, plan.low) {
         return;
     }
-    // Une fiche à familles sûres ne change qu'en prenant une autre famille.
-    let families = sheet.skeleton.value.families.len();
-    let other = if families > 1 {
-        (from + 1 + index(rng, families - 1)) % families
-    } else {
+    // Une fiche à familles sûres ne change qu'en prenant une autre famille ; une boucle sans grosse caisse le reste.
+    let families = sheet.skeleton.value.families;
+    let others: Vec<usize> = (1..families.len())
+        .map(|i| (from + i) % families.len())
+        .filter(|&i| !families[i].silent() && !families[from].silent())
+        .collect();
+    let other = if others.is_empty() {
         from
+    } else {
+        others[index(rng, others.len())]
     };
     let mut drums = cell.hits(Kick).to_vec();
     if moves {

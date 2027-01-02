@@ -2,11 +2,11 @@
 //! les grilles sont lues dans des projets de tutos, et l'histoire sur 8 mesures est déclarée non vérifiée
 //! (`docs/rythmes/MEMPHIS.md`, `docs/mesures/FORMES-ET-LIENS.md`).
 
-use crate::maker::data::{band, eighths, forces, sound};
+use crate::maker::data::{band, eighths, forces, sound, sure};
 use crate::maker::form::{Echo, Ending, Form, Touch, form};
 use crate::maker::sheet::{
-    Answer, Backbeat, Band, Chances, Colour, Family, Forces, Link, Low, Manner, Pitch, Proof, Rolls, Rule, Sheet,
-    Skeleton, known,
+    Answer, Backbeat, Band, Colour, Family, Forces, Link, Low, Manner, Pitch, Proof, Rolls, Rule, Sheet, Skeleton,
+    known,
 };
 use crate::note::{Rhythm, TrackKey};
 use crate::style::bpm;
@@ -18,13 +18,10 @@ const HEARD: Proof = Proof::Heard("memphis 3 validée (docs/rythmes/MEMPHIS.md)"
 
 /// Une grosse caisse lue : toutes ses places sont sûres.
 const fn read(places: &[usize]) -> Family {
-    let mut kick: Chances = [0; 32];
-    let mut i = 0;
-    while i < places.len() {
-        kick[places[i]] = 100;
-        i += 1;
+    Family {
+        weight: 1.0,
+        kick: sure(places),
     }
-    Family { weight: 1.0, kick }
 }
 
 /// `Pj2TSdcG8yc`, `SmgGO_wgh6I`, puis les deux moitiés de `m6lXfuxrU6E`.
@@ -178,6 +175,7 @@ pub const SHEET: Sheet = Sheet {
             families: KICKS,
             gaps: &[],
             count: (4, 7),
+            downbeat: true,
         },
         READ,
     ),
@@ -192,7 +190,8 @@ pub const SHEET: Sheet = Sheet {
     backbeat: known(
         Backbeat {
             key: Clap,
-            step: 8,
+            ways: &[(1.0, &[8, 24])],
+            over_kick: false,
             calls_on: None,
             calls: &[],
         },

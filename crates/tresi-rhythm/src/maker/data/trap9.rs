@@ -89,6 +89,7 @@ pub const SHEET: Sheet = Sheet {
             families: KICKS,
             gaps: GAPS,
             count: (3, 5),
+            downbeat: true,
         },
         measured(17),
     ),

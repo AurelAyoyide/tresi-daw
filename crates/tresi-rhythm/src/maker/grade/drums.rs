@@ -5,8 +5,8 @@ use tresi_core::convert::{narrow, small};
 use crate::maker::form::Ending;
 use crate::maker::grade::Tally;
 use crate::maker::grade::facts::Facts;
-use crate::maker::pattern::{Pattern, STEP};
-use crate::maker::sheet::{Chances, Colour};
+use crate::maker::pattern::{Hit, Pattern, STEP};
+use crate::maker::sheet::{Chances, Colour, Family};
 use crate::note::TrackKey::{self, Hat, Kick, OpenHat};
 
 /// Une place aussi peu probable, en %, compte pour une demi-faute.
@@ -48,6 +48,9 @@ pub fn skeleton(f: &Facts) -> Tally {
             );
         }
         let many = cell.hits(Kick).len();
+        if many == 0 && plan.families.iter().any(Family::silent) {
+            continue;
+        }
         let (least, most) = plan.count;
         // La fin de phrase peut ajouter ou couper deux kicks.
         let room = if c == 3 { 2 } else { 1 };
@@ -60,27 +63,27 @@ pub fn skeleton(f: &Facts) -> Tally {
     t
 }
 
-/// Le contretemps : toujours à sa place, et les appels aux leurs.
+/// Le contretemps : une de ses places connues, en entier, et les appels aux leurs.
 pub fn backbeat(f: &Facts) -> Tally {
     let plan = &f.sheet.backbeat.value;
     let mut t = Tally::default();
     for (c, cell) in f.cells.iter().enumerate() {
-        for bar in 0..2 {
-            if !cell.plays(plan.key, bar * f.sheet.bar() + plan.step * STEP) {
-                t.lose(20.0, format!("contretemps absent, mesure {}", c * 2 + 1));
-            }
-        }
-        // Un remplissage de fin de phrase peut jouer sur ces deux pistes.
-        let last = 2 * f.sheet.bar() - f.sheet.beat();
-        let ending = |key, at: u32| c == 3 && at >= last && fills(f, key);
-        let extra = cell
-            .hits(plan.key)
-            .iter()
-            .filter(|h| h.at % f.sheet.bar() != plan.step * STEP && !ending(plan.key, h.at))
-            .count();
+        // Un remplissage ou une coupure de fin de phrase peut changer ces deux pistes.
+        let tail = 2 * f.sheet.bar() - f.sheet.beat();
+        let ending = |key, at: u32| c == 3 && at >= tail && fills(f, key);
+        let away = |way: &[u8]| {
+            let wanted = |at: u32| way.iter().any(|&s| u32::from(s) * STEP == at);
+            let missing = |s: &&u8| {
+                let at = u32::from(**s) * STEP;
+                !(cell.plays(plan.key, at) || ending(plan.key, at) || c == 3 && mutes(f, plan.key, at))
+            };
+            let extra = |h: &&Hit| !wanted(h.at) && !ending(plan.key, h.at);
+            way.iter().filter(missing).count() + cell.hits(plan.key).iter().filter(extra).count()
+        };
+        let lost = plan.ways.iter().map(|w| away(w.1)).min().unwrap_or_default();
         t.lose(
-            f64::from(small(extra)) * 20.0,
-            format!("contretemps en trop, cellule {}", c + 1),
+            f64::from(small(lost)) * 20.0,
+            format!("contretemps hors de sa place, cellule {}", c + 1),
         );
         let Some(key) = plan.calls_on else { continue };
         let known = |at: u32| {
@@ -101,6 +104,13 @@ pub fn backbeat(f: &Facts) -> Tally {
     t
 }
 
+/// Vrai si une fin de phrase de la fiche peut faire taire cette piste à ce tick de la cellule.
+fn mutes(f: &Facts, key: TrackKey, at: u32) -> bool {
+    let silences =
+        |e: &Ending| matches!(e, Ending::Mute(keys, from) if keys.contains(&key) && at >= f.sheet.bar() + from * STEP);
+    f.sheet.endings.value.iter().any(|(e, _)| silences(e))
+}
+
 /// Vrai si la fiche permet un remplissage de cette piste en fin de phrase.
 fn fills(f: &Facts, key: TrackKey) -> bool {
     f.sheet
@@ -113,6 +123,9 @@ fn fills(f: &Facts, key: TrackKey) -> bool {
 /// La charleston : chaque cellule suit une manière, hors de ses roulements.
 pub fn hats(f: &Facts) -> Tally {
     let mut t = Tally::default();
+    if f.sheet.hats.value.is_empty() {
+        return t;
+    }
     let rolls = f.rolls(Hat);
     for (c, cell) in f.story.iter().enumerate() {
         let from = narrow::<u32, _>(c) * 2 * f.sheet.bar();

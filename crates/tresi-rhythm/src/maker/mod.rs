@@ -12,6 +12,7 @@ pub mod gate;
 pub mod grade;
 mod hats;
 mod low;
+mod parts;
 pub mod pattern;
 mod play;
 pub mod proof;

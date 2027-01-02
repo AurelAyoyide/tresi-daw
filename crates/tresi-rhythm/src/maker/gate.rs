@@ -79,7 +79,10 @@ fn energy(loops: &[Made]) -> Option<String> {
 
 /// La section B change de grosse caisse aussi souvent que la fiche le dit.
 fn answer(sheet: &Sheet, loops: &[Made]) -> Option<String> {
-    let replies: Vec<&Made> = loops.iter().filter(|m| m.form.places[1].section == 1).collect();
+    let replies: Vec<&Made> = loops
+        .iter()
+        .filter(|m| m.form.places[1].section == 1 && !m.cells[0].hits(Kick).is_empty())
+        .collect();
     let moved = share(&replies, |m| m.cells[0].hits(Kick) != m.cells[1].hits(Kick));
     let wanted = f64::from(sheet.answer.value.kick) / 100.0;
     let off = !replies.is_empty() && (moved - wanted).abs() > ROOM;

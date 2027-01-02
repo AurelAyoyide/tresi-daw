@@ -170,6 +170,7 @@ fn too_little_variety_is_refused() {
                 families: ONE,
                 gaps: &[],
                 count: (3, 3),
+                downbeat: true,
             },
             p,
         ),

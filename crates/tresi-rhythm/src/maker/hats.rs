@@ -24,7 +24,9 @@ pub fn manner(rng: &mut Rng, sheet: &Sheet, e: f64) -> usize {
 
 /// Écrit la charleston d'une cellule : la grille, puis au plus un roulement.
 pub fn write(rng: &mut Rng, sheet: &Sheet, manner: usize, e: f64, cell: &mut Pattern) {
-    let manner = &sheet.hats.value[manner];
+    let Some(manner) = sheet.hats.value.get(manner) else {
+        return;
+    };
     let mut hits: Vec<Hit> = draw(rng, sheet, &manner.steps, e).into_iter().map(on).collect();
     if chance(rng, manner.roll) {
         roll(rng, sheet, &mut hits);

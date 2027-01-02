@@ -9,13 +9,20 @@ use crate::maker::sheet::{Colour, Sheet};
 use crate::note::TrackKey::{self, Hat, Kick, OpenHat};
 use crate::styles::common::chance;
 
-/// Le contretemps des deux mesures.
-pub fn backbeat(sheet: &Sheet, cell: &mut Pattern) {
+/// Le contretemps des deux mesures ; rien n'est tiré quand la fiche n'en connaît qu'un.
+pub fn backbeat(rng: &mut Rng, sheet: &Sheet, cell: &mut Pattern) {
     let beat = &sheet.backbeat.value;
-    cell.set(beat.key, vec![on(beat.step), on(sheet.bar() / STEP + beat.step)]);
+    let weights: Vec<f64> = beat.ways.iter().map(|w| w.0).collect();
+    let way = if weights.len() > 1 {
+        pick_index(rng, &weights)
+    } else {
+        Some(0)
+    };
+    let steps = way.and_then(|i| beat.ways.get(i)).map_or(&[][..], |w| w.1);
+    cell.set(beat.key, steps.iter().map(|&s| on(s.into())).collect());
 }
 
-/// Les coups d'appel : un groupe mesuré, parmi ceux qui ne tombent sur aucun kick.
+/// Les coups d'appel : un groupe mesuré, parmi ceux qui ne tombent sur aucun kick, sauf si la fiche le permet.
 pub fn calls(rng: &mut Rng, sheet: &Sheet, cell: &mut Pattern) {
     let beat = &sheet.backbeat.value;
     let Some(key) = beat.calls_on else { return };
@@ -23,7 +30,7 @@ pub fn calls(rng: &mut Rng, sheet: &Sheet, cell: &mut Pattern) {
         .calls
         .iter()
         .map(|(w, steps)| {
-            let clash = steps.iter().any(|&s| cell.plays(Kick, u32::from(s) * STEP));
+            let clash = !beat.over_kick && steps.iter().any(|&s| cell.plays(Kick, u32::from(s) * STEP));
             if clash { 0.0 } else { *w }
         })
         .collect();

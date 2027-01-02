@@ -87,7 +87,8 @@ pub const PITCH: Pitch = Pitch {
 
 pub const BACKBEAT: Backbeat = Backbeat {
     key: Clap,
-    step: 8,
+    ways: &[(1.0, &[8, 24])],
+    over_kick: false,
     calls_on: Some(Snare),
     calls: &[
         (51.0, &[]),

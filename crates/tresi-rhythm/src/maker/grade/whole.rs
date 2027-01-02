@@ -19,7 +19,7 @@ const AUDIBLE: usize = 2;
 /// Ce que coûte un changement à peine audible.
 const FAINT: f64 = 8.0;
 
-/// Les instruments : tous de la fiche, et les indispensables présents.
+/// Les instruments : tous de la fiche, et les indispensables présents (ceux dont la densité ne descend pas à zéro).
 pub fn instruments(f: &Facts) -> Tally {
     let mut t = Tally::default();
     for (key, notes) in &f.rhythm.tracks {
@@ -31,9 +31,12 @@ pub fn instruments(f: &Facts) -> Tally {
         Colour::Motif { key, .. } => Some(*key),
         Colour::Spot { .. } => None,
     });
+    let density = f.sheet.density.value;
+    let sure = |key: &TrackKey| density.iter().any(|b| b.key == *key && b.hits.0 > 0.0);
     for key in [Kick, f.sheet.low_key(), Hat, f.sheet.backbeat.value.key]
         .into_iter()
         .chain(motifs)
+        .filter(|k| sure(k))
     {
         if f.notes(key).is_empty() {
             t.lose(100.0, format!("{} manque", key.id()));

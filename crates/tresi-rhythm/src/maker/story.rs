@@ -43,7 +43,7 @@ pub fn idea(rng: &mut Rng, sheet: &Sheet, energy: f64) -> Idea {
 fn pose(rng: &mut Rng, sheet: &Sheet, idea: &Idea) -> Pattern {
     let mut cell = Pattern::default();
     low::write(rng, sheet, idea.family, idea.energy, &mut cell);
-    rest::backbeat(sheet, &mut cell);
+    rest::backbeat(rng, sheet, &mut cell);
     rest::calls(rng, sheet, &mut cell);
     hats::write(rng, sheet, idea.manner, idea.energy, &mut cell);
     rest::motifs(rng, sheet, &mut cell);
@@ -57,9 +57,12 @@ fn reply(rng: &mut Rng, sheet: &Sheet, idea: &Idea, written: &[Pattern]) -> Patt
     for _ in 0..TRIES {
         cell = written[0].clone();
         low::answer(rng, sheet, idea.family, idea.energy, &mut cell);
-        let clash = |c: &Pattern, k: TrackKey| c.hits(k).iter().any(|h| c.plays(Kick, h.at));
-        let calls_on = sheet.backbeat.value.calls_on;
-        if chance(rng, f64::from(plan.calls) / 100.0) || calls_on.is_some_and(|k| clash(&cell, k)) {
+        let beat = &sheet.backbeat.value;
+        let clash = |c: &Pattern, k: TrackKey| !beat.over_kick && c.hits(k).iter().any(|h| c.plays(Kick, h.at));
+        if chance(rng, f64::from(plan.calls) / 100.0) || beat.calls_on.is_some_and(|k| clash(&cell, k)) {
+            if beat.ways.len() > 1 {
+                rest::backbeat(rng, sheet, &mut cell);
+            }
             rest::calls(rng, sheet, &mut cell);
         }
         if chance(rng, f64::from(plan.hats) / 100.0) {
@@ -209,11 +212,12 @@ fn low_run(rng: &mut Rng, sheet: &Sheet, steps: &[u8], cell: &mut Pattern) {
 /// Un kick de la dernière mesure part ou arrive, avec sa basse.
 fn turn_kick(rng: &mut Rng, sheet: &Sheet, steps: &[u8], cell: &mut Pattern) {
     let at = sheet.bar() + u32::from(steps[index(rng, steps.len())]) * STEP;
-    let calls = sheet.backbeat.value.calls_on;
+    let beat = &sheet.backbeat.value;
+    let taken = |c: &Pattern| c.plays(beat.key, at) || beat.calls_on.is_some_and(|k| c.plays(k, at));
     if cell.plays(Kick, at) {
         cell.keep(Kick, |h| h.at != at);
         cell.keep(sheet.low_key(), |h| h.at != at);
-    } else if cell.free(Kick, at) && calls.is_none_or(|k| !cell.plays(k, at)) {
+    } else if cell.free(Kick, at) && (beat.over_kick || !taken(cell)) {
         cell.add(Kick, on(at / STEP));
         cell.keep(sheet.low_key(), |h| h.at.abs_diff(at) >= 2 * STEP);
         let note = low::note(rng, sheet, at);

@@ -19,6 +19,17 @@ pub const fn steps(listed: &[(usize, u8)]) -> Chances {
     out
 }
 
+/// Une grille lue : toutes ses places sont sûres.
+const fn sure(places: &[usize]) -> Chances {
+    let mut out: Chances = [0; 32];
+    let mut i = 0;
+    while i < places.len() {
+        out[places[i]] = 100;
+        i += 1;
+    }
+    out
+}
+
 /// Toutes les doubles croches à `odd` %, toutes les croches à 100 %.
 #[must_use]
 pub const fn eighths(odd: u8) -> Chances {

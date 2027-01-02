@@ -88,6 +88,7 @@ const SHEET: Sheet = Sheet {
             ],
             gaps: &[],
             count: (3, 5),
+            downbeat: true,
         },
         TEST,
     ),
@@ -112,7 +113,8 @@ const SHEET: Sheet = Sheet {
     backbeat: known(
         Backbeat {
             key: Clap,
-            step: 6,
+            ways: &[(1.0, &[6, 18])],
+            over_kick: false,
             calls_on: None,
             calls: &[],
         },
@@ -191,6 +193,7 @@ fn a_hit_after_the_bar_is_refused() {
                 families: LATE,
                 gaps: &[],
                 count: (1, 2),
+                downbeat: true,
             },
             TEST,
         ),

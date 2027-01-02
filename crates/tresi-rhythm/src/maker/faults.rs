@@ -7,7 +7,7 @@ use crate::maker::dimension::Dimension;
 use crate::maker::form::{Echo, Ending, Touch};
 use crate::maker::pattern::{CELL, STEP};
 use crate::maker::sheet::{Chances, Colour, Proof, Sheet};
-use crate::note::TrackKey::{self, Kick};
+use crate::note::TrackKey::{self, Hat, Kick};
 
 /// Les fautes d'une fiche, en clair ; aucune si elle peut entrer.
 #[must_use]
@@ -87,17 +87,21 @@ fn grid(sheet: &Sheet) -> Vec<String> {
     out
 }
 
-/// La grosse caisse part sur le 1 et laisse le contretemps ; la basse et les appels ont des places possibles.
+/// La grosse caisse laisse le contretemps et part sur le 1, sauf si la fiche dit autre chose ; la basse et les appels ont
+/// des places possibles.
 fn drums(sheet: &Sheet) -> Vec<String> {
     let mut out = Vec::new();
     let (skeleton, beat) = (&sheet.skeleton.value, &sheet.backbeat.value);
     need(&mut out, !skeleton.families.is_empty(), "aucune grosse caisse");
-    let bar = usize::try_from(sheet.bar() / STEP).unwrap_or_default();
-    let step = usize::try_from(beat.step).unwrap_or(usize::MAX);
-    need(&mut out, step < bar, "contretemps hors de la mesure");
-    for f in skeleton.families.iter().filter(|_| step < bar) {
-        need(&mut out, f.kick[0] == 100, "une grosse caisse ne part pas sur le 1");
-        let clear = f.kick[step] == 0 && f.kick[bar + step] == 0;
+    let inside = |s: &u8| u32::from(*s) * STEP < 2 * sheet.bar();
+    let places: Vec<u8> = beat.ways.iter().flat_map(|w| w.1).copied().collect();
+    need(&mut out, !places.is_empty(), "aucun contretemps");
+    need(&mut out, places.iter().all(inside), "contretemps hors de la cellule");
+    for f in skeleton.families.iter().filter(|f| !f.silent()) {
+        let starts = !skeleton.downbeat || f.kick[0] == 100;
+        need(&mut out, starts, "une grosse caisse ne part pas sur le 1");
+        let clear = |s: &u8| f.kick.get(usize::from(*s)).is_none_or(|p| *p == 0);
+        let clear = beat.over_kick || places.iter().all(clear);
         need(&mut out, clear, "une grosse caisse couvre le contretemps");
     }
     need(
@@ -105,12 +109,8 @@ fn drums(sheet: &Sheet) -> Vec<String> {
         skeleton.count.0 <= skeleton.count.1,
         "nombre de kicks impossible",
     );
-    let even = beat
-        .calls
-        .iter()
-        .flat_map(|c| c.1)
-        .all(|s| s % 2 == 0 && u32::from(*s) * STEP < 2 * sheet.bar());
-    need(&mut out, even, "un appel tombe hors des croches");
+    let calls = beat.calls.iter().flat_map(|c| c.1).all(inside);
+    need(&mut out, calls, "un appel tombe hors de la cellule");
     let called = beat.calls_on.is_none_or(|k| sheet.tracks.contains(&k));
     need(
         &mut out,
@@ -123,10 +123,12 @@ fn drums(sheet: &Sheet) -> Vec<String> {
     out
 }
 
-/// Une manière au moins ; les roulements partent d'une croche et finissent sur une croche, en une noire au plus.
+/// Une manière au moins si la fiche a une charleston, aucune sinon ; les roulements partent d'une croche et finissent sur une croche, en une noire au plus.
 fn hats(sheet: &Sheet) -> Vec<String> {
     let mut out = Vec::new();
-    need(&mut out, !sheet.hats.value.is_empty(), "aucune charleston");
+    let has = sheet.tracks.contains(&Hat);
+    let fits = has != sheet.hats.value.is_empty();
+    need(&mut out, fits, "charleston sans manière, ou manière sans charleston");
     let rolls = &sheet.rolls.value;
     for (every, span, _) in rolls.kinds {
         let fits = *every > 0 && matches!(span, 2 | 4) && (span * 120).is_multiple_of(*every);
