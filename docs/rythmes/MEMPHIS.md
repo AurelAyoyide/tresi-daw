@@ -64,6 +64,13 @@ première « sonnait trap » et il dit ne pas connaître le genre) : à corriger
 (`FORME.md`). Deux cloches de plus sont écrites d'après ces phrases (une mesure, puis une réponse plus courte). Pas de
 roulement. La version 3, validée, répétait ses deux mesures.
 
+## Version 5 (pilote du moteur unique, pas encore écoutée)
+
+`memphis-5` est composée par le moteur unique (`MOTEUR-UNIQUE.md`) : mêmes grosses caisses, mêmes cloches et mêmes sons que la
+version 3. La grosse caisse répond en B, la charleston ou le kick se coupe en fin de phrase. **Cette histoire sur 8 mesures est
+supposée** : aucune batterie Memphis complète n'existe dans les sources. Une version 5 écrite dans `world` prendrait ce numéro :
+un test le refuse.
+
 ## Phonk sombre, version 4 (bêta, 2027-01-02)
 
 `phonk-4` : les cinq grosses caisses et les charlestons lues, avec une forme (`FORME.md`). Une ouverte en accent et une cloche

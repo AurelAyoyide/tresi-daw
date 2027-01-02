@@ -53,6 +53,7 @@ tresi-daw/                (ce dépôt ; à l'origine melodymind/rust/)
   crates/
     tresi-core/           sans dépendance : hasard, arrondi, conversions vérifiées, temps, MIDI
     tresi-rhythm/         les 4 styles de rythme, les codes, l'export MIDI
+                          `src/maker/` : le moteur unique, appelé à remplacer les autres (docs/rythmes/MOTEUR-UNIQUE.md)
     tresi-harmony/        l'harmonie : tonalité, suite d'accords placée, gamme de la mélodie
     tresi-melody/         les compositeurs de rôle : la basse partagée, la mélodie principale, puis les couches
     tresi-checks/         les mesures musicales et la note d'une mélodie (tests, tri de candidats)

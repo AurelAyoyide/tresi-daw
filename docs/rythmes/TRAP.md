@@ -11,6 +11,12 @@ Date : 22 décembre 2026. Moteur : `src/rhythm/trap-rhythm.js`. Test : `tests/rh
 Code : `trap-3-graine-tempo-énergie-tonalité`, tempo 130 à 160 (140 par défaut). Les codes `trap-1-…` et `trap-2-…`
 restent lus et rejouent exactement la boucle de leur version (huit empreintes SHA-256 figées dans le test).
 
+## Version 9 (pilote du moteur unique, pas encore écoutée)
+
+`trap-9` est composée par le moteur unique (`MOTEUR-UNIQUE.md`) d'après 17 à 68 morceaux mesurés (`../mesures/FORMES-ET-LIENS.md`) : le
+kick et la 808 s'écrivent ensemble, la boucle répond et finit sa phrase. L'ouverte, la perc et les forces restent celles que la
+trap 7 a fait valider. La trap 7 reste la version par défaut. Le numéro 8 n'existe pas : ce code sert d'exemple de code refusé.
+
 ## Version 7 : l'ouverte rare, à une seule place (2026-12-26)
 
 Écoute de quatre boucles de trap 6, les plus risquées selon le contrôleur. La batterie est jugée bonne, sauf
