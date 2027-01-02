@@ -84,6 +84,8 @@ Ces dimensions sont déclarées « non vérifiées » dans la fiche, avec la rai
 - `dancehall-4` : hauteurs et glissés, forme sur 8 mesures, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 - `dancehallclassique-2` : forme sur 8 mesures, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 - `dancehallclassique-3` : hauteurs et glissés, forme sur 8 mesures, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
+- `dancehallmcgregor-4` : contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
+- `dancehallmcgregor-5` : hauteurs et glissés, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 
 ## Ce qu'aucun test ne garde
 
