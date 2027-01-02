@@ -7,6 +7,5 @@ gqom
 jerseyclub
 jerseydrill
 kompa
-techhouse
 threestep
 ukgarage

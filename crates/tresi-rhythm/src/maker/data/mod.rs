@@ -61,6 +61,7 @@ pub mod shatta2;
 pub mod supertrap5;
 mod supertrap5_drums;
 pub mod swag7;
+pub mod techhouse5;
 mod tools;
 pub mod trap9;
 mod trap9_drums;
