@@ -42,9 +42,9 @@ pub fn sheet(id: &str, version: u32) -> Option<&'static Sheet> {
     SHEETS.iter().copied().find(|s| s.id == id && s.version == version)
 }
 
-/// Combien de versions d'un style du catalogue sont jouées ici plutôt que par `world`.
+/// Combien de versions d'un style du catalogue sont jouées ici, après celles de `world`.
 #[must_use]
-pub const fn pilots(id: &str) -> usize {
+pub const fn sheets_after(id: &str) -> usize {
     if same_text(id, data::memphis5::SHEET.id) { 1 } else { 0 }
 }
 

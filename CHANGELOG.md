@@ -16,6 +16,8 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **La Memphis 5 est validée à l'écoute** le 2027-01-02 et devient la version par défaut : deuxième style joué par le moteur
+  unique. Les codes `memphis-1-…` à `memphis-4-…` rejouent toujours leur boucle.
 - **Moins de copies dans la mélodie** : chaque fiche prend ses tempos et son ressenti à son style de batterie ; le temps du
   glissé de 808 est écrit une fois (90 ticks, aussi dans l'export d'écoute, qui en avait 60) ; la hood trap, la super trap et la
   rage partagent la base de la trap au lieu de la recopier. Les boucles complètes sont identiques, octet pour octet.

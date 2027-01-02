@@ -55,7 +55,7 @@ fn the_frozen_list_only_shrinks() {
 }
 
 /// Les styles du moteur unique que l'utilisateur n'a pas encore validés à l'écoute.
-const WAITING: [&str; 1] = ["memphis"];
+const WAITING: [&str; 0] = [];
 
 /// Une fiche ne prend jamais le numéro d'une version des anciens moteurs, et ne devient la version par défaut qu'après
 /// l'écoute.
