@@ -4,6 +4,11 @@ Fiche de la version 2 (2026-12-31), dans `crates/tresi-rhythm/src/world/data/plu
 (`trapvar.rs`, guides écrits, aucune grille) reste pour les anciens codes. Références : l'utilisateur n'en
 connaissait pas, je les ai choisies (le son de Summrs et Autumn!, produit par goyxrd).
 
+## Pluggnb, version 5 : au moteur unique (à écouter)
+
+`pluggnb-5` : les ingrédients de la version 4, tirés à part comme avant. Le rim, lu dans un tuto, sort de la piste `perc` et prend son
+nom. La 4 reste validée et jouée par défaut.
+
 ## Ce que les sources disent ensemble
 
 - Un clap (ou snap) sur le 3 de chaque mesure.

@@ -38,6 +38,7 @@ pub const SHEETS: &[&Sheet] = &[
     &data::memphis5::SHEET,
     &data::ukunder5::SHEET,
     &data::jerk5::SHEET,
+    &data::pluggnb5::SHEET,
 ];
 
 /// Combien d'essais sont notés avant d'en garder un.
