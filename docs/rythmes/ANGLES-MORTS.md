@@ -43,6 +43,7 @@ Ces dimensions sont déclarées « non vérifiées » dans la fiche, avec la rai
 - `brphonk-6` : contretemps et appels, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 - `rage-4` : grosse caisse, roulements, forme sur 8 mesures, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 - `hoodtrap-7` : forme sur 8 mesures, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
+- `supertrap-5` : grosse caisse, forme sur 8 mesures, contenu de B et C, retouches A′, fin de phrase, énergie, variété entre boucles.
 
 ## Ce qu'aucun test ne garde
 

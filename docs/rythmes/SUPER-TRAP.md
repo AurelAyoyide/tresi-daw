@@ -4,6 +4,12 @@
 `supertrap-4-graine-tempo-énergie-tonalité`, tempo 130 à 170 (144 par défaut). Moteur :
 `crates/tresi-rhythm/src/styles/supertrap/`. Test : `crates/tresi-rhythm/tests/supertrap.rs`.
 
+## Super trap, version 5 : au moteur unique (à écouter)
+
+`supertrap-5` : la même batterie que la version 4, relevée sur 2 000 boucles et jouée par le moteur commun, avec une histoire sur 8
+mesures. La charleston change toujours de hauteur. Les bégaiements de la 808, hors de la grille, ne sont pas repris. La 4 reste validée
+et jouée par défaut.
+
 ## La source
 
 Le kit DEMON DRUMS de YUNGVLONESMOK (100 MIDI, `docs/mesures/D3M0N.md`), gardé hors du dépôt. Son style :

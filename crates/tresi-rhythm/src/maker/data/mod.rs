@@ -12,6 +12,8 @@ pub mod phonk5;
 pub mod pluggnb5;
 pub mod rage4;
 mod rage4_drums;
+pub mod supertrap5;
+mod supertrap5_drums;
 mod tools;
 pub mod trap9;
 mod trap9_drums;
