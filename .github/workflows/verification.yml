@@ -89,14 +89,14 @@ jobs:
           [ "$accord" = true ] || { echo "::error::$LISTE change : l'utilisateur doit poser l'étiquette oreille-ok"; exit 1; }
 
       # Ce qui existait avant une règle est dans une liste qui ne peut que raccourcir : une PR n'y ajoute rien. Des tests
-      # vérifient que chaque liste suit le code (`maker_liste.rs`, `tresi-guard/tests/survey.rs`).
+      # vérifient que chaque liste suit le code (`maker_liste.rs`, `cartes.rs`, `tresi-guard/tests/survey.rs`).
       - name: Listes gelées
         if: github.event_name == 'pull_request'
         shell: bash
         run: |
           lignes() { git show "$1:$liste" | sed '/^#/d;/^$/d' | sort -u; }
           ajouts=0
-          for liste in crates/tresi-rhythm/tests/hors_moteur.txt crates/tresi-guard/tests/{copies,inutilisees}.txt; do
+          for liste in crates/tresi-rhythm/tests/{hors_moteur,sans_carte}.txt crates/tresi-guard/tests/{copies,inutilisees}.txt; do
             if [ -z "$(git ls-tree HEAD^1 "$liste")" ]; then
               echo "::notice::$liste n'existe pas encore dans main"
               continue
