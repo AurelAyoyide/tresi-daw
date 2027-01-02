@@ -1,36 +1,9 @@
-//! L'état de chaque genre est le même dans le code et dans le plan (`docs/ARCHITECTURE.md`) : un genre pas fini ne
-//! s'oublie pas.
+//! L'état de chaque genre : un genre en attente porte son badge et renvoie à un document qui existe.
 
 mod common;
 
 use common::rust_dir;
 use tresi_rhythm::{Maturity, Style};
-
-fn doc_row_label(style: Style) -> String {
-    match style {
-        Style::UkDrill => "| UK drill |".to_owned(),
-        Style::BoomBap => "| Boom bap |".to_owned(),
-        Style::Trap => "| Trap d'Atlanta |".to_owned(),
-        Style::HoodTrap => "| Hood trap |".to_owned(),
-        Style::Rage => "| Rage |".to_owned(),
-        Style::SuperTrap => "| Super trap |".to_owned(),
-        Style::World(w) => format!("| {} |", w.meta().label),
-    }
-}
-
-#[test]
-fn code_and_plan_agree() {
-    let doc = std::fs::read_to_string(rust_dir().join("docs").join("ARCHITECTURE.md")).unwrap_or_default();
-    for style in Style::ALL {
-        let row = doc.lines().find(|l| l.starts_with(&doc_row_label(style)));
-        let row = row.unwrap_or_else(|| panic!("ligne absente du tableau : {}", doc_row_label(style)));
-        let finished = style.maturity().is_finished();
-        assert_eq!(row.contains("**finie**"), finished, "{row}");
-        assert_eq!(row.contains("**PAS FINIE**"), !finished, "{row}");
-        assert_eq!(row.contains("**BÊTA**"), !finished, "{row}");
-        assert_eq!(style.maturity().badge().is_some(), !finished, "{}", style.id());
-    }
-}
 
 #[test]
 fn an_unfinished_genre_points_to_a_real_document() {

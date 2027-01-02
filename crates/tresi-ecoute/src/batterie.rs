@@ -2,7 +2,6 @@
 //! et ces styles n'ont pas encore de fiche de mélodie. Une boucle donne `complet.mid` (batterie et basse) et un
 //! fichier par instrument, comme les boucles complètes.
 
-use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
 
 use tresi_core::time::GLIDE_TICKS;
@@ -118,34 +117,6 @@ pub fn export(rhythm: &Rhythm, dir: &Path) -> Result<(), String> {
         std::fs::write(&path, midi::single(rhythm.tempo, track)).map_err(|e| fail(&path, e))?;
     }
     Ok(())
-}
-
-/// Le tableau des styles du catalogue pour `docs/ARCHITECTURE.md` : une ligne par style, avec son état.
-pub fn rows() -> String {
-    let mut out = String::new();
-    for style in Style::ALL {
-        let Style::World(w) = style else { continue };
-        let m = w.meta();
-        let t = m.tempo;
-        let _ = writeln!(
-            out,
-            "| {} | {} : moteur commun, famille {}, `{}-{}-…`, {} à {} BPM ({} par défaut) ; {} | arrangement ; sons | `{}` |",
-            m.label,
-            m.validated_on.map_or_else(
-                || "**BÊTA** (**PAS FINIE**)".to_owned(),
-                |d| format!("**finie** le {d}")
-            ),
-            m.family,
-            m.id,
-            style.version(),
-            t.min,
-            t.max,
-            t.default,
-            m.missing,
-            m.doc
-        );
-    }
-    out
 }
 
 #[cfg(test)]

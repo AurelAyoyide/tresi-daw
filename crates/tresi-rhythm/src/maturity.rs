@@ -1,8 +1,8 @@
 //! L'état de chaque genre : sa boucle est-elle validée à l'écoute par l'utilisateur, ou pas finie ?
 //!
 //! « Fini » ne vaut que pour la boucle de rythme (8 mesures, ses pistes, ses règles). Ce qui viendra plus tard hors de
-//! la boucle (arrangement, sons intégrés) est noté dans `later`, pour ne pas le perdre. Le tableau de
-//! `docs/ARCHITECTURE.md` dit la même chose : un test le vérifie.
+//! la boucle (arrangement, sons intégrés) est noté dans `later`, pour ne pas le perdre. `docs/ETAT-DES-GENRES.md` est écrit d'après
+//! ce fichier (`tresi-ecoute etat`).
 
 use crate::style::Style;
 

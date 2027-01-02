@@ -43,6 +43,11 @@ fn read(file: &str) -> String {
     std::fs::read_to_string(root().join(file)).unwrap_or_else(|e| panic!("{file} : {e}"))
 }
 
+/// Un test rangé dans un module du code est décalé : sans l'espace du début, il s'écrit comme les autres.
+fn unindented(code: &str) -> String {
+    code.lines().flat_map(|l| [l.trim_start(), "\n"]).collect()
+}
+
 /// Ce qui tient une règle existe : de vrais tests (`nom`), une étape de la vérification (« nom ») ou un nom de [`KEEPERS`].
 fn holds(keeper: &str, code: &str, steps: &str) -> bool {
     let tests: Vec<&str> = keeper.split('`').skip(1).step_by(2).collect();
@@ -84,8 +89,12 @@ fn is_known(file: &str) -> bool {
 
 #[test]
 fn every_rule_names_what_really_holds_it() {
-    let tests = |f: &String| f.contains("/tests/") && Path::new(f).extension().is_some_and(|e| e == "rs");
-    let code: String = tracked().iter().filter(|f| tests(f)).map(|f| read(f)).collect();
+    let rust = |f: &String| Path::new(f).extension().is_some_and(|e| e == "rs");
+    let code: String = tracked()
+        .iter()
+        .filter(|f| rust(f))
+        .map(|f| unindented(&read(f)))
+        .collect();
     let steps = read(".github/workflows/verification.yml").replace("\r\n", "\n");
     let rules = read("docs/REGLES.md");
     assert!(rules.contains("| 15 | "), "une règle a disparu");
@@ -96,6 +105,11 @@ fn every_rule_names_what_really_holds_it() {
 fn a_rule_held_by_nothing_is_found() {
     let code = "#[test]\nfn real() {}\nfn helper() {}";
     let found = |row: &str| faults(row, code, "- name: Tests\n").len();
+    assert!(holds(
+        "`inner`",
+        &unindented("mod t {\n    #[test]\n    fn inner() {\n    }\n}"),
+        ""
+    ));
     assert_eq!(found("| 1 | Une règle | `real` ; étape « Tests » ; à construire |"), 0);
     assert_eq!(found("| 1 | Une règle | `invented` |"), 1);
     assert_eq!(found("| 1 | Une règle | `helper` |"), 1, "une aide n'est pas un test");
