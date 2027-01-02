@@ -95,6 +95,7 @@ pub const SHEETS: &[&Sheet] = &[
     &data::afrodancehall3::SHEET,
     &data::afrobeats5::SHEET,
     &data::afrobeatsclassique2::SHEET,
+    &data::afropop3::SHEET,
 ];
 
 /// Combien d'essais sont notés avant d'en garder un.

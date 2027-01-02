@@ -4,6 +4,7 @@ pub mod afrobeats5;
 pub mod afrobeatsclassique2;
 pub mod afrodancehall3;
 pub mod afrodrill3;
+pub mod afropop3;
 pub mod boombap4;
 mod boombap4_drums;
 pub mod bregafunk5;

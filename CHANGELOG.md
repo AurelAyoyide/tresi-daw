@@ -16,6 +16,7 @@ Un test (`crates/tresi-guard/tests/changelog.rs`) vérifie que la version de `Ca
 
 ## [Non publié]
 
+- **Afro-pop française, version 3 (à écouter)** : `afropop-3`, au moteur unique. La 2 reste celle par défaut.
 - **Afrobeats classique, version 2 (à écouter)** : `afrobeatsclassique-2`, au moteur unique. La 1 reste celle par défaut.
 - **Afrobeats, version 5 (à écouter)** : `afrobeats-5`, au moteur unique. La 4 reste celle par défaut.
 - **Afro-dancehall, version 3 (à écouter)** : `afrodancehall-3`, au moteur unique. La 2 reste celle par défaut.
