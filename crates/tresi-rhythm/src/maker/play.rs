@@ -2,7 +2,7 @@
 //! suivante et ses glissés.
 
 use tresi_core::convert::{narrow, tick};
-use tresi_core::num::clamp;
+use tresi_core::num::{clamp, round_half_up};
 use tresi_core::rng::Rng;
 use tresi_core::time::ONE_SHOT_NOTE;
 use tresi_core::weights::pick;
@@ -120,7 +120,7 @@ pub fn placed(sheet: &Sheet, key: TrackKey, at: u32) -> u32 {
     let late = f64::from(sheet.swing.value.saturating_sub(50)) / 100.0 * f64::from(BEAT);
     let inside = f64::from(at % BEAT) / 240.0;
     let share = if inside <= 1.0 { inside } else { 2.0 - inside };
-    let swung = at + tick(clamp(late * share, 0.0, 119.0));
+    let swung = at + tick(round_half_up(clamp(late * share, 0.0, 119.0)));
     let step: usize = narrow(at % sheet.beat() / STEP);
     let push = sheet.push.value.iter().find(|p| p.key == key);
     let moved = push.filter(|_| at.is_multiple_of(STEP)).and_then(|p| p.ticks.get(step));

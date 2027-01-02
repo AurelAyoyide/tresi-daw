@@ -99,6 +99,24 @@ fn nothing_starts_after_the_bar() {
     refused(&swung, "swing sur une mesure");
 }
 
+/// Un swing de 53 ou 54 % ne tombe pas sur un tick entier : chaque coup prend le plus proche.
+#[test]
+fn a_light_swing_falls_on_whole_ticks() {
+    for swing in [51, 53, 54, 57] {
+        let sheet = Sheet {
+            swing: known(swing, TEST),
+            ..SHEET
+        };
+        let late = f64::from(swing - 50) / 100.0 * 480.0;
+        let all = loops(&sheet, 20);
+        for n in all.iter().flat_map(|m| m.rhythm.tracks.iter()).flat_map(|t| &t.1) {
+            let offbeat = f64::from(n.start_tick % 480) - 240.0;
+            let whole = (0.0..120.0).contains(&offbeat) && (offbeat - late).abs() > 0.5;
+            assert!(!whole, "{swing} % : {}", n.start_tick);
+        }
+    }
+}
+
 /// Une famille muette n'excuse pas une boucle qui perd ses kicks au milieu.
 #[test]
 fn a_loop_that_loses_its_kicks_fails() {
